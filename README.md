@@ -6,6 +6,8 @@ A design workflow for AI coding agents: **explore different structures, choose o
 
 ## See it in action
 
+[Latest: blind comparison and a separate file-led redesign](benchmark/recovery/README.md) · [Try A, B, and the edited example](https://hoonex.github.io/gestalt-design-skill/compare/recovery/)
+
 [New: see an actual visual review and revision](benchmark/visual-loop/README.md) · [Try the revised design](https://hoonex.github.io/gestalt-design-skill/compare/visual-loop/)
 
 [New: rounded UI and independent reference discovery](benchmark/rounded/README.md) · [Try the rounded comparison](https://hoonex.github.io/gestalt-design-skill/compare/rounded/)
@@ -20,7 +22,7 @@ Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4
 - **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.
 - **Verify:** Check actual UI states, cancellation and recovery, small screens, text scaling, and keyboard use. Report observations, not just preferences.
 
-For substantial visual work, the skill asks the agent to find and open references itself and record how they changed its own design. It also checks design-system fit, source and licensing of assets, and evidence for public claims. Its [review playbook](skills/gestalt-ui-review/references/review-playbook.md) tests whether familiar motifs serve this product rather than banning them. The [visual review loop](skills/gestalt-ui-review/references/visual-review.md) requires viewing source screens, comparing matched rendered concepts, rejecting structure that only looks different, and rerendering after corrections. Published comparisons predate this loop and are not evidence of better designs under the new version.
+For substantial visual work, the skill asks the agent to find and open references itself and record how they changed its own design. It also checks design-system fit, source and licensing of assets, and evidence for public claims. Its [review playbook](skills/gestalt-ui-review/references/review-playbook.md) tests whether familiar motifs serve this product rather than banning them. The [visual review loop](skills/gestalt-ui-review/references/visual-review.md) requires viewing source screens, comparing matched rendered concepts, rejecting structure that only looks different, and rerendering after corrections. The earlier landing and rounded comparisons predate this loop. The latest comparison used the loop, but it still converged on a similar visual style.
 
 ## Use it
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File review • Gestalt Design Skill</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaff;--desk:#e9ebf9;--ink:#15162f;--dim:#505275;--accent:#3b2a85;--line:#dcd8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 32px,840px);margin:0 auto;padding:20px 0 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 1px 16px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:690;letter-spacing:-.02em}.brand svg{flex:none}.headerlink,a{color:#30216b;text-underline-offset:4px}
+.sheet{background:var(--paper);border-radius:22px;overflow:hidden}
+.intro{padding:20px 20px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 16px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.06;letter-spacing:-.045em;font-weight:720}
+#count{font-weight:620;color:var(--dim);font-variant-numeric:tabular-nums}
+.work{padding:16px 20px 20px;display:grid;align-items:start;gap:17px}
+.scope{position:relative;padding:0 0 0 17px;margin-left:2px}
+.scope::before{content:"";position:absolute;inset:4px auto 17px 0;width:8px;border:2px solid var(--accent);border-right:0;border-radius:7px 0 0 7px;pointer-events:none}
+.scope h2,.receipt h2{font-size:1rem;font-weight:700;line-height:1.3}.scope h2{color:#332174}
+.files{padding:0;list-style:none;margin:8px 0 12px}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:4px 0;min-height:31px;border-bottom:1px solid var(--line)}
+.files code{font:500 .82rem/1.2 ui-monospace,monospace;overflow-wrap:anywhere}.files span{font-size:.8rem;color:var(--dim)}
+button{appearance:none;min-height:44px;font:700 .97rem system-ui,sans-serif;color:white;background:var(--accent);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+button:hover{background:#261951}button:focus-visible,a:focus-visible{outline:3px solid #6257b8;outline-offset:4px}
+.receipt{border-top:1px solid var(--line);padding-top:13px}.receipt p{color:var(--dim);margin-top:5px;max-width:34ch}
+.context{color:var(--dim);padding:17px 3px 0;max-width:62ch}.context p+p{margin-top:7px}
+@media(min-width:680px){main{padding-top:42px}.intro{padding:25px 28px 18px}.work{grid-template-columns:1.35fr .85fr;padding:22px 28px 28px;gap:35px}.receipt{border-top:0;border-left:1px solid var(--line);padding:3px 0 10px 23px}.files li{min-height:35px}.context{padding-top:22px}}
+@media(max-width:360px){main{width:calc(100% - 24px)}.intro,.work{padding-left:15px;padding-right:15px}.headerlink{font-size:.875rem}.brand{font-size:.89rem}}
+@media(forced-colors:active){.sheet,button{border:1px solid CanvasText}.scope::before{border-color:CanvasText}}
+</style>
+</head>
+<body><main>
+<header><span class="brand"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 2H3v16h4m6-16h4v16h-4M8 6h4m-4 4h4m-4 4h4"/></svg>Gestalt Design Skill</span><a class="headerlink" href="https://github.com/hoonex/gestalt-design-skill">Source</a></header>
+<article class="sheet" aria-labelledby="title">
+<div class="intro"><h1 id="title">File import</h1><p id="count" role="status" aria-live="polite">18 of 24 files imported</p></div>
+<div class="work">
+<section id="scope" class="scope" aria-labelledby="issue"><h2 id="issue">6 files failed to import</h2>
+<ul id="files" class="files">
+<li><code>layout-grid.svg</code><span>Failed</span></li>
+<li><code>spacing-notes.md</code><span>Failed</span></li>
+<li><code>navigation.fig</code><span>Failed</span></li>
+<li><code>section-order.json</code><span>Failed</span></li>
+<li><code>form-states.svg</code><span>Failed</span></li>
+<li><code>review-checklist.md</code><span>Failed</span></li>
+</ul><button id="action" aria-describedby="issue">Retry 6 files</button></section>
+<aside class="receipt"><h2>Already imported</h2><p>The original 18 files stay unchanged when you retry.</p></aside>
+</div></article>
+<div class="context"><p><strong>What the skill reviews:</strong> what belongs together, what gets noticed first, and which action applies to what.</p><p>Interactive example only. No files are sent. The skill is MIT-licensed.</p></div>
+</main><script>
+const action=document.querySelector('#action'), count=document.querySelector('#count'),issue=document.querySelector('#issue');
+let done=false;
+action.addEventListener('click',()=>{
+ done=!done;
+ issue.textContent=done?'All 6 files imported':'6 files failed to import';
+ for(const state of document.querySelectorAll('#files li span')) state.textContent=done?'Imported':'Failed';
+ action.textContent=done?'Reset demo':'Retry 6 files';
+ count.textContent=done?'24 of 24 files imported':'18 of 24 files imported';
+});
+</script></body></html>

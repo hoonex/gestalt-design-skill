@@ -1,0 +1,514 @@
+{
+  "baseline": {
+    "320": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 failed files"
+      },
+      "bounds": {
+        "retry": {
+          "x": 47,
+          "y": 609.0,
+          "width": 226,
+          "height": 47.2
+        },
+        "result": {
+          "x": 33,
+          "y": 337.7,
+          "width": 254,
+          "height": 34.5
+        },
+        "issue": {
+          "x": 47,
+          "y": 420.2,
+          "width": 226,
+          "height": 26.1
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "390": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 failed files"
+      },
+      "bounds": {
+        "retry": {
+          "x": 50.5,
+          "y": 621.8,
+          "width": 289,
+          "height": 47.2
+        },
+        "result": {
+          "x": 36.5,
+          "y": 350.4,
+          "width": 317,
+          "height": 34.5
+        },
+        "issue": {
+          "x": 50.5,
+          "y": 432.9,
+          "width": 289,
+          "height": 26.1
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "1280": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 failed files"
+      },
+      "bounds": {
+        "retry": {
+          "x": 711.5,
+          "y": 493.5,
+          "width": 429.5,
+          "height": 47.2
+        },
+        "result": {
+          "x": 695.5,
+          "y": 208.4,
+          "width": 461.5,
+          "height": 40.2
+        },
+        "issue": {
+          "x": 711.5,
+          "y": 304.6,
+          "width": 429.5,
+          "height": 26.1
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    }
+  },
+  "curated": {
+    "320": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed to import"
+      },
+      "bounds": {
+        "retry": {
+          "x": 46,
+          "y": 396.0,
+          "width": 120,
+          "height": 44
+        },
+        "result": {
+          "x": 27,
+          "y": 114.2,
+          "width": 175,
+          "height": 24
+        },
+        "issue": {
+          "x": 46,
+          "y": 169.2,
+          "width": 247,
+          "height": 20.8
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "390": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed to import"
+      },
+      "bounds": {
+        "retry": {
+          "x": 55,
+          "y": 398.6,
+          "width": 120,
+          "height": 44
+        },
+        "result": {
+          "x": 36,
+          "y": 116.8,
+          "width": 175,
+          "height": 24
+        },
+        "issue": {
+          "x": 55,
+          "y": 171.8,
+          "width": 299,
+          "height": 20.8
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "1280": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed to import"
+      },
+      "bounds": {
+        "retry": {
+          "x": 267,
+          "y": 439.5,
+          "width": 120,
+          "height": 44
+        },
+        "result": {
+          "x": 857,
+          "y": 123.7,
+          "width": 175,
+          "height": 24
+        },
+        "issue": {
+          "x": 267,
+          "y": 188.7,
+          "width": 440.6,
+          "height": 20.8
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    }
+  },
+  "previous": {
+    "320": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files need attention"
+      },
+      "bounds": {
+        "retry": {
+          "x": 42,
+          "y": 437.7,
+          "width": 125,
+          "height": 46
+        },
+        "result": {
+          "x": 28,
+          "y": 136.1,
+          "width": 264,
+          "height": 27.1
+        },
+        "issue": {
+          "x": 42,
+          "y": 372.0,
+          "width": 236,
+          "height": 26.7
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "390": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files need attention"
+      },
+      "bounds": {
+        "retry": {
+          "x": 200.5,
+          "y": 278.2,
+          "width": 125,
+          "height": 46
+        },
+        "result": {
+          "x": 28,
+          "y": 112.0,
+          "width": 334,
+          "height": 27.1
+        },
+        "issue": {
+          "x": 200.5,
+          "y": 195.0,
+          "width": 147.5,
+          "height": 53.4
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "1280": {
+      "names": {
+        "retry": "Retry 6 files",
+        "result": "18 of 24 files imported",
+        "issue": "6 files need attention"
+      },
+      "bounds": {
+        "retry": {
+          "x": 393.7,
+          "y": 441.4,
+          "width": 125,
+          "height": 46
+        },
+        "result": {
+          "x": 83,
+          "y": 157.0,
+          "width": 435,
+          "height": 113.9
+        },
+        "issue": {
+          "x": 393.7,
+          "y": 326.8,
+          "width": 248.7,
+          "height": 74.2
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 2,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 0,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    }
+  },
+  "treatment": {
+    "320": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed"
+      },
+      "bounds": {
+        "retry": {
+          "x": 34,
+          "y": 596.5,
+          "width": 252,
+          "height": 47
+        },
+        "result": {
+          "x": 18,
+          "y": 351.5,
+          "width": 284,
+          "height": 35.2
+        },
+        "issue": {
+          "x": 34,
+          "y": 443.7,
+          "width": 252,
+          "height": 29.4
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 1,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 1,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "390": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed"
+      },
+      "bounds": {
+        "retry": {
+          "x": 34,
+          "y": 609.7,
+          "width": 322,
+          "height": 47
+        },
+        "result": {
+          "x": 18,
+          "y": 356.3,
+          "width": 354,
+          "height": 35.2
+        },
+        "issue": {
+          "x": 34,
+          "y": 448.5,
+          "width": 322,
+          "height": 29.4
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 1,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 1,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    },
+    "1280": {
+      "names": {
+        "retry": "Retry",
+        "result": "18 of 24 files imported",
+        "issue": "6 files failed"
+      },
+      "bounds": {
+        "retry": {
+          "x": 707.1,
+          "y": 481.8,
+          "width": 487.9,
+          "height": 47
+        },
+        "result": {
+          "x": 686.1,
+          "y": 203.8,
+          "width": 529.9,
+          "height": 41.8
+        },
+        "issue": {
+          "x": 707.1,
+          "y": 320.6,
+          "width": 487.9,
+          "height": 29.4
+        }
+      },
+      "fits": {
+        "retry": true,
+        "result": true,
+        "issue": true
+      },
+      "no_overflow": true,
+      "keyboard": {
+        "retry_tabs": 1,
+        "retry_visible_focus": true,
+        "complete": true,
+        "reset_tabs": 1,
+        "reset": true
+      },
+      "errors": [],
+      "runtime_requests": []
+    }
+  }
+}

@@ -1,0 +1,1 @@
+Design an interactive launch page for Gestalt Design Skill so the layout alone makes it clear which six failed files the Retry button affects; keep the import result, failure, and full button visible together on the first 390 × 844 px screen. Make Retry and Reset keyboard-accessible, and show “24 of 24 files imported” after the simulated retry.

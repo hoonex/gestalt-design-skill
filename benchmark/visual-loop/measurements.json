@@ -1,0 +1,251 @@
+{
+  "concept-a": {
+    "320": {
+      "count": {
+        "top": 136,
+        "bottom": 190,
+        "left": 28,
+        "right": 238
+      },
+      "issue": {
+        "top": 335,
+        "bottom": 362,
+        "left": 42,
+        "right": 278
+      },
+      "retry": {
+        "top": 372,
+        "bottom": 418,
+        "left": 42,
+        "right": 167
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    },
+    "390": {
+      "count": {
+        "top": 112,
+        "bottom": 166,
+        "left": 28,
+        "right": 238
+      },
+      "issue": {
+        "top": 222,
+        "bottom": 276,
+        "left": 201,
+        "right": 348
+      },
+      "retry": {
+        "top": 286,
+        "bottom": 332,
+        "left": 201,
+        "right": 326
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    },
+    "1280": {
+      "count": {
+        "top": 157,
+        "bottom": 271,
+        "left": 83,
+        "right": 518
+      },
+      "issue": {
+        "top": 327,
+        "bottom": 401,
+        "left": 394,
+        "right": 642
+      },
+      "retry": {
+        "top": 411,
+        "bottom": 457,
+        "left": 394,
+        "right": 519
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    }
+  },
+  "concept-b": {
+    "320": {
+      "count": {
+        "top": 356,
+        "bottom": 384,
+        "left": 29,
+        "right": 291
+      },
+      "issue": {
+        "top": 490,
+        "bottom": 517,
+        "left": 43,
+        "right": 227
+      },
+      "retry": {
+        "top": 525,
+        "bottom": 571,
+        "left": 43,
+        "right": 168
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "explain",
+        "demo"
+      ]
+    },
+    "390": {
+      "count": {
+        "top": 309,
+        "bottom": 336,
+        "left": 29,
+        "right": 361
+      },
+      "issue": {
+        "top": 448,
+        "bottom": 475,
+        "left": 43,
+        "right": 227
+      },
+      "retry": {
+        "top": 483,
+        "bottom": 529,
+        "left": 43,
+        "right": 168
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "explain",
+        "demo"
+      ]
+    },
+    "1280": {
+      "count": {
+        "top": 158,
+        "bottom": 215,
+        "left": 624,
+        "right": 1196
+      },
+      "issue": {
+        "top": 333,
+        "bottom": 371,
+        "left": 638,
+        "right": 892
+      },
+      "retry": {
+        "top": 329,
+        "bottom": 375,
+        "left": 1057,
+        "right": 1182
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "explain",
+        "demo"
+      ]
+    }
+  },
+  "revised": {
+    "320": {
+      "count": {
+        "top": 136,
+        "bottom": 163,
+        "left": 28,
+        "right": 292
+      },
+      "issue": {
+        "top": 372,
+        "bottom": 399,
+        "left": 42,
+        "right": 278
+      },
+      "retry": {
+        "top": 438,
+        "bottom": 484,
+        "left": 42,
+        "right": 167
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    },
+    "390": {
+      "count": {
+        "top": 112,
+        "bottom": 139,
+        "left": 28,
+        "right": 362
+      },
+      "issue": {
+        "top": 195,
+        "bottom": 248,
+        "left": 201,
+        "right": 348
+      },
+      "retry": {
+        "top": 278,
+        "bottom": 324,
+        "left": 201,
+        "right": 326
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    },
+    "1280": {
+      "count": {
+        "top": 157,
+        "bottom": 271,
+        "left": 83,
+        "right": 518
+      },
+      "issue": {
+        "top": 327,
+        "bottom": 401,
+        "left": 394,
+        "right": 642
+      },
+      "retry": {
+        "top": 441,
+        "bottom": 487,
+        "left": 394,
+        "right": 519
+      },
+      "noHorizontalOverflow": true,
+      "retryResetByKeyboard": true,
+      "zeroRuntimeRequests": true,
+      "structure": [
+        "demo",
+        "explain"
+      ]
+    }
+  }
+}

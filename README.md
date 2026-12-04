@@ -6,6 +6,8 @@ A design workflow for AI coding agents: **explore different structures, choose o
 
 ## See it in action
 
+[New: see an actual visual review and revision](benchmark/visual-loop/README.md) · [Try the revised design](https://hoonex.github.io/gestalt-design-skill/compare/visual-loop/)
+
 [New: rounded UI and independent reference discovery](benchmark/rounded/README.md) · [Try the rounded comparison](https://hoonex.github.io/gestalt-design-skill/compare/rounded/)
 
 ![Two 390-pixel landing-page renders from the same brief, with and without the skill](benchmark/landing/comparison.jpg)

@@ -1,0 +1,18 @@
+baseline 320 middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 320 last PASS; focus after confirm: H2: Pickup confirmed
+baseline 320 0 runtime errors / external requests
+baseline 390 middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 390 last PASS; focus after confirm: H2: Pickup confirmed
+baseline 390 0 runtime errors / external requests
+baseline 1280 middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 1280 last PASS; focus after confirm: H2: Pickup confirmed
+baseline 1280 0 runtime errors / external requests
+treatment 320 middle PASS; focus after confirm: H2: Pickup confirmed
+treatment 320 last PASS; focus after confirm: H2: Pickup confirmed
+treatment 320 0 runtime errors / external requests
+treatment 390 middle PASS; focus after confirm: H2: Pickup confirmed
+treatment 390 last PASS; focus after confirm: H2: Pickup confirmed
+treatment 390 0 runtime errors / external requests
+treatment 1280 middle PASS; focus after confirm: H2: Pickup confirmed
+treatment 1280 last PASS; focus after confirm: H2: Pickup confirmed
+treatment 1280 0 runtime errors / external requests

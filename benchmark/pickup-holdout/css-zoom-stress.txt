@@ -1,0 +1,15 @@
+baseline 640 original middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 640 original last PASS; focus after confirm: H2: Pickup confirmed
+baseline 640 original 0 runtime errors / external requests
+baseline 640 Arial middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 640 Arial last PASS; focus after confirm: H2: Pickup confirmed
+baseline 640 Arial 0 runtime errors / external requests
+baseline 780 Verdana middle PASS; focus after confirm: H2: Pickup confirmed
+baseline 780 Verdana last PASS; focus after confirm: H2: Pickup confirmed
+baseline 780 Verdana 0 runtime errors / external requests
+treatment 640 original middle PASS; focus after confirm: H2: Pickup confirmed
+treatment 640 original last PASS; focus after confirm: H2: Pickup confirmed
+treatment 640 original 0 runtime errors / external requests
+treatment 640 Arial middle PASS; focus after confirm: H2: Pickup confirmed
+treatment 640 Arial last PASS; focus after confirm: H2: Pickup confirmed
+treatment 640 Arial 0 runtime errors / external requests

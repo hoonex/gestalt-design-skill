@@ -1,0 +1,63 @@
+{
+  "run-p": {
+    "320": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "alternate_label_delivery": "not implemented",
+      "offline_action_focus": true,
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "alternate_label_delivery": "not implemented",
+      "offline_action_focus": true,
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "alternate_label_delivery": "not implemented",
+      "offline_action_focus": true,
+      "errors": [],
+      "outbound": []
+    }
+  },
+  "run-q": {
+    "320": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "cancel_does_not_later_print": true,
+      "persistent_outage_counter_same_return": true,
+      "offline_heading_focus": true,
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "cancel_does_not_later_print": true,
+      "persistent_outage_counter_same_return": true,
+      "offline_heading_focus": true,
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "online_simulated_print": true,
+      "explicit_offline_nonprint": true,
+      "retry_reconnect_same_return": true,
+      "cancel_does_not_later_print": true,
+      "persistent_outage_counter_same_return": true,
+      "offline_heading_focus": true,
+      "errors": [],
+      "outbound": []
+    }
+  }
+}

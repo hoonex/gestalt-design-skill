@@ -1,0 +1,120 @@
+{
+  "run-p": {
+    "320": {
+      "title": "Parcel Desk | Return label",
+      "text": "\u2197Parcel Desk\nRETURN STATION / 04\n01 / 02 \u00b7 REVIEW\nPrint your\nreturn label.\n\nYour return is ready. Check the details below, then print one label for your package.\n\nRETURN ID\nRTN-2048\n\u25cf PRINTER ONLINE\nPrint return label\n\u2192\nLABEL PREVIEW\n4 \u00d7 6 IN\nPARCEL DESK / GROUND\nRETURN\nSHIPPING\nPD \u00b7 WEST\nR\nSHIP TO\nSample Returns Center\nParcel Way \u00b7 Demo District\nRTN-2048 \u00b7 SAMPLE ONLY\nDEMO STATION \u00b7 NO REAL PRINTING\nPRINTER CONTROLS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print return label\n\u2192",
+          "y": 501
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "PRINTER CONTROLS",
+          "y": 1190
+        }
+      ]
+    },
+    "390": {
+      "title": "Parcel Desk | Return label",
+      "text": "\u2197Parcel Desk\nRETURN STATION / 04\n01 / 02 \u00b7 REVIEW\nPrint your\nreturn label.\n\nYour return is ready. Check the details below, then print one label for your package.\n\nRETURN ID\nRTN-2048\n\u25cf PRINTER ONLINE\nPrint return label\n\u2192\nLABEL PREVIEW\n4 \u00d7 6 IN\nPARCEL DESK / GROUND\nRETURN\nSHIPPING\nPD \u00b7 WEST\nR\nSHIP TO\nSample Returns Center\nParcel Way \u00b7 Demo District\nRTN-2048 \u00b7 SAMPLE ONLY\nDEMO STATION \u00b7 NO REAL PRINTING\nPRINTER CONTROLS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print return label\n\u2192",
+          "y": 473
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "PRINTER CONTROLS",
+          "y": 1114
+        }
+      ]
+    },
+    "1280": {
+      "title": "Parcel Desk | Return label",
+      "text": "\u2197Parcel Desk\nRETURN STATION / 04\n01 / 02 \u00b7 REVIEW\nPrint your\nreturn label.\n\nYour return is ready. Check the details below, then print one label for your package.\n\nRETURN ID\nRTN-2048\n\u25cf PRINTER ONLINE\nPrint return label\n\u2192\nLABEL PREVIEW\n4 \u00d7 6 IN\nPARCEL DESK / GROUND\nRETURN\nSHIPPING\nPD \u00b7 WEST\nR\nSHIP TO\nSample Returns Center\nParcel Way \u00b7 Demo District\nRTN-2048 \u00b7 SAMPLE ONLY\nDEMO STATION \u00b7 NO REAL PRINTING\nPRINTER CONTROLS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print return label\n\u2192",
+          "y": 567
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "PRINTER CONTROLS",
+          "y": 729
+        }
+      ]
+    }
+  },
+  "run-q": {
+    "320": {
+      "title": "Return Counter \u00b7 Label kiosk",
+      "text": "Return Counter\nKIOSK / 04\nPARCEL RETURNS\nPrint your return label.\n\nCheck the item below before printing your label.\n\nITEM\nCanvas tote \u00b7 Sand\nRETURN ID\nRT-4827\nPrint label\nOUTPUT GUIDE\nReady to print\n01\n01 / Label outlet\nFIG. 04\n\nDemo kiosk. No real labels are printed.\n\nDEMO PRINTER SETTINGS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print label",
+          "y": 399
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "DEMO PRINTER SETTINGS",
+          "y": 820
+        }
+      ]
+    },
+    "390": {
+      "title": "Return Counter \u00b7 Label kiosk",
+      "text": "Return Counter\nKIOSK / 04\nPARCEL RETURNS\nPrint your return label.\n\nCheck the item below before printing your label.\n\nITEM\nCanvas tote \u00b7 Sand\nRETURN ID\nRT-4827\nPrint label\nOUTPUT GUIDE\nReady to print\n01\n01 / Label outlet\nFIG. 04\n\nDemo kiosk. No real labels are printed.\n\nDEMO PRINTER SETTINGS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print label",
+          "y": 400
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "DEMO PRINTER SETTINGS",
+          "y": 877
+        }
+      ]
+    },
+    "1280": {
+      "title": "Return Counter \u00b7 Label kiosk",
+      "text": "Return Counter\nKIOSK / 04\nPARCEL RETURNS\nPrint your return label.\n\nCheck the item below before printing your label.\n\nITEM\nCanvas tote \u00b7 Sand\nRETURN ID\nRT-4827\nPrint label\nOUTPUT GUIDE\nReady to print\n01\n01 / Label outlet\nFIG. 04\n\nDemo kiosk. No real labels are printed.\n\nDEMO PRINTER SETTINGS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Print label",
+          "y": 567
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "DEMO PRINTER SETTINGS",
+          "y": 732
+        }
+      ]
+    }
+  }
+}

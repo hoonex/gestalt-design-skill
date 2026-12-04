@@ -13,3 +13,13 @@
 En un encargo abierto, cambia solo el nombre y el titular de la primera pantalla por los de un producto no relacionado. Si la composición, el texto y el recurso visual siguen funcionando sin cambios sustanciales, no des por mejorado el diseño solo porque funciona o las dos opciones se ven distintas. Compara una alternativa centrada en un objeto, una acción o un estado real del producto. Mantén el mismo estado y registra una decisión que no pueda trasladarse sin cambios y su contrapartida. No prohíbas motivos por defecto.
 
 No te limites a dos componentes del mismo sistema de diseño. Busca referencias con gramáticas visuales distintas y documenta qué idea descartaste y por qué.
+
+## Cierre de la revisión visual
+
+**Antes de implementar:** Decide qué relación o elemento necesitas estudiar. Observa una pantalla que resuelva ese problema y otra con un lenguaje visual contrastado. Registra qué adoptas o rechazas y por qué. Si dos estructuras acaban en el mismo cliché, cambia la composición, no solo el acento.
+
+**Tras renderizar:** Señala el elemento o patrón en la imagen, al mismo ancho y estado. Pregunta qué función cumple y qué pasaría al quitarlo. Si el patrón tapa la tarea o domina una pantalla intercambiable entre productos, es bloqueante. Una alerta no equivale a una prohibición; justifica las excepciones con lo que se ve.
+
+**Primera lectura:** Da la captura sin etiquetas a alguien que no haya visto el encargo. Pregunta para qué sirve, qué haría después y qué afecta esa acción. Sin revisión independiente, indícalo como autoevaluación. No prueba preferencias. Comprueba también el resultado y la recuperación de una acción real.
+
+**Cierre:** Registra `ancho/estado → evidencia → conservar o corregir → resultado observado`. Corrige bloqueos y vuelve a ver ese estado y los contiguos. Da resultados separados de función y diseño: **aprobado, fallido o no verificado**. Sin acceso, no verificado; con un bloqueo pendiente, fallido. La detección automática es auxiliar.

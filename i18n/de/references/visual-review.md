@@ -13,3 +13,13 @@
 Ersetze bei einer offenen Designaufgabe im ersten sichtbaren Bereich nur Produktname und Überschrift durch die eines fachfremden Produkts. Bleiben Aufbau, Text und visuelle Mittel nahezu unverändert brauchbar, sind bestandene Funktionstests oder andere Stile kein Beleg für gestalterische Verbesserung. Vergleiche bei gleichem Zustand eine Alternative, die von einem konkreten Produktobjekt, einer Handlung oder einem Zustand ausgeht. Halte eine Entscheidung fest, die sich nicht unverändert übertragen lässt, und ihren Nachteil. Verbiete keine Stilmittel pauschal.
 
 Nutze nicht nur zwei Komponenten aus demselben System als Referenzen. Suche nach deutlich anderen visuellen Ausdrucksformen und dokumentiere, welche Idee du warum verworfen hast.
+
+## Abschlussprüfung für Schablonenmuster
+
+**Vor der Umsetzung:** Bestimme die gesuchte Beziehung oder das gesuchte Element. Sieh dir eine passende Lösung und eine visuell anders gestaltete Lösung an. Notiere, was du übernimmst oder verwirfst. Landen beide Strukturen beim selben Klischee, prüfe einen anderen Aufbau statt nur einer anderen Akzentfarbe.
+
+**Nach dem Rendern:** Zeige auf das konkrete Element oder Muster im Bild bei gleicher Breite und gleichem Zustand. Was leistet es, was ändert sich ohne es? Verdeckt das Muster die Aufgabe oder dominiert einen austauschbaren Bildschirm, blockiert es den Abschluss. Eine Warnung ist kein Verbot. Begründe Ausnahmen anhand des sichtbaren Bildes.
+
+**Erster Eindruck:** Zeige einen unkommentierten Screenshot einer Person ohne Kenntnis des Briefings. Frage nach Zweck, nächster Aktion und ihrem Geltungsbereich. Ist keine unabhängige Prüfung möglich, kennzeichne den Selbsttest. Das belegt keine Vorlieben. Prüfe auch Resultat und Rückkehr nach der Aktion.
+
+**Abschluss:** Halte `Breite/Zustand → Beleg → behalten oder ändern → beobachtetes Ergebnis` fest. Behebe Blocker und prüfe denselben sowie angrenzende Zustände erneut im Rendering. Berichte Funktion und Gestaltung getrennt als **bestanden, nicht bestanden oder ungeprüft**. Fehlende Prüfmöglichkeit heißt ungeprüft; offene Blocker heißen nicht bestanden. Automatische Prüfungen sind ergänzend.

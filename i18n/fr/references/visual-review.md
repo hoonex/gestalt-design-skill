@@ -13,3 +13,13 @@
 Pour un brief ouvert, remplace seulement le nom du produit et le titre du premier écran par ceux d’un produit sans rapport. Si la composition, le texte et le parti pris visuel fonctionnent presque à l’identique, ne conclus pas à une amélioration grâce aux seuls tests fonctionnels ou aux différences d’apparence. Compare, à état égal, une alternative structurée autour d’un objet, d’une action ou d’un état réel du produit. Consigne un choix qui ne peut pas être transposé tel quel et son compromis. Ne bannis pas des motifs par principe.
 
 Ne te limite pas à deux composants du même système de design. Cherche des références aux grammaires visuelles contrastées et explique quelle idée tu as écartée et pourquoi.
+
+## Clôturer la revue du rendu générique
+
+**Avant d'implémenter :** Définis la relation ou l'élément à étudier. Observe un écran traitant ce problème et un autre au langage visuel contrasté. Note les choix adoptés et rejetés. Si les deux structures retombent dans le même cliché, explore une autre composition, pas seulement un autre accent.
+
+**Après rendu :** Pointe le motif dans l'image à largeur et état égaux. Demande à quoi il sert et ce qui change sans lui. Si le motif masque la tâche ou domine un écran interchangeable, il bloque la clôture. Une alerte ne vaut pas interdiction ; justifie toute exception par ce que montre l'écran.
+
+**Première lecture :** Montre la capture sans légende à une personne qui ignore le brief. Demande le but de l'écran, la prochaine action et ce qu'elle touche. Sans revue indépendante, signale une autoévaluation. Ce n'est pas une preuve de préférence. Vérifie aussi le résultat et le retour après l'action.
+
+**Clôture :** Note `largeur/état → preuve → conserver ou corriger → résultat observé`. Corrige les blocages, puis examine à nouveau cet état et les états voisins. Sépare fonction et design : **réussi, échoué ou non vérifié**. Sans moyen de preuve, non vérifié ; avec un blocage ouvert, échoué. L'analyse automatique reste auxiliaire.

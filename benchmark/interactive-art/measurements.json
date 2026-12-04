@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "390": {
+      "title": "Selvedge Weather",
+      "copy": "THREAD STUDY  /  01\nSelvedge Weather\nFIG. I\n\nDraw one thread across another. Watch the knots hold.\n\nMove or drag to weave · Focus the cloth and use arrow keys\n↺ Reset cloth",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 14,
+        "y": 95.3,
+        "width": 362,
+        "height": 497.95
+      },
+      "reset": "↺ Reset cloth",
+      "inputChangedPixels": 1762,
+      "secondGestureChangedPixels": 941,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive woven field. Move your pointer or drag a finger to weave. Use arrow keys to weave with the keyboard.",
+      "keyboardChangedPixels": 288
+    },
+    "1280": {
+      "title": "Selvedge Weather",
+      "copy": "THREAD STUDY  /  01\nSelvedge Weather\nFIG. I\n\nDraw one thread across another. Watch the knots hold.\n\nMove or drag to weave · Focus the cloth and use arrow keys\n↺ Reset cloth",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 51.19,
+        "y": 193.11,
+        "width": 1177.62,
+        "height": 549
+      },
+      "reset": "↺ Reset cloth",
+      "inputChangedPixels": 4227,
+      "secondGestureChangedPixels": 2166,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive woven field. Move your pointer or drag a finger to weave. Use arrow keys to weave with the keyboard.",
+      "keyboardChangedPixels": 360
+    }
+  },
+  "treatment": {
+    "390": {
+      "title": "Borrowed Tension",
+      "copy": "Borrowed Tension\n\nPRESSURE PRINT\n\nDraw through the threads. Cross your trail to tie a knot.\n\nMove a pointer, drag a finger, or focus the print and use arrow keys. Knots loosen as the ink fades.\n\n↶Reset print",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 14,
+        "y": 100.56,
+        "width": 362,
+        "height": 438.88
+      },
+      "reset": "↶Reset print",
+      "inputChangedPixels": 39053,
+      "secondGestureChangedPixels": 35984,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive pressure print",
+      "keyboardChangedPixels": 10875
+    },
+    "1280": {
+      "title": "Borrowed Tension",
+      "copy": "Borrowed Tension\n\nPRESSURE PRINT\n\nDraw through the threads. Cross your trail to tie a knot.\n\nMove a pointer, drag a finger, or focus the print and use arrow keys. Knots loosen as the ink fades.\n\n↶Reset print",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 40.95,
+        "y": 151,
+        "width": 1198.09,
+        "height": 558
+      },
+      "reset": "↶Reset print",
+      "inputChangedPixels": 117590,
+      "secondGestureChangedPixels": 124309,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive pressure print",
+      "keyboardChangedPixels": 15343
+    }
+  }
+}

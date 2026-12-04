@@ -22,6 +22,8 @@ Nutze nicht nur zwei Komponenten aus demselben System als Referenzen. Suche nach
 
 **Nach dem Rendern:** Zeige auf das konkrete Element oder Muster im Bild bei gleicher Breite und gleichem Zustand. Was leistet es, was ändert sich ohne es? Verdeckt das Muster die Aufgabe oder dominiert einen austauschbaren Bildschirm, blockiert es den Abschluss. Eine Warnung ist kein Verbot. Begründe Ausnahmen anhand des sichtbaren Bildes.
 
+Nummern und kleine Zeilen über Überschriften können eigenständige Bereiche wie eine Schrittfolge erscheinen lassen. Behalte im gerenderten Bild Nummern, die Objekte, eine echte Reihenfolge oder einen Zustand kennzeichnen. Schwäche versuchsweise Zeilen ab, die nur Titel wiederholen oder eine Reihenfolge vortäuschen. Wird der Bildschirm nur weniger dicht, bleibt aber austauschbar, ordne die Hierarchie um die eigentliche Aufgabe herum an und teste die verschobenen Bedienelemente erneut.
+
 **Erster Eindruck:** Zeige einen unkommentierten Screenshot einer Person ohne Kenntnis des Briefings. Frage nach Zweck, nächster Aktion und ihrem Geltungsbereich. Ist keine unabhängige Prüfung möglich, kennzeichne den Selbsttest. Das belegt keine Vorlieben. Prüfe auch Resultat und Rückkehr nach der Aktion.
 
 **Abschluss:** Halte `Breite/Zustand → Beleg → behalten oder ändern → beobachtetes Ergebnis` fest. Behebe Blocker und prüfe denselben sowie angrenzende Zustände erneut im Rendering. Berichte Funktion und Gestaltung getrennt als **bestanden, nicht bestanden oder ungeprüft**. Fehlende Prüfmöglichkeit heißt ungeprüft; offene Blocker heißen nicht bestanden. Automatische Prüfungen sind ergänzend.

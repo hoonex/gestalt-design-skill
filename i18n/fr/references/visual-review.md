@@ -22,6 +22,8 @@ Ne te limite pas à deux composants du même système de design. Cherche des ré
 
 **Après rendu :** Pointe le motif dans l'image à largeur et état égaux. Demande à quoi il sert et ce qui change sans lui. Si le motif masque la tâche ou domine un écran interchangeable, il bloque la clôture. Une alerte ne vaut pas interdiction ; justifie toute exception par ce que montre l'écran.
 
+La numérotation et les surtitres peuvent faire passer des sections indépendantes pour des étapes. Dans le rendu, conserve les numéros qui signalent un objet, un ordre réel ou un état, et essaie d’atténuer les libellés qui ne font que répéter le titre ou simuler une séquence. Si la page est moins dense mais reste interchangeable, réorganise la hiérarchie autour de la tâche réelle et teste à nouveau les commandes déplacées.
+
 **Première lecture :** Montre la capture sans légende à une personne qui ignore le brief. Demande le but de l'écran, la prochaine action et ce qu'elle touche. Sans revue indépendante, signale une autoévaluation. Ce n'est pas une preuve de préférence. Vérifie aussi le résultat et le retour après l'action.
 
 **Clôture :** Note `largeur/état → preuve → conserver ou corriger → résultat observé`. Corrige les blocages, puis examine à nouveau cet état et les états voisins. Sépare fonction et design : **réussi, échoué ou non vérifié**. Sans moyen de preuve, non vérifié ; avec un blocage ouvert, échoué. L'analyse automatique reste auxiliaire.

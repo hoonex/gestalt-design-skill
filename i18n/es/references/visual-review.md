@@ -22,6 +22,8 @@ No te limites a dos componentes del mismo sistema de diseño. Busca referencias 
 
 **Tras renderizar:** Señala el elemento o patrón en la imagen, al mismo ancho y estado. Pregunta qué función cumple y qué pasaría al quitarlo. Si el patrón tapa la tarea o domina una pantalla intercambiable entre productos, es bloqueante. Una alerta no equivale a una prohibición; justifica las excepciones con lo que se ve.
 
+Los números y rótulos sobre un título pueden hacer que secciones independientes parezcan pasos. En la pantalla renderizada, conserva los números que identifican objetos, orden real o estado, y prueba a restar énfasis a los rótulos que solo repiten títulos o simulan una secuencia. Si solo mejora la densidad y la pantalla sigue siendo intercambiable, reorganiza la jerarquía en torno a la tarea y vuelve a probar los controles desplazados.
+
 **Primera lectura:** Da la captura sin etiquetas a alguien que no haya visto el encargo. Pregunta para qué sirve, qué haría después y qué afecta esa acción. Sin revisión independiente, indícalo como autoevaluación. No prueba preferencias. Comprueba también el resultado y la recuperación de una acción real.
 
 **Cierre:** Registra `ancho/estado → evidencia → conservar o corregir → resultado observado`. Corrige bloqueos y vuelve a ver ese estado y los contiguos. Da resultados separados de función y diseño: **aprobado, fallido o no verificado**. Sin acceso, no verificado; con un bloqueo pendiente, fallido. La detección automática es auxiliar.

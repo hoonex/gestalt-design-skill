@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare both designs | Gestalt Design Skill</title>
+<meta name="description" content="Try the two original landing pages in a live comparison.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edede7;color:#262822;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:90rem;margin:auto;padding:clamp(1rem,4vw,3rem)}a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible,iframe:focus-visible{outline:.17rem solid #3845ad;outline-offset:.16rem}h1{margin:.35rem 0;font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.055em;line-height:1.05}p{margin:.45rem 0}header{max-width:68ch;margin-block-end:1.25rem}.back{font-weight:650}.note,.elapsed{color:#484b40;font-size:.9rem}.pair{display:grid;gap:1rem}.panel{min-inline-size:0;background:#fbfbf7;border:1px solid #a9aa9f}.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .8rem;padding:.75rem .9rem}.bar h2{font-size:1rem;margin:0}.open{display:inline-block;padding:.25rem 0;font-size:.9rem}.elapsed{font-variant-numeric:tabular-nums;margin:0;padding:0 .9rem .6rem}iframe{display:block;width:100%;height:45rem;height:clamp(28rem,80svh,55rem);border:0;border-top:1px solid #a9aa9f;background:#fff}.switch{display:none;margin:0 0 1rem;gap:.5rem}.switch button{flex:1;min-inline-size:0;min-block-size:2.75rem;font:inherit;font-weight:650;padding:.4rem .6rem;border:1px solid #56594d;background:#fbfbf7;color:#262822;overflow-wrap:anywhere}.switch button[aria-pressed=true]{background:#262822;color:#fff;text-decoration:underline;text-underline-offset:.22em}@media(min-width:56rem){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(width < 56rem){html[data-mode] .switch{display:flex}html[data-mode=baseline] [data-panel=skill],html[data-mode=skill] [data-panel=baseline]{display:none}}footer{margin-top:1rem}
+</style></head><body><main>
+<header><a href="../" class="back">Back to the skill</a><h1>Same brief. Two designs.</h1><p>Try the two original landing pages. Only one run received the skill.</p></header>
+<div class="switch" role="group" aria-label="Choose a preview">
+<button type="button" aria-controls="baseline-panel" aria-pressed="true" data-pick="baseline">Without the skill</button>
+<button type="button" aria-controls="skill-panel" aria-pressed="false" data-pick="skill">With the skill</button>
+</div><div class="pair">
+<section class="panel" id="baseline-panel" data-panel="baseline" aria-labelledby="baseline-heading">
+<div class="bar"><h2 id="baseline-heading">Without the skill</h2><a class="open" href="baseline.html" aria-label="Open the baseline on its own">Open on its own</a></div>
+<p class="elapsed">61.4 s elapsed</p><iframe title="Interactive baseline landing page" src="baseline.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+</section><section class="panel" id="skill-panel" data-panel="skill" aria-labelledby="skill-heading">
+<div class="bar"><h2 id="skill-heading">With the skill</h2><a class="open" href="with-skill.html" aria-label="Open the skill version on its own">Open on its own</a></div>
+<p class="elapsed">65.2 s elapsed</p><iframe title="Interactive landing page made with the skill" src="with-skill.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+</section></div>
+<footer class="note"><p>Elapsed time covers each full cloud turn, not generation alone. Token counts were not recorded. One run per condition.</p></footer></main>
+<script>
+const previews=[...document.querySelectorAll('[data-pick]')];
+function select(mode){document.documentElement.dataset.mode=mode;for(const button of previews)button.setAttribute('aria-pressed',String(button.dataset.pick===mode));}
+for(const button of previews)button.addEventListener('click',()=>select(button.dataset.pick));
+select('baseline');
+</script></body></html>

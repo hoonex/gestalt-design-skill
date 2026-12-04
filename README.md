@@ -8,7 +8,7 @@ A design workflow for AI coding agents: **explore different structures, choose o
 
 ![Two 390-pixel landing-page renders from the same brief, with and without the skill](benchmark/landing/comparison.jpg)
 
-[Compare the two launch pages](benchmark/landing/README.md) · [Open the landing page source](site/index.html)
+[Try both designs live](https://hoonex.github.io/gestalt-design-skill/compare/) · [Compare the two launch pages](benchmark/landing/README.md) · [Open the landing page source](site/index.html)
 
 Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4 s. With the skill: 65.2 s.** These are cloud turn times, not generation-only latency. One run per condition; the two designs converged more than they diverged.
 

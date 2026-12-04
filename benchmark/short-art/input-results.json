@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "390": {
+      "title": "Silt Memory • Field 01",
+      "copy": "SEDIMENT STUDIES　/　01\nSilt Memory\n↺　Reset\nFIG. 01　/　TIDAL BED\nAT REST\nDraw a current. Drag through the sediment and watch it settle.\nArrows to move · Space to mark · R to reset",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 18,
+        "y": 99.73,
+        "width": 354,
+        "height": 650.77
+      },
+      "reset": "Reset artwork",
+      "inputChangedPixels": 23341,
+      "secondGestureChangedPixels": 21368,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive sediment field. Arrows move, space makes a mark, R resets.",
+      "keyboardChangedPixels": 739
+    },
+    "1280": {
+      "title": "Silt Memory • Field 01",
+      "copy": "SEDIMENT STUDIES　/　01\nSilt Memory\n↺　Reset\nFIG. 01　/　TIDAL BED\nAT REST\nDraw a current. Drag through the sediment and watch it settle.\nArrows to move · Space to mark · R to reset",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 39.39,
+        "y": 158.88,
+        "width": 1201.22,
+        "height": 667.73
+      },
+      "reset": "Reset artwork",
+      "inputChangedPixels": 32648,
+      "secondGestureChangedPixels": 28833,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Interactive sediment field. Arrows move, space makes a mark, R resets.",
+      "keyboardChangedPixels": 852
+    }
+  },
+  "treatment": {
+    "390": {
+      "title": "Cuttings",
+      "copy": "CONTACT PRINT　/　01\n03 CUTTINGS\nCuttings\n\nDraw a frond. Cross another to cut it.\nTap or drag · Arrows move · Hold Space + arrows to draw · R resets\n\nReset",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 12,
+        "y": 38.3,
+        "width": 366,
+        "height": 506.39
+      },
+      "reset": "Reset",
+      "inputChangedPixels": 14634,
+      "secondGestureChangedPixels": 5261,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Drawing plate. Arrow keys move; space plants a cutting; hold space and move to grow. R resets.",
+      "keyboardChangedPixels": 737
+    },
+    "1280": {
+      "title": "Cuttings",
+      "copy": "CONTACT PRINT　/　01\n03 CUTTINGS\nCuttings\n\nDraw a frond. Cross another to cut it.\nTap or drag · Arrows move · Hold Space + arrows to draw · R resets\n\nReset",
+      "errors": [],
+      "network": [],
+      "reduced": true,
+      "overflow": false,
+      "surface": {
+        "x": 32,
+        "y": 58.3,
+        "width": 1216,
+        "height": 612
+      },
+      "reset": "Reset",
+      "inputChangedPixels": 33371,
+      "secondGestureChangedPixels": 13261,
+      "resetPixelsFromIdle": 0,
+      "keyboardFocus": "Drawing plate. Arrow keys move; space plants a cutting; hold space and move to grow. R resets.",
+      "keyboardChangedPixels": 758
+    }
+  }
+}

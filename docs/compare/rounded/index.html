@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Rounded UI comparison · Gestalt Design Skill</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,sans-serif;color:#1d2b23;background:#eef3eb}
+body{margin:0}main{max-width:1440px;margin:auto;padding:clamp(16px,4vw,48px)}
+a{color:#28533b;text-underline-offset:.18em} a:focus-visible,button:focus-visible{outline:3px solid #276462;outline-offset:4px}
+nav{font-size:.95rem} h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.055em;margin:.35em 0 .15em;line-height:1.02}
+p{max-width:65ch;line-height:1.5} .lede{margin-bottom:1.55rem}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border-radius:22px;background:#fcfdf9;padding:12px}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;padding:6px 6px 14px}
+h2{font-size:1rem;margin:0}
+iframe{display:block;width:100%;height:790px;border:1px solid #d3ddd1;border-radius:13px;background:#fff}
+.controls{display:none;gap:8px;margin:0 0 12px}
+button{min-height:44px;border:0;border-radius:10px;background:#dce7da;color:#1d2b23;padding:.65rem .85rem;font:600 1rem system-ui;cursor:pointer}
+button[aria-pressed="true"]{color:#fff;background:#28533b}
+@media(max-width:860px){.gallery{display:block}.controls{display:flex;flex-wrap:wrap}.gallery[data-active="baseline"] article[data-variant="treatment"],.gallery[data-active="treatment"] article[data-variant="baseline"]{display:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Earlier comparison</a></nav>
+<h1>One brief. Two rounded designs.</h1>
+<p class="lede">The same landing-page brief, once without the skill and once with the reference-discovery workflow. Try the import demo in each design. <a href="https://github.com/hoonex/gestalt-design-skill/tree/main/benchmark/rounded">See the brief, reference logs, and test results</a>.</p>
+<div class="controls" aria-label="Choose a version">
+<button type="button" aria-controls="baseline" aria-pressed="true" data-select="baseline">Without skill</button>
+<button type="button" aria-controls="treatment" aria-pressed="false" data-select="treatment">With skill</button>
+</div>
+<div class="gallery">
+<article id="baseline" data-variant="baseline"><div class="bar"><h2>Without skill</h2><a href="baseline.html">Open without skill</a></div><iframe title="Landing page without the skill" src="baseline.html"></iframe></article>
+<article id="treatment" data-variant="treatment"><div class="bar"><h2>With skill</h2><a href="with-skill.html">Open with skill</a></div><iframe title="Landing page with the skill" src="with-skill.html"></iframe></article>
+</div>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('[data-select]')],gallery=document.querySelector('.gallery');
+function select(key){gallery.dataset.active=key;for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.select===key));}
+for(const b of buttons)b.addEventListener('click',()=>select(b.dataset.select));
+select('baseline');
+</script>
+</body></html>

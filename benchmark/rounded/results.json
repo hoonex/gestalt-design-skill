@@ -1,0 +1,129 @@
+{
+  "baseline": {
+    "320": {
+      "initialRetryBottomPx": 798.8,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 31.8,
+      "separatedDistancePx": 77.2,
+      "panelRadius": "15px",
+      "retryRadius": "7px",
+      "postRetryText": [
+        "\u25cf\u25cf\u25cf",
+        "Import preview",
+        "18 of 24 files imported",
+        "6 files need attention",
+        "Retry 6 files",
+        "View details",
+        "",
+        "Retry simulated for 6 files. No files were changed."
+      ],
+      "literalImportFailedVisible": false
+    },
+    "390": {
+      "initialRetryBottomPx": 757.8,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 31.8,
+      "separatedDistancePx": 111.6,
+      "panelRadius": "15px",
+      "retryRadius": "7px",
+      "postRetryText": [
+        "\u25cf\u25cf\u25cf",
+        "Import preview",
+        "18 of 24 files imported",
+        "6 files need attention",
+        "Retry 6 files",
+        "View details",
+        "",
+        "Retry simulated for 6 files. No files were changed."
+      ],
+      "literalImportFailedVisible": false
+    },
+    "1280": {
+      "initialRetryBottomPx": 454.5,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 31.8,
+      "separatedDistancePx": 304.9,
+      "panelRadius": "15px",
+      "retryRadius": "7px",
+      "postRetryText": [
+        "\u25cf\u25cf\u25cf",
+        "Import preview",
+        "18 of 24 files imported",
+        "6 files need attention",
+        "Retry 6 files",
+        "View details",
+        "",
+        "Retry simulated for 6 files. No files were changed."
+      ],
+      "literalImportFailedVisible": false
+    }
+  },
+  "treatment": {
+    "320": {
+      "initialRetryBottomPx": 1013.2,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 31.7,
+      "separatedDistancePx": 114.8,
+      "panelRadius": "23px",
+      "retryRadius": "8px",
+      "postRetryText": [
+        "IMPORT REPORT",
+        "",
+        "24 of 24 files imported",
+        "",
+        "All files imported",
+        "Reset demo",
+        "View details"
+      ],
+      "literalImportFailedVisible": false
+    },
+    "390": {
+      "initialRetryBottomPx": 958.5,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 31.7,
+      "separatedDistancePx": 175.4,
+      "panelRadius": "23px",
+      "retryRadius": "8px",
+      "postRetryText": [
+        "IMPORT REPORT",
+        "",
+        "24 of 24 files imported",
+        "",
+        "All files imported",
+        "Reset demo",
+        "View details"
+      ],
+      "literalImportFailedVisible": false
+    },
+    "1280": {
+      "initialRetryBottomPx": 610.5,
+      "overflow": 0,
+      "visibleKeyboardFocus": true,
+      "keyboardSwitchDetailsRetry": true,
+      "groupedDistancePx": 350.6,
+      "separatedDistancePx": 367.6,
+      "panelRadius": "34px",
+      "retryRadius": "8px",
+      "postRetryText": [
+        "IMPORT REPORT",
+        "",
+        "24 of 24 files imported",
+        "",
+        "All files imported",
+        "Reset demo",
+        "View details"
+      ],
+      "literalImportFailedVisible": false
+    }
+  }
+}

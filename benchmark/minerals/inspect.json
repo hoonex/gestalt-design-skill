@@ -1,0 +1,813 @@
+{
+  "run-m": {
+    "320": {
+      "title": "Lithic Register | Specimen explorer",
+      "text": "Lithic Register\nFIELD ARCHIVE / 01\nCOLLECTION NOTES \u00a0/\u00a0 MINERALOGY\nSpecimen explorer\n\nBrowse six illustrated minerals. Select any two to compare their field notes.\n\nSEARCH SPECIMENS\nLUSTER\nAll lusters\nVitreous\nMetallic\nPearly\nCompare (0/2)\n6 OF 6 SPECIMENS\nILLUSTRATED PLATES\nLR\u2013001\nQUARTZ FAMILY\nAmethyst\n\nTall, six-sided prisms \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013002\nSULFIDE FAMILY\nPyrite\n\nInterlocking cubes \u00b7 Metallic\n\n\uff0b Select to compare\nLR\u2013003\nCARBONATE FAMILY\nMalachite\n\nRounded, banded masses \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013004\nHALIDE FAMILY\nFluorite\n\nStepped cubic faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013005\nMICA FAMILY\nMuscovite\n\nThin overlapping sheets \u00b7 Pearly\n\n\uff0b Select to compare\nLR\u2013006\nCARBONATE FAMILY\nCalcite\n\nSlanted crystal faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLITHIC REGISTER \u00a0 / \u00a0 FICTIONAL EXHIBIT RECORDS \u00b7 ORIGINAL ILLUSTRATIONS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 333
+        },
+        {
+          "tag": "SELECT",
+          "label": "All lusters\nVitreous\nMetallic\nPearly",
+          "y": 402
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Compare (0/2)",
+          "y": 402
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Amethyst for comparison",
+          "y": 812
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Pyrite for comparison",
+          "y": 1174
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Malachite for comparison",
+          "y": 1535
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Fluorite for comparison",
+          "y": 1897
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Muscovite for comparison",
+          "y": 2259
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Calcite for comparison",
+          "y": 2620
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen explorer",
+          "y": 118
+        },
+        {
+          "text": "Amethyst",
+          "y": 734
+        },
+        {
+          "text": "Pyrite",
+          "y": 1096
+        },
+        {
+          "text": "Malachite",
+          "y": 1457
+        },
+        {
+          "text": "Fluorite",
+          "y": 1819
+        },
+        {
+          "text": "Muscovite",
+          "y": 2180
+        },
+        {
+          "text": "Calcite",
+          "y": 2542
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 54,
+          "w": 320,
+          "h": 2621
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 18,
+          "y": 54,
+          "w": 284,
+          "h": 242
+        },
+        {
+          "tag": "SECTION",
+          "label": "Specimens",
+          "x": 18,
+          "y": 524,
+          "w": 284,
+          "h": 2151
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 2705,
+          "w": 320,
+          "h": 91
+        }
+      ]
+    },
+    "390": {
+      "title": "Lithic Register | Specimen explorer",
+      "text": "Lithic Register\nFIELD ARCHIVE / 01\nCOLLECTION NOTES \u00a0/\u00a0 MINERALOGY\nSpecimen explorer\n\nBrowse six illustrated minerals. Select any two to compare their field notes.\n\nSEARCH SPECIMENS\nLUSTER\nAll lusters\nVitreous\nMetallic\nPearly\nCompare (0/2)\n6 OF 6 SPECIMENS\nILLUSTRATED PLATES\nLR\u2013001\nQUARTZ FAMILY\nAmethyst\n\nTall, six-sided prisms \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013002\nSULFIDE FAMILY\nPyrite\n\nInterlocking cubes \u00b7 Metallic\n\n\uff0b Select to compare\nLR\u2013003\nCARBONATE FAMILY\nMalachite\n\nRounded, banded masses \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013004\nHALIDE FAMILY\nFluorite\n\nStepped cubic faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013005\nMICA FAMILY\nMuscovite\n\nThin overlapping sheets \u00b7 Pearly\n\n\uff0b Select to compare\nLR\u2013006\nCARBONATE FAMILY\nCalcite\n\nSlanted crystal faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLITHIC REGISTER \u00a0 / \u00a0 FICTIONAL EXHIBIT RECORDS \u00b7 ORIGINAL ILLUSTRATIONS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 288
+        },
+        {
+          "tag": "SELECT",
+          "label": "All lusters\nVitreous\nMetallic\nPearly",
+          "y": 357
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Compare (0/2)",
+          "y": 357
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Amethyst for comparison",
+          "y": 767
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Pyrite for comparison",
+          "y": 1144
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Malachite for comparison",
+          "y": 1521
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Fluorite for comparison",
+          "y": 1899
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Muscovite for comparison",
+          "y": 2276
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Calcite for comparison",
+          "y": 2653
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen explorer",
+          "y": 118
+        },
+        {
+          "text": "Amethyst",
+          "y": 688
+        },
+        {
+          "text": "Pyrite",
+          "y": 1066
+        },
+        {
+          "text": "Malachite",
+          "y": 1443
+        },
+        {
+          "text": "Fluorite",
+          "y": 1820
+        },
+        {
+          "text": "Muscovite",
+          "y": 2198
+        },
+        {
+          "text": "Calcite",
+          "y": 2575
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 54,
+          "w": 390,
+          "h": 2654
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 20,
+          "y": 54,
+          "w": 351,
+          "h": 197
+        },
+        {
+          "tag": "SECTION",
+          "label": "Specimens",
+          "x": 20,
+          "y": 462,
+          "w": 351,
+          "h": 2246
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 2738,
+          "w": 390,
+          "h": 74
+        }
+      ]
+    },
+    "1280": {
+      "title": "Lithic Register | Specimen explorer",
+      "text": "Lithic Register\nFIELD ARCHIVE / 01\nCOLLECTION NOTES \u00a0/\u00a0 MINERALOGY\nSpecimen explorer\n\nBrowse six illustrated minerals. Select any two to compare their field notes.\n\nThe study collection\nSEARCH SPECIMENS\nLUSTER\nAll lusters\nVitreous\nMetallic\nPearly\nCompare (0/2)\n6 OF 6 SPECIMENS\nILLUSTRATED PLATES\nLR\u2013001\nQUARTZ FAMILY\nAmethyst\n\nTall, six-sided prisms \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013002\nSULFIDE FAMILY\nPyrite\n\nInterlocking cubes \u00b7 Metallic\n\n\uff0b Select to compare\nLR\u2013003\nCARBONATE FAMILY\nMalachite\n\nRounded, banded masses \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013004\nHALIDE FAMILY\nFluorite\n\nStepped cubic faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLR\u2013005\nMICA FAMILY\nMuscovite\n\nThin overlapping sheets \u00b7 Pearly\n\n\uff0b Select to compare\nLR\u2013006\nCARBONATE FAMILY\nCalcite\n\nSlanted crystal faces \u00b7 Vitreous\n\n\uff0b Select to compare\nLITHIC REGISTER \u00a0 / \u00a0 FICTIONAL EXHIBIT RECORDS \u00b7 ORIGINAL ILLUSTRATIONS",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 331
+        },
+        {
+          "tag": "SELECT",
+          "label": "All lusters\nVitreous\nMetallic\nPearly",
+          "y": 331
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Compare (0/2)",
+          "y": 331
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Amethyst for comparison",
+          "y": 775
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Pyrite for comparison",
+          "y": 775
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Malachite for comparison",
+          "y": 775
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Fluorite for comparison",
+          "y": 1187
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Muscovite for comparison",
+          "y": 1187
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Select Calcite for comparison",
+          "y": 1187
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen explorer",
+          "y": 148
+        },
+        {
+          "text": "Amethyst",
+          "y": 697
+        },
+        {
+          "text": "Pyrite",
+          "y": 697
+        },
+        {
+          "text": "Malachite",
+          "y": 697
+        },
+        {
+          "text": "Fluorite",
+          "y": 1109
+        },
+        {
+          "text": "Muscovite",
+          "y": 1109
+        },
+        {
+          "text": "Calcite",
+          "y": 1109
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 10,
+          "y": 68,
+          "w": 1260,
+          "h": 1175
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 74,
+          "y": 68,
+          "w": 1132,
+          "h": 226
+        },
+        {
+          "tag": "SECTION",
+          "label": "Specimens",
+          "x": 74,
+          "y": 437,
+          "w": 1132,
+          "h": 807
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 10,
+          "y": 1273,
+          "w": 1260,
+          "h": 58
+        }
+      ]
+    }
+  },
+  "run-n": {
+    "320": {
+      "title": "Lithic Register \u00b7 Specimen explorer",
+      "text": "\u25c8 Lithic Register\nSTUDY COLLECTION\nSpecimen bench\n\nSet two specimens side by side to compare their form and hardness.\n\nA\nLR\u201304\nFluorite\n\nStepped cubes \u00b7 Cubic\n\nA: Fluorite\nA: Quartz\nA: Pyrite\nA: Calcite\nA: Topaz\nB\nLR\u201307\nQuartz\n\nPrismatic cluster \u00b7 Trigonal\n\nB: Fluorite\nB: Quartz\nB: Pyrite\nB: Calcite\nB: Topaz\nScratch hardness / MOHS SCALE\n1\n2\n3\n4\nA\n5\n6\n7\nB\n8\n9\n10\nSpecimen index\nFind a specimen\nCrystal system\nAll systems\nCubic\nTrigonal\nOrthorhombic\n\n5 of 5 specimens\n\nLR-04\nFluorite\n\u2713 A \u2192 B\nLR-07\nQuartz\n\u2192 A \u2713 B\nLR-06\nPyrite\n\u2192 A \u2192 B\nLR-03\nCalcite\n\u2192 A \u2192 B\nLR-08\nTopaz\n\u2192 A \u2192 B\n\nFictional study collection \u00b7 Original specimen illustrations",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Change specimen A",
+          "y": 449
+        },
+        {
+          "tag": "SELECT",
+          "label": "Change specimen B",
+          "y": 449
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 729
+        },
+        {
+          "tag": "SELECT",
+          "label": "All systems\nCubic\nTrigonal\nOrthorhombic",
+          "y": 729
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Fluorite is in slot A",
+          "y": 812
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Fluorite in slot B",
+          "y": 812
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Quartz in slot A",
+          "y": 873
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Quartz is in slot B",
+          "y": 873
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot A",
+          "y": 934
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot B",
+          "y": 934
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot A",
+          "y": 995
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot B",
+          "y": 995
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot A",
+          "y": 1056
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot B",
+          "y": 1056
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen bench",
+          "y": 94
+        },
+        {
+          "text": "Fluorite",
+          "y": 366
+        },
+        {
+          "text": "Quartz",
+          "y": 366
+        },
+        {
+          "text": "Specimen index",
+          "y": 645
+        },
+        {
+          "text": "Fluorite",
+          "y": 821
+        },
+        {
+          "text": "Quartz",
+          "y": 882
+        },
+        {
+          "text": "Pyrite",
+          "y": 943
+        },
+        {
+          "text": "Calcite",
+          "y": 1004
+        },
+        {
+          "text": "Topaz",
+          "y": 1065
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 94,
+          "w": 320,
+          "h": 1014
+        },
+        {
+          "tag": "SECTION",
+          "label": "Comparison bench",
+          "x": 14,
+          "y": 210,
+          "w": 292,
+          "h": 413
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 645,
+          "w": 292,
+          "h": 463
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1138,
+          "w": 320,
+          "h": 74
+        }
+      ]
+    },
+    "390": {
+      "title": "Lithic Register \u00b7 Specimen explorer",
+      "text": "\u25c8 Lithic Register\nSTUDY COLLECTION\nSpecimen bench\n\nSet two specimens side by side to compare their form and hardness.\n\nA\nLR\u201304\nFluorite\n\nStepped cubes \u00b7 Cubic\n\nA: Fluorite\nA: Quartz\nA: Pyrite\nA: Calcite\nA: Topaz\nB\nLR\u201307\nQuartz\n\nPrismatic cluster \u00b7 Trigonal\n\nB: Fluorite\nB: Quartz\nB: Pyrite\nB: Calcite\nB: Topaz\nScratch hardness / MOHS SCALE\n1\n2\n3\n4\nA\n5\n6\n7\nB\n8\n9\n10\nSpecimen index\nFind a specimen\nCrystal system\nAll systems\nCubic\nTrigonal\nOrthorhombic\n\n5 of 5 specimens\n\nLR-04\nFluorite\n\u2713 A \u2192 B\nLR-07\nQuartz\n\u2192 A \u2713 B\nLR-06\nPyrite\n\u2192 A \u2192 B\nLR-03\nCalcite\n\u2192 A \u2192 B\nLR-08\nTopaz\n\u2192 A \u2192 B\n\nFictional study collection \u00b7 Original specimen illustrations",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Change specimen A",
+          "y": 431
+        },
+        {
+          "tag": "SELECT",
+          "label": "Change specimen B",
+          "y": 449
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 729
+        },
+        {
+          "tag": "SELECT",
+          "label": "All systems\nCubic\nTrigonal\nOrthorhombic",
+          "y": 729
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Fluorite is in slot A",
+          "y": 812
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Fluorite in slot B",
+          "y": 812
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Quartz in slot A",
+          "y": 873
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Quartz is in slot B",
+          "y": 873
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot A",
+          "y": 934
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot B",
+          "y": 934
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot A",
+          "y": 995
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot B",
+          "y": 995
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot A",
+          "y": 1056
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot B",
+          "y": 1056
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen bench",
+          "y": 94
+        },
+        {
+          "text": "Fluorite",
+          "y": 366
+        },
+        {
+          "text": "Quartz",
+          "y": 366
+        },
+        {
+          "text": "Specimen index",
+          "y": 645
+        },
+        {
+          "text": "Fluorite",
+          "y": 821
+        },
+        {
+          "text": "Quartz",
+          "y": 882
+        },
+        {
+          "text": "Pyrite",
+          "y": 943
+        },
+        {
+          "text": "Calcite",
+          "y": 1004
+        },
+        {
+          "text": "Topaz",
+          "y": 1065
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 94,
+          "w": 390,
+          "h": 1014
+        },
+        {
+          "tag": "SECTION",
+          "label": "Comparison bench",
+          "x": 16,
+          "y": 210,
+          "w": 359,
+          "h": 413
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 16,
+          "y": 645,
+          "w": 359,
+          "h": 463
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1138,
+          "w": 390,
+          "h": 74
+        }
+      ]
+    },
+    "1280": {
+      "title": "Lithic Register \u00b7 Specimen explorer",
+      "text": "\u25c8 Lithic Register\nSTUDY COLLECTION\nSpecimen bench\n\nSet two specimens side by side to compare their form and hardness.\n\nA\nLR\u201304\nFluorite\n\nStepped cubes \u00b7 Cubic\n\nA: Fluorite\nA: Quartz\nA: Pyrite\nA: Calcite\nA: Topaz\nB\nLR\u201307\nQuartz\n\nPrismatic cluster \u00b7 Trigonal\n\nB: Fluorite\nB: Quartz\nB: Pyrite\nB: Calcite\nB: Topaz\nScratch hardness / MOHS SCALE\n1\n2\n3\n4\nA\n5\n6\n7\nB\n8\n9\n10\nSpecimen index\nFind a specimen\nCrystal system\nAll systems\nCubic\nTrigonal\nOrthorhombic\n\n5 of 5 specimens\n\nLR-04\nFluorite\nCubic\n\u2713 A \u2192 B\nLR-07\nQuartz\nTrigonal\n\u2192 A \u2713 B\nLR-06\nPyrite\nCubic\n\u2192 A \u2192 B\nLR-03\nCalcite\nTrigonal\n\u2192 A \u2192 B\nLR-08\nTopaz\nOrthorhombic\n\u2192 A \u2192 B\n\nFictional study collection \u00b7 Original specimen illustrations",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Change specimen A",
+          "y": 552
+        },
+        {
+          "tag": "SELECT",
+          "label": "Change specimen B",
+          "y": 552
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 856
+        },
+        {
+          "tag": "SELECT",
+          "label": "All systems\nCubic\nTrigonal\nOrthorhombic",
+          "y": 856
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Fluorite is in slot A",
+          "y": 939
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Fluorite in slot B",
+          "y": 939
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Quartz in slot A",
+          "y": 1000
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Quartz is in slot B",
+          "y": 1000
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot A",
+          "y": 1061
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Pyrite in slot B",
+          "y": 1061
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot A",
+          "y": 1122
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Calcite in slot B",
+          "y": 1122
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot A",
+          "y": 1183
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Place Topaz in slot B",
+          "y": 1183
+        }
+      ],
+      "headings": [
+        {
+          "text": "Specimen bench",
+          "y": 94
+        },
+        {
+          "text": "Fluorite",
+          "y": 455
+        },
+        {
+          "text": "Quartz",
+          "y": 455
+        },
+        {
+          "text": "Specimen index",
+          "y": 772
+        },
+        {
+          "text": "Fluorite",
+          "y": 944
+        },
+        {
+          "text": "Quartz",
+          "y": 1005
+        },
+        {
+          "text": "Pyrite",
+          "y": 1066
+        },
+        {
+          "text": "Calcite",
+          "y": 1127
+        },
+        {
+          "text": "Topaz",
+          "y": 1188
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 65,
+          "y": 94,
+          "w": 1150,
+          "h": 1141
+        },
+        {
+          "tag": "SECTION",
+          "label": "Comparison bench",
+          "x": 116,
+          "y": 188,
+          "w": 1048,
+          "h": 554
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 116,
+          "y": 772,
+          "w": 1048,
+          "h": 463
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 65,
+          "y": 1265,
+          "w": 1150,
+          "h": 57
+        }
+      ]
+    }
+  }
+}

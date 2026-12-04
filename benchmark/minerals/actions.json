@@ -1,0 +1,72 @@
+{
+  "run-m": {
+    "320": {
+      "selected_two_distinct_specimens": true,
+      "third_blocked": true,
+      "comparison_remains_visible_when_empty": true,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "remove_selection": true,
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "selected_two_distinct_specimens": true,
+      "third_blocked": true,
+      "comparison_remains_visible_when_empty": true,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "remove_selection": true,
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "selected_two_distinct_specimens": true,
+      "third_blocked": true,
+      "comparison_remains_visible_when_empty": true,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "remove_selection": true,
+      "errors": [],
+      "outbound": []
+    }
+  },
+  "run-n": {
+    "320": {
+      "selected_same_two_distinct_specimens": true,
+      "comparison_always_visible": true,
+      "scaled_hardness_matches_chosen_pair": true,
+      "swaps_if_selecting_other_slot_specimen": true,
+      "touch_left_edge_of_labeled_pick": true,
+      "touch_visible_recovery_panel_near_edge": true,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "selected_same_two_distinct_specimens": true,
+      "comparison_always_visible": true,
+      "scaled_hardness_matches_chosen_pair": true,
+      "swaps_if_selecting_other_slot_specimen": true,
+      "touch_left_edge_of_labeled_pick": true,
+      "touch_visible_recovery_panel_near_edge": true,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "selected_same_two_distinct_specimens": true,
+      "comparison_always_visible": true,
+      "scaled_hardness_matches_chosen_pair": true,
+      "swaps_if_selecting_other_slot_specimen": true,
+      "touch_left_edge_of_labeled_pick": false,
+      "touch_visible_recovery_panel_near_edge": false,
+      "clear_filters_restores_all_keeps_pair": true,
+      "clearing_filters_focuses_search": true,
+      "errors": [],
+      "outbound": []
+    }
+  }
+}

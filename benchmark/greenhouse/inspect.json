@@ -1,0 +1,681 @@
+{
+  "run-g": {
+    "320": {
+      "title": "Glasshouse / Watering planner",
+      "text": "\u2767 Glasshouse\nSIMULATOR \u00b7 LOCAL ONLY\nGROWER'S FIELDBOOK / 01\nWatering planner\n\nPlan a watering window and keep an eye on the beds.\n\n01 / MONITOR\nGrowing zones\nBED 01\nSeedlings\n54% moisture\nBED 02\nTomatoes\n42% moisture\nBED 03\nHerbs\nSensor offline\nSeedlings sensor connected\nSoil moisture is 54%. Future watering windows are ready.\nSimulate disconnect\n02 / PLAN\nSchedule watering\n\nSelected zone: Seedlings\n\nDate\nStart time\nDuration (minutes)\nAdd to schedule\n03 / QUEUE\nWatering schedule\nNo watering windows yet. Choose a zone and add its first window.\nGlasshouse field instruments\nSimulated readings \u2022 No equipment connected",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "BED 01\nSeedlings\n54% moisture",
+          "y": 365
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 02\nTomatoes\n42% moisture",
+          "y": 365
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 03\nHerbs\nSensor offline",
+          "y": 365
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Simulate disconnect",
+          "y": 586
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 835
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 835
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 915
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Add to schedule",
+          "y": 968
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 148
+        },
+        {
+          "text": "Growing zones",
+          "y": 317
+        },
+        {
+          "text": "Schedule watering",
+          "y": 725
+        },
+        {
+          "text": "Watering schedule",
+          "y": 1092
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 92,
+          "w": 320,
+          "h": 1192
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 276,
+          "w": 312,
+          "h": 388
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 684,
+          "w": 312,
+          "h": 347
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 31,
+          "y": 810,
+          "w": 278,
+          "h": 204
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 1051,
+          "w": 292,
+          "h": 188
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1284,
+          "w": 320,
+          "h": 76
+        }
+      ]
+    },
+    "390": {
+      "title": "Glasshouse / Watering planner",
+      "text": "\u2767 Glasshouse\nSIMULATOR \u00b7 LOCAL ONLY\nGROWER'S FIELDBOOK / 01\nWatering planner\n\nPlan a watering window and keep an eye on the beds.\n\n01 / MONITOR\nGrowing zones\nBED 01\nSeedlings\n54% moisture\nBED 02\nTomatoes\n42% moisture\nBED 03\nHerbs\nSensor offline\nSeedlings sensor connected\nSoil moisture is 54%. Future watering windows are ready.\nSimulate disconnect\n02 / PLAN\nSchedule watering\n\nSelected zone: Seedlings\n\nDate\nStart time\nDuration (minutes)\nAdd to schedule\n03 / QUEUE\nWatering schedule\nNo watering windows yet. Choose a zone and add its first window.\nGlasshouse field instruments\nSimulated readings \u2022 No equipment connected",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "BED 01\nSeedlings\n54% moisture",
+          "y": 338
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 02\nTomatoes\n42% moisture",
+          "y": 338
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 03\nHerbs\nSensor offline",
+          "y": 338
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Simulate disconnect",
+          "y": 540
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 789
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 789
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 869
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Add to schedule",
+          "y": 922
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 121
+        },
+        {
+          "text": "Growing zones",
+          "y": 290
+        },
+        {
+          "text": "Schedule watering",
+          "y": 679
+        },
+        {
+          "text": "Watering schedule",
+          "y": 1046
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 65,
+          "w": 390,
+          "h": 1172
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 249,
+          "w": 362,
+          "h": 369
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 638,
+          "w": 362,
+          "h": 347
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 31,
+          "y": 764,
+          "w": 328,
+          "h": 204
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 14,
+          "y": 1005,
+          "w": 362,
+          "h": 188
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1237,
+          "w": 390,
+          "h": 76
+        }
+      ]
+    },
+    "1280": {
+      "title": "Glasshouse / Watering planner",
+      "text": "\u2767 Glasshouse\nSIMULATOR \u00b7 LOCAL ONLY\nGROWER'S FIELDBOOK / 01\nWatering planner\n\nPlan a watering window and keep an eye on the beds.\n\n01 / MONITOR\nGrowing zones\nBED 01\nSeedlings\n54% moisture\nBED 02\nTomatoes\n42% moisture\nBED 03\nHerbs\nSensor offline\nSeedlings sensor connected\nSoil moisture is 54%. Future watering windows are ready.\nSimulate disconnect\n02 / PLAN\nSchedule watering\n\nSelected zone: Seedlings\n\nDate\nStart time\nDuration (minutes)\nAdd to schedule\n03 / QUEUE\nWatering schedule\nNo watering windows yet. Choose a zone and add its first window.\nGlasshouse field instruments\nSimulated readings \u2022 No equipment connected",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "BED 01\nSeedlings\n54% moisture",
+          "y": 367
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 02\nTomatoes\n42% moisture",
+          "y": 367
+        },
+        {
+          "tag": "BUTTON",
+          "label": "BED 03\nHerbs\nSensor offline",
+          "y": 367
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Simulate disconnect",
+          "y": 551
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 429
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 429
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 509
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Add to schedule",
+          "y": 562
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 133
+        },
+        {
+          "text": "Growing zones",
+          "y": 319
+        },
+        {
+          "text": "Schedule watering",
+          "y": 319
+        },
+        {
+          "text": "Watering schedule",
+          "y": 706
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 70,
+          "y": 65,
+          "w": 1140,
+          "h": 828
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 90,
+          "y": 270,
+          "w": 600,
+          "h": 367
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 710,
+          "y": 270,
+          "w": 480,
+          "h": 367
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 735,
+          "y": 404,
+          "w": 430,
+          "h": 204
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 90,
+          "y": 657,
+          "w": 1100,
+          "h": 180
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 893,
+          "w": 1280,
+          "h": 57
+        }
+      ]
+    }
+  },
+  "run-h": {
+    "320": {
+      "title": "Glasshouse / Watering planner",
+      "text": "Glasshouse\nLOCAL SIMULATION\n\nHOUSE 01 \u00a0/\u00a0 IRRIGATION\n\nWatering planner\nPlanting plan\nFIG. 01\n01\nBasil\n02\nTomatoes\n03\n!\nPropagation\nSelect a bed to edit\nOnline\nOffline\nZONE 03 / SEED BENCH\nPropagation\nProbe disconnected\n\nDaily run held. Your schedule is still saved.\n\nReconnect probe\nDaily watering\nStart time\nMinutes\nSave schedule\n\nDaily run sheet\nZ01\nBasil\n6:30 AM\n8 min\nScheduled\nZ02\nTomatoes\n7:00 AM\n12 min\nScheduled\nZ03\nPropagation\n7:15 AM\n4 min\nOn hold\nGREENHOUSE LOCAL TIME \u00b7 FICTIONAL PLANTING BEDS \u00b7 NO HARDWARE CONNECTED",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Reconnect probe",
+          "y": 584
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 701
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 774
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Save schedule",
+          "y": 825
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z01\nBasil\n6:30 AM\n8 min\nScheduled",
+          "y": 957
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z02\nTomatoes\n7:00 AM\n12 min\nScheduled",
+          "y": 1034
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z03\nPropagation\n7:15 AM\n4 min\nOn hold",
+          "y": 1110
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 102
+        },
+        {
+          "text": "Propagation",
+          "y": 450
+        },
+        {
+          "text": "Daily run sheet",
+          "y": 917
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 79,
+          "w": 320,
+          "h": 1107
+        },
+        {
+          "tag": "SECTION",
+          "label": "Interactive zone map",
+          "x": 19,
+          "y": 162,
+          "w": 282,
+          "h": 243
+        },
+        {
+          "tag": "SECTION",
+          "label": "Selected zone",
+          "x": 19,
+          "y": 405,
+          "w": 282,
+          "h": 491
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 37,
+          "y": 643,
+          "w": 246,
+          "h": 228
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 18,
+          "y": 917,
+          "w": 284,
+          "h": 269
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1206,
+          "w": 320,
+          "h": 81
+        }
+      ]
+    },
+    "390": {
+      "title": "Glasshouse / Watering planner",
+      "text": "Glasshouse\nLOCAL SIMULATION\n\nHOUSE 01 \u00a0/\u00a0 IRRIGATION\n\nWatering planner\nPlanting plan\nFIG. 01\n01\nBasil\n02\nTomatoes\n03\n!\nPropagation\nSelect a bed to edit\nOnline\nOffline\nZONE 03 / SEED BENCH\nPropagation\nProbe disconnected\n\nDaily run held. Your schedule is still saved.\n\nReconnect probe\nDaily watering\nStart time\nMinutes\nSave schedule\n\nDaily run sheet\nZ01\nBasil\n6:30 AM\n8 min\nScheduled\nZ02\nTomatoes\n7:00 AM\n12 min\nScheduled\nZ03\nPropagation\n7:15 AM\n4 min\nOn hold\nGREENHOUSE LOCAL TIME \u00b7 FICTIONAL PLANTING BEDS \u00b7 NO HARDWARE CONNECTED",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Reconnect probe",
+          "y": 586
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 702
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 702
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Save schedule",
+          "y": 755
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z01\nBasil\n6:30 AM\n8 min\nScheduled",
+          "y": 887
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z02\nTomatoes\n7:00 AM\n12 min\nScheduled",
+          "y": 963
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z03\nPropagation\n7:15 AM\n4 min\nOn hold",
+          "y": 1040
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 102
+        },
+        {
+          "text": "Propagation",
+          "y": 472
+        },
+        {
+          "text": "Daily run sheet",
+          "y": 847
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 79,
+          "w": 390,
+          "h": 1037
+        },
+        {
+          "tag": "SECTION",
+          "label": "Interactive zone map",
+          "x": 20,
+          "y": 162,
+          "w": 351,
+          "h": 264
+        },
+        {
+          "tag": "SECTION",
+          "label": "Selected zone",
+          "x": 20,
+          "y": 427,
+          "w": 351,
+          "h": 399
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 38,
+          "y": 644,
+          "w": 315,
+          "h": 156
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 19,
+          "y": 847,
+          "w": 353,
+          "h": 269
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 1136,
+          "w": 390,
+          "h": 64
+        }
+      ]
+    },
+    "1280": {
+      "title": "Glasshouse / Watering planner",
+      "text": "Glasshouse\nLOCAL SIMULATION\n\nHOUSE 01 \u00a0/\u00a0 IRRIGATION\n\nWatering planner\nFIELD SHEET \u00a0 01 / 01\nPlanting plan\nFIG. 01\n01\nBasil\n02\nTomatoes\n03\n!\nPropagation\nSelect a bed to edit\nOnline\nOffline\nZONE 03 / SEED BENCH\nPropagation\nProbe disconnected\n\nDaily run held. Your schedule is still saved.\n\nReconnect probe\nDaily watering\nStart time\nMinutes\nSave schedule\n\nDaily run sheet\nZ01\nBasil\n6:30 AM\n8 min\nScheduled\nZ02\nTomatoes\n7:00 AM\n12 min\nScheduled\nZ03\nPropagation\n7:15 AM\n4 min\nOn hold\nGREENHOUSE LOCAL TIME \u00b7 FICTIONAL PLANTING BEDS \u00b7 NO HARDWARE CONNECTED",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "Reconnect probe",
+          "y": 417
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 542
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "y": 542
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Save schedule",
+          "y": 595
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z01\nBasil\n6:30 AM\n8 min\nScheduled",
+          "y": 783
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z02\nTomatoes\n7:00 AM\n12 min\nScheduled",
+          "y": 834
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Z03\nPropagation\n7:15 AM\n4 min\nOn hold",
+          "y": 884
+        }
+      ],
+      "headings": [
+        {
+          "text": "Watering planner",
+          "y": 136
+        },
+        {
+          "text": "Propagation",
+          "y": 286
+        },
+        {
+          "text": "Daily run sheet",
+          "y": 743
+        }
+      ],
+      "layout": [
+        {
+          "tag": "MAIN",
+          "label": null,
+          "x": 0,
+          "y": 112,
+          "w": 1280,
+          "h": 822
+        },
+        {
+          "tag": "SECTION",
+          "label": "Interactive zone map",
+          "x": 62,
+          "y": 225,
+          "w": 719,
+          "h": 490
+        },
+        {
+          "tag": "SECTION",
+          "label": "Selected zone",
+          "x": 782,
+          "y": 225,
+          "w": 436,
+          "h": 490
+        },
+        {
+          "tag": "FORM",
+          "label": null,
+          "x": 815,
+          "y": 484,
+          "w": 371,
+          "h": 156
+        },
+        {
+          "tag": "SECTION",
+          "label": null,
+          "x": 61,
+          "y": 743,
+          "w": 1157,
+          "h": 191
+        },
+        {
+          "tag": "FOOTER",
+          "label": null,
+          "x": 0,
+          "y": 962,
+          "w": 1280,
+          "h": 48
+        }
+      ]
+    }
+  }
+}

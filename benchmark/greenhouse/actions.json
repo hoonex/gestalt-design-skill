@@ -1,0 +1,69 @@
+{
+  "run-g": {
+    "320": {
+      "schedule": true,
+      "duplicate_overlap_refused": true,
+      "offline_entry_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_and_remove": true,
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "schedule": true,
+      "duplicate_overlap_refused": true,
+      "offline_entry_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_and_remove": true,
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "schedule": true,
+      "duplicate_overlap_refused": true,
+      "offline_entry_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_and_remove": true,
+      "errors": [],
+      "outbound": []
+    }
+  },
+  "run-h": {
+    "320": {
+      "svg_group_bbox_center_touch_selects": false,
+      "svg_group_bbox_center_hit": "Select Basil",
+      "painted_bed_or_keyboard_selects_and_moves_focus": true,
+      "save_edit_daily": true,
+      "edit_while_offline_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_reload": true,
+      "multi_window_queue": "not applicable; one editable daily run per bed",
+      "errors": [],
+      "outbound": []
+    },
+    "390": {
+      "svg_group_bbox_center_touch_selects": true,
+      "svg_group_bbox_center_hit": "Select Basil",
+      "painted_bed_or_keyboard_selects_and_moves_focus": true,
+      "save_edit_daily": true,
+      "edit_while_offline_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_reload": true,
+      "multi_window_queue": "not applicable; one editable daily run per bed",
+      "errors": [],
+      "outbound": []
+    },
+    "1280": {
+      "svg_group_bbox_center_touch_selects": null,
+      "svg_group_bbox_center_hit": null,
+      "painted_bed_or_keyboard_selects_and_moves_focus": true,
+      "save_edit_daily": true,
+      "edit_while_offline_held_then_rescheduled": true,
+      "independent_other_zone": true,
+      "persist_reload": true,
+      "multi_window_queue": "not applicable; one editable daily run per bed",
+      "errors": [],
+      "outbound": []
+    }
+  }
+}

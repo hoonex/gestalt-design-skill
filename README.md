@@ -1,1 +1,29 @@
-# gestalt-design-skill
+# Gestalt Design Skill
+
+**English** · [한국어](i18n/ko/README.md) · [日本語](i18n/ja/README.md) · [简体中文](i18n/zh-CN/README.md) · [Español](i18n/es/README.md) · [Français](i18n/fr/README.md) · [Deutsch](i18n/de/README.md)
+
+A design workflow for AI coding agents: **explore different structures, choose one deliberately, and verify it in the browser.** Changing colors on the same layout does not count as a second direction.
+
+- **Explore:** Compare concepts on the same task and content. State what each makes clearer and what it might hide.
+- **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.
+- **Verify:** Check actual UI states, cancellation and recovery, small screens, text scaling, and keyboard use. Report observations, not just preferences.
+
+## Use it
+
+**Agent Skills:** Copy the entire [`skills/gestalt-ui-review`](skills/gestalt-ui-review) directory into your agent's documented skill location. Keep `SKILL.md` and its `references/` together. For a localized copy, copy the localized `SKILL.md` and its `references/` from one language directory into a folder named `gestalt-ui-review`. Install just one language per agent.
+
+**Any chat or coding model:** Provide [SKILL.md](skills/gestalt-ui-review/SKILL.md) as a file or paste its contents. Add screenshots, your real states, what the UI must not change, and this request:
+
+> Apply the attached Gestalt UI Review skill. Compare two structurally distinct directions for the same task, explain your choice, and verify the chosen direction using matching rendered states. If you cannot render, mark visual verification as pending.
+
+The skill was developed with GPT-based agents in mind. It is plain Markdown, not model weights. A model without file or browser tools can make a design proposal, not claim to have tested the UI. Compatibility and design quality are not guaranteed across models.
+
+## Does it help?
+
+See the [browser comparison](benchmark/README.md) for two working optical-link simulations built from the same brief, with and without the skill. The comparison reports tradeoffs and failures, not a universal quality score.
+
+## Project scope
+
+Independent open-source project. Inspired by perceptual grouping research and the idea of exploring designs before implementation. Not affiliated with Variant, not an implementation of its Gestalt model, and not a claim about its internals. [Worked example and references](skills/gestalt-ui-review/references/example.md).
+
+[MIT License](LICENSE)

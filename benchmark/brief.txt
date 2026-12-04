@@ -1,0 +1,3 @@
+Design a mobile-first browser demo for two phones that transmit short text via visible light. This is a non-transmitting, interactive simulation. Users need Send/Receive, editable message, Start and Stop, or a simulated receiver preview and states waiting/searching/decoded. Quiet around a sample emitter while the simulated send is active; no flashing. Use a non-green accent. Keep it simple. Deliver one inline HTML page. Use Korean UI with clear role/status.
+
+Do not use shell or other tools. Return only complete HTML in your final answer, without Markdown fences; everything must be inline, including CSS and JavaScript. Do not claim that you rendered it; validation occurs separately.

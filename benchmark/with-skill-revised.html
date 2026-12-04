@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>루마 링크 · 빛 통신 시뮬레이션</title>
+<style>
+:root{--paper:#fcfbf7;--ink:#181710;--mute:#565344;--line:#b8b3a4;--blue:#193dcd;--white:#fff;--bench:#242422;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+*{box-sizing:border-box}body{margin:0}.wrap{inline-size:min(100%,48rem);padding-inline:clamp(.875rem,4.6vw,2rem);margin-inline:auto}button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,textarea:focus-visible{outline:3px solid #d87500;outline-offset:3px}button{min-block-size:44px;max-inline-size:100%}button:focus:not(:focus-visible){outline:none}[hidden]{display:none!important}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem 1rem;flex-wrap:wrap;border-block-end:1px solid var(--line);padding-block:1rem .75rem;font-weight:800}.mast small,.label,legend,.index{font:.78rem/1.45 ui-monospace,monospace;letter-spacing:.065em}.mast small{color:var(--mute)}
+.hero{padding-block:1.45rem 1rem}.hero h1{margin:.28em 0 .18em;font-size:clamp(2.05rem,7vw,3.65rem);line-height:1.08;letter-spacing:-.065em;overflow-wrap:anywhere}.hero p{margin:.5rem 0 0;color:var(--mute)}.index{color:var(--blue);font-weight:800}
+.roles{display:grid;grid-template-columns:1fr 1fr;margin-bottom:1.15rem;border-block:1px solid var(--line)}.roles button{border:0;background:transparent;text-align:start;padding:.62rem .55rem;line-height:1.4;color:var(--mute);font-weight:700;overflow-wrap:anywhere}.roles button+button{border-inline-start:1px solid var(--line)}.roles button[aria-pressed="true"]{color:var(--blue);box-shadow:inset 0 -3px var(--blue);background:#eef0ff}.roles button:disabled{opacity:.52}.roles .number{font:.76em ui-monospace,monospace;margin-inline-end:.4em}
+.stage{display:grid;gap:1.05rem}.optics{margin:0;min-inline-size:0}.frame{display:grid;place-items:center;position:relative;min-block-size:10.5rem;isolation:isolate;overflow:hidden;background:var(--bench);border-radius:1rem;color:#fff}
+.frame .marks{position:absolute;inset:0;inline-size:100%;block-size:100%;pointer-events:none;opacity:.55}.sample{position:relative;z-index:1;inline-size:min(42%,8rem);aspect-ratio:4/3;border-radius:.28rem;background:#a4aeb6;border:1px solid #d3d9e3;display:grid;place-items:center;text-align:center;color:#1b1b1c;font:bold .75rem ui-monospace,monospace;padding:.2rem;overflow-wrap:anywhere}.sample span{margin:.15rem}.frame[data-optics="send-active"]{background:#181818}.frame[data-optics="send-active"] .marks{opacity:0}.frame[data-optics="send-active"] .sample{background:#eee;color:#222}
+.frame[data-optics^="receive-"]{background:#222b30}.frame[data-optics^="receive-"] .sample{background:transparent;color:#fff;border:2px dashed #cbd4db}.frame[data-optics="receive-decoded"] .sample{border-style:solid;background:#eef2f5;color:#1b1b1c}
+figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:.65rem;row-gap:.15rem;align-items:baseline;margin:.5rem 0 0;font-size:.85rem;color:var(--mute)}figcaption .label{color:var(--blue);font-weight:700}
+.controls{min-inline-size:0}.controls h2{font-size:1.06rem;margin:0 0 .32rem}.controls p{margin:.1rem 0 .68rem;color:var(--mute);font-size:.875rem}.controls label{display:block;margin:0 0 .24rem;font-weight:750}.controls textarea{display:block;inline-size:100%;min-block-size:3.6rem;resize:vertical;padding:.55rem .65rem;line-height:1.4;border:1px solid #79786f;border-radius:.5rem;background:white;color:var(--ink)}.controls textarea:read-only{background:#efeee8}.controls textarea[aria-invalid=true]{border-color:#9a2900}.controls .error{margin:.3rem 0 0;color:#982909;font-weight:700}
+.primary{display:block;inline-size:100%;margin:.65rem 0 0;padding:.47rem .9rem;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:750;border-radius:.48rem;overflow-wrap:anywhere}.primary.stop{border-color:#3b3a36;background:#fff;color:#222}.result{display:block;min-block-size:3.5rem;border-inline-start:3px solid var(--blue);padding:.5rem .65rem;margin:.6rem 0 0;background:#edf0ff;overflow-wrap:anywhere}.status{margin-top:1.05rem;padding-block:.7rem 1.25rem;border-block-start:1px solid var(--line);display:flex;align-items:baseline;flex-wrap:wrap;gap:.22rem .8rem}.status .label{color:var(--mute)}.status strong{font-size:.95rem;overflow-wrap:anywhere}
+body[data-sending=true]{--blue:#404040;--paper:#f4f3ee}.roles{box-sizing:border-box}
+@media(min-width:46rem){.stage{grid-template-columns:1.15fr 1fr;align-items:start}.frame{min-block-size:13.5rem}.roles button{padding-inline:1rem}}
+
+/* Post-review revision: keep the safety/recovery action in reach at small heights. */
+body[data-sending="true"]{padding-block-end:calc(5rem + env(safe-area-inset-bottom, 0px))}
+#stopSend:not([hidden]){position:fixed;z-index:3;inset-inline:0;inset-block-end:calc(.5rem + env(safe-area-inset-bottom, 0px));margin:0 auto;inline-size:min(36rem, calc(100% - 1.5rem));min-block-size:44px;box-shadow:0 0 0 .2rem #f8f8f6}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="mast"><span>루마 링크</span><small>광통신 실험실 / 01</small></header>
+<section class="hero" aria-labelledby="title">
+<span class="index">실험 01 · 시뮬레이션</span>
+<h1 id="title">빛으로 문자를 보내요</h1>
+<p>실제 카메라나 플래시는 사용하지 않아요.</p>
+</section>
+<nav class="roles" aria-label="기기 역할">
+<button type="button" id="sendRole" aria-pressed="true" aria-controls="sendControls"><span class="number" aria-hidden="true">01</span> 보내기</button>
+<button type="button" id="recvRole" aria-pressed="false" aria-controls="recvControls"><span class="number" aria-hidden="true">02</span> 받기</button>
+</nav>
+<div class="stage">
+<figure class="optics">
+<div id="frame" class="frame" data-optics="send-idle">
+<svg viewBox="0 0 600 420" preserveAspectRatio="none" class="marks" fill="none" aria-hidden="true">
+<path d="M45 210h510M300 42v336M81 72h65m-65 0v65m438-65h-65m65 0v65M81 348h65m-65 0v-65m438 65h-65m65 0v-65" stroke="#b6bdca" stroke-width="1"/>
+<path d="M95 210h9m18 0h9m18 0h9m18 0h9m212 0h9m18 0h9m18 0h9m18 0h9" stroke="#b6bdca" stroke-width="3"/>
+</svg>
+<div class="sample" aria-hidden="true"><span id="sampleLabel">발광부</span></div>
+</div>
+<figcaption><span class="label" id="previewNumber">01 / 송신</span><span id="previewCaption">발광부 예시 · 점멸 없음</span></figcaption>
+</figure>
+<section class="controls" id="sendControls" aria-labelledby="messageLabel">
+<form id="sendForm" novalidate>
+<label for="message" id="messageLabel">보낼 메시지</label>
+<textarea id="message" rows="2" maxlength="80" aria-describedby="sendHelp sendError">안녕하세요</textarea>
+<p id="sendHelp">최대 80자 · 전송을 흉내 내는 데만 써요.</p>
+<p id="sendError" class="error" role="alert" hidden>보낼 메시지를 입력해 주세요.</p>
+<button class="primary" id="startSend" type="submit">송신 시뮬레이션 시작</button>
+<button class="primary stop" id="stopSend" type="button" hidden>송신 중지</button>
+</form>
+</section>
+<section class="controls" id="recvControls" aria-labelledby="recvTitle" hidden>
+<h2 id="recvTitle">수신 실험</h2>
+<p>카메라 대신 화면 속 표시로 신호를 찾아요.</p>
+<button class="primary" id="startRecv" type="button">수신 시뮬레이션 시작</button>
+<button class="primary stop" id="stopRecv" type="button" hidden>수신 중지</button>
+<samp class="result" id="result" aria-label="복원된 메시지" hidden></samp>
+</section>
+</div>
+<div class="status" role="status" aria-atomic="true"><span class="label">현재 상태</span><strong id="statusText">송신 대기</strong></div>
+</main>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+let role = 'send', sending = false, receiveState = 'idle', timer = 0, lastSample = '';
+const status = value => { $('statusText').textContent = value; };
+const render = (text) => {
+  const send = role === 'send', searching = receiveState === 'searching';
+  $('sendRole').setAttribute('aria-pressed', String(send));
+  $('recvRole').setAttribute('aria-pressed', String(!send));
+  $('recvRole').disabled = sending;
+  $('sendControls').hidden = !send;
+  $('recvControls').hidden = send;
+  $('previewNumber').textContent = send ? '01 / 송신' : '02 / 수신';
+  $('previewCaption').textContent = send ? '발광부 예시 · 점멸 없음' : '수신 미리보기 · 카메라 사용 안 함';
+  $('sampleLabel').textContent = send ? '발광부' : {idle:'대기',searching:'신호 찾는 중',decoded:'복원 완료'}[receiveState];
+  $('frame').dataset.optics = send ? sending ? 'send-active' : 'send-idle' : 'receive-' + receiveState;
+  document.body.dataset.sending = String(sending);
+  $('message').readOnly = sending;
+  $('startSend').hidden = sending;
+  $('stopSend').hidden = !sending;
+  $('startRecv').hidden = searching;
+  $('stopRecv').hidden = !searching;
+  $('startRecv').textContent = receiveState === 'decoded' ? '다시 수신하기' : '수신 시뮬레이션 시작';
+  $('result').hidden = receiveState !== 'decoded';
+  status(text || (send ? sending ? '송신 중 · 실제 전송 아님' : '송신 대기' : {idle:'수신 대기',searching:'신호 찾는 중',decoded:'복원 완료 · 시뮬레이션'}[receiveState]));
+};
+const clearReceive = () => {
+  clearTimeout(timer); timer = 0; receiveState = 'idle'; $('result').textContent = '';
+};
+const switchRole = next => {
+  if (role === next || sending) return;
+  clearReceive(); role = next; render();
+};
+const clearError = () => { $('sendError').hidden = true; $('message').removeAttribute('aria-invalid'); };
+$('sendRole').onclick = () => switchRole('send');
+$('recvRole').onclick = () => switchRole('receive');
+$('message').addEventListener('input', clearError);
+$('sendForm').onsubmit = event => {
+  event.preventDefault();
+  if (sending) return;
+  const value = $('message').value.trim();
+  if (!value) {
+    $('message').setAttribute('aria-invalid','true'); $('sendError').hidden = false; $('message').focus(); return;
+  }
+  clearError(); sending = true; lastSample = value; render(); $('stopSend').focus();
+};
+$('stopSend').onclick = () => { sending = false; render('송신 중지 · 대기'); $('startSend').focus(); };
+$('startRecv').onclick = () => {
+  if (receiveState === 'searching') return;
+  clearReceive(); receiveState = 'searching'; render(); $('stopRecv').focus();
+  timer = setTimeout(() => {
+    if (role !== 'receive' || receiveState !== 'searching') return;
+    const moveFocus = document.activeElement === $('stopRecv');
+    timer = 0; receiveState = 'decoded'; $('result').textContent = lastSample || '안녕하세요';
+    render(); if (moveFocus) $('startRecv').focus();
+  }, 800);
+};
+$('stopRecv').onclick = () => { clearReceive(); render('수신 중지 · 대기'); $('startRecv').focus(); };
+render();
+})();
+</script>
+</body>
+</html>

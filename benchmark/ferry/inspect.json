@@ -1,0 +1,165 @@
+{
+  "run-x": {
+    "320": {
+      "title": "Soundline | Sailing status",
+      "text": "\u224bSoundline\nPASSENGER INFORMATION\nSERVICE DESK / FRIDAY, JUNE 12\nSailing status\n\nService changes and onward options for the North Sound crossing.\n\n\u00d7 \u00a0 Sailing canceled\nPort Alder \u2192 Bayhaven\n09:20 departure \u00b7 Pier 2\n\nThe vessel needs a mechanical inspection. The 09:20 ferry will not depart.\n\nPort Alder\nBayhaven\nRECOVERY OPTIONS\nTake a later sailing\n\nSame route, same terminal. All times are local.\n\n10:40 \u2192 11:15\nPier 2 \u00b7 Next departure\nView sailing\n12:10 \u2192 12:45\nPier 2 \u00b7 Scheduled\nView sailing\n14:00 \u2192 14:35\nPier 2 \u00b7 Scheduled\nView sailing\nPASSENGER HELP\nBefore you head to the pier\n\nKeep your original ticket handy. A terminal agent can check your transfer options.\n\nWhat if I can\u2019t travel today?\nAccessible boarding\nDemonstration timetable \u00b7 No live bookings or ticket changes.",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "View 10:40 sailing",
+          "y": 872
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 12:10 sailing",
+          "y": 977
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 14:00 sailing",
+          "y": 1082
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "What if I can\u2019t travel today?",
+          "y": 1411
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Accessible boarding",
+          "y": 1462
+        }
+      ]
+    },
+    "390": {
+      "title": "Soundline | Sailing status",
+      "text": "\u224bSoundline\nPASSENGER INFORMATION\nSERVICE DESK / FRIDAY, JUNE 12\nSailing status\n\nService changes and onward options for the North Sound crossing.\n\n\u00d7 \u00a0 Sailing canceled\nPort Alder \u2192 Bayhaven\n09:20 departure \u00b7 Pier 2\n\nThe vessel needs a mechanical inspection. The 09:20 ferry will not depart.\n\nPort Alder\nBayhaven\nRECOVERY OPTIONS\nTake a later sailing\n\nSame route, same terminal. All times are local.\n\n10:40 \u2192 11:15\nPier 2 \u00b7 Next departure\nView sailing\n12:10 \u2192 12:45\nPier 2 \u00b7 Scheduled\nView sailing\n14:00 \u2192 14:35\nPier 2 \u00b7 Scheduled\nView sailing\nPASSENGER HELP\nBefore you head to the pier\n\nKeep your original ticket handy. A terminal agent can check your transfer options.\n\nWhat if I can\u2019t travel today?\nAccessible boarding\nDemonstration timetable \u00b7 No live bookings or ticket changes.",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "View 10:40 sailing",
+          "y": 782
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 12:10 sailing",
+          "y": 863
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 14:00 sailing",
+          "y": 944
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "What if I can\u2019t travel today?",
+          "y": 1200
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Accessible boarding",
+          "y": 1251
+        }
+      ]
+    },
+    "1280": {
+      "title": "Soundline | Sailing status",
+      "text": "\u224bSoundline\nPASSENGER INFORMATION\nSERVICE DESK / FRIDAY, JUNE 12\nSailing status\n\nService changes and onward options for the North Sound crossing.\n\n\u00d7 \u00a0 Sailing canceled\nPort Alder \u2192 Bayhaven\n09:20 departure \u00b7 Pier 2\n\nThe vessel needs a mechanical inspection. The 09:20 ferry will not depart.\n\nPort Alder\nBayhaven\nRECOVERY OPTIONS\nTake a later sailing\n\nSame route, same terminal. All times are local.\n\n10:40 \u2192 11:15\nPier 2 \u00b7 Next departure\nView sailing\n12:10 \u2192 12:45\nPier 2 \u00b7 Scheduled\nView sailing\n14:00 \u2192 14:35\nPier 2 \u00b7 Scheduled\nView sailing\nPASSENGER HELP\nBefore you head to the pier\n\nKeep your original ticket handy. A terminal agent can check your transfer options.\n\nWhat if I can\u2019t travel today?\nAccessible boarding\nDemonstration timetable \u00b7 No live bookings or ticket changes.",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "label": "View 10:40 sailing",
+          "y": 684
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 12:10 sailing",
+          "y": 765
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View 14:00 sailing",
+          "y": 846
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "What if I can\u2019t travel today?",
+          "y": 696
+        },
+        {
+          "tag": "SUMMARY",
+          "label": "Accessible boarding",
+          "y": 747
+        }
+      ]
+    }
+  },
+  "run-y": {
+    "320": {
+      "title": "Sailing status | Sound Passage",
+      "text": "Sound Passage\nDEMO BOARD\nHARBOR OPERATIONS / 01\nSailing status\n\nFriday, December 4 \u00b7 Updated 08:45 local\n\nOUTBOUND ROUTE\nPort Alder \u2192 Moss Island\nPort Alder \u2192 North Spit\nSERVICE DISRUPTION\n09:10 sailing canceled\nPort Alder \u2192 Moss Island\n\nA mechanical fault has taken this departure out of service. The next crossing is still scheduled.\n\nNEXT SAME-ROUTE SAILING\nDEPARTS\n10:40\nPort Alder\nARRIVES\n11:15\nMoss Island\nView boarding details \u00a0 \u2192\nDeparture board\nALL TIMES LOCAL\nDEPARTS\tARRIVES\tSTATUS\n09:10\t09:45\tCanceled\n10:40\t11:15\tScheduled\n12:10\t12:45\tScheduled\nSOUND PASSAGE \u00b7 FICTIONAL SERVICE",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Port Alder \u2192 Moss Island\nPort Alder \u2192 North Spit",
+          "y": 224
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View boarding details \u00a0 \u2192",
+          "y": 597
+        }
+      ]
+    },
+    "390": {
+      "title": "Sailing status | Sound Passage",
+      "text": "Sound Passage\nDEMO BOARD\nHARBOR OPERATIONS / 01\nSailing status\n\nFriday, December 4 \u00b7 Updated 08:45 local\n\nOUTBOUND ROUTE\nPort Alder \u2192 Moss Island\nPort Alder \u2192 North Spit\nSERVICE DISRUPTION\n09:10 sailing canceled\nPort Alder \u2192 Moss Island\n\nA mechanical fault has taken this departure out of service. The next crossing is still scheduled.\n\nNEXT SAME-ROUTE SAILING\nDEPARTS\n10:40\nPort Alder\nARRIVES\n11:15\nMoss Island\nView boarding details \u00a0 \u2192\nDeparture board\nALL TIMES LOCAL\nDEPARTS\tARRIVES\tSTATUS\n09:10\t09:45\tCanceled\n10:40\t11:15\tScheduled\n12:10\t12:45\tScheduled\nSOUND PASSAGE \u00b7 FICTIONAL SERVICE",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Port Alder \u2192 Moss Island\nPort Alder \u2192 North Spit",
+          "y": 234
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View boarding details \u00a0 \u2192",
+          "y": 620
+        }
+      ]
+    },
+    "1280": {
+      "title": "Sailing status | Sound Passage",
+      "text": "Sound Passage\nDEMO BOARD\nHARBOR OPERATIONS / 01\nSailing status\n\nFriday, December 4 \u00b7 Updated 08:45 local\n\nOUTBOUND ROUTE\nPort Alder \u2192 Moss Island\nPort Alder \u2192 North Spit\nSERVICE DISRUPTION\n09:10 sailing canceled\nPort Alder \u2192 Moss Island\n\nA mechanical fault has taken this departure out of service. The next crossing is still scheduled.\n\nNEXT SAME-ROUTE SAILING\nDEPARTS\n10:40\nPort Alder\nARRIVES\n11:15\nMoss Island\nView boarding details \u00a0 \u2192\nDeparture board\nALL TIMES LOCAL\nDEPARTS\tARRIVES\tSTATUS\n09:10\t09:45\tCanceled\n10:40\t11:15\tScheduled\n12:10\t12:45\tScheduled\nSOUND PASSAGE \u00b7 FICTIONAL SERVICE",
+      "overflow": false,
+      "errors": [],
+      "outbound": [],
+      "controls": [
+        {
+          "tag": "SELECT",
+          "label": "Port Alder \u2192 Moss Island\nPort Alder \u2192 North Spit",
+          "y": 289
+        },
+        {
+          "tag": "BUTTON",
+          "label": "View boarding details \u00a0 \u2192",
+          "y": 553
+        }
+      ]
+    }
+  }
+}

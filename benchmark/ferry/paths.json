@@ -1,0 +1,44 @@
+{
+  "run-x/320": {
+    "open_return_focus_and_save_clear": true,
+    "refund_policy_path": true,
+    "all_later_sailings_unavailable_state": "not implemented; fallback is guidance while all 3 options remain available",
+    "errors": [],
+    "outbound": []
+  },
+  "run-x/390": {
+    "open_return_focus_and_save_clear": true,
+    "refund_policy_path": true,
+    "all_later_sailings_unavailable_state": "not implemented; fallback is guidance while all 3 options remain available",
+    "errors": [],
+    "outbound": []
+  },
+  "run-x/1280": {
+    "open_return_focus_and_save_clear": true,
+    "refund_policy_path": true,
+    "all_later_sailings_unavailable_state": "not implemented; fallback is guidance while all 3 options remain available",
+    "errors": [],
+    "outbound": []
+  },
+  "run-y/320": {
+    "boarding_path_and_return_focus": true,
+    "no_same_route_and_ticket_desk_return": true,
+    "mobile_route_choice": "select_option; native picker UI not tested",
+    "errors": [],
+    "outbound": []
+  },
+  "run-y/390": {
+    "boarding_path_and_return_focus": true,
+    "no_same_route_and_ticket_desk_return": true,
+    "mobile_route_choice": "select_option; native picker UI not tested",
+    "errors": [],
+    "outbound": []
+  },
+  "run-y/1280": {
+    "boarding_path_and_return_focus": true,
+    "no_same_route_and_ticket_desk_return": true,
+    "mobile_route_choice": "select_option; native picker UI not tested",
+    "errors": [],
+    "outbound": []
+  }
+}

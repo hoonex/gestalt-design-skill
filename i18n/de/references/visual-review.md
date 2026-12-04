@@ -6,6 +6,8 @@
 
 3. Sieh die Bilder an und prüfe Aufgabe und Fehlerbehebung. Notiere Zustand, sichtbares Problem, Korrektur und erneute Prüfung unter gleichen Bedingungen und in Nachbarzuständen. Definiere die notwendige sofortige Sichtbarkeit der Aktion vorab. Keine Freigabe ohne Prüfung des neuen Renderings.
 
+   **Wenn eine Grafik als Bedienelement dient, prüfe ihre sichtbaren Zielflächen.** Tippe oder klicke bei der kleinsten unterstützten Breite auf die Markierung und ihre Beschriftung, dann nahe am Rand oder zwischen Nachbarelementen. Prüfe, welches Objekt sich ändert. Tastaturtests oder ein automatischer Klick in die Mitte allein belegen keine Touch-Bedienbarkeit. Wenn die Grafik nicht zuverlässig bedienbar ist, behalte eine klar benannte Text- oder Steuerungsalternative bei.
+
 4. Kennzeichne Quellenansicht, Struktur und Bedienung getrennt als bestanden, fehlgeschlagen oder ungeprüft. Nenne eine konkrete Veränderung und den Nachteil.
 
 ## Prüfung der Produktidentität

@@ -6,6 +6,8 @@
 
 3. Mira las imágenes y opera la tarea y la recuperación. Anota estado, problema visible, cambio y nueva prueba en el mismo estado y los adyacentes. Define antes qué acción debe quedar visible; si hay un problema, no lo des por resuelto sin revisar el nuevo render.
 
+   **Si una imagen sirve de control, prueba las zonas que dibuja.** En el ancho mínimo admitido, usa el tacto o el puntero sobre la marca y su etiqueta, y prueba cerca de un borde o entre elementos vecinos. Comprueba qué objeto cambia. Pasar con el teclado o con un clic automático en el centro no valida el tacto. Si el gráfico no se puede operar de forma fiable, conserva una alternativa de texto o un control con un nombre claro.
+
 4. Indica aprobado, fallido o no verificado por separado para fuentes, estructura y comportamiento. Explica la diferencia y su coste.
 
 ## Identidad del producto

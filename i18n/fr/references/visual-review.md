@@ -6,6 +6,8 @@
 
 3. Examine les images et teste l'action et la récupération. Note l'état, le défaut visible, la correction puis la vérification à conditions identiques et dans les états voisins. Décide à l'avance quelle action doit être visible. Ne valide pas un défaut sans revoir le rendu corrigé.
 
+   **Si un visuel sert de commande, teste les zones qu’il dessine.** À la largeur minimale prise en charge, teste au toucher ou au pointeur le repère et son libellé, puis un point proche d’une limite ou entre deux voisins. Vérifie quel objet change. Un essai au clavier ou un clic automatique au centre ne valide pas le toucher. Si le visuel seul n’est pas fiable, conserve une alternative textuelle ou une commande au libellé clair.
+
 4. Donne un verdict séparé pour sources, structure et comportement : réussi, échoué ou non vérifié. Indique le changement concret et le compromis.
 
 ## Identité du produit

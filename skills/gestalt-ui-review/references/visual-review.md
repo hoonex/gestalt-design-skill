@@ -6,6 +6,8 @@
 
 3. **Review, revise, repeat.** Personally inspect the compared images; independently operate the main and failure/recovery paths. Define any first-view requirement before comparing; measure whether the critical action is fully visible at that viewport when the brief requires it. Record screenshot + state, visible failure, intended correction, then inspect the new render at the same viewport and state (and rerun adjacent states). When the review finds a problem, at least one actual correction and rerender must happen before claiming a pass. If constraints or budget stop another attempt, keep the best verified version and label what failed or is unverified.
 
+   **When imagery is a control, test its painted targets.** At the narrowest supported width, use touch or pointer input on the intended mark and label, then near a boundary or between neighbors, and verify which object changes. A keyboard pass or automated center click alone does not verify touch. Keep a clearly named text or control alternative if the graphic cannot be operated reliably.
+
 4. **Report the gate, not a vibe.** For reference inspection, structural difference and task/state review, report pass, fail or unverified separately. Give one concrete before/after observation and any tradeoff. A matching structural thumbnail can fail even if browser behavior passes. A different-looking design can fail if actions, states or accessibility regress. Do not call a design better from a screenshot alone.
 
 ## Product identity check

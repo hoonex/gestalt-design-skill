@@ -1,0 +1,113 @@
+{
+  "a": {
+    "sha256": "1637ce186ca434354b599e3895936131f15b845a755f9c213cdcc4ab0ddfb58d",
+    "hits": [
+      1,
+      1,
+      1
+    ],
+    "runs": {
+      "source-390": {
+        "initial_action_y": 755,
+        "assertions": {
+          "svg_group_bbox_center_touch_selects": true,
+          "svg_group_bbox_center_hit": "Select Basil",
+          "painted_bed_or_keyboard_selects_and_moves_focus": true,
+          "save_edit_daily": true,
+          "edit_while_offline_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_reload": true,
+          "multi_window_queue": "not applicable; one editable daily run per bed"
+        }
+      },
+      "source-1280": {
+        "initial_action_y": 595,
+        "assertions": {
+          "svg_group_bbox_center_touch_selects": null,
+          "svg_group_bbox_center_hit": null,
+          "painted_bed_or_keyboard_selects_and_moves_focus": true,
+          "save_edit_daily": true,
+          "edit_while_offline_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_reload": true,
+          "multi_window_queue": "not applicable; one editable daily run per bed"
+        }
+      },
+      "trim-390": {
+        "initial_action_y": 731,
+        "assertions": {
+          "svg_group_bbox_center_touch_selects": false,
+          "svg_group_bbox_center_hit": "Select Basil",
+          "painted_bed_or_keyboard_selects_and_moves_focus": true,
+          "save_edit_daily": true,
+          "edit_while_offline_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_reload": true,
+          "multi_window_queue": "not applicable; one editable daily run per bed"
+        }
+      },
+      "trim-1280": {
+        "initial_action_y": 572,
+        "assertions": {
+          "svg_group_bbox_center_touch_selects": null,
+          "svg_group_bbox_center_hit": null,
+          "painted_bed_or_keyboard_selects_and_moves_focus": true,
+          "save_edit_daily": true,
+          "edit_while_offline_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_reload": true,
+          "multi_window_queue": "not applicable; one editable daily run per bed"
+        }
+      }
+    }
+  },
+  "b": {
+    "sha256": "ebe9bc163e993b96b851c2821937785511a8b37fb0a90bd3933702afe5689477",
+    "hits": [
+      1,
+      3
+    ],
+    "runs": {
+      "source-390": {
+        "initial_action_y": 922,
+        "assertions": {
+          "schedule": true,
+          "duplicate_overlap_refused": true,
+          "offline_entry_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_and_remove": true
+        }
+      },
+      "source-1280": {
+        "initial_action_y": 562,
+        "assertions": {
+          "schedule": true,
+          "duplicate_overlap_refused": true,
+          "offline_entry_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_and_remove": true
+        }
+      },
+      "trim-390": {
+        "initial_action_y": 850,
+        "assertions": {
+          "schedule": true,
+          "duplicate_overlap_refused": true,
+          "offline_entry_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_and_remove": true
+        }
+      },
+      "trim-1280": {
+        "initial_action_y": 514,
+        "assertions": {
+          "schedule": true,
+          "duplicate_overlap_refused": true,
+          "offline_entry_held_then_rescheduled": true,
+          "independent_other_zone": true,
+          "persist_and_remove": true
+        }
+      }
+    }
+  }
+}

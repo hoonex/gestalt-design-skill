@@ -13,6 +13,8 @@ Benenne Zielgruppe, Bildschirm und aktuellen Zustand, die wichtigste nächste Ha
 
 Lege vor der Layoutsuche kurze Designregeln fest: Nutze das vorhandene System und zulässige Komponenten, oder definiere wenige produktspezifische Rollen für Schrift, Abstände und Farben. Prüfe Herkunft und Nutzungsrechte der Medien sowie Belege für öffentliche Aussagen. Nutze die Funktionsprüfung und die erneute Prüfung im Browser aus dem Leitfaden, statt Motive pauschal zu verbieten.
 
+Suche bei größeren Gestaltungsaufgaben selbst nach Referenzen, bevor du eine Richtung wählst. Formuliere eine visuelle Frage, suche ein ähnliches und ein kontrastierendes Beispiel und öffne die Originalquellen. Halte Beobachtungen nach dem Leitfaden fest und entwickle eine eigene Idee vor der Umsetzung. Ohne Browserzugriff kennzeichne Ungeprüftes. Vorgegebene Links zählen nicht als eigene Recherche.
+
 ## 2. Entscheiden, was zusammengehört
 
 Nutze nur Prinzipien, die einem konkreten Missverständnis entgegenwirken:
@@ -47,6 +49,6 @@ Wenn Delegation erlaubt und sinnvoll ist, gib der umsetzenden Person die gewähl
 
 Falls hilfreich: Ausgangsproblem → zwei Richtungen mit ihren Trade-offs → Empfehlung → Prüfungen und Grenzen. Siehe [Praxisbeispiel und Quellen](references/example.md).
 
-Für quellenbasierte Auswahl visueller Referenzen, sichtbare Aktionen und Fokuswechsel siehe den [Praxisleitfaden fürs Review](references/review-playbook.md). Referenzrecherche bleibt optional, sofern sie nicht für das Briefing nötig ist.
+Für quellenbasierte Auswahl visueller Referenzen, sichtbare Aktionen und Fokuswechsel siehe den [Praxisleitfaden fürs Review](references/review-playbook.md).
 
 Eine aufgeräumte Komposition kann trotzdem austauschbar wirken. Nutze bei gestalterischem Schwerpunkt die Prüfung im Leitfaden, um austauschbare Texte und Motive, wiederholte Container und unfertige Zustände zu erkennen. Behalte bewusste Gestaltungselemente bei, wenn sie besser funktionieren als eine einfachere Alternative.

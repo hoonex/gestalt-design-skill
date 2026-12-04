@@ -6,6 +6,8 @@
 
 Fixer la tâche, le comportement attendu, un contenu représentatif, la taille de fenêtre et l’état de l’écran. Pour une refonte importante, le cahier des charges doit préciser la prochaine décision et la marche à suivre en cas d’échec. Comparer les miniatures côte à côte, puis examiner l’interface complète. Ne passer en niveaux de gris que pour déterminer si la teinte porte le sens à elle seule. Garder suffisamment de textes et de contenus d’origine pour faire apparaître les problèmes de retours à la ligne et de densité.
 
+Note la requête ou le chemin, l'URL ouverte, ce que tu as vu et la décision retenue ou écartée. Un extrait de recherche ne suffit pas. Transpose une relation, pas toute l'apparence. Propose deux structures et une idée originale liée au produit, expose le compromis, puis implémente. Vérifie l'intention choisie, pas la ressemblance avec la source.
+
 ## Contrat, preuves et vérification
 
 - Avant de coder, note l'identité du produit, la tâche, les états, les composants et les tokens disponibles. À défaut de système, définis quelques règles locales. Justifie les exceptions et compare les structures selon les mêmes règles.

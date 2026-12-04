@@ -13,6 +13,8 @@ Préciser le public, l’écran et son état actuel, la prochaine action priorit
 
 Avant d'explorer la structure, fixe un contrat de design léger : suis le système en place et ses composants autorisés, ou définis quelques rôles de typographie, d'espacement et de couleur propres au produit. Vérifie la provenance et les droits des ressources ainsi que les preuves derrière les affirmations publiques. Utilise le test de pertinence et la boucle de vérification après rendu du guide, sans bannir un motif par principe.
 
+Pour un travail visuel conséquent, recherche toi-même des références avant de choisir. Pose une question visuelle, cherche un exemple proche et un exemple contrasté, puis ouvre les sources. Note tes observations selon le guide et formule une direction originale avant d'implémenter. Sans navigation, indique ce qui n'a pas été vérifié et poursuis. Les liens fournis ne prouvent pas une recherche indépendante.
+
 ## 2. Déterminer quels éléments vont ensemble
 
 N’utiliser que les principes qui répondent à une confusion concrète :

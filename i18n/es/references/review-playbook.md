@@ -6,6 +6,8 @@
 
 Mantén fijos la tarea, el comportamiento requerido, el contenido representativo, el tamaño de ventana y el estado de pantalla. Para un rediseño considerable, un buen encargo identifica la próxima decisión y el paso para recuperarse de un problema. Compara juntas las miniaturas y examina después la interfaz completa. Usa la escala de grises solo para comprobar si el color comunica significado por sí solo. Conserva suficiente texto y contenido originales para detectar problemas de ajuste y densidad.
 
+Anota la búsqueda o ruta, la URL abierta, lo observado y qué decisión cambió o se descartó. Un extracto de búsqueda no cuenta. Transfiere una relación, no toda la apariencia. Formula dos estructuras y una idea propia del producto, explicita el compromiso y luego implementa. Comprueba la intención elegida, no el parecido con la referencia.
+
 ## Acuerdo, evidencias y revisión
 
 - Anota la identidad del producto, tarea, estados, componentes y tokens existentes antes de programar. Si no hay sistema, fija reglas locales mínimas. Justifica las excepciones y compara estructuras bajo las mismas reglas.

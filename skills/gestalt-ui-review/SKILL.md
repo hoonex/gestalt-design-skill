@@ -13,6 +13,8 @@ State the target user, screen and current state, most important next action, and
 
 Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it.
 
+For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
+
 ## 2. Decide what belongs together
 
 Apply only the principles that address a concrete misunderstanding:
@@ -47,6 +49,6 @@ If delegation is authorized and useful, give the implementer the selected layout
 
 If helpful, return: baseline issue → two directions and tradeoff → recommendation → checks and limits. See [worked example and references](references/example.md) for a state-dependent UI and sources.
 
-For source-based visual reference selection, action visibility and focus handoffs, use the [review playbook](references/review-playbook.md). Keep reference research optional unless it is needed for the brief.
+For source-based visual reference selection, action visibility and focus handoffs, use the [review playbook](references/review-playbook.md). Keep external research optional for narrow fixes and existing-system work with no open visual question.
 
 A tidy composition can still feel generic. In a taste-led brief, use the playbook's generic-output audit to check interchangeable copy or motifs, repetitive containers, and unfinished states. Keep intentional ornament when it beats the simpler alternative.

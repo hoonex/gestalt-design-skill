@@ -13,6 +13,8 @@ Identifica al público, la pantalla y su estado actual, la próxima acción más
 
 Antes de explorar la estructura, define un acuerdo de diseño breve: sigue el sistema existente y sus componentes permitidos o fija pocos roles de tipografía, espaciado y color propios del producto. Verifica el origen y los permisos de los recursos y el respaldo de las afirmaciones públicas. Aplica la prueba de función y la revisión tras renderizar de la guía; no prohíbas motivos por su nombre.
 
+En un trabajo visual importante, investiga referencias por tu cuenta antes de elegir la dirección. Define una pregunta visual; busca un caso afín y uno contrastante, y abre las fuentes. Registra los hallazgos según la guía y define una tesis propia antes de implementar. Sin acceso web, decláralo y marca lo no verificado. Los enlaces dados no cuentan como descubrimiento propio.
+
 ## 2. Decide qué elementos pertenecen al mismo grupo
 
 Aplica solo los principios que resuelvan una confusión concreta:

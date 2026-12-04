@@ -6,6 +6,8 @@ Nutze ihn, um Konzepte zu vergleichen, visuelle Referenzen auszuwerten oder UI-�
 
 Halte Aufgabe, erforderliches Verhalten, repräsentative Inhalte, Fenstergröße und Bildschirmzustand vor dem Vergleich fest. Ein gutes Briefing für einen größeren Neuentwurf benennt die anstehende Entscheidung und den Schritt zur Wiederherstellung. Vergleiche zunächst Miniaturansichten nebeneinander und prüfe dann die Oberfläche in voller Größe. Verwende Graustufen nur, um zu prüfen, ob der Farbton allein Bedeutung vermittelt. Übernimm genügend Originaltext und Inhalte, damit Umbruch- und Dichteprobleme auffallen.
 
+Notiere Suchbegriff oder Fundweg, geöffnete URL, Beobachtung und welche Entscheidung du übernommen oder verworfen hast. Ein Suchauszug genügt nicht. Übertrage eine Beziehung, nicht das gesamte Aussehen. Entwickle zwei strukturelle Entwürfe und eine produktspezifische Idee, begründe die Wahl und setze sie erst dann um. Prüfe die gewählte Absicht statt der Ähnlichkeit zur Vorlage.
+
 ## Regeln, Belege und Browserprüfung
 
 - Halte vor der Umsetzung Produktcharakter, Aufgabe, Zustände, vorhandene Komponenten und Tokens fest. Fehlt ein System, definiere wenige lokale Regeln. Begründe Abweichungen und vergleiche Layouts unter denselben Regeln.

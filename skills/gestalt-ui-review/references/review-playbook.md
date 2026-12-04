@@ -6,6 +6,8 @@ Use this when comparing concepts, drawing from visual references, or testing a U
 
 Freeze the task, required behavior, representative content, viewport and screen state before comparing. A reasonable brief for a substantial redesign names the next decision and the recovery step. Compare thumbnails together, then inspect the full UI; convert to grayscale only to test whether hue is carrying meaning by itself. Keep enough of the original language and content to expose wrapping and density problems.
 
+For each reference, record the query or discovery path, opened URL, what you actually saw, and the decision it changed or failed to change. A search snippet or a list of links is not evidence of inspection. Bring across a relationship, not a surface: for example, borrow how a control signals containment, not the source's card layout, colors and type together. Write two competing structural concepts and one original idea tied to the product; choose and document the tradeoff before asking a coding agent to implement. Recheck the implementation against that brief rather than against the reference's resemblance.
+
 ## Establish a design contract
 
 Before coding, write down the product identity, task and key states, approved components, a small set of type/spacing/color roles, and evidence to check. Enforce behavior and accessibility as constraints; treat taste choices as hypotheses. If the project has a design system, inspect its installed version and documented component anatomy, tokens and states. Reuse what fits; record any deliberate deviation. Otherwise define modest local rules rather than importing an unrelated system. Keep structure free to vary under the same rules.

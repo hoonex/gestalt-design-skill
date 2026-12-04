@@ -11,6 +11,8 @@ Diseña según lo que la persona debe percibir y hacer, no según cuántas regla
 
 Identifica al público, la pantalla y su estado actual, la próxima acción más importante y la información necesaria para decidir o actuar. Distingue las restricciones reales (comportamiento, significado de los textos, seguridad, accesibilidad y dispositivo) del estilo negociable. Si ya existe una interfaz, captura una referencia en el tamaño de ventana pertinente y distingue lo observado de lo supuesto. Si hay cambios de estado, elige una secuencia real, no solo la pantalla inicial.
 
+Antes de explorar la estructura, define un acuerdo de diseño breve: sigue el sistema existente y sus componentes permitidos o fija pocos roles de tipografía, espaciado y color propios del producto. Verifica el origen y los permisos de los recursos y el respaldo de las afirmaciones públicas. Aplica la prueba de función y la revisión tras renderizar de la guía; no prohíbas motivos por su nombre.
+
 ## 2. Decide qué elementos pertenecen al mismo grupo
 
 Aplica solo los principios que resuelvan una confusión concreta:

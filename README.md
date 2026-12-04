@@ -16,6 +16,8 @@ Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4
 - **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.
 - **Verify:** Check actual UI states, cancellation and recovery, small screens, text scaling, and keyboard use. Report observations, not just preferences.
 
+The skill now checks design-system fit, source and licensing of assets, and evidence for public claims. Its [review playbook](skills/gestalt-ui-review/references/review-playbook.md) tests whether familiar motifs serve this product rather than banning them. The comparison above predates these checks; it is not evidence that the revision improves generated designs.
+
 ## Use it
 
 **Agent Skills:** Copy the entire [`skills/gestalt-ui-review`](skills/gestalt-ui-review) directory into your agent's documented skill location. Keep `SKILL.md` and its `references/` together. For a localized copy, copy the localized `SKILL.md` and its `references/` from one language directory into a folder named `gestalt-ui-review`. Install just one language per agent.

@@ -11,6 +11,8 @@ Gestalte danach, was eine Person wahrnehmen und tun soll, nicht danach, wie viel
 
 Benenne Zielgruppe, Bildschirm und aktuellen Zustand, die wichtigste nächste Handlung und die Informationen, die eine Entscheidung oder Handlung ermöglichen. Unterscheide echte Vorgaben (Verhalten, Bedeutung der Texte, Sicherheit, Barrierefreiheit, Gerät) von verhandelbarer Gestaltung. Halte bei bestehenden Oberflächen den Ausgangszustand bei passender Fenstergröße fest und trenne Beobachtungen von Annahmen. Wähle bei Zustandswechseln einen tatsächlichen Ablauf, nicht nur den Startbildschirm.
 
+Lege vor der Layoutsuche kurze Designregeln fest: Nutze das vorhandene System und zulässige Komponenten, oder definiere wenige produktspezifische Rollen für Schrift, Abstände und Farben. Prüfe Herkunft und Nutzungsrechte der Medien sowie Belege für öffentliche Aussagen. Nutze die Funktionsprüfung und die erneute Prüfung im Browser aus dem Leitfaden, statt Motive pauschal zu verbieten.
+
 ## 2. Entscheiden, was zusammengehört
 
 Nutze nur Prinzipien, die einem konkreten Missverständnis entgegenwirken:

@@ -6,6 +6,15 @@ Nutze ihn, um Konzepte zu vergleichen, visuelle Referenzen auszuwerten oder UI-�
 
 Halte Aufgabe, erforderliches Verhalten, repräsentative Inhalte, Fenstergröße und Bildschirmzustand vor dem Vergleich fest. Ein gutes Briefing für einen größeren Neuentwurf benennt die anstehende Entscheidung und den Schritt zur Wiederherstellung. Vergleiche zunächst Miniaturansichten nebeneinander und prüfe dann die Oberfläche in voller Größe. Verwende Graustufen nur, um zu prüfen, ob der Farbton allein Bedeutung vermittelt. Übernimm genügend Originaltext und Inhalte, damit Umbruch- und Dichteprobleme auffallen.
 
+## Regeln, Belege und Browserprüfung
+
+- Halte vor der Umsetzung Produktcharakter, Aufgabe, Zustände, vorhandene Komponenten und Tokens fest. Fehlt ein System, definiere wenige lokale Regeln. Begründe Abweichungen und vergleiche Layouts unter denselben Regeln.
+- Prüfe Herkunft und Nutzungsrechte externer Bilder, Icons und Schriften. Erfinde keine Bild-URLs, Logos, Erfahrungsberichte, Nutzerzahlen oder Preise. Kennzeichne Demodaten. Zeige bei ungültigen oder fehlenden Werten einen verständlichen Zustand statt `NaN`, defekter Bilder oder erfundener Werte.
+- Frage, was das Element vermittelt oder zum Produktcharakter beiträgt. ↗ kann Links kennzeichnen, die tatsächlich einen neuen Tab öffnen, wenn der Hinweis konsistent und barrierefrei ist. An jedem internen Link kann er in die Irre führen. Behalte bewusste Dekoration; verbiete ein Element nicht allein aufgrund seines Namens.
+- Prüfe gerenderte Vorher- und Nachher-Ansichten mit gleicher Breite, gleichem Inhalt und Zustand. Teste Aktion und Fehlerbehebung. Notiere **Ansicht und Zustand → sichtbares Problem → gezielte Änderung → erneute Prüfung**. Suche nach verdecktem Text, kaputten Medien, ungültigen Zahlen, doppelten Bedienelementen und falschen Zuständen. Ohne Rendering bleibt die Prüfung offen.
+
+Anregung zum Ablauf (eine Vorführung, keine kontrollierte Studie) und Lizenzbeispiele: [Maker Evan, 5:56](https://www.youtube.com/watch?v=tah83BblNJU&t=356s) · [6:34](https://www.youtube.com/watch?v=tah83BblNJU&t=394s) · [SEED](https://github.com/daangn/seed-design) · [Montage](https://github.com/wanteddev/montage-web) · [Apps-in-Toss Figma UI Kit license](https://developers-apps-in-toss.toss.im/design/prepare/figma-ui-license)
+
 ## Visuelle Referenzen und Trends
 
 Wenn das Briefing einen zeitgemäßen Ansatz verlangt und du im Web recherchieren kannst, wähle zwei bis vier aktuelle, direkt beobachtete Referenzen, die ähnliche Probleme lösen. Dokumentiere Quelle und Abrufdatum. Benenne eine übertragbare Entscheidung zu Komposition, Typografie, Rhythmus oder Interaktion, den beabsichtigten Nutzen sowie das, was du nicht übernehmen würdest. Vergleiche eine aktuelle Referenz mit einem kontrastierenden oder bewährten Muster. Leite aus wenigen Beispielen keine Popularität ab und kopiere keine Markenressourcen oder visuelle Markenidentität. Ohne Webzugriff nutze bereitgestellte Referenzen oder kennzeichne Entscheidungen als Hypothesen, nicht als aktuelle Trends.

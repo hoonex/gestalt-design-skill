@@ -6,6 +6,15 @@
 
 Mantén fijos la tarea, el comportamiento requerido, el contenido representativo, el tamaño de ventana y el estado de pantalla. Para un rediseño considerable, un buen encargo identifica la próxima decisión y el paso para recuperarse de un problema. Compara juntas las miniaturas y examina después la interfaz completa. Usa la escala de grises solo para comprobar si el color comunica significado por sí solo. Conserva suficiente texto y contenido originales para detectar problemas de ajuste y densidad.
 
+## Acuerdo, evidencias y revisión
+
+- Anota la identidad del producto, tarea, estados, componentes y tokens existentes antes de programar. Si no hay sistema, fija reglas locales mínimas. Justifica las excepciones y compara estructuras bajo las mismas reglas.
+- Verifica fuente y permisos de imágenes, iconos y tipografías externas. No inventes URL de imágenes, logotipos, testimonios, cifras de usuarios ni precios. Identifica los datos de demostración. Ante valores ausentes o inválidos, muestra un estado comprensible, no `NaN`, imágenes rotas o datos inventados.
+- Pregunta qué comunica el elemento o qué aporta al carácter del producto. ↗ puede distinguir enlaces que de verdad abren otra pestaña si se usa de forma coherente y accesible. En todos los enlaces internos puede inducir a error. Conserva la ornamentación intencional; no prohíbas elementos por su nombre.
+- Renderiza con la misma anchura, contenido y estado. Prueba la acción y la recuperación. Registra **pantalla y estado → problema visible → cambio puntual → nueva prueba**. Comprueba texto tapado, recursos rotos, cifras inválidas, controles duplicados y estados incorrectos. Si no puedes renderizar, deja la verificación pendiente.
+
+Referencias del proceso (una demostración, no un experimento controlado) y ejemplos de licencias: [Maker Evan, 5:56](https://www.youtube.com/watch?v=tah83BblNJU&t=356s) · [6:34](https://www.youtube.com/watch?v=tah83BblNJU&t=394s) · [SEED](https://github.com/daangn/seed-design) · [Montage](https://github.com/wanteddev/montage-web) · [Apps-in-Toss Figma UI Kit license](https://developers-apps-in-toss.toss.im/design/prepare/figma-ui-license)
+
 ## Referencias visuales y tendencias
 
 Si el encargo pide una dirección actual y puedes navegar, elige de dos a cuatro referencias recientes, observadas directamente, que resuelvan problemas similares. Anota la fuente y la fecha de consulta. Indica qué decisión trasladarías en materia de composición, tipografía, ritmo o interacción, qué beneficio buscas para la persona y qué descartarías. Compara una referencia actual con un patrón contrastante o consolidado. No deduzcas popularidad a partir de pocos ejemplos ni copies recursos o identidades visuales de marcas. Si no puedes navegar, usa las referencias aportadas o presenta tus decisiones como hipótesis. No afirmes que sean tendencias actuales.

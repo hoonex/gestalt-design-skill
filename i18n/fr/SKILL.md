@@ -11,6 +11,8 @@ Concevoir ce qu’une personne doit percevoir et faire, plutôt que chercher à 
 
 Préciser le public, l’écran et son état actuel, la prochaine action prioritaire et l’information nécessaire pour décider ou agir. Distinguer les contraintes réelles (comportement, sens des textes, sécurité, accessibilité, appareil) des choix de style. Pour une interface existante, capturer une référence à la taille d’écran pertinente et distinguer observations et hypothèses. Si l’interface change d’état, retenir une vraie séquence, pas seulement l’écran d’accueil.
 
+Avant d'explorer la structure, fixe un contrat de design léger : suis le système en place et ses composants autorisés, ou définis quelques rôles de typographie, d'espacement et de couleur propres au produit. Vérifie la provenance et les droits des ressources ainsi que les preuves derrière les affirmations publiques. Utilise le test de pertinence et la boucle de vérification après rendu du guide, sans bannir un motif par principe.
+
 ## 2. Déterminer quels éléments vont ensemble
 
 N’utiliser que les principes qui répondent à une confusion concrète :

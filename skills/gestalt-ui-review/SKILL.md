@@ -11,6 +11,8 @@ Design for what a person should perceive and do, not for how many design rules a
 
 State the target user, screen and current state, most important next action, and the information needed to decide or act. Separate genuine constraints (behavior, copy semantics, safety, accessibility, device) from negotiable styling. For existing UI, capture a baseline at the relevant viewport; note what is observed versus assumed. If the page has state changes, pick a real sequence, not only the landing screen.
 
+Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it.
+
 ## 2. Decide what belongs together
 
 Apply only the principles that address a concrete misunderstanding:

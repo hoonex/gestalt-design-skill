@@ -6,6 +6,15 @@
 
 Fixer la tâche, le comportement attendu, un contenu représentatif, la taille de fenêtre et l’état de l’écran. Pour une refonte importante, le cahier des charges doit préciser la prochaine décision et la marche à suivre en cas d’échec. Comparer les miniatures côte à côte, puis examiner l’interface complète. Ne passer en niveaux de gris que pour déterminer si la teinte porte le sens à elle seule. Garder suffisamment de textes et de contenus d’origine pour faire apparaître les problèmes de retours à la ligne et de densité.
 
+## Contrat, preuves et vérification
+
+- Avant de coder, note l'identité du produit, la tâche, les états, les composants et les tokens disponibles. À défaut de système, définis quelques règles locales. Justifie les exceptions et compare les structures selon les mêmes règles.
+- Vérifie la provenance et les droits des images, icônes et polices externes. N'invente ni URL d'image, ni logo, ni témoignage, ni nombre d'utilisateurs, ni prix. Indique les données de démonstration. Pour une valeur absente ou invalide, affiche un état compréhensible plutôt que `NaN`, une image cassée ou une valeur inventée.
+- Demande ce que l'élément transmet ou apporte au caractère du produit. ↗ peut signaler les liens ouvrant vraiment un nouvel onglet, avec un indice accessible et cohérent. Sur tous les liens internes, le signe peut induire en erreur. Garde les ornements intentionnels sans interdire un élément par son nom.
+- Affiche les deux versions avec la même largeur, le même contenu et le même état. Teste l'action et la récupération. Note **écran et état → problème visible → correction ciblée → nouvel essai**. Recherche texte masqué, ressources cassées, valeurs invalides, commandes en double et états incohérents. Sans rendu, indique que la vérification reste à faire.
+
+Sources de la démarche (une démonstration, pas une expérience contrôlée) et exemples de licences : [Maker Evan, 5:56](https://www.youtube.com/watch?v=tah83BblNJU&t=356s) · [6:34](https://www.youtube.com/watch?v=tah83BblNJU&t=394s) · [SEED](https://github.com/daangn/seed-design) · [Montage](https://github.com/wanteddev/montage-web) · [Apps-in-Toss Figma UI Kit license](https://developers-apps-in-toss.toss.im/design/prepare/figma-ui-license)
+
 ## Références visuelles et tendances
 
 Si le cahier des charges demande une piste contemporaine et que la navigation est possible, sélectionner deux à quatre références récentes observées directement et qui répondent à des problèmes voisins. Indiquer la source et la date de consultation. Nommer un choix transférable de composition, de typographie, de rythme ou d’interaction, le gain attendu pour la personne et ce qu’il vaut mieux écarter. Comparer une référence actuelle à un motif contrasté ou éprouvé. Ne pas inférer une popularité à partir de quelques exemples, ni copier les ressources ou l’identité visuelle d’une marque. Sans navigation, utiliser les références fournies ou présenter les choix comme des hypothèses sans en faire des tendances actuelles.

@@ -43,6 +43,8 @@ Si la delegación se ha autorizado y aporta valor, entrega a quien implemente la
 
 ## 4. Verifica la opción elegida
 
+En cambios visuales importantes, ejecuta el [ciclo de revisión visual](references/visual-review.md): mira las referencias reales, renderiza dos estructuras con los mismos datos, descarta diferencias cosméticas, corrige y vuelve a mirar. Sin imágenes inspeccionables, marca la revisión como no verificada.
+
 - Prueba la tarea principal, la forma de volver atrás o deshacer y los estados pertinentes de vacío, carga, error y finalización. Examina la pantalla renderizada, no solo el código. Comprueba un ancho estrecho y texto ampliado: busca controles fijos que tapen contenido, problemas de ajuste de texto o desplazamiento, y pérdida de foco. Prueba el teclado, el foco visible, las señales independientes del color y el movimiento reducido cuando corresponda.
 - Formula una pregunta observable: «¿Qué acción parece ser la siguiente?», «¿A qué control corresponde este estado?», «¿Puedo terminar la tarea sin pasar por alto cómo recuperarme?». Compara el mismo contenido, estado y tamaño de ventana. Separa lo observado de las opiniones o propuestas de prueba con usuarios. Sin participantes independientes no lo llames un estudio de usabilidad ni afirmes haber medido un beneficio para los usuarios.
 - Conserva la identidad del producto, la accesibilidad y el comportamiento salvo que se pida modificarlos. Si la interfaz depende de hardware, conserva la geometría y los tiempos de la señal cuando corresponda e informa por separado de verificaciones visuales y en dispositivos reales. No publiques ni edites un sitio existente por el mero hecho de auditarlo.

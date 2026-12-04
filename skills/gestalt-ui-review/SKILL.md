@@ -43,6 +43,8 @@ If delegation is authorized and useful, give the implementer the selected layout
 
 ## 4. Verify the chosen direction
 
+For substantial visual work, run the mandatory [visual review loop](references/visual-review.md): actually view source screens, render two structural directions with matched content, reject cosmetic-only changes, revise and rerender. If images or a browser cannot be inspected, mark visual review unverified; source text, DOM checks and screenshot creation alone do not count.
+
 - Try the core task, the return/undo path, and the relevant empty/loading/error/completed states. Inspect the page as rendered, not just its source. Check a narrow width and enlarged text; look for fixed controls hiding content, wrapping/scroll traps, and lost focus. Exercise keyboard operation, clear visible focus, non-color cues, and reduced motion where relevant.
 - Ask an observable question: “Which action looks next?”, “Which status belongs to this control?”, “Can I complete the task without missing the recovery action?” Compare matched content/state/viewport. Report what was observed separately from a reviewer judgment or proposed user test. If no independent users participated, do not label the comparison a usability study or claim a measured user benefit.
 - Keep existing product identity, accessibility and behavior unless the request calls for changing them. For hardware-coupled UI, preserve functional signal geometry/timing as applicable and report visual and real-device checks separately. Do not publish or edit an existing site for a design audit alone.

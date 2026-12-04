@@ -18,7 +18,7 @@ Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4
 - **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.
 - **Verify:** Check actual UI states, cancellation and recovery, small screens, text scaling, and keyboard use. Report observations, not just preferences.
 
-For substantial visual work, the skill asks the agent to find and open references itself and record how they changed its own design. It also checks design-system fit, source and licensing of assets, and evidence for public claims. Its [review playbook](skills/gestalt-ui-review/references/review-playbook.md) tests whether familiar motifs serve this product rather than banning them. The comparison above predates these checks; it is not evidence that the revision improves generated designs.
+For substantial visual work, the skill asks the agent to find and open references itself and record how they changed its own design. It also checks design-system fit, source and licensing of assets, and evidence for public claims. Its [review playbook](skills/gestalt-ui-review/references/review-playbook.md) tests whether familiar motifs serve this product rather than banning them. The [visual review loop](skills/gestalt-ui-review/references/visual-review.md) requires viewing source screens, comparing matched rendered concepts, rejecting structure that only looks different, and rerendering after corrections. Published comparisons predate this loop and are not evidence of better designs under the new version.
 
 ## Use it
 

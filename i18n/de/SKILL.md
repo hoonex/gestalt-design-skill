@@ -43,6 +43,8 @@ Wenn Delegation erlaubt und sinnvoll ist, gib der umsetzenden Person die gewähl
 
 ## 4. Die gewählte Richtung überprüfen
 
+Bei größeren visuellen Änderungen ist die [visuelle Prüfschleife](references/visual-review.md) Pflicht: Referenzbilder ansehen, zwei Strukturen mit gleichem Inhalt rendern, rein kosmetische Varianten verwerfen, überarbeiten und erneut prüfen. Ohne sichtbare Bilder bleibt die Prüfung offen.
+
 - Erprobe die Kernaufgabe, Zurückgehen oder Rückgängigmachen sowie relevante Leer-, Lade-, Fehler- und Abschlusszustände. Sieh dir die gerenderte Oberfläche an, nicht nur ihren Quelltext. Prüfe geringe Breite und vergrößerten Text auf verdeckte Inhalte durch fixierte Bedienelemente, Umbruch- oder Scrollfallen und verlorenen Fokus. Teste Tastaturbedienung, sichtbaren Fokus, farbunabhängige Indikatoren und gegebenenfalls reduzierte Bewegung.
 - Formuliere eine beobachtbare Frage: „Welche Aktion wirkt als nächste?“, „Zu welcher Bedienung gehört dieser Status?“, „Kann ich die Aufgabe beenden, ohne die Möglichkeit zur Wiederherstellung zu übersehen?“. Vergleiche bei gleichem Inhalt, Zustand und gleicher Fenstergröße. Trenne Beobachtungen von Wertungen und Vorschlägen für Nutzertests. Ohne unabhängige Testpersonen ist der Vergleich keine Usability-Studie und kein gemessener Nutzen.
 - Bewahre Produktidentität, Barrierefreiheit und Verhalten, sofern keine Änderung verlangt ist. Erhalte bei hardwaregekoppelten Oberflächen je nach Bedarf Signalgeometrie und Timing und dokumentiere Sichtprüfung und reale Geräteprüfung getrennt. Veröffentliche oder bearbeite eine bestehende Website nicht allein aufgrund eines Design-Audits.

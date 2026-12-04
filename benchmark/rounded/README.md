@@ -1,6 +1,6 @@
 # Rounded launch pages: independent reference discovery
 
-[Try both full designs](https://hoonex.github.io/gestalt-design-skill/compare/rounded/) · [Shared English brief](brief.md) · [Discovery log](reference-log.md) · [Browser measurements](results.json)
+[Try both full designs](https://hoonex.github.io/gestalt-design-skill/compare/rounded/) · [Shared English brief](brief.md) · [Discovery log](reference-log.md) · [Browser measurements](results.json) · [Visual re-review](visual-review.md)
 
 ![Both designs at 390 CSS pixels: the untreated pink panel and the treated aubergine specimen](comparison.jpg)
 

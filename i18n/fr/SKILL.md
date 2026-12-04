@@ -43,6 +43,8 @@ Si la délégation est autorisée et utile, transmettre à l’agent chargé de 
 
 ## 4. Vérifier la piste choisie
 
+Pour une refonte visuelle importante, applique la [boucle de revue visuelle](references/visual-review.md) : regarde les références réelles, affiche deux structures à contenu égal, écarte les variations cosmétiques, révise et réexamine. Sans image observable, indique que la revue n'est pas vérifiée.
+
 - Essayer la tâche principale, le retour ou l’annulation et les états pertinents : vide, chargement, erreur et fin de parcours. Examiner le rendu, pas seulement le code. Tester une faible largeur et du texte agrandi : commandes fixes masquant le contenu, retours à la ligne ou défilement gênants, perte de focus. Vérifier l’usage au clavier, la visibilité du focus, les indices indépendants de la couleur et la réduction des animations si pertinente.
 - Poser une question observable : « Quelle action semble venir ensuite ? », « À quelle commande cet état correspond-il ? », « Puis-je terminer la tâche sans rater le moyen de reprendre après un échec ? ». Comparer à contenu, état et dimensions égaux. Distinguer observations, jugement de la personne qui évalue et test futur. Sans utilisateurs indépendants, ne pas parler d’étude d’utilisabilité ni de bénéfice mesuré.
 - Préserver l’identité du produit, son accessibilité et son comportement, sauf demande contraire. Pour une interface liée au matériel, préserver si nécessaire la géométrie et la cadence du signal ; distinguer vérifications visuelles et essais sur appareils. Un audit seul n’autorise pas à éditer ou publier un site existant.

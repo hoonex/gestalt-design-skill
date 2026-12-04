@@ -3,7 +3,7 @@ from pathlib import Path
 import json,os,sys,tempfile
 from playwright.sync_api import sync_playwright
 
-root=Path(__file__).resolve().parent.parent
+root=Path(__file__).resolve().parents[2]
 chrome=os.environ.get('CHROMIUM',None)
 out=Path(tempfile.mkdtemp(prefix='gestalt-sound-check-'))
 sizes=((320,844),(390,844),(1280,900))

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>Gestalt Design Skill</title>
+<style>
+:root{--paper:#f5f2e9;--ink:#22251f;--muted:#565b50;--line:#b8bbad;--lime:#d6f878;--red:#a53223;--mono:ui-monospace,"Courier New",monospace;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0}
+main,header,footer{width:min(1260px,calc(100% - 8vw));margin:auto}
+header,footer,.brand,.links,.panel-head,.switch,.window-bar,.status-title{display:flex;align-items:center}
+header,footer,.panel-head{justify-content:space-between}
+header{min-height:74px;border-bottom:1px solid var(--ink);gap:12px}
+.brand{gap:10px;font-weight:750;letter-spacing:-.035em}
+.brand svg{width:33px;height:33px}
+a{color:inherit;text-underline-offset:4px}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #3654cb;outline-offset:3px}
+.meta,.eyebrow,.step-num,.window-bar,.plate-note{font:12px/1.4 var(--mono)}
+.meta{color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(28px,4.5vw,74px);align-items:center;padding:clamp(52px,6.8vw,100px) 0}
+.eyebrow{font-weight:bold;letter-spacing:.045em}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(68px,7.5vw,108px);letter-spacing:-.075em;line-height:.87;margin:23px 0 25px}
+h1 span{display:block;font-style:italic}
+.lead{font-size:clamp(19px,1.7vw,25px);line-height:1.32;letter-spacing:-.035em;max-width:37ch;margin:0}
+.links{gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:700}
+.primary{background:var(--ink);color:white;padding:15px 18px;text-decoration:none;border-radius:3px}
+.primary span{margin-left:15px;color:var(--lime)}
+.plate{border:1px solid var(--ink);border-radius:6px;overflow:hidden;background:#e2e6d7;box-shadow:4px 5px 0 var(--ink)}
+.panel-head{background:var(--ink);color:white;padding:13px 16px;gap:8px}
+.panel-head h2{font:600 13px var(--mono);margin:0}
+.switch{gap:2px;border:1px solid #767b6e;border-radius:4px;padding:2px}
+button{font:inherit;cursor:pointer}
+.switch button{background:transparent;color:#fff;border:0;font-size:13px;padding:8px 11px;border-radius:2px}
+.switch button[aria-pressed=true]{background:var(--lime);color:var(--ink);font-weight:bold}
+.stage{padding:clamp(20px,3vw,42px);background-image:radial-gradient(#adb3a1 .8px,transparent .9px);background-size:10px 10px}
+.window{border:1px solid #8e9584;background:#fafbf6;border-radius:6px;box-shadow:0 5px 13px #30362612}
+.window-bar{border-bottom:1px solid #ccd0c3;padding:12px 16px;gap:8px;color:var(--muted)}
+.window-bar svg{width:17px;height:17px}
+.content{padding:20px}
+.status-title{gap:8px;font-size:22px;letter-spacing:-.04em;margin:0 0 7px}
+.alert{font:700 12px/18px var(--mono);text-align:center;width:19px;height:19px;border:1.5px solid currentColor;border-radius:50%;color:var(--red)}
+.count,.attention{font-size:14px;margin:0}
+.count{color:var(--muted)}
+.progress{height:7px;margin:15px 0 19px;background:repeating-linear-gradient(120deg,#d6d9cb 0 3px,#eff1e9 3px 6px);border-radius:2px;overflow:hidden}
+.progress::before{content:"";display:block;width:75%;height:100%;background:#616d52}
+.resolution{border-left:3px solid var(--red);background:#f6ede3;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.attention{font-weight:bold}
+.retry{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:3px;padding:9px 11px;font-size:13px;font-weight:bold}
+.details{display:block;margin:13px 0 0;background:transparent;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:13px}
+.detail-text,.feedback{font-size:13px;line-height:1.45;margin:8px 0 0}
+.feedback:empty{display:none}
+.before .resolution{display:contents}
+.before .attention{font-weight:400}
+.before .content{display:flex;flex-direction:column;align-items:stretch}
+.before .details{align-self:flex-start;order:1}
+.before .detail-text{order:2}
+.before .retry{order:3;margin-top:21px;align-self:flex-end;background:transparent;color:var(--ink)}
+.before .feedback{order:4}
+.plate-note{margin:0;border-top:1px solid #a7ad9d;padding:12px 16px;background:#eff1e7}
+.steps{border-block:1px solid var(--ink);padding:23px 0 28px}
+.steps h2{margin:0 0 24px;font:normal 30px Georgia,serif;letter-spacing:-.045em}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step{border-top:1px solid var(--line);padding-top:12px}
+.step-num{color:var(--muted);margin-right:10px}
+.step h3{display:inline;font-size:19px;letter-spacing:-.04em}
+.step p{margin:7px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+footer{padding:22px 0;flex-wrap:wrap;gap:10px;font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:34px;padding:38px 0}.stage{padding:24px}.lead{max-width:42ch}}
+@media(max-width:520px){header{min-height:60px}.brand{font-size:14px}.meta{font-size:11px}.panel-head{padding:10px}.stage{padding:15px}.content{padding:15px}.steps-grid{grid-template-columns:1fr;gap:17px}.links{gap:16px}.steps h2{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="3" fill="#22251f"/><g fill="#d6f878"><path d="M6 6h14v6h-8v8H6z"/><path d="M16 16h14v14H16z"/></g></svg>Gestalt Design Skill</div>
+<span class="meta">MIT licensed</span>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div>
+<div class="eyebrow">Explore → Decide → Verify</div>
+<h1 id="hero-title">Gestalt<span>Design Skill</span></h1>
+<p class="lead">Compare distinct UI structures, choose intentionally, and verify in the browser.</p>
+<div class="links"><a class="primary" href="https://github.com/hoonex/gestalt-design-skill">View on GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">Read SKILL.md</a></div>
+</div>
+<section class="plate" aria-labelledby="proof-title">
+<div class="panel-head"><h2 id="proof-title">Layout study</h2><div class="switch" role="group" aria-label="Compare layouts"><button type="button" data-layout="before" aria-pressed="false">Before</button><button type="button" data-layout="after" aria-pressed="true">After</button></div></div>
+<div class="stage"><div class="window" id="sample">
+<div class="window-bar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h6l2 2h8v9H2z"/></svg>File import</div>
+<div class="content">
+<h3 class="status-title"><span class="alert" aria-hidden="true">!</span>Import failed</h3>
+<p class="count">18 of 24 files imported</p><div class="progress" aria-hidden="true"></div>
+<div class="resolution"><p class="attention">6 files need attention</p><button class="retry" type="button">Retry 6 files</button></div>
+<button class="details" type="button" aria-expanded="false" aria-controls="detail-text">View details</button>
+<p class="detail-text" id="detail-text" hidden>The retry applies to the 6 files that still need attention.</p>
+<p class="feedback" role="status"></p>
+</div></div></div>
+<p class="plate-note" id="caption" aria-live="polite">After — The retry sits beside the files that need it.</p>
+</section>
+</section>
+<section class="steps" aria-labelledby="how"><h2 id="how">How it works</h2><div class="steps-grid">
+<div class="step"><span class="step-num" aria-hidden="true">01 /</span><h3>Explore</h3><p>Arrange the same content in distinct layouts.</p></div>
+<div class="step"><span class="step-num" aria-hidden="true">02 /</span><h3>Decide</h3><p>Choose the structure that makes the next action clear.</p></div>
+<div class="step"><span class="step-num" aria-hidden="true">03 /</span><h3>Verify</h3><p>Open the page in a browser and try that action.</p></div>
+</div></section>
+</main>
+<footer><span>A plain-Markdown skill for AI coding agents. Not a model.</span><span class="meta">Available in seven languages</span></footer>
+<script>
+const sample = document.querySelector('#sample');
+const retry = sample.querySelector('.retry');
+const resolution = sample.querySelector('.resolution');
+const feedback = sample.querySelector('.feedback');
+const details = sample.querySelector('.details');
+const detailText = document.querySelector('#detail-text');
+const switches = document.querySelectorAll('[data-layout]');
+for (const button of switches) {
+  button.addEventListener('click', () => {
+    const before = button.dataset.layout === 'before';
+    for (const option of switches) option.setAttribute('aria-pressed', String(option === button));
+    sample.classList.toggle('before', before);
+    if (before) feedback.before(retry);
+    else resolution.append(retry);
+    document.querySelector('#caption').textContent = before
+      ? 'Before — The retry sits apart from the failure message.'
+      : 'After — The retry sits beside the files that need it.';
+    feedback.textContent = '';
+  });
+}
+details.addEventListener('click', () => {
+  detailText.hidden = !detailText.hidden;
+  details.setAttribute('aria-expanded', String(!detailText.hidden));
+  details.textContent = detailText.hidden ? 'View details' : 'Hide details';
+});
+retry.addEventListener('click', () => {
+  feedback.textContent = 'Demo only. No files were retried.';
+});
+</script>
+</body>
+</html>

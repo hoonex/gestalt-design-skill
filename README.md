@@ -4,6 +4,14 @@
 
 A design workflow for AI coding agents: **explore different structures, choose one deliberately, and verify it in the browser.** Changing colors on the same layout does not count as a second direction.
 
+## See it in action
+
+![Two 390-pixel landing-page renders from the same brief, with and without the skill](benchmark/landing/comparison.jpg)
+
+[Compare the two launch pages](benchmark/landing/README.md) · [Open the landing page source](site/index.html)
+
+Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4 s. With the skill: 65.2 s.** These are cloud turn times, not generation-only latency. One run per condition; the two designs converged more than they diverged.
+
 - **Explore:** Compare concepts on the same task and content. State what each makes clearer and what it might hide.
 - **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.
 - **Verify:** Check actual UI states, cancellation and recovery, small screens, text scaling, and keyboard use. Report observations, not just preferences.

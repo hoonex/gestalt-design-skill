@@ -2,7 +2,7 @@
 
 1. Regarde la page affichée, une capture attribuable ou une image de vidéo. Note l'URL, la capture ou le moment, l'état, l'observation et la décision. Un texte, le DOM ou une image jamais ouverte ne comptent pas.
 
-2. Pour une refonte, affiche la base et deux structures avec les mêmes données, états et largeurs mobile et bureau. Compare ordre, groupes et position de l'action dans des miniatures neutres ou des schémas. Si la composition reste identique sans couleur, police et arrondis, modifie la structure.
+2. Remplis d’abord le tableau des cinq axes de SKILL.md §3 (colonnes, emplacement de l’action, densité au-dessus de la ligne de flottaison, métaphore d’interaction, modèle de conteneur). Pour une refonte, affiche ensuite la base et deux structures avec les mêmes données, états et largeurs mobile et bureau. Compare ordre, groupes et position de l'action dans des miniatures neutres ou des schémas. Si la composition reste identique sans couleur, police et arrondis, modifie la structure ; un axe partagé est un axe non conçu et le couple échoue.
 
 3. Examine les images et teste l'action et la récupération. Note l'état, le défaut visible, la correction puis la vérification à conditions identiques et dans les états voisins. Décide à l'avance quelle action doit être visible. Ne valide pas un défaut sans revoir le rendu corrigé.
 
@@ -20,7 +20,7 @@ Ne te limite pas à deux composants du même système de design. Cherche des ré
 
 **Avant d'implémenter :** Définis la relation ou l'élément à étudier. Observe un écran traitant ce problème et un autre au langage visuel contrasté. Note les choix adoptés et rejetés. Si les deux structures retombent dans le même cliché, explore une autre composition, pas seulement un autre accent.
 
-**Après rendu :** Pointe le motif dans l'image à largeur et état égaux. Demande à quoi il sert et ce qui change sans lui. Si le motif masque la tâche ou domine un écran interchangeable, il bloque la clôture. Une alerte ne vaut pas interdiction ; justifie toute exception par ce que montre l'écran.
+**Après rendu :** Applique les planchers de SKILL.md §4 (deux élévations au plus, un budget de filet, arrondis concentriques, un seul accent de matière, un appui qui s’enfonce visiblement), puis pointe le motif dans l'image à largeur et état égaux. Demande à quoi il sert et ce qui change sans lui. Si le motif masque la tâche ou domine un écran interchangeable, il bloque la clôture. Une alerte ne vaut pas interdiction ; justifie toute exception par ce que montre l'écran.
 
 La numérotation et les surtitres peuvent faire passer des sections indépendantes pour des étapes. Dans le rendu, conserve les numéros qui signalent un objet, un ordre réel ou un état, et essaie d’atténuer les libellés qui ne font que répéter le titre ou simuler une séquence. Si la page est moins dense mais reste interchangeable, réorganise la hiérarchie autour de la tâche réelle et teste à nouveau les commandes déplacées.
 

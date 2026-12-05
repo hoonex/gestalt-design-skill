@@ -2,7 +2,7 @@
 
 1. Mira la página renderizada, una captura atribuible o un fotograma. Registra URL, captura o instante, estado, observación y decisión. El texto, el DOM y una captura no abierta no son evidencia visual.
 
-2. Para un rediseño amplio, renderiza una base y dos estructuras con los mismos datos, estados y anchos móvil/escritorio. Compara orden, grupos y acción principal con miniaturas neutras o diagramas. Si quitar color, tipografía y radios deja la misma composición, rehace la estructura.
+2. Rellena primero la tabla de cinco ejes de SKILL.md §3 (columnas, ubicación de la acción, densidad sobre el pliegue, metáfora de interacción, modelo de contenedor). Después, para un rediseño amplio, renderiza una base y dos estructuras con los mismos datos, estados y anchos móvil/escritorio. Compara orden, grupos y acción principal con miniaturas neutras o diagramas. Si quitar color, tipografía y radios deja la misma composición, rehace la estructura; un eje compartido es un eje sin diseñar y esa pareja queda como fallida.
 
 3. Mira las imágenes y opera la tarea y la recuperación. Anota estado, problema visible, cambio y nueva prueba en el mismo estado y los adyacentes. Define antes qué acción debe quedar visible; si hay un problema, no lo des por resuelto sin revisar el nuevo render.
 
@@ -20,7 +20,7 @@ No te limites a dos componentes del mismo sistema de diseño. Busca referencias 
 
 **Antes de implementar:** Decide qué relación o elemento necesitas estudiar. Observa una pantalla que resuelva ese problema y otra con un lenguaje visual contrastado. Registra qué adoptas o rechazas y por qué. Si dos estructuras acaban en el mismo cliché, cambia la composición, no solo el acento.
 
-**Tras renderizar:** Señala el elemento o patrón en la imagen, al mismo ancho y estado. Pregunta qué función cumple y qué pasaría al quitarlo. Si el patrón tapa la tarea o domina una pantalla intercambiable entre productos, es bloqueante. Una alerta no equivale a una prohibición; justifica las excepciones con lo que se ve.
+**Tras renderizar:** Aplica los mínimos de SKILL.md §4 (dos elevaciones como máximo, presupuesto de un filete, radios concéntricos, un solo acento de material, un pulsado que se hunde) y señala el elemento o patrón en la imagen, al mismo ancho y estado. Pregunta qué función cumple y qué pasaría al quitarlo. Si el patrón tapa la tarea o domina una pantalla intercambiable entre productos, es bloqueante. Una alerta no equivale a una prohibición; justifica las excepciones con lo que se ve.
 
 Los números y rótulos sobre un título pueden hacer que secciones independientes parezcan pasos. En la pantalla renderizada, conserva los números que identifican objetos, orden real o estado, y prueba a restar énfasis a los rótulos que solo repiten títulos o simulan una secuencia. Si solo mejora la densidad y la pantalla sigue siendo intercambiable, reorganiza la jerarquía en torno a la tarea y vuelve a probar los controles desplazados.
 

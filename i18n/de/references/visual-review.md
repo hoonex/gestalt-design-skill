@@ -2,7 +2,7 @@
 
 1. Sieh die gerenderte Seite, einen belegten Screenshot oder ein Videobild an. Notiere URL, Bild oder Zeitmarke, Zustand, Beobachtung und Entscheidung. Text, DOM und ungesehene Screenshots genügen nicht.
 
-2. Rendere bei einem Redesign den Ausgangspunkt und zwei Strukturen mit gleichem Inhalt, Zustand sowie Mobil- und Desktopbreite. Vergleiche Reihenfolge, Gruppen und Aktionsort mit neutralen Miniaturen oder Blockskizzen. Bleibt ohne Farben, Schrift und Rundungen dieselbe Komposition, entwirf die Struktur neu.
+2. Fülle zuerst die Fünf-Achsen-Tabelle aus SKILL.md §3 aus (Spalten, Ort der Aktion, Dichte über der Falz, Interaktionsmetapher, Containermodell). Rendere bei einem Redesign dann den Ausgangspunkt und zwei Strukturen mit gleichem Inhalt, Zustand sowie Mobil- und Desktopbreite. Vergleiche Reihenfolge, Gruppen und Aktionsort mit neutralen Miniaturen oder Blockskizzen. Bleibt ohne Farben, Schrift und Rundungen dieselbe Komposition, entwirf die Struktur neu; eine gemeinsame Achse ist eine ungestaltete Achse, und das Paar ist nicht bestanden.
 
 3. Sieh die Bilder an und prüfe Aufgabe und Fehlerbehebung. Notiere Zustand, sichtbares Problem, Korrektur und erneute Prüfung unter gleichen Bedingungen und in Nachbarzuständen. Definiere die notwendige sofortige Sichtbarkeit der Aktion vorab. Keine Freigabe ohne Prüfung des neuen Renderings.
 
@@ -20,7 +20,7 @@ Nutze nicht nur zwei Komponenten aus demselben System als Referenzen. Suche nach
 
 **Vor der Umsetzung:** Bestimme die gesuchte Beziehung oder das gesuchte Element. Sieh dir eine passende Lösung und eine visuell anders gestaltete Lösung an. Notiere, was du übernimmst oder verwirfst. Landen beide Strukturen beim selben Klischee, prüfe einen anderen Aufbau statt nur einer anderen Akzentfarbe.
 
-**Nach dem Rendern:** Zeige auf das konkrete Element oder Muster im Bild bei gleicher Breite und gleichem Zustand. Was leistet es, was ändert sich ohne es? Verdeckt das Muster die Aufgabe oder dominiert einen austauschbaren Bildschirm, blockiert es den Abschluss. Eine Warnung ist kein Verbot. Begründe Ausnahmen anhand des sichtbaren Bildes.
+**Nach dem Rendern:** Wende die Untergrenzen aus SKILL.md §4 an (höchstens zwei Erhebungen, ein Haarlinien-Budget, konzentrische Radien, ein Materialakzent, ein sichtbar einsinkender Druck) und zeige auf das konkrete Element oder Muster im Bild bei gleicher Breite und gleichem Zustand. Was leistet es, was ändert sich ohne es? Verdeckt das Muster die Aufgabe oder dominiert einen austauschbaren Bildschirm, blockiert es den Abschluss. Eine Warnung ist kein Verbot. Begründe Ausnahmen anhand des sichtbaren Bildes.
 
 Nummern und kleine Zeilen über Überschriften können eigenständige Bereiche wie eine Schrittfolge erscheinen lassen. Behalte im gerenderten Bild Nummern, die Objekte, eine echte Reihenfolge oder einen Zustand kennzeichnen. Schwäche versuchsweise Zeilen ab, die nur Titel wiederholen oder eine Reihenfolge vortäuschen. Wird der Bildschirm nur weniger dicht, bleibt aber austauschbar, ordne die Hierarchie um die eigentliche Aufgabe herum an und teste die verschobenen Bedienelemente erneut.
 

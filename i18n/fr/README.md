@@ -1,18 +1,34 @@
 # Gestalt Design Skill
 
-[English](../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [Español](../es/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md)
+[English](../../README.md) · [한국어](../ko/README.md) · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md) · [Español](../es/README.md) · **Français** · [Deutsch](../de/README.md)
 
-Un skill ouvert pour les agents IA qui conçoivent des interfaces. Partir de ce que la personne doit voir et faire : explorer plusieurs structures, en choisir une avec les principes Gestalt et la vérifier sur des écrans et des états équivalents. Ce n’est ni un modèle d’IA ni une version officielle de Variant.
+Un skill ouvert pour les agents IA qui conçoivent des interfaces. Partir de ce que la personne doit voir et faire : explorer plusieurs structures, en choisir une avec les principes Gestalt et la vérifier sur des écrans et des états équivalents. La qualité d’exécution et l’utilisabilité sont jugées séparément, et la créativité ne se mesure pas au nombre de couleurs d’accent ou d’ornements.
+
+La démarche est pensée pour GPT, sans dépendre d’un fournisseur ni d’un environnement. C’est un projet indépendant, sans lien avec Variant, qui ne publie ni ne reproduit les pondérations ou le fonctionnement interne du modèle Gestalt.
+
+## Ce qui change dans cette révision
+
+La version précédente gérait bien le regroupement, la hiérarchie et les états, mais deux générations à partir du même résumé aboutissaient au « même squelette avec d’autres couleurs ». Deux mécanismes sont donc ajoutés.
+
+- **Contrôle obligatoire de divergence structurelle.** Cinq axes — nombre de colonnes du premier écran, emplacement de l’action principale, densité au-dessus de la ligne de flottaison, métaphore d’interaction, modèle de conteneur — sont remplis pour les deux directions avant tout rendu. Un axe commun est traité comme un axe non conçu, et un test des blocs en niveaux de gris à 390 px et en largeur bureau décide si le couple forme vraiment deux squelettes.
+- **Planchers d’exécution visuelle et de tactilité.** Hiérarchie de surfaces par le ton et deux niveaux d’ombre au lieu de bordures empilées, arrondis concentriques, contraste typographique chiffré, un accent de matière sur un fond qui n’est pas blanc, des commandes qui s’enfoncent visiblement. Trois thèses — éditoriale, instrument, tactile — indiquent ce qu’elles changent dans la typographie, la composition, la densité, l’image et l’interaction. Une règle anti-convergence liste les défauts que le brief produit à lui seul et exige une ligne de justification pour chacun de ceux qui survivent.
+
+La page d’accueil du dépôt a elle-même été refaite avec la skill révisée. Une référence et deux directions sur le même texte et le même état d’échec d’import, déjà différentes par le squelette. [Comparaison de la page](../../docs/compare/site-revamp/index.html) · [Captures](../../screenshots/) · [Ouvrir le site](https://hoonex.github.io/gestalt-design-skill/)
+
+![La nouvelle page à 1440 px : une plaque chaude porte deux structures du même écran d’import](../../screenshots/desktop.png)
+
+C’est une démonstration, pas un résultat mesuré : le même agent a dessiné les deux directions et en a choisi une.
 
 ## Démarrer
 
 - Si ton agent prend en charge les Agent Skills, copie le [SKILL.md](SKILL.md) traduit et son sous-dossier `references/` dans un dossier nommé `gestalt-ui-review` dans le répertoire des skills de ton agent.
-- Sinon, colle le [texte du skill](SKILL.md) avec la consigne ci-dessous et ajoute ton cahier des charges, tes captures ou le code. Pour vérifier le rendu, donne accès à un navigateur ou fournis des captures comparables. La démarche est pensée pour GPT, sans dépendre d’un fournisseur.
+- Sinon, colle le [texte du skill](SKILL.md) avec la consigne ci-dessous et ajoute ton cahier des charges, tes captures ou le code. Pour vérifier le rendu, donne accès à un navigateur ou fournis des captures comparables.
 
-> Applique le skill `gestalt-ui-review` à cette interface. Préserve ses fonctionnalités, compare la référence à deux structures différentes, explique ton choix et ses compromis, puis vérifie les mêmes états sur écran étroit et avec texte agrandi. Distingue ce que tu as observé de ce que tu n’as pas pu vérifier.
+> Applique le skill `gestalt-ui-review` à cette interface. Préserve ses fonctionnalités, compare la référence à deux directions structurellement différentes et explique ton choix et ses compromis. Remplis d’abord le tableau des cinq axes et confirme en niveaux de gris que les deux squelettes diffèrent vraiment. Vérifie les mêmes états sur écran étroit et avec texte agrandi. Distingue ce que tu as observé de ce que tu n’as pas pu vérifier.
 
 ## Exemples et licence
 
 - [Cas pratique et sources](references/example.md)
+- [Guide de revue](references/review-playbook.md) · [Boucle de revue visuelle](references/visual-review.md)
 - [Comparaison avec et sans le skill](../../benchmark/README.md)
 - [Licence MIT](../../LICENSE)

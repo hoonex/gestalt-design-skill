@@ -1,56 +1,89 @@
 ---
 name: gestalt-ui-review
-description: Concevoir, auditer ou affiner une interface web ou applicative lorsque le regroupement, la priorité ou l’action suivante risquent d’être mal compris. Comparer des structures réellement différentes et vérifier la solution dans des états réels de l’interface. Hors sujet pour le seul backend ou une retouche de texte d’une ligne.
+description: Concevoir, auditer ou affiner l’interface d’un site ou d’une app lorsque le regroupement, la priorité ou l’action suivante risquent d’être mal compris, et lorsque le résultat doit avoir une identité et une exécution soignées plutôt qu’un simple ordre générique. Comparer des directions structurellement différentes et vérifier la solution retenue dans des états réels de l’interface. Hors sujet pour le seul backend ou une retouche de texte d’une ligne.
 ---
 
 # Revue d’interface avec la Gestalt
 
-Concevoir ce qu’une personne doit percevoir et faire, plutôt que chercher à appliquer un maximum de règles. Il s’agit d’une démarche de revue et de mise en œuvre, pas du modèle Gestalt de Variant ni d’une reconstitution de son fonctionnement interne.
+Concevoir pour ce qu’une personne doit percevoir et faire, plutôt que pour le nombre de règles appliquées. Une mise en page peut grouper correctement tous les éléments et rester oubliable ; les deux se révisent ici. C’est une démarche de revue et de mise en œuvre, pas le modèle Gestalt de Variant ni une reconstitution de son fonctionnement interne.
 
-## 1. Définir l’objectif visuel
+## 1. Poser le brief visuel
 
-Préciser le public, l’écran et son état actuel, la prochaine action prioritaire et l’information nécessaire pour décider ou agir. Distinguer les contraintes réelles (comportement, sens des textes, sécurité, accessibilité, appareil) des choix de style. Pour une interface existante, capturer une référence à la taille d’écran pertinente et distinguer observations et hypothèses. Si l’interface change d’état, retenir une vraie séquence, pas seulement l’écran d’accueil.
+Indiquer le public visé, l’écran et son état actuel, la prochaine action la plus importante et les informations nécessaires pour décider ou agir. Séparer les vraies contraintes (comportement, sens des textes, sécurité, accessibilité, appareil) du style négociable. Pour une interface existante, capturer une référence à la taille d’écran pertinente et distinguer observations et hypothèses. Si l’écran change d’état, retenir une séquence réelle, pas seulement l’écran d’accueil.
 
-Avant d'explorer la structure, fixe un contrat de design léger : suis le système en place et ses composants autorisés, ou définis quelques rôles de typographie, d'espacement et de couleur propres au produit. Vérifie la provenance et les droits des ressources ainsi que les preuves derrière les affirmations publiques. Utilise le test de pertinence et la boucle de vérification après rendu du guide, sans bannir un motif par principe.
+Fixer un contrat de design léger avant d’explorer les mises en page. Suivre le système existant et les composants autorisés s’il y en a ; sinon, noter un petit jeu de rôles typographiques, d’espacement et de couleurs sémantiques propre au produit. Vérifier l’origine et l’usage autorisé des ressources, ainsi que les preuves derrière les affirmations publiques. Utiliser le test de fonction et la boucle de révision après rendu du guide ; ne pas bannir un motif simplement parce qu’un modèle l’emploie souvent.
 
-Pour un travail visuel conséquent, recherche toi-même des références avant de choisir. Pose une question visuelle, cherche un exemple proche et un exemple contrasté, puis ouvre les sources. Note tes observations selon le guide et formule une direction originale avant d'implémenter. Sans navigation, indique ce qui n'a pas été vérifié et poursuis. Les liens fournis ne prouvent pas une recherche indépendante.
+Pour un travail visuel conséquent, chercher soi-même des références avant d’arrêter une direction : poser une question visuelle, chercher un précédent proche et un autre qui contraste, puis ouvrir les sources réelles. Consigner la démarche selon le guide et formuler sa propre thèse de design avant d’implémenter. Sans accès au web, le dire et poursuivre sur une direction explicitement non vérifiée ; des liens fournis ou embarqués dans la skill ne prouvent pas une recherche indépendante.
 
-## 2. Déterminer quels éléments vont ensemble
+## 2. Décider ce qui va ensemble
 
-N’utiliser que les principes qui répondent à une confusion concrète :
+N’appliquer que les principes qui répondent à une confusion concrète :
 
-- **Proximité :** rapprocher libellé, valeur et aide ou erreur correspondante. Espacer davantage les groupes distincts. En niveaux de gris, peut-on dessiner les groupes sans modifier l’appartenance des éléments ?
-- **Similarité :** utiliser le même langage visuel pour un même rôle. Si deux commandes aussi visibles ont des conséquences opposées, les différencier par le texte et la hiérarchie. Ne jamais compter uniquement sur la teinte.
-- **Région commune et connexité :** une surface, un cadre ou un lien visuel indique l’appartenance à un groupe. Ajouter une région seulement si espacement ou alignement sont ambigus ; un cadre autour des mauvais éléments consolide le mauvais regroupement.
-- **Figure et fond :** rendre l’élément essentiel à la tâche lisible sur son fond. Réduire les ornements qui attirent l’attention avant de renforcer le contraste ou la taille de tout le reste. Ne pas cacher les actions critiques.
-- **Bonne continuation :** employer alignement, ordre ou liaison pour montrer la prochaine étape. Garder en phase l’ordre visuel, l’ordre au clavier et l’ordre de lecture, y compris après réagencement.
-- **Destin commun :** un mouvement coordonné peut signaler un état partagé. Ne l’utiliser que si ce rapprochement est réel et utile, sans jamais en faire le seul indice. Sur une interface optique ou à capteur en direct, vérifier séparément si l’animation perturbe l’appareil.
-- **Clôture :** un motif incomplet peut être perçu comme un tout. À employer avec parcimonie pour des symboles ou aperçus reconnaissables, sans escamoter libellés, états ni consignes fonctionnelles.
+- **Proximité :** rapprocher l’étiquette, la valeur et son message d’erreur ou d’aide, et écarter davantage les groupes sans lien. Test utile : en niveaux de gris, peut-on dessiner les groupes prévus sans changer l’appartenance ?
+- **Similarité :** employer la même grammaire visuelle pour un même rôle. Si deux commandes aussi visibles ont des conséquences opposées, les séparer par un texte visible et par la hiérarchie. Ne jamais s’appuyer sur la seule teinte.
+- **Région commune et connexité :** une surface, un cadre ou une liaison rend l’appartenance visible. N’ajouter une région que si l’espacement ou l’alignement reste ambigu. Un cadre autour des mauvais éléments renforce le mauvais regroupement.
+- **Figure et fond :** rendre le contenu essentiel à la tâche lisible sur son environnement. Réduire d’abord la décoration qui concurrence, avant d’augmenter le contraste ou la taille de tout le reste ; ne pas cacher les actions critiques.
+- **Bonne continuation :** utiliser l’alignement, l’ordre ou un connecteur pour rendre l’étape suivante lisible. Garder l’ordre visuel aligné sur celui du clavier et de la lecture, y compris quand la mise en page se réorganise.
+- **Destin commun :** un mouvement coordonné peut suggérer un état partagé. Ne l’utiliser que si cet état est réel et utile, et le mouvement ne doit jamais être le seul indice. Pour une interface à capteur ou optique en direct, vérifier séparément si l’animation agit sur l’appareil, et pas seulement sur la personne.
+- **Clôture :** un motif incomplet peut tout de même être perçu comme un tout. L’employer avec parcimonie pour des symboles ou des aperçus reconnaissables ; ne pas omettre d’étiquettes fonctionnelles, d’états ou de consignes au nom d’un effet visuel.
 
-En cas de conflit entre indices, privilégier la tâche : une ressemblance graphique ne doit pas l’emporter sur une frontière de groupe claire, ni l’élégance sur la capacité à agir. Ne pas imposer un bouton principal si deux choix ont réellement le même poids.
+En cas de conflit entre indices, choisir le résultat utile à la tâche : une similarité de style ne doit pas l’emporter sur une frontière de groupe plus claire, et l’élégance visuelle ne prime jamais sur la capacité à agir. Ne pas imposer un seul bouton principal à un parcours qui a réellement deux choix équivalents.
 
 ## 3. Explorer les structures avant de coder
 
-Pour un changement substantiel, comparer la référence et au moins deux pistes pertinentes en gardant **les mêmes** contenus et états réels. Varier la structure (p. ex. espaces blancs ou surface commune), pas simplement la couleur d’accent. Pour un changement ponctuel, comparer une retouche ciblée à la référence. Pour chaque piste, préciser ce qui devient plus facile à repérer, ce qui peut devenir plus difficile à trouver et comment le constater. Choisir une piste ou garder la référence, sans tout amalgamer par défaut.
+Pour un changement de design notable, comparer la référence et au moins deux directions sensées avec **les mêmes** contenus et états réels. Faire varier la structure, pas seulement la couleur d’accent, le rayon, la police ou l’espacement. Si la tâche est étroite, comparer une modification ciblée à la référence. Pour chaque candidat, préciser ce qui devient plus facile à voir, ce qui pourrait devenir plus difficile à trouver et comment distinguer la différence. Choisir une direction ou garder la référence ; ne pas fusionner toutes les idées par défaut.
 
-## Qu’explorer quand le soin esthétique est l’objectif ?
+Donner à chaque direction une **thèse de design** différente : hiérarchie éditoriale, espace de travail de type instrument, surface tactile ou autre métaphore ancrée dans ce produit. La thèse doit modifier au moins trois des cinq éléments suivants : échelle typographique, axe de composition, densité, usage de l’image et interaction principale. La section 4 détaille les trois thèses et les choix concrets que chacune implique.
 
-- Donner à chaque piste un **parti pris** : hiérarchie éditoriale, tableau de bord instrumental ou autre métaphore ancrée dans le produit. Adapter ces exemples si besoin. Décrire les effets sur la typographie, la composition, la densité, les images et au moins une interaction significative.
-- Demander une idée visuelle propre au produit et une raison claire de retirer au moins une convention générique (p. ex. dégradé en tête, répétition de cartes, pastilles gratuites). Ces formes ne sont pas interdites : les garder si elles ont un sens. L’ornement a sa place lorsqu’il soutient le ton recherché.
-- Séparer qualité d’exécution et utilisabilité. Pour la première : échelle des caractères, rythme, asymétrie ou alignement voulus, retenue et cohérence d’un état à l’autre. Ne pas récompenser la surcharge ou la nouveauté pour elles-mêmes. Pour la seconde : hiérarchie, clarté des actions, accessibilité et parcours. Une variante séduisante qui bloque une tâche essentielle ne gagne pas ; retenir sa meilleure idée pour une nouvelle itération.
+### Contrôle obligatoire de divergence structurelle
 
-Si la délégation est autorisée et utile, transmettre à l’agent chargé de la réalisation la structure retenue et ce qui ne doit pas changer. Faire juger les rendus à états égaux sans révéler la version préférée. Sinon, endosser les rôles successivement. Examiner les livrables avant d’affirmer que la conception s’est améliorée.
+Avant de rendre l’une ou l’autre direction, remplir ce tableau. Si une ligne est identique des deux côtés, cet axe n’est pas encore conçu : le changer ou abandonner la direction.
 
-## 4. Vérifier la piste choisie
+| Axe | Direction A | Direction B |
+| --- | --- | --- |
+| Colonnes dans le premier écran | | |
+| Emplacement de l’action principale (dans le contenu, ancrée à côté, barre fixe, inline dans une phrase) | | |
+| Densité au-dessus de la ligne de flottaison (éléments ou lignes visibles) | | |
+| Métaphore d’interaction principale (appuyer, basculer, faire glisser, défiler, aucune) | | |
+| Modèle de conteneur (cartes, une surface partagée, texte ouvert avec filets) | | |
 
-Pour une refonte visuelle importante, applique la [boucle de revue visuelle](references/visual-review.md) : regarde les références réelles, affiche deux structures à contenu égal, écarte les variations cosmétiques, révise et réexamine. Sans image observable, indique que la revue n'est pas vérifiée. Pour une modification importante ou pour corriger un rendu générique, applique le critère de clôture de cette référence. Tests fonctionnels, analyse sans alerte ou capture enregistrée ne valident pas le design à eux seuls.
+Puis lancer le test des blocs en niveaux de gris à 390 px et en largeur bureau : retirer la couleur, puis les rayons. L’ordre de lecture, les frontières de groupe et l’emplacement de la prochaine action doivent encore différer entre les deux. Un couple qui ne fait que recolorer, changer la police ou arrondir un même squelette échoue et ne constitue pas une seconde direction. Noter la réussite ou l’échec, et l’unique idée conservée de la direction écartée.
 
-- Essayer la tâche principale, le retour ou l’annulation et les états pertinents : vide, chargement, erreur et fin de parcours. Examiner le rendu, pas seulement le code. Tester une faible largeur et du texte agrandi : commandes fixes masquant le contenu, retours à la ligne ou défilement gênants, perte de focus. Vérifier l’usage au clavier, la visibilité du focus, les indices indépendants de la couleur et la réduction des animations si pertinente.
-- Poser une question observable : « Quelle action semble venir ensuite ? », « À quelle commande cet état correspond-il ? », « Puis-je terminer la tâche sans rater le moyen de reprendre après un échec ? ». Comparer à contenu, état et dimensions égaux. Distinguer observations, jugement de la personne qui évalue et test futur. Sans utilisateurs indépendants, ne pas parler d’étude d’utilisabilité ni de bénéfice mesuré.
-- Préserver l’identité du produit, son accessibilité et son comportement, sauf demande contraire. Pour une interface liée au matériel, préserver si nécessaire la géométrie et la cadence du signal ; distinguer vérifications visuelles et essais sur appareils. Un audit seul n’autorise pas à éditer ou publier un site existant.
+## 4. Exécution visuelle et direction tactile
 
-Si utile, présenter : problème de référence → deux pistes et leurs compromis → recommandation → vérifications et limites. Voir [l’exemple et les sources](references/example.md).
+Le regroupement décide où vont les choses ; l’exécution décide si le résultat vaut le regard. Choisir une thèse par direction et la tenir sur les cinq paramètres : en mélanger deux produit le juste milieu prudent qui se lit comme générique.
 
-Pour sélectionner des références à partir de sources, tester la visibilité des actions ou déplacer le focus, consulter le [guide pratique de revue](references/review-playbook.md). La recherche de références reste facultative si le cahier des charges ne la nécessite pas.
+**Éditorial.** Une colonne mesurée, des notes en marge, un seul grand saut typographique, des filets fins au lieu de boîtes, une faible densité, la couleur employée comme encre. L’interaction, c’est lire : ancres, notes de bas de page, preuves dépliables. Convient à l’écriture, à la documentation, aux archives, à tout ce dont le texte est le produit.
 
-Une composition ordonnée peut demeurer générique. Lorsque le projet privilégie le soin esthétique, appliquer l’audit du guide aux textes ou motifs interchangeables, aux conteneurs répétitifs et aux états inachevés. Conserver l’ornement voulu lorsqu’il l’emporte sur la variante plus simple.
+**Instrument.** Une grille stricte, de petites étiquettes en monospace, des commandes embouties dans la même matière, des données denses, un alignement dur, aucun arrondi décoratif. L’interaction, c’est opérer : interrupteurs, contrôles segmentés, touches, un cadran qui change d’état. Convient aux outils, aux tableaux de bord, aux vues comparatives, à tout ce dans quoi l’utilisateur travaille.
+
+**Tactile-liquide.** Un fond neutre chaud, une couleur de matière saturée, des surfaces doucement extrudées, des arrondis concentriques, un mouvement à ressort, des commandes qui s’enfoncent visiblement. L’interaction, c’est toucher : appuyer, glisser, verser. Convient aux apps grand public, à l’onboarding, à tout ce qui doit se sentir manipulé.
+
+Quelle que soit la thèse, tenir ces planchers :
+
+- **Hiérarchie de surfaces sans encombrement de bordures.** Séparer les couches par le ton et l’ombre, pas par des contours de 1 px. Deux élévations suffisent : surélevée (`0 1px 2px rgba(60,40,20,.06)` plus `0 24px 48px -32px rgba(60,40,20,.45)`) et creusée (`inset 0 1px 0 rgba(255,255,255,.6)`, `inset 0 14px 28px -24px rgba(60,40,20,.5)`). Teinter les ombres de chaud ; une ombre noire sur un fond chaud ressemble à une salissure. Garder au plus deux filets par écran, et seulement là où un tableau ou une rupture de section en a besoin.
+- **Géométrie concentrique.** Grandes surfaces 20–28 px, commandes compactes 12–16 px, pastilles sélectionnables 999 px. Le rayon d’un enfant égale celui du parent moins l’espace entre eux. Un seul palier d’arrondi par niveau d’imbrication ; 8 px partout est le symptôme d’un système sans style.
+- **Contraste typographique.** Le display fait au moins 2,5× le corps, interlettrage de −0,02 à −0,05 em au-delà de 32 px, interligne du corps 1,5–1,65, ligne de 42–66 caractères, monospace réservé aux étiquettes, chiffres et identifiants. Deux tailles qui diffèrent de moins de 20 % sont généralement une erreur.
+- **La couleur comme matière.** Un fond qui n’est ni `#fff` ni gris neutre, une encre qui n’est pas `#000`, un accent tiré d’une matière (argile, glaçure, minéral, encre) plutôt que l’orange par défaut des interfaces. Une paire sémantique pour l’attention et le succès, pas de troisième accent. Aucun dégradé comme idée unique.
+- **Ce qui se touche se voit s’enfoncer.** Tout ce qu’un doigt peut atteindre paraît surélevé et s’enfonce à l’appui : `scale(.97)`, 1 px vers le bas et une ombre plus serrée, en 120–160 ms. Le survol se soulève de 1–2 px en 180 ms. Le mouvement utilise un ressort ou `cubic-bezier(.22,1,.36,1)` entre 180 et 260 ms ; respecter `prefers-reduced-motion` et ne jamais animer un élément qui déplace le focus.
+- **Rythme d’espacement.** Une seule échelle de cinq à sept pas (4, 8, 12, 20, 32, 52). La proximité ne se lit que si les écarts entre groupes dépassent ceux à l’intérieur, donc garder ce rapport à 2:1 au minimum.
+
+### Règle anti-convergence
+
+Avant de livrer, lister les défauts que ce brief produirait sans aucune décision ; pour une page d’accueil, en général : un hero scindé avec un panneau de démo à droite, trois cartes de fonctionnalités, un bouton pastille en dégradé, un fond crème avec un accent serif italique, une rangée de chiffres sans source. Marquer ceux qui survivent tels quels. Si deux ou plus survivent, l’écran est un gabarit avec de nouveaux mots et la direction a besoin d’une vraie décision structurelle issue de la section 3. Un défaut qui survit n’est admis qu’avec une phrase sur le travail qu’il fait ici et qu’une alternative plus sobre ne pourrait pas faire ; un ornement délibéré qui porte le ton du produit est une raison valable, tout comme une commande qui est réellement une pastille.
+
+Garder exactement un dispositif visuel distinctif par écran, dérivé de l’objet, de la matière ou des données du produit. Il doit être opérable ou informatif, pas une décoration posée par-dessus. Ensuite, juger séparément l’exécution et l’utilisabilité : rythme typographique, alignement, retenue et cohérence entre états pour l’exécution ; hiérarchie, clarté des actions, accessibilité et parcours de la tâche pour l’utilisabilité. Un candidat visuellement excitant qui casse une tâche critique ne gagne pas : garder sa meilleure idée pour une révision plutôt que livrer tout le brouillon.
+
+## 5. Vérifier la direction retenue
+
+Pour un travail visuel conséquent, exécuter la [boucle de revue visuelle](references/visual-review.md) obligatoire : regarder réellement les écrans de référence, rendre deux directions structurelles à contenu apparié, rejeter les changements purement cosmétiques, corriger et rendre à nouveau. Si les images ou un navigateur ne peuvent pas être inspectés, marquer la revue visuelle comme non vérifiée ; le texte source, les contrôles DOM et la création de captures ne suffisent pas. Avant de déclarer terminé un travail de design conséquent ou un nettoyage du générique, appliquer la porte de fin de cette référence. Un test fonctionnel réussi, un détecteur propre ou une capture enregistrée ne passent pas à eux seuls la porte visuelle.
+
+- Essayer la tâche centrale, le chemin de retour ou d’annulation et les états vides, de chargement, d’erreur et d’achèvement pertinents. Inspecter la page rendue, pas seulement sa source. Vérifier une largeur étroite et un texte agrandi ; chercher les commandes fixes qui masquent du contenu, les pièges de retour à la ligne ou de défilement et la perte de focus. Éprouver le clavier, un focus clairement visible, des indices non colorés et la réduction des animations le cas échéant. Un anneau de focus à la couleur du fond sur un pied de page sombre est un anneau raté.
+- Poser une question observable : « Quelle action semble être la suivante ? », « À quelle commande appartient cet état ? », « Puis-je terminer la tâche sans manquer l’action de reprise ? ». Comparer à contenu, état et dimensions appariés. Rapporter l’observation séparément du jugement du relecteur ou d’un test utilisateur proposé. Si aucun utilisateur indépendant n’a participé, ne pas qualifier la comparaison d’étude d’utilisabilité ni revendiquer un bénéfice mesuré.
+- Préserver l’identité du produit, l’accessibilité et le comportement existants, sauf si la demande exige de les changer. Pour une interface liée au matériel, préserver la géométrie et la cadence du signal fonctionnel le cas échéant, et rapporter séparément les vérifications visuelles et sur appareil réel. Ne pas publier ni modifier un site existant pour un simple audit de design.
+
+Si utile, rendre : problème de la référence → deux directions et leur compromis → recommandation → vérifications et limites. Voir [l’exemple guidé et les sources](references/example.md) pour une interface qui dépend des états.
+
+Pour choisir des références visuelles à partir de sources, la visibilité des actions et les relais de focus, utiliser le [guide de revue](references/review-playbook.md). Garder la recherche externe facultative pour les corrections étroites et le travail sur un système existant sans question visuelle ouverte.
+
+Une composition ordonnée peut rester générique. Dans un brief où le goût compte, utiliser l’audit de sortie générique du guide pour vérifier les textes ou motifs interchangeables, les conteneurs répétitifs et les états inachevés. Conserver l’ornement voulu lorsqu’il l’emporte sur l’alternative plus simple.

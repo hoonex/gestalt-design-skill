@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e6dccb">
+<meta name="color-scheme" content="light">
+<title>Gestalt Design Skill — structure before color</title>
+<style>
+:root{
+  --sand:#e6dccb;
+  --bone:#fbf7ef;
+  --bench:#f0e7d7;
+  --ink:#1f1c18;
+  --muted:#6b6459;
+  --rule:rgba(31,28,24,.13);
+  --clay:#ad4028;
+  --clay-deep:#8f3320;
+  --olive:#48583f;
+  --sans:-apple-system,"SF Pro Text","Segoe UI",Roboto,ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Roboto Mono","Liberation Mono",monospace;
+  --lift:0 1px 2px rgba(58,42,26,.07),0 34px 64px -44px rgba(58,42,26,.5);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.55 var(--sans);letter-spacing:-.005em}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.wrap{width:min(1320px,calc(100% - 40px));margin:0 auto}
+
+/* rail */
+.rail{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.025em}
+.brand svg{width:19px;height:19px;flex:none}
+.rail nav{display:flex;align-items:center;gap:22px}
+.rail nav a{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:#4a443c}
+.rail nav a:hover{color:var(--ink)}
+.rail nav a.gh{padding:7px 13px;border-radius:999px;background:rgba(31,28,24,.07);color:var(--ink)}
+.rail nav a.gh:hover{background:rgba(31,28,24,.12)}
+
+/* the plate */
+main{display:block}
+.plate{
+  margin:0 auto 22px;width:min(1320px,calc(100% - 24px));
+  background:linear-gradient(178deg,#fdfaf3 0%,#f9f4e9 62%,#f5eee0 100%);
+  border-radius:34px;box-shadow:var(--lift);
+  padding:clamp(18px,2.6vw,34px) clamp(18px,2.6vw,34px) clamp(16px,2vw,26px);
+  position:relative;overflow:hidden;
+}
+.plate:before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.85);pointer-events:none}
+.masthead{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(300px,.98fr);gap:clamp(24px,5vw,72px);align-items:start;padding-bottom:clamp(14px,2vw,24px);border-bottom:1px solid var(--rule)}
+.stamp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,22px)}
+.stamp b{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#544d43}
+.stamp i{display:block;width:26px;height:1px;background:var(--rule);font-style:normal}
+.stamp .colophon{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#6b6459}
+h1{font-size:clamp(38px,4.5vw,60px);line-height:.96;font-weight:500;letter-spacing:-.045em;max-width:13ch}
+h1 em{font-style:normal;color:var(--clay)}
+.lead{font-size:clamp(15px,1.15vw,16.5px);line-height:1.52;color:#4b453c;max-width:42ch;letter-spacing:-.008em}
+.masthead>div{padding-top:4px}
+.links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(18px,2.2vw,24px)}
+.pill{
+  display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;
+  background:var(--clay);color:#fff;font-weight:500;font-size:14px;letter-spacing:-.01em;
+  padding:12px 18px 12px 20px;text-decoration:none;
+  box-shadow:0 1px 1px rgba(80,26,12,.25),0 12px 22px -14px rgba(120,40,20,.85);
+  transition:transform .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease);
+}
+.pill:hover{background:var(--clay-deep);transform:translateY(-1px)}
+.pill:active{transform:translateY(1px) scale(.985);box-shadow:0 1px 1px rgba(80,26,12,.3)}
+.pill svg{width:13px;height:13px}
+.textlink{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(31,28,24,.32);padding-bottom:2px;color:#3f3a33}
+.textlink:hover{border-color:var(--ink);color:var(--ink)}
+
+/* bench */
+.bench{margin-top:clamp(16px,2vw,24px);background:var(--bench);border-radius:22px;padding:clamp(12px,1.6vw,20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 18px 30px -26px rgba(70,50,30,.65)}
+.benchhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:2px 4px 12px}
+.benchhead span:last-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#635b4c}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);align-items:start}
+.pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#5f5748;padding-left:2px}
+.pane-label b{font-weight:500;color:#3b362f}
+.sample{flex:1;background:#fffdf8;border-radius:16px;padding:clamp(14px,1.5vw,20px);display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 1px rgba(60,44,28,.05),0 10px 20px -18px rgba(60,44,28,.6);transition:box-shadow .25s var(--ease),transform .25s var(--ease)}
+.pane:hover .sample{box-shadow:0 1px 1px rgba(60,44,28,.05),0 16px 30px -20px rgba(60,44,28,.7);transform:translateY(-1px)}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.shead h3{font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:-.03em}
+.shead .num{font-family:var(--mono);font-size:12px;color:#7a7264;letter-spacing:.02em}
+.note{font-size:12.5px;line-height:1.45;color:#6f685c}
+.cells{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.cells li{height:14px;border-radius:3px;background:#ded6c6}
+.cells li.ok{background:#cabfab}
+.cells li.fail{background:var(--clay);opacity:.9}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:#f7e9e1}
+.status .dot{width:6px;height:6px;border-radius:50%;background:var(--clay);flex:none}
+.status p{font-size:13px;font-weight:500;letter-spacing:-.01em;margin-right:auto}
+.retry{border:0;border-radius:999px;background:var(--clay);color:#fff;font-size:12.5px;font-weight:500;padding:8px 13px;transition:background .18s var(--ease),transform .18s var(--ease)}
+.retry:hover{background:var(--clay-deep)}
+.retry:active{transform:scale(.97)}
+.retry[disabled]{background:#7c6e5f;cursor:progress}
+.feedback{font-size:12px;line-height:1.45;color:#6f685c;min-height:0}
+.feedback:empty{display:none}
+details{font-size:12.5px}
+summary{cursor:pointer;color:#4f483e;width:fit-content;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(31,28,24,.3);padding:2px 0}
+summary:hover{text-decoration-color:var(--ink)}
+.names{display:grid;gap:3px;margin-top:8px;font-family:var(--mono);font-size:11.5px;color:#5d564b}
+.names li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dotted rgba(31,28,24,.14)}
+.names li:last-child{border-bottom:0}
+.names em{font-style:normal;color:var(--clay)}
+/* split pane */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;flex:1}
+.ledger{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:11.5px;color:#4d473e}
+.ledger li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;background:#f6f0e4}
+.ledger li b{font-weight:400}
+.ledger li i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--clay)}
+.dock{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:12px;background:#f3ece0}
+.dock .big{font-family:var(--mono);font-size:32px;line-height:1;letter-spacing:-.03em;font-weight:500}
+.dock .big small{font-size:11px;letter-spacing:.06em;color:#7a7264;display:block;margin-top:6px;font-weight:400}
+.dock .retry{align-self:flex-start}
+.caption{font-size:12px;line-height:1.45;color:#655e51;padding:0 2px}
+.caption b{font-weight:500;color:#3b362f}
+
+/* steps */
+.steps{width:min(1320px,calc(100% - 40px));margin:clamp(30px,4vw,56px) auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px)}
+.step{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid rgba(31,28,24,.24)}
+.step dt{display:flex;align-items:baseline;gap:9px;font-size:15px;font-weight:500;letter-spacing:-.02em}
+.step dt span{font-family:var(--mono);font-size:10.5px;font-weight:400;color:#8a8172;letter-spacing:.08em}
+.step dd{font-size:13.5px;line-height:1.5;color:#5c554a;margin:0;max-width:34ch}
+.notes{width:min(1320px,calc(100% - 40px));margin:clamp(26px,3.4vw,44px) auto 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+.notes p{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#5c554a}
+.notes p.tight{color:#8a8172;letter-spacing:.04em;text-transform:none;font-size:11px;max-width:46ch;line-height:1.6}
+
+/* footer */
+footer{margin-top:clamp(28px,3.6vw,48px);background:#1d1a16;color:#eae3d6}
+footer :focus-visible{outline-color:#f2ece0}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;flex-wrap:wrap;padding:clamp(26px,3.4vw,40px) 0}
+.foot p{font-size:13px;line-height:1.6;color:#b7ae9f;max-width:34ch}
+.foot p b{color:#f2ece0;font-weight:500}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#cfc6b6}
+.foot a:hover{color:#fff}
+.lang{display:flex;gap:8px;flex-wrap:wrap;padding-top:2px}
+.lang li{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:#8e8577}
+.lang li[aria-current]{color:#f2ece0}
+
+@media(max-width:900px){
+  .masthead{grid-template-columns:1fr;align-items:start}
+  .aside{text-align:left;margin-top:16px}
+  .pair,.split{grid-template-columns:1fr}
+  .dock{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 12px}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .steps .step dd{max-width:48ch}
+}
+@media(max-width:560px){
+  .wrap,.steps,.notes{width:calc(100% - 32px)}
+  .stamp{gap:8px}
+  .stamp i,.stamp .colophon,.stamp b:nth-of-type(2){display:none}
+  .benchhead span:last-child{display:none}
+  .plate{width:calc(100% - 16px);border-radius:26px;padding:16px 14px 14px}
+  .rail{min-height:60px;gap:12px}
+  .rail nav{gap:14px}
+  .rail nav a:nth-child(2){display:none}
+  h1{font-size:clamp(34px,9.6vw,44px);max-width:14ch}
+  .bench{padding:10px;border-radius:18px}
+  .benchhead{flex-direction:column;gap:4px;align-items:flex-start}
+  .sample{padding:14px}
+  .cells{grid-template-columns:repeat(8,1fr)}
+  .foot{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap rail">
+  <a class="brand" href="#top" aria-label="Gestalt Design Skill, top">
+    <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor"/><rect x="11" y="1" width="8" height="8" rx="4" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="11" width="8" height="8" rx="4" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#ad4028"/></svg>
+    Gestalt Design Skill
+  </a>
+  <nav aria-label="Main">
+    <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">Skill.md</a>
+    <a href="https://hoonex.github.io/gestalt-design-skill/compare/">Comparisons</a>
+    <a class="gh" href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="plate" aria-labelledby="title">
+    <div class="stamp"><b>Specimen 01</b><i></i><b>Same content, two structures</b><span class="colophon">Markdown, not a model · MIT · seven languages</span></div>
+    <div class="masthead">
+      <h1 id="title">Structure<br>before <em>color</em>.</h1>
+      <div>
+        <p class="lead">A review workflow for AI coding agents. Compare two genuinely different layouts for the same screen, choose one on purpose, then verify it in the browser — not in the source.</p>
+        <div class="links">
+          <a class="pill" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">Read SKILL.md
+            <svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 11 3M5 3h6v6"/></svg>
+          </a>
+          <a class="textlink" href="https://hoonex.github.io/gestalt-design-skill/compare/">See the comparisons</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bench">
+      <div class="benchhead">
+        <span class="mono">Import failed · 18 of 24 files</span>
+        <span>Press retry in either</span>
+      </div>
+      <div class="pair">
+        <div class="pane">
+          <p class="pane-label"><b>A</b> One column</p>
+          <div class="sample" data-sample>
+            <div class="shead"><h3>Import failed</h3><span class="num">18 / 24</span></div>
+            <p class="note">Six files stopped on a name conflict.</p>
+            <ol class="cells" aria-hidden="true">
+              <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+              <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+              <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+              <li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li>
+            </ol>
+            <div class="status">
+              <span class="dot" aria-hidden="true"></span>
+              <p>6 files need attention</p>
+              <button class="retry" type="button">Retry 6 files</button>
+            </div>
+            <p class="feedback" role="status" aria-live="polite"></p>
+            <details><summary>View the 6 file names</summary>
+              <ul class="names">
+                <li><b>hero.tsx</b><em>conflict</em></li><li><b>pricing.tsx</b><em>conflict</em></li>
+                <li><b>plan-card.tsx</b><em>size limit</em></li><li><b>nav.tsx</b><em>conflict</em></li>
+                <li><b>footer.tsx</b><em>conflict</em></li><li><b>motion.ts</b><em>size limit</em></li>
+              </ul>
+            </details>
+          </div>
+          <p class="caption"><b>What stays visible:</b> the whole set, so a person can tell how far the import got. The six names cost one click.</p>
+        </div>
+
+        <div class="pane">
+          <p class="pane-label"><b>B</b> Split ledger</p>
+          <div class="sample" data-sample>
+            <div class="shead"><h3>6 files need attention</h3><span class="num">18 imported</span></div>
+            <div class="split">
+              <ul class="ledger">
+                <li><b>hero.tsx</b><i>conflict</i></li>
+                <li><b>pricing.tsx</b><i>conflict</i></li>
+                <li><b>plan-card.tsx</b><i>size</i></li>
+                <li><b>nav.tsx</b><i>conflict</i></li>
+                <li><b>footer.tsx</b><i>conflict</i></li>
+                <li><b>motion.ts</b><i>size</i></li>
+              </ul>
+              <div class="dock">
+                <div class="big">6<small>of 24 failed</small></div>
+                <button class="retry" type="button">Retry 6 files</button>
+              </div>
+            </div>
+            <p class="feedback" role="status" aria-live="polite"></p>
+            <details><summary>Show all 24</summary>
+              <ol class="cells" aria-hidden="true">
+                <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+                <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+                <li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li><li class="ok"></li>
+                <li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li><li class="fail"></li>
+              </ol>
+            </details>
+          </div>
+          <p class="caption"><b>What it changes:</b> the six recoverable files are named up front and the action sits beside them. The eighteen that succeeded become a number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dl class="steps">
+    <div class="step"><dt><span>01</span>Explore</dt><dd>Two layouts on the same content and state. Remove color and radius: if they read the same, the pair fails.</dd></div>
+    <div class="step"><dt><span>02</span>Choose</dt><dd>Say what each direction makes easier to see and what it hides. Keep one idea, not all of them.</dd></div>
+    <div class="step"><dt><span>03</span>Verify</dt><dd>Click the next action, the recovery path and a 390&nbsp;px screen. A saved screenshot alone does not pass.</dd></div>
+  </dl>
+
+  <div class="notes">
+    <p>Proximity · Similarity · Common region · Figure–ground · Good continuation · Common fate · Closure</p>
+    <p class="tight">Seven perceptual principles, used only where a real misunderstanding exists. Benchmarks in the repo report tradeoffs, not a quality score.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>A plain-Markdown skill for AI coding agents.</b> Not a model, not affiliated with Variant. MIT licensed. Install one language per agent.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+      <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">Skill.md</a>
+      <a href="https://hoonex.github.io/gestalt-design-skill/compare/">Comparisons</a>
+      <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/LICENSE">MIT</a>
+    </nav>
+  </div>
+<script>
+for (const sample of document.querySelectorAll('[data-sample]')) {
+  const btn = sample.querySelector('.retry');
+  const out = sample.querySelector('.feedback');
+  let timer;
+  btn.addEventListener('click', () => {
+    clearTimeout(timer);
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    const label = btn.textContent;
+    btn.textContent = 'Retrying\u2026';
+    out.textContent = 'Checking the six files again.';
+    timer = setTimeout(() => {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+      btn.textContent = label;
+      out.textContent = 'Demo only: no files were uploaded or retried.';
+    }, 1100);
+  });
+}
+</script>
+</body>
+</html>

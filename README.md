@@ -6,17 +6,28 @@ A design workflow for AI coding agents: **explore different structures, choose o
 
 ## See it in action
 
-[Latest: blind comparison and a separate file-led redesign](benchmark/recovery/README.md) · [Try A, B, and the edited example](https://hoonex.github.io/gestalt-design-skill/compare/recovery/)
+[New: the repository's own landing page, rebuilt with the skill](docs/compare/site-revamp/index.html) · [Open the site](https://hoonex.github.io/gestalt-design-skill/)
 
-[New: see an actual visual review and revision](benchmark/visual-loop/README.md) · [Try the revised design](https://hoonex.github.io/gestalt-design-skill/compare/visual-loop/)
+[Blind comparison and a separate file-led redesign](benchmark/recovery/README.md) · [Try A, B, and the edited example](https://hoonex.github.io/gestalt-design-skill/compare/recovery/)
 
-[New: rounded UI and independent reference discovery](benchmark/rounded/README.md) · [Try the rounded comparison](https://hoonex.github.io/gestalt-design-skill/compare/rounded/)
+[An actual visual review and revision](benchmark/visual-loop/README.md) · [Try the revised design](https://hoonex.github.io/gestalt-design-skill/compare/visual-loop/)
+
+[Rounded UI and independent reference discovery](benchmark/rounded/README.md) · [Try the rounded comparison](https://hoonex.github.io/gestalt-design-skill/compare/rounded/)
 
 ![Two 390-pixel landing-page renders from the same brief, with and without the skill](benchmark/landing/comparison.jpg)
 
 [Try both designs live](https://hoonex.github.io/gestalt-design-skill/compare/) · [Compare the two launch pages](benchmark/landing/README.md) · [Open the landing page source](site/index.html)
 
 Same U.S.-English brief, model, and reasoning setting. **Without the skill: 61.4 s. With the skill: 65.2 s.** These are cloud turn times, not generation-only latency. One run per condition; the two designs converged more than they diverged.
+
+That last line is why the skill now separates structure from craft. Grouping, hierarchy and state checks were already pulling their weight, and the two runs still landed on the same split hero and the same off-white paper. The revision adds two mechanisms:
+
+- A **mandatory structural divergence check**. Five axes — column count, where the primary action lives, above-the-fold density, interaction metaphor, container model — are filled for both directions before either is rendered. Any shared axis is treated as an undesigned axis, and a grayscale block test at 390 px and desktop width decides whether the pair is really two skeletons.
+- A **visual craft and tactile floor**. Surface hierarchy through tone and two shadow levels instead of border clutter, concentric radii, type contrast with real numbers, one material accent on a non-white ground, and controls that visibly depress. Three theses — editorial, instrument, tactile — each state what they change about type, composition, density, imagery and interaction. An anti-convergence rule lists the defaults a brief produces by itself and requires a one-line reason for each one that survives.
+
+![The rebuilt landing page at 1440 pixels: one warm plate holding two structures of the same import screen](screenshots/desktop.png)
+
+The repository's own landing page was then rebuilt with the revised skill. One baseline and two directions on the same copy and the same import state: [landing page comparison](docs/compare/site-revamp/index.html) · [screenshots](screenshots/). It is a demonstration, not a measured finding — the same agent drew both directions and picked one.
 
 - **Explore:** Compare concepts on the same task and content. State what each makes clearer and what it might hide.
 - **Choose:** Use Gestalt grouping and figure–ground to decide which relationships and actions should stand out. Judge visual craft separately from usability.

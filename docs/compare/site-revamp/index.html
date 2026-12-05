@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e6dccb">
+<meta name="color-scheme" content="light">
+<title>Landing page: one baseline, two skeletons | Gestalt Design Skill</title>
+<style>
+:root{
+  --sand:#e6dccb;--bone:#fbf7ef;--ink:#1f1c18;--muted:#6b6459;--clay:#ad4028;
+  --sans:-apple-system,"SF Pro Text","Segoe UI",Roboto,ui-sans-serif,system-ui,Arial,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.55 var(--sans)}
+h1,h2,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{width:min(1440px,calc(100% - 40px));margin:0 auto}
+header{padding:clamp(26px,4vw,52px) 0 0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5c554a}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1;letter-spacing:-.042em;font-weight:500;margin:14px 0 0;max-width:22ch}
+.lede{max-width:64ch;margin-top:16px;color:#423c34;font-size:15px}
+.lede a{color:var(--clay);text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:clamp(22px,3vw,36px) 0 40px}
+article{background:var(--bone);border-radius:20px;padding:12px;box-shadow:0 1px 2px rgba(58,42,26,.06),0 24px 40px -34px rgba(58,42,26,.5);display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 4px 10px}
+.bar h2{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.bar h2 span{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#7a7264;display:block;margin-top:3px}
+.bar a{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(31,28,24,.3);padding-bottom:2px}
+.bar a:hover{border-color:var(--ink)}
+iframe{display:block;width:100%;height:560px;border:0;border-radius:12px;background:#fff}
+.note{font-size:13.5px;line-height:1.6;color:#423c34;max-width:70ch;padding-bottom:6px}
+.note b{font-weight:600}
+footer{border-top:1px solid rgba(31,28,24,.18);margin-top:34px;padding:20px 0 46px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#5c554a}
+footer a{text-decoration:none;border-bottom:1px solid rgba(31,28,24,.28);padding-bottom:2px}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}iframe{height:520px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}iframe{height:420px}.wrap{width:calc(100% - 24px)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Specimen 01 · the site itself</p>
+    <h1>The landing page, before and in two skeletons.</h1>
+    <p class="lede">The page was rebuilt with the workflow it describes. One baseline and two directions on the same copy, the same import state and the same viewports. The pair below was checked in grayscale: removing colour and radius leaves two different compositions, not one recoloured layout. <a href="../../">Back to the site</a>.</p>
+  </header>
+
+  <div class="grid">
+    <article>
+      <div class="bar"><h2>Baseline<span>split hero + heavy demo card</span></h2><a href="baseline.html">Open</a></div>
+      <iframe title="Previous landing page" src="baseline.html" loading="lazy"></iframe>
+    </article>
+    <article>
+      <div class="bar"><h2>A · One instrument<span>single plate, two-pane bench</span></h2><a href="a.html">Open</a></div>
+      <iframe title="Direction A, one instrument" src="a.html" loading="lazy"></iframe>
+    </article>
+    <article>
+      <div class="bar"><h2>B · Field notes<span>measured column, margin notes</span></h2><a href="b.html">Open</a></div>
+      <iframe title="Direction B, field notes" src="b.html" loading="lazy"></iframe>
+    </article>
+  </div>
+
+  <p class="note"><b>Chosen: A.</b> It puts the claim where a reader can operate it — two structures of one screen on a single bench — instead of describing the claim beside a decorative panel. B was calmer and better typeset, but its skeleton and its quiet paper look are the ones the benchmark notes already converge on. One idea from B survives in A: the annotating line under each plate, which says what that structure hides. Baseline: warm paper, italic serif, hard 5&nbsp;px shadow, the demo boxed inside a dark panel; its two structures differ only in the position of one button.</p>
+
+  <footer>
+    <span>Screenshots in <a href="https://github.com/hoonex/gestalt-design-skill/tree/main/screenshots">/screenshots</a> · desktop 1440×960, mobile 390×844</span>
+    <a href="../../">Back to the site</a>
+  </footer>
+</div>
+</body>
+</html>

@@ -16,9 +16,9 @@ La versión anterior agrupaba, jerarquizaba y comprobaba estados, pero dos gener
 
 La propia página del repositorio se rehízo con el skill revisado. Un punto de partida y dos direcciones con el mismo texto y el mismo estado de importación fallida, ya distintas desde el esqueleto. [Comparación de la página](../../docs/compare/site-revamp/index.html) · [Capturas](../../screenshots/) · [Abrir el sitio](https://hoonex.github.io/gestalt-design-skill/)
 
-![La nueva página a 1440 px: una plancha cálida sostiene dos estructuras de la misma pantalla de importación](../../screenshots/desktop.png)
+![La página actual a 1440 px: la misma pantalla de ajustes de doce filas, con cuatro claves perceptivas conmutables](../../screenshots/desktop.png)
 
-Es una demostración, no un hallazgo medido: el mismo agente dibujó las dos direcciones y eligió una.
+Es una demostración, no un hallazgo medido: el mismo agente dibujó las dos direcciones y eligió una. La página actual sustituye aquella demo de importación por un tablero de agrupación en vivo, así que las capturas muestran el estado posterior y la comparación conserva el primer pase.
 
 ## Empezar
 
@@ -29,7 +29,7 @@ Es una demostración, no un hallazgo medido: el mismo agente dibujó las dos dir
 
 ## Ejemplos y licencia
 
-- [Ejemplo guiado y fuentes](references/example.md)
+- [Direcciones de referencia y fuentes](references/example.md)
 - [Guía de revisión](references/review-playbook.md) · [Ciclo de revisión visual](references/visual-review.md)
 - [Comparación con y sin skill](../../benchmark/README.md)
 - [Licencia MIT](../../LICENSE)

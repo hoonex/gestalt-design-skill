@@ -1,5 +1,7 @@
 # Landing page rebuild — references, directions, checks
 
+This page records the first rebuild, in which the second band compared two structures of an import-failure screen. The live site has since replaced that band with a live grouping board, so the captures in [`/screenshots`](../../../screenshots/) show the later page while this comparison keeps the first pass.
+
 The repository's own landing page, rebuilt with the revised skill. Same copy, same import state, same viewports for every direction. Screenshots: [`/screenshots`](../../../screenshots/).
 
 ## 1. References actually opened

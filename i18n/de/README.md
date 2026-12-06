@@ -16,9 +16,9 @@ Die vorige Fassung gruppierte, hierarchisierte und prüfte Zustände solide, abe
 
 Die Landingpage des Repositories wurde anschließend mit der überarbeiteten Skill neu gebaut. Ein Ausgangsentwurf und zwei Richtungen mit demselben Text und demselben Importfehler-Zustand, schon im Skelett verschieden. [Vergleich der Landingpage](../../docs/compare/site-revamp/index.html) · [Screenshots](../../screenshots/) · [Website öffnen](https://hoonex.github.io/gestalt-design-skill/)
 
-![Die neue Landingpage bei 1440 px: eine warme Platte trägt zwei Strukturen desselben Importbildschirms](../../screenshots/desktop.png)
+![Die aktuelle Landingpage bei 1440 px: derselbe Einstellungsbildschirm mit zwölf Zeilen und vier umschaltbaren Wahrnehmungshinweisen](../../screenshots/desktop.png)
 
-Das ist eine Demonstration, kein gemessener Befund: Derselbe Agent hat beide Richtungen gezeichnet und eine gewählt.
+Das ist eine Demonstration, kein gemessener Befund: Derselbe Agent hat beide Richtungen gezeichnet und eine gewählt. Die aktuelle Seite ersetzt diese Import-Demo durch ein umschaltbares Gruppierungsbrett; die Screenshots zeigen daher den späteren Stand, der Vergleich den ersten Durchlauf.
 
 ## Einstieg
 
@@ -29,7 +29,7 @@ Das ist eine Demonstration, kein gemessener Befund: Derselbe Agent hat beide Ric
 
 ## Beispiele und Lizenz
 
-- [Praxisbeispiel und Quellen](references/example.md)
+- [Referenzrichtungen und Quellen](references/example.md)
 - [Review-Leitfaden](references/review-playbook.md) · [Visuelle Prüfschleife](references/visual-review.md)
 - [Vergleich mit und ohne Skill](../../benchmark/README.md)
 - [MIT-Lizenz](../../LICENSE)

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한롤 — 매달 도착하는 한 롤의 사진</title>
+<meta name="description" content="매달 사진 36장을 인화해 문 앞으로 보내 드리는 사진 구독 서비스, 한롤.">
+<!--
+  BEFORE: 게슈탈트 디자인 스킬을 전혀 쓰지 않은 '흔한 AI' 버전.
+  실제 AI 생성 페이지에서 가장 자주 나오는 기본값을 일부러 그대로 넣었습니다.
+  제목 위 영문 대문자 라벨 · 제목 속 이탤릭 한 단어 · 장식용 01/02/03 · 버튼 화살표(→ ↗)
+  + 히어로 좌우 2단 · 기능 카드 3장 균일 그리드 · 그라데이션 알약 버튼 · 출처 없는 숫자 행.
+-->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --brand:#6d5efc;
+  --brand-2:#c026d3;
+  --ink:#101020;
+  --muted:#5b5b6b;
+  --line:#e9e9f2;
+  --soft:#f7f6ff;
+  --radius:24px;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{
+  margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--brand);
+}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+h2{font-size:38px;line-height:1.22;font-weight:800}
+h3{font-size:19px;line-height:1.4;font-weight:700}
+p{margin:0}
+.lead{color:var(--muted);font-size:17px;line-height:1.7}
+.center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font:inherit;font-weight:700;font-size:15px;border:0;cursor:pointer;
+  border-radius:999px;padding:14px 26px;white-space:nowrap;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{
+  color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 10px 24px -10px rgba(109,94,252,.75);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(109,94,252,.85)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{background:var(--soft)}
+.btn-sm{padding:10px 20px;font-size:14px}
+.btn-lg{padding:17px 34px;font-size:16px}
+
+/* nav */
+.nav{
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.03em}
+.logo-mark{
+  width:30px;height:30px;border-radius:10px;
+  background:linear-gradient(135deg,#6d5efc,#c026d3);
+  box-shadow:0 6px 14px -6px rgba(109,94,252,.8);
+}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--muted);font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{margin-left:8px}
+
+/* hero */
+.hero{padding:84px 0 72px;background:
+  radial-gradient(900px 420px at 78% -10%,rgba(192,38,211,.10),transparent 60%),
+  radial-gradient(720px 380px at 12% 0%,rgba(109,94,252,.10),transparent 62%),
+  #fff;}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{font-size:54px;line-height:1.14;font-weight:800;letter-spacing:-.03em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
+.hero .lead{margin-top:20px;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-note{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--muted)}
+.tick{width:16px;height:16px;border-radius:50%;background:#e7f8ee;color:#0f9d58;display:grid;place-items:center;font-size:11px;font-weight:800}
+
+.preview{
+  position:relative;border-radius:28px;padding:26px;
+  background:linear-gradient(160deg,#f3f0ff,#fdf2ff 55%,#eef6ff);
+  border:1px solid #ece9ff;box-shadow:0 34px 70px -40px rgba(45,36,120,.55);
+}
+.preview-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.preview-head span{font-size:13px;font-weight:700;color:#4a3fa8}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #e6e2ff;font-size:12px;font-weight:700;color:#4a3fa8}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shot{aspect-ratio:4/3;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 12px 24px -18px rgba(30,20,90,.6)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
+.shot.a{background:linear-gradient(140deg,#c7bdfb,#8f7cf6)}
+.shot.b{background:linear-gradient(140deg,#f7c7ea,#c26be0)}
+.shot.c{background:linear-gradient(140deg,#b9e2f8,#7fb6f0)}
+.shot.d{background:linear-gradient(140deg,#fbe2c4,#f0a97b)}
+.float{
+  position:absolute;right:-14px;bottom:34px;background:#fff;border-radius:16px;
+  padding:10px 14px;box-shadow:0 18px 40px -22px rgba(30,20,90,.6);
+  font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;border:1px solid #f0edff;
+}
+.avatar-xs{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#8f7cf6,#c26be0);color:#fff;font-size:10px;display:grid;place-items:center;font-weight:800}
+
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats-in{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:38px 0;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(135deg,#6d5efc,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:14px;color:var(--muted);font-weight:600}
+
+/* sections */
+.section{padding:96px 0}
+.section-soft{background:var(--soft)}
+.sec-head{max-width:660px;margin:0 auto 52px;text-align:center}
+.sec-head .lead{margin-top:14px}
+
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:30px;box-shadow:0 20px 40px -34px rgba(30,20,90,.45);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(30,20,90,.5)}
+.icon{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;
+  background:linear-gradient(135deg,#efeaff,#fbe9ff);color:var(--brand);
+}
+.icon svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin-top:10px;font-size:15px;color:var(--muted)}
+
+.step-no{
+  font-size:44px;font-weight:800;line-height:1;letter-spacing:-.04em;
+  background:linear-gradient(135deg,#c9c2ff,#e9b7f5);-webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:14px;
+}
+
+/* pricing */
+.price-card{
+  max-width:520px;margin:0 auto;background:#fff;border-radius:28px;padding:40px;
+  border:1px solid #ecebff;box-shadow:0 40px 80px -50px rgba(45,36,120,.6);text-align:center;position:relative;
+}
+.price-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);padding:6px 16px;border-radius:999px;
+  background:linear-gradient(135deg,#6d5efc,#c026d3);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
+.price-num{font-size:46px;font-weight:800;letter-spacing:-.03em;margin:6px 0 0}
+.price-num small{font-size:16px;font-weight:600;color:var(--muted)}
+.price-list{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:12px;text-align:left}
+.price-list li{display:flex;gap:10px;font-size:15px;color:#33334a}
+.price-list .chk{flex:none;width:20px;height:20px;border-radius:50%;background:#efeaff;color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:800}
+.price-card .btn{width:100%}
+
+/* testimonials */
+.quote-card{display:flex;flex-direction:column;gap:16px}
+.stars{color:#f5a623;letter-spacing:2px;font-size:14px}
+.who{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8f7cf6,#c26be0)}
+.who b{font-size:14px}
+.who span{font-size:12px;color:var(--muted)}
+
+/* faq */
+.faq{max-width:720px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 22px;margin-bottom:12px}
+summary{
+  list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--brand);font-weight:400;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;font-size:15px;color:var(--muted)}
+
+/* cta band */
+.band{
+  margin:0 auto;max-width:1120px;border-radius:32px;padding:64px 40px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#6d5efc,#9333ea 55%,#c026d3);
+  box-shadow:0 40px 80px -50px rgba(109,94,252,.9);
+}
+.band h2{color:#fff}
+.band .lead{color:rgba(255,255,255,.86);margin-top:14px}
+.band .btn{background:#fff;color:#4a2fb0;margin-top:28px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:96px;padding:56px 0 40px;background:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
+.foot-grid h4{margin:0 0 14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9ab0}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px;color:var(--muted)}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:#9a9ab0}
+
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .cards-3{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:42px}
+  h2{font-size:31px}
+}
+@media (max-width:640px){
+  .nav-links{display:none}
+  .nav-in{height:60px}
+  .hero{padding:52px 0 48px}
+  .hero h1{font-size:34px}
+  .section{padding:64px 0}
+  .stats-in{grid-template-columns:1fr;gap:18px;padding:28px 0}
+  .stat b{font-size:28px}
+  .price-card{padding:30px 22px}
+  .price-num{font-size:38px}
+  .band{padding:44px 24px;border-radius:24px}
+  .foot-grid{grid-template-columns:1fr}
+  .float{right:6px;bottom:14px}
+  .preview{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-mark"></span>HanRoll</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#features">기능</a>
+      <a href="#how">이용 방법</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#pricing">시작하기 <span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Monthly Photo Print Service</p>
+        <h1>매달 도착하는<br><em>한 롤</em>의 사진</h1>
+        <p class="lead">당신의 소중한 순간을 담아 매달 문 앞으로 배송해 드립니다. 사진이 쌓일수록 추억도 깊어집니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#pricing">무료로 시작하기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#how">자세히 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note"><span class="tick">✓</span> 신용카드 없이 시작할 수 있어요</p>
+      </div>
+
+      <div class="preview" aria-label="앱 화면 미리보기">
+        <div class="preview-head">
+          <span>이번 달의 사진</span>
+          <span class="pill">36장 선택 완료</span>
+        </div>
+        <div class="shots">
+          <div class="shot a"></div>
+          <div class="shot b"></div>
+          <div class="shot c"></div>
+          <div class="shot d"></div>
+        </div>
+        <div class="float"><span class="avatar-xs">H</span> 12월 롤이 준비됐어요</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-in">
+      <div class="stat"><b>12,000+</b><span>함께하는 사용자</span></div>
+      <div class="stat"><b>4.9 / 5</b><span>평균 만족도</span></div>
+      <div class="stat"><b>98%</b><span>재구독률</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why HanRoll</p>
+        <h2>당신의 사진을 위한 모든 것</h2>
+        <p class="lead">복잡한 과정 없이, 사진 한 장에서 시작되는 특별한 경험을 만나 보세요.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+          <h3>간편한 사진 선택</h3>
+          <p>매달 앱이 모아 둔 사진에서 서른여섯 장만 고르면 됩니다. 고민되는 사진은 미리 접어 드려요.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+          <h3>프리미엄 인화 품질</h3>
+          <p>무광 200g 인화지에 정밀 인쇄합니다. 화면에서 보던 색과 질감을 그대로 느껴 보세요.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12.2l2 2 3.6-4"/></svg></div>
+          <h3>안전한 사진 보관</h3>
+          <p>고른 사진은 인쇄를 위해서만 사용하고, 발송 뒤에는 안전하게 삭제합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How It Works</p>
+        <h2>딱 세 단계면 충분해요</h2>
+        <p class="lead">앱을 켜고, 사진을 고르고, 문 앞에서 받으면 끝. 어렵지 않아요.</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="step-no">01</div>
+          <h3>앱에서 사진 모으기</h3>
+          <p>휴대폰 사진이 자동으로 정리됩니다. 따로 올릴 필요가 없어요.</p>
+        </article>
+        <article class="card">
+          <div class="step-no">02</div>
+          <h3>36장 골라 담기</h3>
+          <p>이번 달 기억하고 싶은 장면을 서른여섯 장 고릅니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-no">03</div>
+          <h3>집 앞에서 받기</h3>
+          <p>매달 마지막 주, 인화된 사진이 문 앞으로 도착합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>부담 없는 요금제</h2>
+        <p class="lead">커피 두 잔 값으로, 한 달의 기억을 종이에 담아 보세요.</p>
+      </div>
+      <div class="price-card">
+        <span class="price-badge">가장 인기</span>
+        <p class="eyebrow" style="margin-bottom:4px">Monthly Plan</p>
+        <p class="price-num">₩9,900<small> / 월</small></p>
+        <ul class="price-list">
+          <li><span class="chk">✓</span> 10×15cm 인화 36장</li>
+          <li><span class="chk">✓</span> 이달의 한 장 13×19cm 1장</li>
+          <li><span class="chk">✓</span> 배송비 포함</li>
+          <li><span class="chk">✓</span> 첫 달 롤 케이스 증정</li>
+          <li><span class="chk">✓</span> 언제든 해지 가능</li>
+        </ul>
+        <a class="btn btn-primary btn-lg" href="#top">지금 시작하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Testimonials</p>
+        <h2>이미 많은 분들이 함께하고 있어요</h2>
+      </div>
+      <div class="cards-3">
+        <article class="card quote-card">
+          <div class="stars" aria-label="5점 만점에 5점">★★★★★</div>
+          <p>“폰에만 있던 사진이 종이로 오니까 진짜 추억이 되는 느낌이에요.”</p>
+          <div class="who"><span class="avatar">김</span><div><b>김*준</b><br><span>3개월째 구독 중</span></div></div>
+        </article>
+        <article class="card quote-card">
+          <div class="stars" aria-label="5점 만점에 5점">★★★★★</div>
+          <p>“고르는 데 5분도 안 걸려요. 매달 말이 기다려집니다.”</p>
+          <div class="who"><span class="avatar">이</span><div><b>이*영</b><br><span>6개월째 구독 중</span></div></div>
+        </article>
+        <article class="card quote-card">
+          <div class="stars" aria-label="5점 만점에 5점">★★★★★</div>
+          <p>“인화지 질감이 좋아서 벽에 붙여 두고 매일 봐요.”</p>
+          <div class="who"><span class="avatar">박</span><div><b>박*서</b><br><span>1년째 구독 중</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>사진을 못 찍은 달은 어떻게 되나요?</summary>
+          <p>36장이 되지 않으면 있는 만큼만 인쇄하고, 남은 자리는 다음 달로 넘겨 드립니다. 요금은 그대로예요.</p>
+        </details>
+        <details>
+          <summary>휴대폰 사진 화질로도 괜찮을까요?</summary>
+          <p>긴 변 2,000픽셀 이상이면 10×15cm 인쇄에 충분합니다. 더 작은 사진은 선택 화면에서 흐리게 표시해 드려요.</p>
+        </details>
+        <details>
+          <summary>해지는 어떻게 하나요?</summary>
+          <p>앱 설정에서 두 번 누르면 끝납니다. 이미 발송된 롤은 그대로 오고, 다음 달부터 결제가 없습니다.</p>
+        </details>
+        <details>
+          <summary>사진은 어디에 보관되나요?</summary>
+          <p>고른 36장만 인쇄를 위해 30일 보관하고, 그 뒤에는 삭제합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:96px">
+    <div class="band">
+      <h2>지금 시작하면 12월 롤을 받아 볼 수 있어요</h2>
+      <p class="lead">12월 24일까지 신청하면 28일에 발송됩니다.</p>
+      <a class="btn btn-lg" href="#pricing">무료로 시작하기 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark"></span>HanRoll</a>
+        <p class="lead" style="margin-top:14px;font-size:14px">매달 서른여섯 장, 종이로 남기는 사진 구독.</p>
+      </div>
+      <div><h4>서비스</h4><ul><li><a href="#features">기능</a></li><li><a href="#pricing">요금제</a></li><li><a href="#how">이용 방법</a></li></ul></div>
+      <div><h4>고객지원</h4><ul><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#top">문의하기</a></li><li><a href="#top">배송 안내</a></li></ul></div>
+      <div><h4>회사</h4><ul><li><a href="#top">소개</a></li><li><a href="#top">이용약관</a></li><li><a href="#top">개인정보처리방침</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HanRoll. All rights reserved.</span>
+      <span>서울 성동구 성수이로 12 · 가상의 서비스</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

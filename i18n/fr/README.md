@@ -16,9 +16,9 @@ La version précédente gérait bien le regroupement, la hiérarchie et les éta
 
 La page d’accueil du dépôt a elle-même été refaite avec la skill révisée. Une référence et deux directions sur le même texte et le même état d’échec d’import, déjà différentes par le squelette. [Comparaison de la page](../../docs/compare/site-revamp/index.html) · [Captures](../../screenshots/) · [Ouvrir le site](https://hoonex.github.io/gestalt-design-skill/)
 
-![La nouvelle page à 1440 px : une plaque chaude porte deux structures du même écran d’import](../../screenshots/desktop.png)
+![La page actuelle à 1440 px : le même écran de réglages de douze lignes, avec quatre indices perceptifs commutables](../../screenshots/desktop.png)
 
-C’est une démonstration, pas un résultat mesuré : le même agent a dessiné les deux directions et en a choisi une.
+C’est une démonstration, pas un résultat mesuré : le même agent a dessiné les deux directions et en a choisi une. La page actuelle remplace cette démo d’import par un plateau de groupement interactif ; les captures montrent donc l’état ultérieur et la comparaison garde la première passe.
 
 ## Démarrer
 
@@ -29,7 +29,7 @@ C’est une démonstration, pas un résultat mesuré : le même agent a dessiné
 
 ## Exemples et licence
 
-- [Cas pratique et sources](references/example.md)
+- [Directions de référence et sources](references/example.md)
 - [Guide de revue](references/review-playbook.md) · [Boucle de revue visuelle](references/visual-review.md)
 - [Comparaison avec et sans le skill](../../benchmark/README.md)
 - [Licence MIT](../../LICENSE)

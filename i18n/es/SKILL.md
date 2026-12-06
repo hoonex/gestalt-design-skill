@@ -1,98 +1,170 @@
 ---
 name: gestalt-ui-review
-description: Diseña, audita o perfecciona la interfaz de un sitio o una app cuando se pueden malinterpretar la agrupación, la prioridad o el siguiente paso, y cuando el resultado debe sentirse propio y cuidado en lugar de simplemente ordenado. Compara direcciones estructuralmente distintas y verifica la elegida en estados reales de la interfaz. No se aplica a cambios solo de backend ni a correcciones de una línea de texto.
+description: Diseña, audita o refina la interfaz de un sitio o una app cuando el usuario puede leer mal qué va junto, qué importa primero o qué hacer después, y cuando el resultado debe sentirse propio y cuidado en lugar de genéricamente ordenado. Parte de la evidencia sobre agrupación perceptiva y carga cognitiva, compara direcciones estructuralmente distintas y verifica el diseño elegido en estados reales de la interfaz. No sirve para cambios solo de backend ni para arreglar una línea de texto.
 ---
 
-# Revisión de interfaces con Gestalt
+# Revisión de UI Gestalt
 
-Diseña para lo que la persona debe percibir y hacer, no para cuántas reglas de diseño aplicas. Una maqueta puede agrupar todo correctamente y aun así resultar olvidable; aquí se revisan las dos cosas. Es un proceso de revisión e implementación, no el modelo Gestalt de Variant ni una reconstrucción de su funcionamiento interno.
+Diseña para lo que una persona percibe y hace, no para cuántas reglas se aplican. La agrupación, la relación figura–fondo y la saliencia se resuelven en unos cientos de milisegundos, antes de que nadie lea una palabra: una pantalla se ve primero como imagen y se lee después como documento. Por eso un límite equivocado no es una cuestión de gusto: cuesta un tiempo de búsqueda que ningún pulido devuelve. Y una composición puede agrupar todo bien y aun así resultar olvidable, así que aquí se revisan las dos cosas.
 
-## 1. Define el encargo visual
+Cada principio de abajo lleva tres cosas: cómo funciona, qué predice y qué puedes contar o comprobar en la pantalla real. Las cifras de estudios controlados van citadas; los umbrales que son solo convención se marcan como convención. El tamaño de efecto de un artículo es evidencia sobre su muestra, nunca una medición de tu pantalla. Esto es un flujo de revisión e implementación, no el modelo Gestalt de Variant ni una reconstrucción de su interior.
 
-Indica el público objetivo, la pantalla y su estado actual, la próxima acción más importante y la información necesaria para decidir o actuar. Separa las restricciones reales (comportamiento, significado de los textos, seguridad, accesibilidad, dispositivo) del estilo negociable. Si ya hay interfaz, captura una referencia en el tamaño de ventana pertinente y anota qué observaste y qué supusiste. Si la pantalla cambia de estado, elige una secuencia real, no solo la pantalla inicial.
+## 1. Fijar el brief visual
 
-Fija un acuerdo de diseño ligero antes de explorar maquetas. Sigue el sistema existente y los componentes permitidos cuando los haya; si no, registra un conjunto pequeño de roles de tipografía, espaciado y color propios del producto. Comprueba el origen y el uso permitido de los recursos y los datos que respaldan las afirmaciones públicas. Usa la prueba de función y el ciclo de revisión tras renderizar de la guía; no prohíbas un motivo solo porque un modelo lo use a menudo, salvo las cuatro señales por defecto de la sección 4, que necesitan una razón propia de la pantalla para quedarse.
+Escribe el usuario objetivo, la pantalla y su estado actual, la siguiente acción más importante y la información necesaria para decidir o actuar. Después escribe, en palabras del usuario, la única mala lectura que esta pantalla evita: «¿este descuento vale para los dos artículos?», «¿cuál de estos dos botones guarda?». Cada decisión posterior responde a esa frase o se elimina. Separa las restricciones reales (comportamiento, semántica del texto, seguridad, accesibilidad, dispositivo) de lo que es estilo negociable. En una interfaz existente, captura una base en el viewport relevante y distingue lo observado de lo supuesto. Si la página cambia de estado, elige una secuencia real, no solo la primera pantalla.
 
-En un encargo visual relevante, busca referencias por tu cuenta antes de decidir la dirección: define una pregunta visual, busca un precedente cercano y otro que contraste, y abre las fuentes reales. Deja constancia según la guía y formula tu propia tesis de diseño antes de implementar. Si no puedes navegar, dilo y continúa con una dirección marcada como no verificada; los enlaces que te den o que vengan con la skill no demuestran una búsqueda propia.
+Antes de explorar maquetas, fija un contrato de diseño ligero. Si el proyecto tiene sistema y componentes permitidos, síguelos; si no, registra un conjunto pequeño y propio de roles de tipografía, espaciado y color semántico. Comprueba la procedencia y el uso permitido de los recursos y la evidencia detrás de las afirmaciones públicas. Usa la prueba de función y el bucle de revisión renderizada del manual; no prohíbas un motivo solo porque un modelo lo use mucho, salvo los valores por defecto de la sección 6, que necesitan una razón específica de esta pantalla para quedarse.
 
-## 2. Decide qué pertenece al mismo grupo
+En un diseño visual sustancial, busca referencias tú mismo antes de fijar una dirección: define una pregunta visual, busca un precedente cercano y otro que contraste, y abre las fuentes reales. Usa el registro de exploración del manual y forma tu propia tesis de diseño antes de implementar. Si no puedes navegar, dilo y continúa con una dirección marcada como no verificada; los enlaces que te dan o que vienen con la habilidad no demuestran descubrimiento propio.
 
-Aplica solo los principios que resuelven una confusión concreta:
+## 2. Agrupar va antes que decorar
 
-- **Proximidad:** coloca juntos la etiqueta, el valor y su mensaje de error o ayuda, y separa más los grupos que no tienen relación. Una prueba útil: en escala de grises, ¿puedes dibujar los grupos previstos sin cambiar qué pertenece a dónde?
-- **Semejanza:** usa la misma gramática visual para el mismo papel. Si dos controles igual de destacados tienen consecuencias opuestas, sepáralos con texto visible y jerarquía. Nunca dependas solo del tono.
-- **Región común y conexión:** una superficie, un marco o un enlace hacen visible la pertenencia. Añade una región solo si el espaciado o la alineación son ambiguos. Un borde que encierra los elementos equivocados refuerza la agrupación equivocada.
-- **Figura y fondo:** haz legible el contenido esencial para la tarea frente a su entorno. Reduce primero la decoración que compite, antes de subir el contraste o el tamaño de todo lo demás; no ocultes acciones críticas.
-- **Buena continuación:** usa la alineación, el orden o un conector para que el paso siguiente se lea. Mantén el orden visual alineado con el del teclado y el de lectura, también cuando la maqueta se reorganiza.
-- **Destino común:** un movimiento coordinado puede sugerir un estado compartido. Úsalo solo cuando ese estado sea real y útil, y que el movimiento no sea la única señal. En una interfaz de sensores u óptica en vivo, verifica aparte si la animación afecta al dispositivo, no solo a la persona.
-- **Cierre:** un patrón incompleto también puede percibirse como un todo. Úsalo con moderación en símbolos o vistas previas reconocibles; no omitas etiquetas funcionales, estados ni instrucciones por un efecto visual.
+### 2.1 Quién gana primero
 
-Si las señales entran en conflicto, elige el resultado importante de la tarea: un estilo parecido no debe imponerse a un límite de grupo más claro, y la elegancia visual nunca gana a la operabilidad. No fuerces un único botón principal en un flujo que de verdad tiene dos opciones equivalentes.
+Nadie lee una maqueta y luego la agrupa: la agrupación llega con el primer vistazo. Las señales no pesan igual y, cuando dos se contradicen, gana la más fuerte aunque el autor quisiera otra cosa.
 
-## 3. Explora la estructura antes de programar
+| Señal | Fuerza | Qué hace | Qué cuesta cuando falla |
+| --- | --- | --- | --- |
+| Conectividad uniforme | máxima | un contorno continuo, un fondo común o un conector forman una unidad | une elementos sin relación y ningún espacio lo deshace |
+| Región común | muy alta | un límite que encierra define la pertenencia | un borde falso engaña más que uno ausente |
+| Proximidad | alta | un hueco mayor separa grupos | es ambigua si el hueco interno varía menos de 2:1 |
+| Similitud | media | misma forma, peso, color o tamaño implica mismo rol | inventa una familia entre controles sin relación |
+| Continuidad y alineación | media | un eje o borde compartido implica secuencia | impone una retícula sin significado |
+| Destino común | según el caso | el movimiento coordinado implica estado compartido | sugiere un estado que no se comparte |
+| Cierre | baja | el ojo completa un todo implícito | esconde una etiqueta o un estado |
 
-Para un cambio de diseño relevante, compara la referencia y al menos dos direcciones sensatas con **los mismos** contenidos y estados reales. Varía la estructura, no solo el color de acento, el radio, la tipografía o el espaciado. Si el encargo es acotado, compara un cambio puntual con la referencia. Para cada candidato, di qué pasa a verse más fácil, qué puede costar más descubrir y cómo se distingue la diferencia. Elige una dirección o quédate con la referencia; no mezcles todas las ideas por defecto.
+La conectividad y la región común actúan temprano y pueden imponerse a la proximidad y a la similitud (Palmer y Rock, 1994; Palmer, 1992): una caja que encierra agrupa su contenido aunque el espaciado o el color digan otra cosa. Así que sube desde la herramienta más débil que arregle la mala lectura: primero espacio, luego alineación, luego un conector, luego una región; el color es el último recurso y nunca funciona solo. Un borde no es un separador neutro: es la afirmación de agrupación más ruidosa de la pantalla.
 
-Da a cada dirección una **tesis de diseño** distinta: una jerarquía editorial, un puesto de trabajo tipo instrumento, una superficie táctil u otra metáfora anclada en este producto. La tesis debe cambiar al menos tres de estos cinco: escala tipográfica, eje de composición, densidad, uso de imágenes y la interacción principal. La sección 4 enumera las tres tesis y las decisiones concretas que implica cada una.
+### 2.2 Una región es una afirmación de significado, y una falsa está medida
+
+Brumby y Zhuang (CHI 2015, N=36) pidieron encontrar palabras en menús de 36 elementos, variando el orden semántico y la agrupación visual:
+
+- Los menús ordenados por significado se buscaron en 3,34 s frente a 4,23 s con los mismos elementos al azar: un 21 % más rápido antes de tocar ningún estilo.
+- Con agrupación visual, los grupos semánticos grandes tardaron 3,04 s frente a 3,62 s de los pequeños: otro 16 %.
+- En menús desordenados, la agrupación visual hizo la búsqueda **más lenta**: 4,51 s frente a 3,95 s sin cajas (p = ,03).
+
+De ahí sale la regla: una tarjeta o un panel se gana su borde solo cuando lo que contiene comparte un significado que el usuario ya tiene, y pocos grupos grandes con sentido ganan a muchos pequeños. «Cada sección es una tarjeta» no es orden neutro: afirma pertenencias que son falsas, con un coste medido de alrededor de un séptimo del tiempo de búsqueda. Cuenta las regiones de una pantalla. Si dos contiguas podrían fusionarse sin crear una mala lectura, fusiónalas, y deja el espacio donde el significado ya es evidente.
+
+### 2.3 Principio por principio: mecanismo, regla, comprobación
+
+- **Proximidad.** Lo cercano se lee como una cosa; es la herramienta de agrupación más barata y menos invasiva. Mantén el hueco entre grupos al menos el doble del hueco interno, y etiqueta, valor, ayuda y error dentro del mismo hueco. Comprobación: en escala de grises, borra mentalmente todos los bordes. ¿Sigues pudiendo dibujar los grupos buscados? Si no, el espacio no está trabajando.
+- **Similitud.** Una gramática visual compartida (forma, peso, tamaño, posición) dice «mismo rol», no «misma importancia». Nunca cargues significado solo con el tono: cerca del 8 % de los hombres tiene una deficiencia rojo–verde. Comprobación: el mismo componente en dos roles distintos, o dos roles vestidos con el mismo componente, es un defecto aunque se vea tranquilo.
+- **Región común.** Úsala cuando espacio y alineación de verdad no puedan sostener el límite, o cuando la región sea operable (una fila seleccionable, un panel arrastrable). Un límite es una afirmación; los límites anidados multiplican afirmaciones, así que deja dos niveles como máximo.
+- **Conectividad uniforme.** Una línea, un fondo compartido o un conector unen más de lo que un hueco separa. Úsalos para atar un control a su propia etiqueta o a su propio estado, y nunca para atar un valor a la fila equivocada.
+- **Figura–fondo.** Una figura por vista, y debe ser el objeto de la tarea. Sube el contraste de ese objeto y baja todo lo que compite antes de agrandar nada. El texto de cuerpo necesita al menos 4,5:1 contra su fondo (WCAG 2.2 AA); un control deshabilitado que no lo cumple es un defecto de usabilidad disfrazado de estado.
+- **Continuidad y alineación.** Un eje compartido se lee como secuencia, así que el orden visual debe ser el del DOM y el del tabulador, también tras el reflujo. El error de un campo pertenece al eje de ese campo, no a un aviso global.
+- **Destino común.** El movimiento es una señal fuerte y barata de «esto cambia junto». Úsala solo cuando sea cierto y acompáñala de una señal que no sea movimiento. En una interfaz con sensor en vivo u óptica, comprueba aparte si la animación afecta al dispositivo, no solo a la persona.
+- **Cierre.** Una forma incompleta puede percibirse entera: útil en iconos reconocibles y vistas previas, peligrosa en etiquetas, estados e instrucciones, que el ojo completará con gusto y mal.
+- **Prägnanz.** El ojo prefiere la lectura más simple, así que una ruptura deliberada de la retícula o de la simetría se lee como significativa. Eso la vuelve una herramienta: úsala una vez, donde el significado sea real.
+
+### 2.4 La jerarquía tiene una geometría medible
+
+Ma (2025, Applied Sciences, N=57) varió tamaño y distancia en formas superpuestas, tangentes y separadas. La superposición produjo la jerarquía percibida más fuerte; tangentes y separadas no diferían de forma significativa a igual tamaño; en elementos separados fue la diferencia de tamaño la que restauró la jerarquía. Así que para decir «B pertenece a A», superpón o anida; para decir «B es otro nivel, no un hijo», separa y cambia el tamaño. Dos elementos lado a lado con el mismo tamaño se leen como pares, por mucho que el texto insista en lo contrario.
+
+Los principios también se acumulan. Zheng et al. (2025, IEEE ICCE-Asia, N=60, seguimiento ocular) aplicaron similitud, proximidad y cierre juntos y midieron un 28 % menos de tiempo de búsqueda de información y un 35 % más de precisión que en las interfaces más débiles. Burch et al. (2025, VINCI, N=17) hallaron que las interfaces que respetan proximidad, similitud, región común y figura–fondo producen trayectorias de ratón y tiempos de tarea más cortos; con 17 participantes, léelo como dirección, no como tamaño de efecto. Aplicar bien un principio es el principio; una pantalla que rompe uno mientras respeta los demás sigue leyéndose como ruido.
+
+### 2.5 Cuando las señales chocan
+
+Por defecto gana la señal más fuerte, pero decide la tarea. La similitud no debe imponerse a un límite de grupo más claro, la elegancia no se impone a la operabilidad y el orden decorativo no se impone al orden de lectura. No fuerces una única acción principal en un flujo que de verdad tiene dos opciones equivalentes: eso es una jerarquía falsa, y hace más lentas las dos.
+
+## 3. Las leyes que fijan tiempo, atención y memoria
+
+La agrupación decide qué va junto. Estas leyes deciden cuánto tarda el paso siguiente y qué queda después.
+
+| Ley | Qué predice | Regla de diseño | Cómo comprobarlo |
+| --- | --- | --- | --- |
+| Búsqueda de rasgo y de conjunción (Treisman y Gelade, 1980) | un objetivo único en un rasgo se encuentra en paralelo; uno que solo se distingue por una combinación se busca en serie, elemento a elemento | haz único en una dimensión lo que el usuario debe encontrar: una forma rellena entre contornos, no un círculo de color entre cuadrados de color | desenfoca las etiquetas: ¿sigue localizable de un vistazo? |
+| Hick–Hyman (Hick 1952; Hyman 1953) | el tiempo de decisión crece con log₂ de opciones equiprobables y discriminables; cada duplicación añade un incremento casi constante | 5±2 opciones reales en la primera pantalla; el resto va a una segunda decisión en vez de encogerlo todo | cuenta los controles del primer viewport que responden a «¿y ahora qué?» |
+| Fitts (1954) | el tiempo de movimiento crece con la relación distancia/tamaño, log₂(2D/W) | objetivos principales de al menos 44×44 CSS px (24×24 es el mínimo de WCAG 2.2, 44–48 la convención de plataforma); lo que se usa junto, cerca; lo destructivo, fuera del camino principal | alcanza la acción principal con el pulgar en 390 px; mide la separación del par que la gente compara |
+| Miller y Cowan | la amplitud es de unos 7±2, pero el foco de atención limitado retiene unos 4 bloques (3–5) | agrupa en 3–5 grupos con sentido por vista; agrupa solo por un significado que el usuario ya tenga | cuenta grupos, no elementos; ¿puedes nombrar cada grupo en dos palabras? |
+| Von Restorff (1933) | en un conjunto homogéneo se recuerda mejor el único elemento distinto | como mucho 1–2 énfasis por vista; si tres cosas gritan, nada queda aislado | entrecierra los ojos un segundo: ¿qué única cosa ves? Si son dos, elige |
+| Posición serial | se recuerdan mejor el primero y el último de una secuencia; el medio se pierde | pon la acción segura por defecto y la salida en los extremos de una lista o navegación | elige un elemento del medio: ¿se encuentra en menos de dos segundos? |
+| Pico–final (Cockburn, Quinn y Gutwin, CHI 2015) | la experiencia recordada sigue al pico y al final juntos; cambiar solo uno no cambió la preferencia en su estudio, y todas las series exigían el mismo esfuerzo total | diseña el marco de finalización y el de recuperación de error con el mismo cuidado que el inicial | captura la última pantalla del flujo y su peor estado; ¿publicarías cada una sola? |
+| Zeigarnik (1927) | las tareas interrumpidas e inacabadas se quedan en la mente | muestra lo que falta, no solo lo hecho; que el progreso sea honesto | ¿el flujo dice «3 de 5» o solo dibuja una barra? |
+| Umbral de Doherty (Doherty y Kelis, 1982) | una respuesta por debajo de unos 400 ms mantiene atención y flujo; 0,1 s se lee como instantáneo, 1 s mantiene el hilo, 10 s lo pierde (Nielsen, 1993) | acusa cada pulsación al instante con un estado pulsado; pasado 1 s, muestra progreso y una forma de cancelar | pulsa el control más lento y mide cuánto tarda en parecer pulsado |
+| Estética–usabilidad (Kurosu y Kashimura, 1995; Tractinsky, 1997) | las interfaces atractivas se valoran como más usables de lo que son | trata la belleza como una máscara sobre defectos: verifica el éxito de la tarea aparte y no lo deduzcas del acabado | pide a alguien que ve la pantalla por primera vez que complete la tarea, no que puntúe el aspecto |
+| Carga cognitiva (Sweller; efecto de atención dividida) | la carga extraña viene de separar lo que debe integrarse o de duplicar en redundancia | mantén etiqueta, unidad y error sobre el control que describen; elimina leyendas repetidas; mide la carga con instrumentos validados (Darejeh, Marcus, Mohammadi y Sweller, 2026, Human Factors) en vez de suponerla | ¿hay en pantalla una segunda copia de otra cosa de la pantalla? |
+
+**Qué está medido y qué es inferencia.** Aquí se mezclan cuatro tipos de evidencia de fuerza distinta. Medido en interfaces reales: el coste de agrupar de Brumby y Zhuang, las trayectorias de Burch, la ganancia combinada de Zheng, el pico–final de Cockburn, la jerarquía por superposición de Ma. Medido en laboratorios de psicología con material que no es una interfaz: Hick, Fitts, Miller y Cowan, von Restorff, Treisman, posición serial, Zeigarnik. Convención práctica, no hallazgo: objetivos de 44 px, el umbral de 400 ms, el contraste de 4,5:1. Inferencia de diseño a partir de un hallazgo de laboratorio: mostrar un conteo de progreso porque lo inacabado se queda en la mente. Di sobre cuál te apoyas al justificar una decisión, y no asciendas una inferencia a medición.
+
+## 4. Explorar la estructura antes de codificar
+
+En un cambio material, compara una base y al menos dos direcciones sensatas con el **mismo** contenido y estado reales. Varía la estructura, no solo el color de acento, el radio, la tipografía o el espaciado. Si la tarea es estrecha, compara un cambio puntual contra la base. Para cada candidato, di qué se ve más fácil, qué puede volverse más difícil de descubrir y cómo distinguirlo. Elige una dirección o quédate con la base; no combines todas las ideas por defecto.
+
+Da a cada dirección una **tesis de diseño** distinta: jerarquía editorial, espacio de trabajo tipo instrumento, superficie táctil u otra metáfora arraigada en este producto. La tesis debe cambiar al menos tres de: escala tipográfica, eje de composición, densidad, uso de imágenes y la interacción principal. La sección 5 enumera las tres tesis y las decisiones concretas de cada una.
 
 ### Comprobación obligatoria de divergencia estructural
 
-Antes de renderizar cualquier dirección, rellena esta tabla. Si una fila queda igual en los dos lados, ese eje todavía no está diseñado: cámbialo o descarta la dirección.
+Antes de renderizar cualquier dirección, rellena esta tabla. Si una fila es idéntica en los dos lados, ese eje aún no está diseñado: cámbialo o descarta la dirección. Cada eje es además una ley de la sección 3 disfrazada, así que cambiarlo cambia tiempo de decisión, alcance o forma recordada.
 
-| Eje | Dirección A | Dirección B |
-| --- | --- | --- |
-| Columnas en la primera pantalla | | |
-| Dónde vive la acción principal (dentro del contenido, anclada al lado, barra fija, integrada en una frase) | | |
-| Densidad sobre el pliegue (elementos o filas visibles) | | |
-| Metáfora de interacción principal (pulsar, conmutar, arrastrar, desplazar, ninguna) | | |
-| Modelo de contenedor (tarjetas, una sola superficie compartida, texto abierto con líneas) | | |
+| Eje | Dirección A | Dirección B | Ley que mueve |
+| --- | --- | --- | --- |
+| Columnas en el primer viewport | | | Hick, agrupación en bloques |
+| Dónde vive la acción principal (dentro del contenido, acoplada al lado, barra fija, en línea en una frase) | | | Fitts |
+| Densidad sobre el pliegue (elementos o filas visibles) | | | Cowan, búsqueda de rasgo |
+| Metáfora de interacción principal (pulsar, conmutar, arrastrar, desplazar, ninguna) | | | flujo, pico–final |
+| Modelo de contenedor (tarjetas, una superficie compartida, texto abierto con reglas) | | | región común |
 
-Después aplica la prueba de bloques en grises a 390 px y a ancho de escritorio: quita el color y luego los radios. El orden de lectura, los límites de grupo y la ubicación de la próxima acción deben seguir siendo distintos entre la pareja. Una pareja que solo recolorea, cambia la tipografía o redondea un mismo esqueleto falla y no es una segunda dirección. Anota si pasa o falla, y la única idea que conservas de la dirección descartada.
+Después haz la prueba de bloques en escala de grises a 390 px y a ancho de escritorio: quita el color y luego el radio. El orden de lectura, los límites de grupo y la ubicación de la acción siguiente deben seguir difiriendo entre el par. Un par que solo recolorea, retipa o redondea de otro modo un mismo esqueleto falla y no es una segunda dirección. Registra el pase, el fallo y la única idea que conservas de la dirección rechazada.
 
-## 4. Oficio visual y dirección táctil
+## 5. Oficio visual y dirección táctil
 
-La agrupación decide dónde van las cosas; el oficio decide si merece la pena mirar el resultado. Elige una tesis para cada dirección y llévala a través de los cinco parámetros: mezclar dos produce el término medio seguro que se lee como genérico.
+La agrupación decide dónde va cada cosa; el oficio decide si el resultado merece mirarse. Elige una tesis por dirección y llévala por los cinco parámetros: mezclar dos produce el punto medio seguro que se lee como genérico.
 
-**Editorial.** Una columna medida, notas al margen, un solo salto tipográfico grande, filetes finos en lugar de cajas, baja densidad, color usado como tinta. La interacción es leer: anclas, notas al pie, evidencia que se despliega. Encaja en escritura, documentación, archivos y en todo lo que el texto sea el producto.
+**Editorial.** Una columna medida, notas al margen, un salto tipográfico grande, filetes en vez de cajas, densidad baja, color usado como tinta. La interacción es leer: anclas, notas, evidencia desplegable. Sirve para escritura, documentación, archivos, todo donde el texto es el producto.
 
-**Instrumento.** Una retícula estricta, etiquetas pequeñas en monoespaciada, controles embutidos del mismo material, datos densos, alineación dura, ningún redondeo decorativo. La interacción es operar: interruptores, controles segmentados, teclas, un dial que cambia de estado. Encaja en herramientas, paneles, vistas de comparación y en todo aquello en lo que el usuario trabaja *dentro*.
+**Instrumento.** Retícula estricta, etiquetas mono pequeñas, controles del mismo material en relieve, datos densos, alineación dura, sin redondeos decorativos. La interacción es operar: interruptores, controles segmentados, teclas, un dial que cambia de estado. Sirve para herramientas, paneles, vistas comparativas, todo donde el usuario trabaja *dentro*.
 
-**Táctil-líquido.** Un fondo neutro cálido, un color material saturado, superficies suavemente extruidas, redondeos concéntricos, movimiento con muelle, controles que se hunden visiblemente. La interacción es tocar: pulsar, arrastrar, verter. Encaja en apps de consumo, incorporaciones y en todo lo que deba sentirse manipulado con la mano.
+**Táctil-líquido.** Un fondo neutro cálido, un color de material saturado, superficies suavemente extruidas, redondeo concéntrico, movimiento con muelle, controles que se hunden de forma visible. La interacción es tocar: pulsar, arrastrar, verter. Sirve para apps de consumo, incorporaciones, todo lo que debe sentirse en la mano.
 
-Sea cual sea la tesis, mantén estos mínimos:
+Sea cual sea la tesis, respeta estos suelos. Cada uno es un mecanismo perceptivo, no una preferencia de estilo:
 
-- **Jerarquía de superficies sin ruido de bordes.** Separa las capas por tono y sombra, no con contornos de 1 px. Dos elevaciones bastan: alzada (`0 1px 2px rgba(60,40,20,.06)` más `0 24px 48px -32px rgba(60,40,20,.45)`) y hundida (`inset 0 1px 0 rgba(255,255,255,.6)`, `inset 0 14px 28px -24px rgba(60,40,20,.5)`). Tiñe las sombras de cálido; una sombra negra sobre un fondo cálido parece suciedad. Deja como mucho dos filetes por pantalla, y solo donde una tabla o un corte de sección lo necesite.
-- **Geometría concéntrica.** Superficies grandes de 20–28 px, controles compactos de 12–16 px, pastillas seleccionables de 999 px. El radio de un hijo es el del padre menos el relleno entre ambos. Un escalón de redondeo por nivel de anidamiento; 8 px en todas partes es la señal de un sistema sin estilizar.
-- **Contraste tipográfico.** El tamaño de display, al menos 2,5× el del cuerpo; tracking de −0,02 a −0,05 em por encima de 32 px, altura de línea del cuerpo 1,5–1,65, medida de 42–66 caracteres, monoespaciada reservada para etiquetas, números e identificadores. Dos tamaños que difieren menos de un 20 % suelen ser un error.
-- **Color como material.** Un fondo que no sea `#fff` ni gris neutro, una tinta que no sea `#000`, un acento tomado de un material (arcilla, esmalte, mineral, tinta) en lugar del naranja por defecto de las interfaces. Un par semántico para atención y éxito, sin un tercer acento. Ningún degradado como única idea.
-- **Si se puede pulsar, se nota al pulsar.** Todo lo que un dedo puede tocar parece alzado y se hunde al pulsarse: `scale(.97)` con 1 px hacia abajo y una sombra más ceñida, en 120–160 ms. El hover se alza 1–2 px en 180 ms. El movimiento usa un muelle o `cubic-bezier(.22,1,.36,1)` entre 180 y 260 ms; respeta `prefers-reduced-motion` y nunca animes algo que mueva el foco.
-- **Ritmo de espaciado.** Una sola escala de cinco a siete pasos (4, 8, 12, 20, 32, 52). La proximidad solo se lee cuando los huecos entre grupos superan los de dentro, así que mantén esa proporción en 2:1 como mínimo.
+- **Jerarquía de superficies sin ruido de bordes.** Separa capas por tono y sombra, no con contornos de 1 px: un borde es una afirmación de región común, mientras el tono es profundidad sin pertenencia. Dos elevaciones bastan: elevada (`0 1px 2px rgba(60,40,20,.06)` más `0 24px 48px -32px rgba(60,40,20,.45)`) y hundida (`inset 0 1px 0 rgba(255,255,255,.6)`, `inset 0 14px 28px -24px rgba(60,40,20,.5)`). Tinta las sombras en cálido; una sombra negra sobre un fondo cálido se lee como suciedad. Como mucho dos filetes por pantalla, y solo donde una tabla o un corte de sección los necesite.
+- **Geometría concéntrica.** Superficies grandes 20–28 px, controles compactos 12–16 px, píldoras seleccionables 999 px. El radio hijo es el del padre menos el relleno entre ambos, para que las curvas se lean como un borde continuo (buena continuación) y no como dos arcos que compiten. Un paso de redondeo por nivel de anidación; 8 px en todo es la marca de un sistema sin definir.
+- **Contraste tipográfico.** Display al menos 2,5× el cuerpo, tracking −0,02 a −0,05 em por encima de 32 px, interlineado de cuerpo 1,5–1,65, medida de 42–66 caracteres, mono reservada a etiquetas, números e identificadores. Dos tamaños que difieren menos del 20 % no se leen ni como un nivel nuevo ni como la misma línea: suelen ser un error.
+- **Color como material.** Un fondo que no sea `#fff` ni gris neutro, una tinta que no sea `#000`, un acento tomado de un material (arcilla, esmalte, mineral, tinta) y no del naranja por defecto de las interfaces. Un par semántico para atención y éxito, sin un tercer acento. Un solo acento es también el efecto de aislamiento en el plano del color: acentúa todo y nada destaca.
+- **Pulsable significa pulsable.** Lo que un dedo puede tocar parece elevado y se hunde al pulsar: `scale(.97)` con 1 px abajo y sombra más cerrada, 120–160 ms, lo bastante rápido para acusar la pulsación dentro del umbral de 400 ms. El hover sube 1–2 px en 180 ms. El movimiento usa un muelle o `cubic-bezier(.22,1,.36,1)` entre 180 y 260 ms; respeta `prefers-reduced-motion` y nunca animes algo que mueve el foco.
+- **Ritmo de espaciado.** Una escala de cinco a siete pasos (4, 8, 12, 20, 32, 52). La proximidad solo se lee cuando el hueco entre grupos supera el interno, así que mantén esa proporción en 2:1 o más; la escala es el instrumento que hace visible la proporción.
 
-### Regla contra la convergencia
+## 6. Puerta de cierre: convergencia y marcas por defecto
 
-Antes de entregar, enumera los valores por defecto que este encargo produciría sin ninguna decisión; en una landing suele ser: héroe partido con panel de demostración a la derecha, tres tarjetas de funciones, una llamada a la acción en pastilla con degradado, fondo crema con acento serif en cursiva y una fila de números sin fuente. Marca cuáles sobreviven sin cambios. Si sobreviven dos o más, la pantalla es una plantilla con palabras nuevas y la dirección necesita una decisión estructural de verdad desde la sección 3. Un valor por defecto solo se permite con una frase sobre el trabajo que hace aquí y que una alternativa más sobria no podría hacer; un ornamento deliberado que sostiene el tono del producto es una razón válida, y un control que de verdad es una pastilla también.
+Todo lo que un modelo añade por ser modelo se revisa aquí, una sola vez, contra la pantalla renderizada.
 
-**Señales por defecto de la IA.** Cuatro patrones aparecen mucho más en pantallas hechas por IA que en las humanas. No entregues ninguno salvo que una frase nombre el trabajo que hace aquí y que una alternativa más sobria no podría hacer.
+### Regla anticonvergencia
 
-- **Etiqueta sobre el título (eyebrow).** Una línea pequeña en mayúsculas con mucho espaciado sobre un título, que repite lo que el título ya dice. En el conjunto de entrenamiento del detector de slop del benchmark Frontier Design de Contra Labs, el 93 % de las páginas de IA la usan en al menos la mitad de sus secciones, frente al 11 % de las humanas. Si la etiqueta lleva información real —una fecha, una categoría por la que se filtra, un estado actual—, intégrala en el título o ponla a tamaño de lectura.
-- **Palabra en cursiva dentro del titular.** Una palabra o frase del titular principal en serif cursiva para dar énfasis. Ninguno de los diseños dorados humanos de ese benchmark lo hace. El énfasis sale del texto, el peso, el tamaño o un salto de línea.
-- **Números de sección decorativos.** Prefijos `01, 02, 03` que visten secciones independientes como pasos o páginas. Ninguna página humana del benchmark los numera. Conserva un número solo cuando identifica un objeto, un orden o un estado reales.
-- **Flechas en botones y enlaces.** `→` o `↗` al final de una acción. La flecha delata a la familia del modelo: una pone `→` en el 96 % de sus páginas frente al 46 % de las demás, y otra `↗` en el 94 % frente al 12 %. Usa `↗` solo en enlaces que de verdad abren otra pestaña, con una indicación accesible, y `→` solo cuando la dirección es la acción.
+Antes de publicar, enumera los valores por defecto que este brief produciría sin ninguna decisión: en una landing suelen ser héroe partido con panel de demo a la derecha, tres tarjetas de funciones, botón píldora con degradado, fondo crema con acento serif en cursiva y una fila de números sin fuente. Marca cuáles sobreviven sin cambios. Si sobreviven dos o más, la pantalla es una plantilla con otras palabras y la dirección necesita una decisión estructural real de la sección 4. Un valor por defecto que sobrevive solo se permite con una frase sobre el trabajo que hace aquí y que una alternativa más sobria no podría hacer; un adorno deliberado que lleva el tono del producto es una razón válida, y también lo es un control que de verdad es una píldora.
+
+### La paleta viene del producto, no de los ejemplos
+
+Las diez direcciones de [references/example.md](references/example.md) y el sitio de este repositorio son diez respuestas, no la paleta de la skill. El papel crema, la tinta negra y el acento arcilla pertenecen a ese único producto. No los reutilices —ni la paleta de un solo ejemplo— salvo que el material, la luz o la marca de este producto den la misma razón. Fija fondo, tinta, acento y contraste de nuevo para cada pantalla: una terminal de trading nocturna, un formulario de clínica a mediodía y un muestrario de imprenta no comparten superficie. Si el resultado se puede confundir con uno de los ejemplos, cambia el fondo, la densidad o el eje de composición.
+
+### Las cuatro marcas por defecto
+
+Estas cuatro aparecen mucho más en pantallas hechas por modelos que en las humanas. No publiques ninguna sin una frase que nombre el trabajo que hace aquí y que una alternativa más sobria no podría hacer.
+
+- **Etiqueta sobre el título (eyebrow).** Una línea pequeña en mayúsculas y con tracking amplio sobre un encabezado, que repite lo que el encabezado ya dice. En el conjunto de entrenamiento slop del benchmark Frontier Design de Contra Labs, el 93 % de las páginas de IA la usan en al menos la mitad de sus secciones, frente al 11 % de las humanas. Si la etiqueta lleva información real —una fecha, una categoría filtrable, un estado en vivo—, intégrala en el título o ponla a tamaño de lectura.
+- **Palabra en cursiva en el titular.** Una palabra o frase del titular principal en serif cursiva para enfatizar. Ninguno de los diseños dorados humanos de ese benchmark lo hace. Consigue el énfasis con las palabras, el peso, el tamaño o un salto de línea.
+- **Números de sección decorativos.** Prefijos `01, 02, 03` que disfrazan secciones independientes de pasos o páginas. Ninguna página humana del benchmark los numera. Deja un número solo donde identifique un objeto, un orden o un estado reales.
+- **Flechas en botones y enlaces.** `→` o `↗` añadidos a una acción. La flecha delata a la familia del modelo: una pone `→` en el 96 % de sus páginas frente al 46 % de las demás, otra `↗` en el 94 % frente al 12 %. Deja `↗` solo en enlaces que de verdad abren una pestaña nueva, con una señal accesible, y `→` solo donde la dirección sea la acción.
 
 Fuente: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-design-benchmark) (noviembre de 2026).
 
-Mantén exactamente un recurso visual distintivo por pantalla, derivado del objeto, el material o los datos del propio producto. Debe poder operarse o informar, no ser decoración superpuesta. Después juzga por separado oficio y usabilidad: ritmo tipográfico, alineación, contención y coherencia entre estados para el oficio; jerarquía, claridad de las acciones, accesibilidad y flujo de la tarea para la usabilidad. Un candidato visualmente emocionante que rompe una tarea crítica no gana: guarda su mejor idea para una revisión en lugar de entregar todo el borrador.
+### Auditoría de salida genérica
 
-## 5. Verifica la dirección elegida
+Una composición ordenada puede seguir siendo intercambiable. En un brief de gusto, revisa cuatro dimensiones por separado: **composición** (si cada sección se vuelve tarjeta, pregunta qué límite es pertenencia real), **especificidad** (reescribe cualquier texto que serviría a otro producto; un motivo de este dominio vale más que varios florituras), **oficio** (ritmo tipográfico, alineación, espaciado y contraste entre estados; pasa las cuatro marcas anteriores sobre la misma pantalla) y **acabado** (estados vacío, ocupado, error y recuperación). Registra una edición concreta y una conservación deliberada, incluido el adorno que gana a la alternativa simple.
 
-En trabajo visual relevante, ejecuta el [ciclo de revisión visual](references/visual-review.md) obligatorio: mira de verdad las pantallas de referencia, renderiza dos direcciones estructurales con contenido igualado, rechaza los cambios solo cosméticos, corrige y vuelve a renderizar. Si no puedes inspeccionar imágenes ni un navegador, marca la revisión visual como no verificada; el texto del código, las comprobaciones del DOM y generar capturas no cuentan. Antes de dar por terminada una revisión de diseño relevante o una limpieza de lo genérico, aplica la puerta de cierre de esa referencia. Una prueba funcional superada, un detector limpio o una captura guardada no bastan por sí solos para pasar la puerta visual.
+Deja exactamente un dispositivo visual distintivo por pantalla, derivado de un objeto, material o dato del propio producto. Debe ser operable o informativo: el rasgo único de una búsqueda de rasgo, no decoración encima. Luego juzga oficio y usabilidad por separado: ritmo tipográfico, alineación, contención y consistencia entre estados para el oficio; jerarquía, claridad de la acción, accesibilidad y flujo de tarea para la usabilidad. Un candidato visualmente emocionante que rompe una tarea crítica no gana: guarda su única idea fuerte para una revisión en vez de publicar el borrador entero.
 
-- Prueba la tarea principal, el camino de volver o deshacer y los estados vacío, de carga, de error y de finalización que correspondan. Examina la página renderizada, no solo su código. Comprueba un ancho estrecho y texto ampliado; busca controles fijos que tapen contenido, trampas de ajuste o desplazamiento y pérdida de foco. Ejercita el teclado, un foco visible claro, señales no dependientes del color y movimiento reducido cuando proceda. Un anillo de foco del color del fondo sobre un pie oscuro es un anillo fallido.
-- Haz una pregunta observable: «¿Qué acción parece la siguiente?», «¿A qué control pertenece este estado?», «¿Puedo completar la tarea sin saltarme la acción de recuperación?». Compara con contenido, estado y ventana igualados. Informa de lo observado por separado del juicio del revisor o de una prueba con usuarios propuesta. Si no han participado usuarios independientes, no llames a la comparación un estudio de usabilidad ni afirmes un beneficio medido.
-- Conserva la identidad de producto, la accesibilidad y el comportamiento existentes salvo que el encargo pida cambiarlos. En interfaces ligadas a hardware, preserva la geometría y los tiempos de la señal funcional según corresponda e informa por separado de las comprobaciones visuales y en dispositivo real. No publiques ni edites un sitio existente solo por una auditoría de diseño.
+## 7. Verificar la dirección elegida
 
-Si sirve, entrega: problema de la referencia → dos direcciones y su compromiso → recomendación → comprobaciones y límites. Consulta el [ejemplo práctico y las fuentes](references/example.md) para una interfaz que depende de estados.
+En trabajo visual sustancial, ejecuta el [bucle de revisión visual](references/visual-review.md): mira las pantallas de referencia, renderiza dos direcciones estructurales con contenido comparable, rechaza cambios solo cosméticos, corrige y vuelve a renderizar. Si no puedes inspeccionar imágenes o un navegador, marca la revisión visual como no verificada; el texto fuente, las comprobaciones del DOM y la creación de capturas no cuentan. Antes de dar por terminado un rediseño sustancial o una limpieza de slop, aplica la puerta de cierre de ese documento. Un pase funcional, un detector limpio o una captura guardada no superan por sí solos la puerta visual.
 
-Para elegir referencias visuales basadas en fuentes, la visibilidad de las acciones y los traspasos de foco, usa la [guía de revisión](references/review-playbook.md). Deja la investigación externa como opcional en arreglos acotados y en trabajo sobre un sistema existente sin una pregunta visual abierta.
+Mide, no afirmes. Pasa estas comprobaciones baratas por la pantalla renderizada y anota el resultado: **primer vistazo** (¿en qué único objeto aterriza el ojo?), **entrecierro** (¿qué grupos sobreviven?), **grises** (¿quedan los límites buscados sin color?), **conteo** (regiones, énfasis, acentos en competencia, opciones del primer viewport) y **tiempo** (¿cuánto tarda el control más lento en parecer pulsado?).
 
-Una composición ordenada también puede sentirse genérica. Cuando el encargo es de criterio estético, usa la auditoría de salida genérica de la guía para revisar textos o motivos intercambiables, contenedores repetitivos y estados inacabados. Conserva el ornamento intencionado cuando supera a la alternativa más simple.
+- Prueba la tarea central, el camino de vuelta o deshacer y los estados vacío, de carga, de error y de completado. Inspecciona la página renderizada, no solo su código. Revisa un ancho estrecho y texto ampliado: controles fijos que tapan contenido, trampas de salto o scroll y foco perdido. Ejercita el teclado, un foco visible claro, señales que no dependan del color y movimiento reducido cuando aplique. Un anillo de foco del color del fondo sobre un pie oscuro es un anillo fallido.
+- Haz una pregunta observable: «¿Qué acción parece la siguiente?», «¿A qué control pertenece este estado?», «¿Puedo terminar sin perder la acción de recuperación?». Compara con contenido, estado y viewport iguales. Reporta lo observado aparte del juicio del revisor o de una prueba de usuario propuesta. Si no participaron usuarios independientes, no llames a la comparación un estudio de usabilidad ni afirmes una mejora medida para el usuario: un estudio citado es evidencia sobre su muestra, no sobre esta pantalla.
+- Conserva la identidad, la accesibilidad y el comportamiento existentes salvo que la petición pida cambiarlos. En interfaces acopladas al hardware, conserva la geometría y el tiempo de la señal funcional, y reporta por separado las comprobaciones visuales y las de dispositivo real. No publiques ni edites un sitio existente solo por una auditoría de diseño.
+
+Si sirve, devuelve: problema de la base → dos direcciones y su equilibrio → recomendación → comprobaciones y límites. Consulta las [direcciones de referencia y fuentes](references/example.md) para diez direcciones y los estudios citados.
+
+Para elegir referencias visuales con fuente, la visibilidad de las acciones y los traspasos de foco, usa el [manual de revisión](references/review-playbook.md). En arreglos estrechos y trabajo sobre sistemas existentes sin una pregunta visual abierta, la investigación externa es opcional.

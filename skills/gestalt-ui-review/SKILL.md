@@ -1,55 +1,113 @@
 ---
 name: gestalt-ui-review
-description: Design, audit, or refine a website or app UI when users may misread what belongs together, what matters first, or what to do next — and when the result must feel distinct and crafted rather than generically tidy. Compare structurally different directions and verify the chosen design in real UI states. Not for backend-only changes or a requested one-line copy fix.
+description: Design, audit, or refine a website or app UI when users may misread what belongs together, what matters first, or what to do next — and when the result must feel distinct and crafted rather than generically tidy. Reasons from perceptual grouping and cognitive-load evidence, compares structurally different directions, and verifies the chosen design in real UI states. Not for backend-only changes or a requested one-line copy fix.
 ---
 
 # Gestalt UI Review
 
-Design for what a person should perceive and do, not for how many design rules are applied. A layout can group everything correctly and still be forgettable; both are reviewed here. This is a review/implementation workflow, not the Variant Gestalt model or a reconstruction of its internals.
+Design for what a person perceives and does, not for how many rules are applied. Grouping, figure–ground and salience resolve within a few hundred milliseconds, before anyone reads a word: a screen is seen as a picture first and read as a document second. A wrong boundary is therefore not a matter of taste — it costs search time that no amount of polish gives back. A layout can also group everything correctly and still be forgettable, so both are reviewed here.
+
+Each claim below carries the mechanism, what it predicts, and an observation or number you can check on the actual screen. Numbers from controlled studies are cited; practical thresholds are marked as conventions rather than measurements. A published effect is evidence about a population, never a measurement of your screen. This is a review and implementation workflow, not the Variant Gestalt model or a reconstruction of its internals.
 
 ## 1. Set the visual brief
 
-State the target user, screen and current state, most important next action, and the information needed to decide or act. Separate genuine constraints (behavior, copy semantics, safety, accessibility, device) from negotiable styling. For existing UI, capture a baseline at the relevant viewport; note what is observed versus assumed. If the page has state changes, pick a real sequence, not only the landing screen.
+State the target user, screen and current state, most important next action, and the information needed to decide or act. Then write the one misread you are preventing in the user's words — "does this discount apply to both items?", "which of these two buttons saves?". Every later decision answers that sentence or is cut. Separate genuine constraints (behavior, copy semantics, safety, accessibility, device) from negotiable styling. For existing UI, capture a baseline at the relevant viewport and note what is observed versus assumed. If the page has state changes, pick a real sequence, not only the landing screen.
 
-Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it, apart from the four default tells in section 4, which need a screen-specific reason to stay.
+Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it, apart from the defaults in section 6, which need a screen-specific reason to stay.
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
-## 2. Decide what belongs together
+## 2. Grouping comes before decoration
 
-Apply only the principles that address a concrete misunderstanding:
+### 2.1 The precedence ladder
 
-- **Proximity:** Put a label, value and its error/help near one another, with greater separation between unrelated groups. A useful check: in grayscale, can you draw the intended groups without changing what belongs where?
-- **Similarity:** Use the same visual grammar for the same role. If two equally prominent controls have opposite stakes, separate them through visible wording and hierarchy. Never rely on hue alone.
-- **Common region and connectedness:** A surface, frame, or link makes membership visible. Add a region only if spacing or alignment is ambiguous. A border containing the wrong items reinforces the wrong grouping.
-- **Figure–ground:** Make the task-critical content readable against its surroundings. Suppress competing decoration before increasing everything else's contrast or size; do not hide critical actions.
-- **Good continuation:** Use alignment, order, or a connector to make the next step legible. Match visual order with keyboard and reading order, including when the layout reflows.
-- **Common fate:** Coordinated motion can imply a shared state. Use it only when that is true and useful; motion cannot be the only cue. For a live sensor or optical interface, independently verify whether animation affects the device, not just the person.
-- **Closure:** Incomplete patterns can still be perceived as a whole. Use it sparingly for recognizable symbols or previews; do not omit functional labels, states, or instructions for the sake of a visual effect.
+People do not read a layout and then group it; the grouping arrives with the first glance. The cues are not equal, and when two disagree the stronger one wins whatever the author intended.
 
-If cues conflict, choose the important task outcome: similar styling must not override a clearer group boundary, and visual elegance never overrides operability. Do not force one primary CTA on a workflow that genuinely has two equal choices.
+| Cue | Strength | What it does | What it costs when wrong |
+| --- | --- | --- | --- |
+| Uniform connectedness | strongest | a continuous contour, shared ground or connector makes one unit | binds unrelated items, and no gap can undo it |
+| Common region | very strong | an enclosing boundary defines membership | one false border misleads more than a missing one |
+| Proximity | strong | a larger gap separates groups | ambiguous when internal gaps vary by less than 2:1 |
+| Similarity | moderate | same shape, weight, color or size implies same role | invents a family across unrelated controls |
+| Continuation and alignment | moderate | a shared axis or edge implies sequence | imposes a grid that carries no meaning |
+| Common fate | situational | coordinated motion implies a shared state | implies a state that is not shared |
+| Closure | weak | the eye completes an implied whole | hides a label or a state |
 
-## 3. Explore structure before coding
+Connectedness and common region act early and can override proximity and similarity (Palmer & Rock, 1994; Palmer, 1992): an enclosing box groups its contents even when spacing or color argue otherwise. So reach for the weakest tool that fixes the misread — spacing first, then alignment, then a connector, then a region — and treat color as the last resort that never works alone. A border is not a neutral separator; it is the loudest grouping claim on the screen.
+
+### 2.2 A region is a claim of meaning, and a false one is measured
+
+Brumby and Zhuang (CHI 2015, N=36) had people find items in 36-item menus while varying semantic order and visual grouping:
+
+- Semantically ordered menus were searched in 3.34 s against 4.23 s for the same items in random order — 21 % faster before any styling.
+- With visual grouping, large semantic groups took 3.04 s against 3.62 s for small groups — another 16 %.
+- On randomly ordered menus, visual grouping made search **slower**: 4.51 s against 3.95 s without boxes (p = .03).
+
+So a card or panel earns its boundary only when the items inside share a meaning the user already holds, and fewer, larger, meaningful groups beat many small ones. "Every section is a card" is not neutral tidiness; it asserts memberships that are false, at a measured cost of roughly a seventh of search time. Count the regions on a screen. Where two adjacent ones could merge without creating a misread, merge them, and prefer spacing wherever the meaning is already obvious.
+
+### 2.3 Each principle: mechanism, rule, check
+
+- **Proximity.** Nearby things are read as one thing; it is the cheapest and least intrusive grouping tool. Keep the gap between groups at least twice the gap inside them, and keep label, value, help and error inside one gap. Check: in grayscale, delete every border in your head — can you still draw the intended groups? If not, spacing is not doing the work.
+- **Similarity.** Shared visual grammar (shape, weight, size, position) says "same role"; it does not say "same importance". Never carry meaning on hue alone — about 1 in 12 men has a red–green deficiency. Check: the same component in two different roles, or two roles wearing the same component, is a defect even when it looks calm.
+- **Common region.** Use it when spacing and alignment genuinely cannot carry the boundary, or when the region is itself operable (a selectable row, a draggable panel). One boundary is one claim; nested boundaries multiply claims, so keep two levels at most.
+- **Uniform connectedness.** A rule, a shared ground or a line joins elements more strongly than a gap separates them. Use it to bind a control to its own label or status, and never to tie a value to the wrong row.
+- **Figure–ground.** One figure per view, and it should be the object of the task. Raise contrast on that object and lower everything competing with it before enlarging anything. Body text needs at least 4.5:1 against its ground (WCAG 2.2 AA); a disabled control that fails it is a usability defect dressed as a state.
+- **Continuation and alignment.** A shared axis is read as a sequence, so visual order must be DOM order and tab order, including after reflow. A field's error belongs on the field's axis, not in a global banner.
+- **Common fate.** Motion is a strong, cheap cue for "these change together". Use it only when that is true, and pair it with a non-motion cue. For a live sensor or optical interface, verify separately whether animation affects the device, not just the person.
+- **Closure.** An incomplete shape can still be perceived as a whole — useful for recognizable icons and previews, dangerous for labels, states and instructions, which the eye will happily complete wrongly.
+- **Prägnanz.** The eye prefers the simplest reading, so a deliberate break in the grid or symmetry reads as meaningful. That makes it a tool: use it once, where the meaning is real.
+
+### 2.4 Hierarchy has a measurable geometry
+
+Ma (2025, Applied Sciences, N=57) varied size and distance for overlapping, touching and separated shapes. Overlap produced the strongest perceived hierarchy; touching and separated shapes showed no significant difference at equal size; a size difference was what restored hierarchy for separated elements. So to say "B belongs under A", overlap or nest them; to say "B is a different level, not a child", separate them and change the size. Two elements sitting side by side at the same size read as peers, however much the copy insists otherwise.
+
+The principles also compound. Zheng et al. (2025, IEEE ICCE-Asia, N=60, eye tracking) applied similarity, proximity and closure together and measured 28 % less information-search time and 35 % higher accuracy than the weaker interfaces. Burch et al. (2025, VINCI, N=17) found interfaces following proximity, similarity, common region and figure–ground produced shorter mouse paths and shorter completion times; with 17 participants, read that as direction rather than an effect size. One principle applied well is a start, but a screen that violates one while obeying the rest still reads as noise.
+
+### 2.5 When cues conflict
+
+The stronger cue wins by default, but the task decides. Similarity must never override a clearer group boundary, visual elegance never overrides operability, and decorative order never overrides reading order. Do not force a single primary action onto a workflow that genuinely has two equal choices: that is a false hierarchy, and it makes both choices slower.
+
+## 3. The laws that set time, attention and memory
+
+Grouping decides what belongs together. These decide how long the next step takes and what is remembered afterwards.
+
+| Law | What it predicts | Design rule | Check on the screen |
+| --- | --- | --- | --- |
+| Feature vs. conjunction search (Treisman & Gelade, 1980) | a target unique in one feature is found in parallel; one defined only by a combination is found serially, item by item | make the thing the user must find unique on one dimension — a filled shape among outlines, not a colored circle among colored squares | blur the labels: is the target still findable in one glance? |
+| Hick–Hyman (Hick 1952; Hyman 1953) | decision time grows with log2 of equally likely, discriminable choices; each doubling adds a roughly constant increment | 5±2 real choices on the first screen; stage the rest into a second decision instead of shrinking everything | count the controls in the first viewport that answer "what now?" |
+| Fitts (1954) | movement time grows with the distance/target-size ratio, log2(2D/W) | primary targets ≥44×44 CSS px (24×24 is the WCAG 2.2 minimum, 44–48 the platform convention); keep what is used together close; keep destructive actions off the primary path | on a 390 px screen, thumb-reach the primary action; measure the gap in the pair people compare |
+| Miller / Cowan | span is roughly 7±2, but the capacity-limited focus holds about 4 chunks (3–5) | chunk into 3–5 meaningful groups per view; chunk only by a meaning the user already has | count groups, not items; can you name each group in two words? |
+| Von Restorff (1933) | in a homogeneous set, the one item that differs is recalled best | at most 1–2 emphases per view; if three things shout, nothing is isolated | squint for one second: what single thing do you see? If two, choose |
+| Serial position | first and last items of a sequence are recalled best; the middle is lost | put the default, safe action and the escape at the ends of a list or nav | pick a middle item: findable in under two seconds? |
+| Peak–end (Cockburn, Quinn & Gutwin, CHI 2015) | remembered experience follows the peak and the end together; manipulating only one did not change preference in their study, and all series demanded the same total effort | design the completion frame and the error-recovery frame as carefully as the landing frame | screenshot the last screen of the flow and its worst state; would you ship either alone? |
+| Zeigarnik (1927) | interrupted, unfinished tasks stay in mind | show what is left, not only what is done; keep progress honest | does the multi-step flow say "3 of 5", or only draw a bar? |
+| Doherty threshold (Doherty & Kelis, 1982) | response under about 400 ms keeps attention and flow; 0.1 s reads as instant, 1 s keeps the thread, 10 s loses it (Nielsen, 1993) | acknowledge every press immediately with a pressed state; past 1 s show progress and a way to cancel | press the slowest control and time how long it takes to look pressed |
+| Aesthetic–usability (Kurosu & Kashimura, 1995; Tractinsky, 1997) | attractive interfaces are rated more usable than they measurably are | treat beauty as a mask over defects: verify task success separately and never infer it from polish | ask a first-time viewer to finish the task, not to rate the look |
+| Cognitive load (Sweller; split-attention effect) | extraneous load comes from separating what must be integrated, or from redundant duplication | keep label, unit and error on the control they describe; remove restated legends; measure load with validated instruments (Darejeh, Marcus, Mohammadi & Sweller, 2026, Human Factors) rather than guessing | is anything on screen a second copy of something else on screen? |
+
+**What is measured and what is inferred.** Four groups are being mixed here, and they are not equally strong evidence. Measured on real interfaces: Brumby & Zhuang's grouping cost, Burch's paths, Zheng's combined gain, Cockburn's peak–end, Ma's overlap hierarchy. Measured in psychology labs on material that is not a UI: Hick, Fitts, Miller and Cowan, von Restorff, Treisman, serial position, Zeigarnik. Practical convention, not a finding: 44 px targets, the 400 ms threshold, 4.5:1 contrast. Design inference from a lab finding: using a progress count because unfinished tasks stay in mind. Say which one you are standing on when you justify a decision, and do not upgrade an inference into a measurement.
+
+## 4. Explore structure before coding
 
 For a material design change, compare a baseline and at least two sensible directions with the **same** real content and states. Vary structure — not just accent color, radius, font or spacing. If the task is narrow, compare one targeted change against the baseline instead. State for each candidate what becomes easier to see, what could become harder to discover, and how to tell the difference. Pick a direction or keep the baseline; do not combine all ideas by default.
 
-Give each direction a different **design thesis**: an editorial hierarchy, an instrument-like workspace, a tactile surface, or another metaphor grounded in this product. The thesis must change at least three of: type scale, composition axis, density, use of imagery, and the primary interaction. Section 4 lists the three theses and the concrete choices each one implies.
+Give each direction a different **design thesis**: an editorial hierarchy, an instrument-like workspace, a tactile surface, or another metaphor grounded in this product. The thesis must change at least three of: type scale, composition axis, density, use of imagery, and the primary interaction. Section 5 lists the three theses and the concrete choices each implies.
 
 ### Mandatory structural divergence check
 
-Before rendering either direction, fill this table. If a row is identical on both sides, that axis has not been designed yet — change it or drop the direction.
+Before rendering either direction, fill this table. If a row is identical on both sides, that axis has not been designed yet — change it or drop the direction. Each axis is also a law from section 3 in disguise, so a change here is a change in decision time, reach, or remembered shape.
 
-| Axis | Direction A | Direction B |
-| --- | --- | --- |
-| Columns in the first viewport | | |
-| Where the primary action lives (inside the content, docked beside it, fixed bar, inline in a sentence) | | |
-| Density above the fold (items or rows visible) | | |
-| Primary interaction metaphor (press, switch, drag, scroll, none) | | |
-| Container model (cards, one shared surface, open text with rules) | | |
+| Axis | Direction A | Direction B | Law it moves |
+| --- | --- | --- | --- |
+| Columns in the first viewport | | | Hick, chunking |
+| Where the primary action lives (inside the content, docked beside it, fixed bar, inline in a sentence) | | | Fitts |
+| Density above the fold (items or rows visible) | | | Cowan, feature search |
+| Primary interaction metaphor (press, switch, drag, scroll, none) | | | flow, peak–end |
+| Container model (cards, one shared surface, open text with rules) | | | common region |
 
 Then run the grayscale block test at 390 px and at desktop width: remove color, then radius. Reading order, group boundaries and the location of the next action must still differ between the pair. A pair that only recolors, retypes or re-rounds one skeleton fails and is not a second direction. Record the pass, the failure and the one idea kept from the rejected direction.
 
-## 4. Visual craft and tactile direction
+## 5. Visual craft and tactile direction
 
 Grouping decides where things go; craft decides whether the result is worth looking at. Pick one thesis for each direction and carry it through all five parameters — mixing two produces the safe middle that reads as generic.
 
@@ -59,40 +117,54 @@ Grouping decides where things go; craft decides whether the result is worth look
 
 **Tactile-liquid.** One warm neutral ground, one saturated material color, soft extruded surfaces, concentric rounding, spring motion, controls that visibly depress. Interaction is touch: press, drag, pour. Good for consumer apps, onboarding, anything that should feel handled.
 
-Whichever thesis you pick, hold these floors:
+Whichever thesis you pick, hold these floors. Each one is a perceptual mechanism, not a style preference:
 
-- **Surface hierarchy without border clutter.** Separate layers by tone and shadow, not by 1 px outlines. Two elevations are enough: raised (`0 1px 2px rgba(60,40,20,.06)` plus `0 24px 48px -32px rgba(60,40,20,.45)`) and recessed (`inset 0 1px 0 rgba(255,255,255,.6)`, `inset 0 14px 28px -24px rgba(60,40,20,.5)`). Tint shadows warm; black shadows on warm ground read as dirt. Keep at most two hairlines per screen, and only where a table or a section break needs one.
-- **Concentric geometry.** Large surfaces 20–28 px, compact controls 12–16 px, selectable pills 999 px. A child's radius equals the parent's radius minus the padding between them. One step of rounding per nesting level; 8 px everywhere is the tell of an unstyled system.
-- **Type contrast.** Display at least 2.5× the body size, tracking −0.02 to −0.05 em above 32 px, body line-height 1.5–1.65, measure 42–66 characters, mono reserved for labels, numbers and identifiers. Two sizes that differ by less than 20 % are usually a mistake.
-- **Color as material.** One ground that is not `#fff` and not neutral gray, one ink that is not `#000`, one accent drawn from a material (clay, glaze, mineral, ink) rather than a default UI orange. A semantic pair for attention and success, no third accent. No gradient as the only idea.
-- **Pressable means pressable.** Anything a finger can hit looks raised and depresses on press: `scale(.97)` with 1 px down and a tighter shadow, 120–160 ms. Hover lifts 1–2 px over 180 ms. Motion uses a spring or `cubic-bezier(.22,1,.36,1)` between 180 and 260 ms; respect `prefers-reduced-motion` and never animate something that moves focus.
-- **Spacing rhythm.** One scale of five to seven steps (4, 8, 12, 20, 32, 52). Proximity only reads when the gaps between groups exceed the gaps inside them, so make that ratio at least 2:1.
+- **Surface hierarchy without border clutter.** Separate layers by tone and shadow, not by 1 px outlines: a border is a common-region claim, while tone is depth without membership. Two elevations are enough: raised (`0 1px 2px rgba(60,40,20,.06)` plus `0 24px 48px -32px rgba(60,40,20,.45)`) and recessed (`inset 0 1px 0 rgba(255,255,255,.6)`, `inset 0 14px 28px -24px rgba(60,40,20,.5)`). Tint shadows warm; black shadows on warm ground read as dirt. Keep at most two hairlines per screen, and only where a table or a section break needs one.
+- **Concentric geometry.** Large surfaces 20–28 px, compact controls 12–16 px, selectable pills 999 px. A child's radius equals the parent's radius minus the padding between them, so the curves read as one continuous edge (good continuation) instead of two competing arcs. One step of rounding per nesting level; 8 px everywhere is the tell of an unstyled system.
+- **Type contrast.** Display at least 2.5× the body size, tracking −0.02 to −0.05 em above 32 px, body line-height 1.5–1.65, measure 42–66 characters, mono reserved for labels, numbers and identifiers. Two sizes less than 20 % apart read as neither a new level nor the same line — usually a mistake worth fixing.
+- **Color as material.** One ground that is not `#fff` and not neutral gray, one ink that is not `#000`, one accent drawn from a material (clay, glaze, mineral, ink) rather than a default UI orange. A semantic pair for attention and success, no third accent. One accent is also the isolation effect at the color level: accent everything and nothing stands out.
+- **Pressable means pressable.** Anything a finger can hit looks raised and depresses on press: `scale(.97)` with 1 px down and a tighter shadow, 120–160 ms — fast enough to acknowledge the press inside the 400 ms threshold. Hover lifts 1–2 px over 180 ms. Motion uses a spring or `cubic-bezier(.22,1,.36,1)` between 180 and 260 ms; respect `prefers-reduced-motion` and never animate something that moves focus.
+- **Spacing rhythm.** One scale of five to seven steps (4, 8, 12, 20, 32, 52). Proximity only reads when the gap between groups exceeds the gap inside them, so hold that ratio at 2:1 or more; a spacing scale is the instrument that makes the ratio visible.
+
+## 6. Finish gate: convergence and the default tells
+
+Everything a model adds because it is a model lives here, checked once, against the rendered screen.
 
 ### Anti-convergence rule
 
-Before shipping, list the defaults this brief would produce without a decision — for a landing page usually: split hero with a demo panel on the right, three feature cards, a gradient pill call to action, cream ground with an italic serif accent, a row of numbers with no source. Mark which survive unchanged. If two or more survive, the screen is a template with new words, and the direction needs a real structural decision from section 3. A surviving default is allowed only with one sentence on the work it does here that a plainer alternative could not; a deliberate ornament that carries the product's tone is a valid reason, and so is a control that is genuinely a pill.
+Before shipping, list the defaults this brief would produce without a decision — for a landing page usually: split hero with a demo panel on the right, three feature cards, a gradient pill call to action, cream ground with an italic serif accent, a row of numbers with no source. Mark which survive unchanged. If two or more survive, the screen is a template with new words, and the direction needs a real structural decision from section 4. A surviving default is allowed only with one sentence on the work it does here that a plainer alternative could not; a deliberate ornament that carries the product's tone is a valid reason, and so is a control that is genuinely a pill.
 
-**AI default tells.** Four patterns appear far more often in model-made screens than in human ones. Do not ship one unless a sentence names the work it does here that a plainer alternative could not.
+### Palette comes from the product, not from the examples
 
-- **Eyebrow label.** A small, letter-spaced uppercase line above a heading that repeats what the heading already says. In the slop training set of Contra Labs' Frontier Design benchmark, 93% of AI pages use one on at least half their sections, against 11% of human pages. If the label carries real information — a date, a filterable category, a live status — fold it into the heading or set it at reading size.
+The ten directions in [references/example.md](references/example.md) and this repository's own site are ten answers, not the skill's palette. Cream paper, black ink and a clay accent belong to that one product. Do not reuse them — or any single reference's palette — unless this product's material, light or brand gives the same reason. Set the ground, ink, accent and contrast anew for each screen: a night-shift trading terminal, a clinic form at noon and a print shop's swatch book do not share a surface. If the result could be mistaken for one of the examples, change the ground, the density or the composition axis.
+
+### The four default tells
+
+These four appear far more often in model-made screens than in human ones. Do not ship one unless a sentence names the work it does here that a plainer alternative could not.
+
+- **Eyebrow label.** A small, letter-spaced uppercase line above a heading that repeats what the heading already says. In the slop training set of Contra Labs' Frontier Design benchmark, 93 % of AI pages use one on at least half their sections, against 11 % of human pages. If the label carries real information — a date, a filterable category, a live status — fold it into the heading or set it at reading size.
 - **Italic word in the headline.** One word or phrase of the main headline set in italic serif for emphasis. None of that benchmark's human golden designs do it. Get emphasis from wording, weight, size or a line break.
 - **Decorative section numbers.** `01, 02, 03` prefixes that dress independent sections up as steps or pages. No human page in the benchmark numbers them. Keep a number only where it identifies a real object, order or state.
-- **Arrows on buttons and links.** `→` or `↗` appended to an action. The arrow betrays the model family: one puts `→` on 96% of its pages against 46% elsewhere, another `↗` on 94% against 12%. Keep `↗` only on links that actually open a new tab, with an accessible cue, and `→` only where the direction is the action.
+- **Arrows on buttons and links.** `→` or `↗` appended to an action. The arrow betrays the model family: one puts `→` on 96 % of its pages against 46 % elsewhere, another `↗` on 94 % against 12 %. Keep `↗` only on links that actually open a new tab, with an accessible cue, and `→` only where the direction is the action.
 
 Source: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-design-benchmark) (November 2026).
 
-Keep exactly one distinctive visual device per screen, derived from the product's own object, material or data. It must be operable or informative, not decoration applied on top. Then judge craft and usability separately: type rhythm, alignment, restraint and consistency across states for craft; hierarchy, action clarity, accessibility and task flow for usability. A visually exciting candidate that breaks a critical task does not win — keep its one strong idea for a revision rather than shipping the whole draft.
+### Generic output audit
 
-## 5. Verify the chosen direction
+A tidy composition can still feel interchangeable. In a taste-led brief, check four dimensions separately: **composition** (if every section becomes a card, ask which boundary is a real membership), **specificity** (rewrite any copy that could fit another product; one motif from this domain beats several flourishes), **craft** (type rhythm, alignment, spacing and contrast across states; run the four tells above against the same screen), and **finish** (empty, busy, failure and recovery states). Record one concrete edit and one deliberate keep — including the ornament that beats the simpler alternative.
+
+Keep exactly one distinctive visual device per screen, derived from the product's own object, material or data. It must be operable or informative — the unique feature in a feature search, not decoration on top. Then judge craft and usability separately: type rhythm, alignment, restraint and consistency across states for craft; hierarchy, action clarity, accessibility and task flow for usability. A visually exciting candidate that breaks a critical task does not win — keep its one strong idea for a revision rather than shipping the whole draft.
+
+## 7. Verify the chosen direction
 
 For substantial visual work, run the mandatory [visual review loop](references/visual-review.md): actually view source screens, render two structural directions with matched content, reject cosmetic-only changes, revise and rerender. If images or a browser cannot be inspected, mark visual review unverified; source text, DOM checks and screenshot creation alone do not count. Before calling a substantial design or de-slop pass complete, apply the finish gate in that reference. A functional pass, a clean detector, or a saved screenshot cannot by itself pass the visual gate.
 
-- Try the core task, the return/undo path, and the relevant empty/loading/error/completed states. Inspect the page as rendered, not just its source. Check a narrow width and enlarged text; look for fixed controls hiding content, wrapping/scroll traps, and lost focus. Exercise keyboard operation, clear visible focus, non-color cues, and reduced motion where relevant. A focus ring in the ground color on a dark footer is a failed ring.
-- Ask an observable question: “Which action looks next?”, “Which status belongs to this control?”, “Can I complete the task without missing the recovery action?” Compare matched content/state/viewport. Report what was observed separately from a reviewer judgment or proposed user test. If no independent users participated, do not label the comparison a usability study or claim a measured user benefit.
-- Keep existing product identity, accessibility and behavior unless the request calls for changing them. For hardware-coupled UI, preserve functional signal geometry/timing as applicable and report visual and real-device checks separately. Do not publish or edit an existing site for a design audit alone.
+Measure, do not assert. Run these cheap checks on the rendered screen and record the result: **first glance** (what single object does the eye land on?), **squint** (which groups survive?), **grayscale** (do the intended boundaries remain without color?), **count** (regions, emphases, competing accents, first-viewport choices), **time** (how long until the slowest control looks pressed?).
 
-If helpful, return: baseline issue → two directions and tradeoff → recommendation → checks and limits. See [worked example and references](references/example.md) for a state-dependent UI and sources.
+- Try the core task, the return/undo path, and the relevant empty/loading/error/completed states. Inspect the page as rendered, not just its source. Check a narrow width and enlarged text; look for fixed controls hiding content, wrapping/scroll traps, and lost focus. Exercise keyboard operation, clear visible focus, non-color cues, and reduced motion where relevant. A focus ring in the ground color on a dark footer is a failed ring.
+- Ask an observable question: "Which action looks next?", "Which status belongs to this control?", "Can I complete the task without missing the recovery action?" Compare matched content, state and viewport. Report what was observed separately from a reviewer judgment or a proposed user test. If no independent users participated, do not label the comparison a usability study or claim a measured user benefit — a cited study is evidence about its population, not about this screen.
+- Keep existing product identity, accessibility and behavior unless the request calls for changing them. For hardware-coupled UI, preserve functional signal geometry and timing, and report visual and real-device checks separately. Do not publish or edit an existing site for a design audit alone.
+
+If helpful, return: baseline issue → two directions and tradeoff → recommendation → checks and limits. See [reference directions and sources](references/example.md) for ten directions and the studies cited above.
 
 For source-based visual reference selection, action visibility and focus handoffs, use the [review playbook](references/review-playbook.md). Keep external research optional for narrow fixes and existing-system work with no open visual question.
-
-A tidy composition can still feel generic. In a taste-led brief, use the playbook's generic-output audit to check interchangeable copy or motifs, repetitive containers, and unfinished states. Keep intentional ornament when it beats the simpler alternative.

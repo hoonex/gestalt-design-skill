@@ -1,0 +1,18 @@
+{
+  "plain-ai.html": {
+    "eyebrow": 7,
+    "italic_in_heading": 1,
+    "italic_css": 1,
+    "section_numbers": 3,
+    "arrow_right": 4,
+    "arrow_ne": 1
+  },
+  "gestalt.html": {
+    "eyebrow": 0,
+    "italic_in_heading": 0,
+    "italic_css": 0,
+    "section_numbers": 0,
+    "arrow_right": 0,
+    "arrow_ne": 0
+  }
+}

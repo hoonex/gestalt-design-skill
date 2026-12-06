@@ -37,7 +37,7 @@ Une interface peut bien regrouper les informations tout en restant générique. 
 
 1. **Composition :** si chaque section devient une carte, rechercher la limite qui matérialise une vraie appartenance. Comparer le même contenu structuré par l’espacement, des filets ou l’alignement.
 2. **Spécificité :** retirer ou réécrire les textes qui conviendraient à n’importe quel produit. Chaque titre doit nommer l’objet, l’action ou le résultat attendu. Préférer un motif visuel propre au domaine à plusieurs ornements interchangeables.
-3. **Soin d’exécution :** inspecter le rythme typographique, l’alignement, l’espacement et le contraste selon l’état. Dégradés, halos, pastilles et mouvements décoratifs ne sont pas automatiquement des erreurs. Les garder seulement si leur rôle résiste à la comparaison avec une variante plus simple.
+3. **Soin d’exécution :** inspecter le rythme typographique, l’alignement, l’espacement et le contraste selon l’état. Dégradés, halos, pastilles et mouvements décoratifs ne sont pas automatiquement des erreurs. Les garder seulement si leur rôle résiste à la comparaison avec une variante plus simple. Passez aussi les quatre motifs par défaut de SKILL.md §4 — sur-titre, italique dans le titre, `01, 02, 03`, `→`/`↗` final — sur le même écran : sans raison propre à cet écran, dehors.
 4. **Finition :** examiner l’état vide, le traitement, l’échec et la reprise. Une jolie capture initiale n’excuse pas un message d’erreur absent ni une commande inopérante.
 
 Noter une modification concrète et un élément gardé à dessein. Ne pas chercher un style universel supposé « fait par un humain » ni prendre le nombre de motifs pour un score de qualité.

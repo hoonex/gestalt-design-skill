@@ -47,7 +47,7 @@ A design can group information well and still feel generic. Audit four separate 
 
 1. **Composition:** If every section becomes a card, ask which boundary establishes real membership. Compare the same content with spacing, rules or alignment instead.
 2. **Specificity:** Remove or rewrite copy that could fit any product. Each heading should name the object, action or outcome the user needs. Prefer one visual motif tied to the domain over several interchangeable flourishes.
-3. **Craft:** Inspect type rhythm, alignment, spacing and contrast across states. Gradients, glows, pills and decorative motion are not automatically wrong; keep one only if its role survives a comparison against a simpler alternative.
+3. **Craft:** Inspect type rhythm, alignment, spacing and contrast across states. Gradients, glows, pills and decorative motion are not automatically wrong; keep one only if its role survives a comparison against a simpler alternative. Run the four default tells in SKILL.md §4 over the same screen — an eyebrow above a heading, an italic word in the headline, `01, 02, 03` prefixes, a trailing `→` or `↗` — and drop each one you cannot justify for this screen in a sentence.
 4. **Finish:** Audit empty, busy, failure and recovery states. An attractive default screenshot does not make a missing error or a dead control acceptable.
 
 Record one concrete edit and one deliberate keep. Do not optimize for a supposedly universal “human-looking” style or use motif counts as a quality score.

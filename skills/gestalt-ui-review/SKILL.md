@@ -11,7 +11,7 @@ Design for what a person should perceive and do, not for how many design rules a
 
 State the target user, screen and current state, most important next action, and the information needed to decide or act. Separate genuine constraints (behavior, copy semantics, safety, accessibility, device) from negotiable styling. For existing UI, capture a baseline at the relevant viewport; note what is observed versus assumed. If the page has state changes, pick a real sequence, not only the landing screen.
 
-Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it.
+Set a lightweight design contract before exploring layouts. Follow the project's existing system and permitted components when present; otherwise record a small, product-specific set of type, spacing, and semantic color roles. Check the source and permitted use of assets and the evidence behind public claims. Use the playbook's function test and rendered revision loop; do not ban a motif just because a model often uses it, apart from the four default tells in section 4, which need a screen-specific reason to stay.
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
@@ -71,6 +71,15 @@ Whichever thesis you pick, hold these floors:
 ### Anti-convergence rule
 
 Before shipping, list the defaults this brief would produce without a decision — for a landing page usually: split hero with a demo panel on the right, three feature cards, a gradient pill call to action, cream ground with an italic serif accent, a row of numbers with no source. Mark which survive unchanged. If two or more survive, the screen is a template with new words, and the direction needs a real structural decision from section 3. A surviving default is allowed only with one sentence on the work it does here that a plainer alternative could not; a deliberate ornament that carries the product's tone is a valid reason, and so is a control that is genuinely a pill.
+
+**AI default tells.** Four patterns appear far more often in model-made screens than in human ones. Do not ship one unless a sentence names the work it does here that a plainer alternative could not.
+
+- **Eyebrow label.** A small, letter-spaced uppercase line above a heading that repeats what the heading already says. In the slop training set of Contra Labs' Frontier Design benchmark, 93% of AI pages use one on at least half their sections, against 11% of human pages. If the label carries real information — a date, a filterable category, a live status — fold it into the heading or set it at reading size.
+- **Italic word in the headline.** One word or phrase of the main headline set in italic serif for emphasis. None of that benchmark's human golden designs do it. Get emphasis from wording, weight, size or a line break.
+- **Decorative section numbers.** `01, 02, 03` prefixes that dress independent sections up as steps or pages. No human page in the benchmark numbers them. Keep a number only where it identifies a real object, order or state.
+- **Arrows on buttons and links.** `→` or `↗` appended to an action. The arrow betrays the model family: one puts `→` on 96% of its pages against 46% elsewhere, another `↗` on 94% against 12%. Keep `↗` only on links that actually open a new tab, with an accessible cue, and `→` only where the direction is the action.
+
+Source: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-design-benchmark) (November 2026).
 
 Keep exactly one distinctive visual device per screen, derived from the product's own object, material or data. It must be operable or informative, not decoration applied on top. Then judge craft and usability separately: type rhythm, alignment, restraint and consistency across states for craft; hierarchy, action clarity, accessibility and task flow for usability. A visually exciting candidate that breaks a critical task does not win — keep its one strong idea for a revision rather than shipping the whole draft.
 

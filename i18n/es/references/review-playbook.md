@@ -37,7 +37,7 @@ Un diseño puede organizar bien la información y aun así parecer genérico. Ex
 
 1. **Composición:** Si cada sección se convierte en una tarjeta, pregunta qué límite demuestra una agrupación real. Compara el mismo contenido usando en su lugar espacio, separadores o alineación.
 2. **Especificidad:** Elimina o reescribe textos que podrían servir a cualquier producto. Cada título debe nombrar el objeto, la acción o el resultado que necesita la persona. Prefiere un motivo visual vinculado al ámbito del producto frente a varios adornos intercambiables.
-3. **Cuidado visual:** Revisa el ritmo tipográfico, la alineación, los espacios y el contraste entre estados. Los degradados, brillos, formas ovaladas y movimientos decorativos no son incorrectos por definición; consérvalos solo si cumplen una función al compararlos con una alternativa más sencilla.
+3. **Cuidado visual:** Revisa el ritmo tipográfico, la alineación, los espacios y el contraste entre estados. Los degradados, brillos, formas ovaladas y movimientos decorativos no son incorrectos por definición; consérvalos solo si cumplen una función al compararlos con una alternativa más sencilla. Pasa también los cuatro patrones por defecto de SKILL.md §4 —etiqueta sobre el título, cursiva en el titular, `01, 02, 03`, `→`/`↗` final— por la misma pantalla: sin una razón propia de esta pantalla, fuera.
 4. **Acabado:** Audita los estados vacíos, en curso, de error y de recuperación. Una captura inicial atractiva no justifica que falte un error o que un control no funcione.
 
 Registra una edición concreta y un elemento que hayas decidido conservar. No optimices para un supuesto estilo universal que «parezca humano» ni uses la cantidad de motivos como medida de calidad.

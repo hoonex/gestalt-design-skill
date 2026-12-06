@@ -17,6 +17,16 @@ Set a lightweight design contract before exploring layouts. Follow the project's
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
+### Assets are sourced, not bundled
+
+A fixed icon set, a stock illustration pack or a component library every build reaches for is how different products end up looking like one template. Treat every icon, image, font and motion reference as material for this one screen:
+
+- **An existing service or brand.** Extract what it actually uses before drawing anything: open the live site, pull the SVG marks and product images, and read the color tokens and type from the stylesheet or the design-system package. Use those files rather than a redraw. Keep the license and the source for each. A redrawn logo, a recolored generic icon or an approximated brand color is a defect a reviewer sees before any layout problem.
+- **A new product.** Search open-licensed icon, illustration, photo and motion sources that fit the domain — a geological survey does not use the same glyphs as a chat app — and record the query, the source, the license and why this one. That search happens per project; the set that was used last time is not a starting point because it is still in the folder.
+- **Neither.** Draw the few marks the screen actually needs, or carry the meaning in type and geometry instead of icons, and say which. A small set made for this screen beats a large set borrowed from elsewhere.
+
+Check: if you cannot name where an asset came from, it came from a habit. If two products you have worked on wear the same icon family, one of them was not looked at.
+
 ## 2. Grouping comes before decoration
 
 ### 2.1 The precedence ladder
@@ -107,6 +117,20 @@ Before rendering either direction, fill this table. If a row is identical on bot
 
 Then run the grayscale block test at 390 px and at desktop width: remove color, then radius. Reading order, group boundaries and the location of the next action must still differ between the pair. A pair that only recolors, retypes or re-rounds one skeleton fails and is not a second direction. Record the pass, the failure and the one idea kept from the rejected direction.
 
+### Band rhythm
+
+A pair can pass that table and still ship one fault shared by both: every section starts at the same left edge, at the same density, in one column, so the page reads as a list of blocks rather than a sequence of ideas. Fix the rhythm before rendering by sketching the page as bands — one row per section with its heading position, column count and density — and giving each band the composition its job asks for:
+
+| What the section does | Composition | Why this one |
+| --- | --- | --- |
+| states one thing and stops (a launch, a single result, the finish frame) | centered, narrow measure | symmetry reads as arrival; the eye gets one object |
+| is where the user works (a table, a map, a live board, a comparison tool) | full-width workbench, edges used | the workspace earns the width, and margins would crowd it |
+| lists peers (features, specs, a catalogue, a line-up) | three- or four-column grid | similarity and count, read in parallel |
+| sets two things against each other, or one above its evidence (before/after, copy beside proof, a detail beside its context) | asymmetric split, 1:2 or 2:1 | unequal weight made visible; the pair fixes in one glance |
+| gives the reader air between loud bands (a note, an instruction, a disclaimer) | single column, wide margins, low density | rest is a composition too |
+
+Then read the sketch for monotony: if three consecutive bands share heading position, column count and density, at least one of them is doing a job its composition denies. Alternation for its own sake is the other failure — center, left, center, left with no reason is a pattern, not a rhythm; every switch has to answer what the section does. A direction may hold one column on purpose, an editorial read does, but then the variation has to move into measure, density and the rule between bands, and it still has to be visible. Check the band map again at 900 and 430 px, where a split collapses and a grid drops a column: the rhythm has to survive the reflow, not only the desktop.
+
 ## 5. Visual craft and tactile direction
 
 Grouping decides where things go; craft decides whether the result is worth looking at. Pick one thesis for each direction and carry it through all five parameters — mixing two produces the safe middle that reads as generic.
@@ -125,6 +149,18 @@ Whichever thesis you pick, hold these floors. Each one is a perceptual mechanism
 - **Color as material.** One ground that is not `#fff` and not neutral gray, one ink that is not `#000`, one accent drawn from a material (clay, glaze, mineral, ink) rather than a default UI orange. A semantic pair for attention and success, no third accent. One accent is also the isolation effect at the color level: accent everything and nothing stands out.
 - **Pressable means pressable.** Anything a finger can hit looks raised and depresses on press: `scale(.97)` with 1 px down and a tighter shadow, 120–160 ms — fast enough to acknowledge the press inside the 400 ms threshold. Hover lifts 1–2 px over 180 ms. Motion uses a spring or `cubic-bezier(.22,1,.36,1)` between 180 and 260 ms; respect `prefers-reduced-motion` and never animate something that moves focus.
 - **Spacing rhythm.** One scale of five to seven steps (4, 8, 12, 20, 32, 52). Proximity only reads when the gap between groups exceeds the gap inside them, so hold that ratio at 2:1 or more; a spacing scale is the instrument that makes the ratio visible.
+
+### Motion is state, not decoration
+
+A state that appears with no transition reads as a page refresh, and an entrance on every band reads as a stock template. Transitions belong where something the user did or the app discovered becomes visible, and their timing follows the event:
+
+- **A swap** (tab, filter, step, segment, accordion) moves the new panel in from the side it lives on, 180–260 ms, while the old one leaves in the same motion. Keep the user's scroll and focus where they were. A cross-fade where a slide was meant hides which direction the content came from.
+- **A measurement** (progress, upload, a running total) interpolates the value it actually has. A bar that jumps to 60 % and stops is a decoration of progress, and a spinner past 1 s needs a status word.
+- **A consequence with parts** (a gate opening, a lock releasing, a drawer unfolding) sequences them in causal order, each part inside the 180–260 ms band above, 300–500 ms in total. This is the screen's peak, so it is the one place worth the extra hundred milliseconds.
+- **A refusal** (wrong code, blocked submit) answers once, under 400 ms, with a mark that stays. A field that keeps shaking is an animation, not an error state.
+- **An entrance** is one per page at most, on the object the page is about, and never one that holds content invisible until it scrolls into view. A fade-in on each section is the same gesture repeated, and it delays exactly what was meant to be read first.
+
+Animate `transform` and `opacity`; keep `height`, `width`, `top` and `margin` off interaction paths. Under `prefers-reduced-motion: reduce` every transition becomes an instant state change that still shows the end state — never a missing state, and never the same decoration on a faster loop. Then check: name each transition the user did not trigger and give it a sentence or remove it, and press the primary action and the two state changes beside it to see whether anything moves at all.
 
 ## 6. Finish gate: convergence and the default tells
 
@@ -164,6 +200,7 @@ Measure, do not assert. Run these cheap checks on the rendered screen and record
 - Try the core task, the return/undo path, and the relevant empty/loading/error/completed states. Inspect the page as rendered, not just its source. Check a narrow width and enlarged text; look for fixed controls hiding content, wrapping/scroll traps, and lost focus. Exercise keyboard operation, clear visible focus, non-color cues, and reduced motion where relevant. A focus ring in the ground color on a dark footer is a failed ring.
 - Ask an observable question: "Which action looks next?", "Which status belongs to this control?", "Can I complete the task without missing the recovery action?" Compare matched content, state and viewport. Report what was observed separately from a reviewer judgment or a proposed user test. If no independent users participated, do not label the comparison a usability study or claim a measured user benefit — a cited study is evidence about its population, not about this screen.
 - Keep existing product identity, accessibility and behavior unless the request calls for changing them. For hardware-coupled UI, preserve functional signal geometry and timing, and report visual and real-device checks separately. Do not publish or edit an existing site for a design audit alone.
+- **Run the self-audit pass before reporting.** 1440 and 390 px are two points, not the range: render 900, 768 and 430 px as well, where splits collapse, sticky bars bite and a grid drops a column. Crop the small controls at 2× (icon, tab label, chip, focus ring, pressed state), and compare the ground and ink values of every candidate — three screens that settle on the same cream took their palette from the examples, not from the product. Fix what the pass finds, re-render the same states, and report after that; the first render is a draft.
 
 If helpful, return: baseline issue → two directions and tradeoff → recommendation → checks and limits. See [reference directions and sources](references/example.md) for ten directions and the studies cited above.
 

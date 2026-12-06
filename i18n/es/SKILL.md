@@ -17,6 +17,16 @@ Antes de explorar maquetas, fija un contrato de diseño ligero. Si el proyecto t
 
 En un diseño visual sustancial, busca referencias tú mismo antes de fijar una dirección: define una pregunta visual, busca un precedente cercano y otro que contraste, y abre las fuentes reales. Usa el registro de exploración del manual y forma tu propia tesis de diseño antes de implementar. Si no puedes navegar, dilo y continúa con una dirección marcada como no verificada; los enlaces que te dan o que vienen con la habilidad no demuestran descubrimiento propio.
 
+### Los recursos se buscan, no se arrastran
+
+Un set de iconos fijo, un paquete de ilustraciones de stock o una biblioteca de componentes que cada build alcanza es cómo productos distintos terminan pareciendo la misma plantilla. Trata cada icono, imagen, fuente y referencia de movimiento como material para esta pantalla:
+
+- **Un servicio o marca existente.** Extrae lo que realmente usa antes de dibujar nada: abre el sitio en vivo, toma los SVG y las imágenes de producto, y lee los tokens de color y la tipografía de la hoja de estilos o del paquete del sistema de diseño. Usa esos archivos en vez de redibujar. Guarda licencia y fuente de cada uno. Un logo redibujado, un icono genérico recoloreado o un color de marca aproximado es un defecto que quien revisa ve antes que cualquier problema de maquetación.
+- **Un producto nuevo.** Busca fuentes de iconos, ilustraciones, fotos y movimiento con licencia abierta que encajen con el dominio —un estudio geológico no usa los mismos glifos que una app de chat— y registra la consulta, la fuente, la licencia y por qué esa. Esa búsqueda ocurre por proyecto; el set de la vez anterior no es un punto de partida porque siga en la carpeta.
+- **Ninguno de los dos.** Dibuja las pocas marcas que la pantalla necesita de verdad, o lleva el significado en tipografía y geometría en vez de iconos, y di cuál. Un set pequeño hecho para esta pantalla supera a uno grande prestado de otro sitio.
+
+Comprobación: si no puedes nombrar de dónde vino un recurso, vino de una costumbre. Si dos productos en los que trabajaste visten la misma familia de iconos, a uno no se le miró.
+
 ## 2. Agrupar va antes que decorar
 
 ### 2.1 Quién gana primero
@@ -107,6 +117,20 @@ Antes de renderizar cualquier dirección, rellena esta tabla. Si una fila es id�
 
 Después haz la prueba de bloques en escala de grises a 390 px y a ancho de escritorio: quita el color y luego el radio. El orden de lectura, los límites de grupo y la ubicación de la acción siguiente deben seguir difiriendo entre el par. Un par que solo recolorea, retipa o redondea de otro modo un mismo esqueleto falla y no es una segunda dirección. Registra el pase, el fallo y la única idea que conservas de la dirección rechazada.
 
+### Ritmo de bandas
+
+Un par puede pasar esa tabla y aun así salir con un defecto que ambos comparten: cada sección empieza en el mismo borde izquierdo, con la misma densidad, en una columna, así que la página se lee como una lista de bloques y no como una secuencia de ideas. Fija el ritmo antes de renderizar dibujando la página como bandas —una fila por sección con la posición de su titular, su número de columnas y su densidad— y dándole a cada banda la composición que su trabajo pide:
+
+| Qué hace la sección | Composición | Por qué esta |
+| --- | --- | --- |
+| dice una cosa y termina (un lanzamiento, un resultado único, el marco de cierre) | centrada, medida estrecha | la simetría se lee como llegada; el ojo recibe un objeto |
+| es donde el usuario trabaja (una tabla, un mapa, un tablero en vivo, una herramienta de comparación) | mesa de trabajo a todo el ancho, bordes usados | el espacio de trabajo se gana el ancho, y los márgenes lo apretarían |
+| enumera iguales (funciones, especificaciones, un catálogo, una línea de productos) | retícula de tres o cuatro columnas | similitud y recuento, leídos en paralelo |
+| enfrenta dos cosas, o pone una sobre su evidencia (antes/después, texto junto a prueba, detalle junto a su contexto) | división asimétrica, 1:2 o 2:1 | peso desigual hecho visible; el par se fija de un vistazo |
+| da aire entre bandas fuertes (una nota, una instrucción, un aviso) | una columna, márgenes amplios, densidad baja | el descanso también es composición |
+
+Después lee el boceto en busca de monotonía: si tres bandas seguidas comparten posición del titular, número de columnas y densidad, al menos una hace un trabajo que su composición niega. La alternancia por sí misma es el otro fallo: centro, izquierda, centro, izquierda sin razón es un patrón, no un ritmo; cada cambio tiene que responder a lo que hace la sección. Una dirección puede mantener una columna a propósito, una lectura editorial lo hace, pero entonces la variación tiene que pasar a la medida, la densidad y el filete entre bandas, y aun así tiene que verse. Revisa el mapa de bandas a 900 y 430 px, donde una división colapsa y una retícula pierde una columna: el ritmo tiene que sobrevivir al reflujo, no solo al escritorio.
+
 ## 5. Oficio visual y dirección táctil
 
 La agrupación decide dónde va cada cosa; el oficio decide si el resultado merece mirarse. Elige una tesis por dirección y llévala por los cinco parámetros: mezclar dos produce el punto medio seguro que se lee como genérico.
@@ -125,6 +149,18 @@ Sea cual sea la tesis, respeta estos suelos. Cada uno es un mecanismo perceptivo
 - **Color como material.** Un fondo que no sea `#fff` ni gris neutro, una tinta que no sea `#000`, un acento tomado de un material (arcilla, esmalte, mineral, tinta) y no del naranja por defecto de las interfaces. Un par semántico para atención y éxito, sin un tercer acento. Un solo acento es también el efecto de aislamiento en el plano del color: acentúa todo y nada destaca.
 - **Pulsable significa pulsable.** Lo que un dedo puede tocar parece elevado y se hunde al pulsar: `scale(.97)` con 1 px abajo y sombra más cerrada, 120–160 ms, lo bastante rápido para acusar la pulsación dentro del umbral de 400 ms. El hover sube 1–2 px en 180 ms. El movimiento usa un muelle o `cubic-bezier(.22,1,.36,1)` entre 180 y 260 ms; respeta `prefers-reduced-motion` y nunca animes algo que mueve el foco.
 - **Ritmo de espaciado.** Una escala de cinco a siete pasos (4, 8, 12, 20, 32, 52). La proximidad solo se lee cuando el hueco entre grupos supera el interno, así que mantén esa proporción en 2:1 o más; la escala es el instrumento que hace visible la proporción.
+
+### El movimiento es estado, no decoración
+
+Un estado que aparece sin transición se lee como una recarga de página, y una entrada en cada banda se lee como una plantilla de stock. Las transiciones van donde algo que el usuario hizo o la app descubrió pasa a verse, y su tiempo sigue al acontecimiento:
+
+- **Un cambio** (pestaña, filtro, paso, segmento, acordeón) entra con el panel nuevo desde el lado al que pertenece, 180–260 ms, mientras el viejo sale con el mismo movimiento. Deja el scroll y el foco donde estaban. Un fundido donde correspondía un deslizamiento esconde de qué dirección vino el contenido.
+- **Una medida** (progreso, subida, un total que corre) interpola el valor que tiene de verdad. Una barra que salta al 60 % y se detiene es una decoración del progreso, y un indicador que pasa de 1 s necesita una palabra de estado.
+- **Una consecuencia con partes** (una compuerta que abre, un cierre que suelta, un cajón que se despliega) las ordena por causalidad, cada parte dentro de la banda de 180–260 ms de arriba, 300–500 ms en total. Es el pico de la pantalla, así que es el único sitio donde valen los cien milissegundos extra.
+- **Un rechazo** (código equivocado, envío bloqueado) responde una vez, por debajo de 400 ms, con una marca que permanece. Un campo que sigue temblando es una animación, no un estado de error.
+- **Una entrada** es una por página como mucho, sobre el objeto del que trata la página, y nunca una que mantenga contenido invisible hasta que se desplace. Un fundido en cada sección es el mismo gesto repetido, y retrasa justo lo que debía leerse primero.
+
+Anima `transform` y `opacity`; deja `height`, `width`, `top` y `margin` fuera de las rutas de interacción. Con `prefers-reduced-motion: reduce` cada transición pasa a ser un cambio de estado instantáneo que sigue mostrando el estado final: nunca un estado ausente, y nunca la misma decoración en un bucle más rápido. Luego comprueba: nombra cada transición que el usuario no provocó y dale una frase o quítala, y pulsa la acción principal y los dos cambios de estado que están a su lado para ver si algo se mueve.
 
 ## 6. Puerta de cierre: convergencia y marcas por defecto
 
@@ -164,6 +200,7 @@ Mide, no afirmes. Pasa estas comprobaciones baratas por la pantalla renderizada 
 - Prueba la tarea central, el camino de vuelta o deshacer y los estados vacío, de carga, de error y de completado. Inspecciona la página renderizada, no solo su código. Revisa un ancho estrecho y texto ampliado: controles fijos que tapan contenido, trampas de salto o scroll y foco perdido. Ejercita el teclado, un foco visible claro, señales que no dependan del color y movimiento reducido cuando aplique. Un anillo de foco del color del fondo sobre un pie oscuro es un anillo fallido.
 - Haz una pregunta observable: «¿Qué acción parece la siguiente?», «¿A qué control pertenece este estado?», «¿Puedo terminar sin perder la acción de recuperación?». Compara con contenido, estado y viewport iguales. Reporta lo observado aparte del juicio del revisor o de una prueba de usuario propuesta. Si no participaron usuarios independientes, no llames a la comparación un estudio de usabilidad ni afirmes una mejora medida para el usuario: un estudio citado es evidencia sobre su muestra, no sobre esta pantalla.
 - Conserva la identidad, la accesibilidad y el comportamiento existentes salvo que la petición pida cambiarlos. En interfaces acopladas al hardware, conserva la geometría y el tiempo de la señal funcional, y reporta por separado las comprobaciones visuales y las de dispositivo real. No publiques ni edites un sitio existente solo por una auditoría de diseño.
+- **Pasa la auditoría propia antes de informar.** 1440 y 390 px son dos puntos, no el rango: renderiza también 900, 768 y 430 px, donde las divisiones colapsan, las barras fijas muerden y una retícula pierde una columna. Recorta y amplía al 2× los controles pequeños (icono, etiqueta de pestaña, chip, anillo de foco, estado pulsado), y compara los valores de fondo y tinta de cada candidato: tres pantallas que se asientan en el mismo crema tomaron la paleta de los ejemplos, no del producto. Corrige lo que encuentre la pasada, vuelve a renderizar los mismos estados e informa después; el primer render es un borrador.
 
 Si sirve, devuelve: problema de la base → dos direcciones y su equilibrio → recomendación → comprobaciones y límites. Consulta las [direcciones de referencia y fuentes](references/example.md) para diez direcciones y los estudios citados.
 

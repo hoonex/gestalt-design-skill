@@ -17,6 +17,16 @@ Lege vor dem Erkunden der Layouts einen leichten Gestaltungsvertrag fest. Gibt e
 
 Bei substanzieller visueller Gestaltung suchst du vor der Richtungsentscheidung selbst Referenzen: eine visuelle Frage formulieren, einen nahen und einen kontrastierenden Präzedenzfall suchen und die echten Quellen öffnen. Führe das Explorationsprotokoll des Leitfadens und bilde deine eigene Design-These vor der Umsetzung. Ist Browsen nicht möglich, sag es und arbeite mit einer ausdrücklich ungeprüften Richtung weiter; gelieferte oder mitgelieferte Links belegen keine eigene Recherche.
 
+### Material wird gesucht, nicht mitgeschleppt
+
+Ein festes Icon-Set, ein Stock-Illustrationspaket oder eine Komponentenbibliothek, zu der jeder Build greift, lässt verschiedene Produkte wie dasselbe Template aussehen. Behandle jedes Icon, Bild, jede Schrift und Bewegungsreferenz als Material für diesen einen Bildschirm:
+
+- **Ein bestehender Dienst oder eine Marke.** Zieh heraus, was er wirklich benutzt, bevor du zeichnest: öffne die Live-Seite, hole die SVG-Marken und Produktbilder und lies Farb-Token und Typografie aus dem Stylesheet oder dem Design-System-Paket. Nimm diese Dateien statt neu zu zeichnen. Behalte Lizenz und Quelle für jede. Ein nachgezeichnetes Logo, ein umgefärbtes generisches Icon oder eine angenäherte Markenfarbe ist ein Defekt, den eine Prüferin vor jedem Layoutproblem sieht.
+- **Ein neues Produkt.** Suche offen lizenzierte Icon-, Illustrations-, Foto- und Bewegungsquellen, die zur Domäne passen — ein geologisches Gutachten benutzt nicht dieselben Glyphen wie eine Chat-App — und halte Suchanfrage, Quelle, Lizenz und die Begründung fest. Diese Suche passiert pro Projekt; das Set von letztem Mal ist kein Ausgangspunkt, nur weil es noch im Ordner liegt.
+- **Keines von beiden.** Zeichne die wenigen Marken, die der Bildschirm wirklich braucht, oder trage die Bedeutung in Schrift und Geometrie statt in Icons, und sag, welches. Ein kleines Set für diesen Bildschirm schlägt ein großes von anderswo geliehenes.
+
+Prüfung: Wenn du nicht benennen kannst, woher ein Asset kam, kam es aus einer Gewohnheit. Wenn zwei Produkte, an denen du gearbeitet hast, dieselbe Icon-Familie tragen, wurde eines davon nicht angesehen.
+
 ## 2. Gruppieren kommt vor dem Dekorieren
 
 ### 2.1 Was zuerst gewinnt
@@ -107,6 +117,20 @@ Fülle diese Tabelle, bevor du eine Richtung renderst. Ist eine Zeile auf beiden
 
 Dann führe den Graustufen-Blocktest bei 390 px und in Desktopbreite aus: Farbe entfernen, dann Radius. Lesereihenfolge, Gruppengrenzen und Lage der nächsten Aktion müssen sich im Paar weiterhin unterscheiden. Ein Paar, das nur ein Skelett umfärbt, umtypografiert oder umrundet, fällt durch und ist keine zweite Richtung. Halte Bestehen, Durchfall und die eine behaltene Idee aus der verworfenen Richtung fest.
 
+### Band-Rhythmus
+
+Ein Paar kann diese Tabelle bestehen und trotzdem mit einem gemeinsamen Defekt herauskommen: Jede Sektion beginnt an derselben linken Kante, in derselben Dichte, in einer Spalte, sodass die Seite als Liste von Blöcken gelesen wird und nicht als Folge von Ideen. Leg den Rhythmus vor dem Rendern fest, indem du die Seite als Bänder skizzierst — eine Zeile pro Sektion mit Position der Überschrift, Spaltenzahl und Dichte — und jedem Band die Komposition gibst, die seine Aufgabe verlangt:
+
+| Was die Sektion tut | Komposition | Warum diese |
+| --- | --- | --- |
+| sagt eine Sache und hört auf (ein Launch, ein einzelnes Ergebnis, der Abschlussrahmen) | zentriert, schmales Maß | Symmetrie liest sich als Ankunft; das Auge bekommt ein Objekt |
+| ist der Ort, an dem der Nutzer arbeitet (eine Tabelle, eine Karte, ein Live-Board, ein Vergleichswerkzeug) | Werkbank über die volle Breite, Ränder genutzt | der Arbeitsraum verdient die Breite, und Ränder würden ihn einengen |
+| listet Gleichrangige (Funktionen, Spezifikationen, ein Katalog, eine Reihe) | Raster mit drei oder vier Spalten | Ähnlichkeit und Anzahl, parallel gelesen |
+| stellt zwei Dinge gegeneinander oder eines über seinen Beleg (vorher/nachher, Text neben Beweis, Detail neben Kontext) | asymmetrische Teilung, 1:2 oder 2:1 | ungleiches Gewicht sichtbar gemacht; das Paar sitzt mit einem Blick |
+| gibt Luft zwischen lauten Bändern (eine Notiz, eine Anweisung, ein Hinweis) | eine Spalte, breite Ränder, geringe Dichte | Ruhe ist auch eine Komposition |
+
+Lies die Skizze dann auf Monotonie: Teilen drei aufeinanderfolgende Bänder Position der Überschrift, Spaltenzahl und Dichte, tut mindestens eines eine Aufgabe, die seine Komposition verneint. Abwechslung um ihrer selbst willen ist der andere Fehler — Mitte, links, Mitte, links ohne Grund ist ein Muster, kein Rhythmus; jeder Wechsel muss beantworten, was die Sektion tut. Eine Richtung darf eine Spalte bewusst halten, eine editoriale Lesart tut das, aber dann muss die Variation in Maß, Dichte und Linie zwischen den Bändern wandern, und sie muss sichtbar bleiben. Prüf die Bandkarte noch einmal bei 900 und 430 px, wo eine Teilung zusammenfällt und ein Raster eine Spalte verliert: Der Rhythmus muss den Reflow überleben, nicht nur den Desktop.
+
 ## 5. Visuelle Handwerklichkeit und taktile Richtung
 
 Gruppierung entscheidet, wohin Dinge kommen; Handwerklichkeit entscheidet, ob das Ergebnis es wert ist, angesehen zu werden. Wähle eine These pro Richtung und trage sie durch alle fünf Parameter — zwei zu mischen erzeugt die sichere Mitte, die generisch wirkt.
@@ -125,6 +149,18 @@ Welche These auch immer, halte diese Untergrenzen. Jede ist ein Wahrnehmungsmech
 - **Farbe als Material.** Ein Grund, der weder `#fff` noch neutrales Grau ist, eine Tinte, die nicht `#000` ist, ein Akzent aus einem Material (Ton, Glasur, Mineral, Tinte) statt des Standard-UI-Orange. Ein semantisches Paar für Aufmerksamkeit und Erfolg, kein dritter Akzent. Ein Akzent ist auch der Isolationseffekt auf der Farbskala: alles betonen heißt nichts betonen.
 - **Drückbar heißt drückbar.** Was ein Finger trifft, wirkt erhaben und sinkt beim Drücken ein: `scale(.97)` mit 1 px nach unten und engerem Schatten, 120–160 ms — schnell genug, um den Druck innerhalb der 400-ms-Schwelle zu quittieren. Hover hebt 1–2 px in 180 ms. Bewegung nutzt eine Feder oder `cubic-bezier(.22,1,.36,1)` zwischen 180 und 260 ms; `prefers-reduced-motion` respektieren und nie animieren, was den Fokus bewegt.
 - **Abstandsrhythmus.** Eine Skala mit fünf bis sieben Stufen (4, 8, 12, 20, 32, 52). Nähe liest sich nur, wenn der Abstand zwischen Gruppen den inneren übersteigt, halte das Verhältnis also bei 2:1 oder mehr; die Skala ist das Instrument, das das Verhältnis sichtbar macht.
+
+### Bewegung ist Zustand, nicht Dekoration
+
+Ein Zustand, der ohne Übergang erscheint, liest sich wie ein Seiten-Reload, und ein Auftritt auf jedem Band liest sich wie ein Stock-Template. Übergänge gehören dorthin, wo etwas, das der Nutzer getan oder die App herausgefunden hat, sichtbar wird, und ihr Timing folgt dem Ereignis:
+
+- **Ein Wechsel** (Tab, Filter, Schritt, Segment, Akkordeon) bringt das neue Panel von der Seite herein, auf der es lebt, 180–260 ms, während das alte in derselben Bewegung geht. Scroll und Fokus bleiben, wo sie waren. Ein Crossfade, wo ein Schieben gemeint war, verbirgt, aus welcher Richtung der Inhalt kam.
+- **Eine Messung** (Fortschritt, Upload, eine laufende Summe) interpoliert den Wert, den sie wirklich hat. Ein Balken, der auf 60 % springt und stehen bleibt, ist eine Dekoration des Fortschritts, und ein Spinner über 1 s braucht ein Statuswort.
+- **Eine Folge mit Teilen** (ein Gate, das aufgeht, ein Schloss, das löst, eine Schublade, die sich entfaltet) ordnet sie in kausaler Reihenfolge, jeder Teil im Band von 180–260 ms oben, insgesamt 300–500 ms. Das ist der Peak des Bildschirms, also die einzige Stelle, an der die zusätzlichen hundert Millisekunden es wert sind.
+- **Eine Ablehnung** (falscher Code, blockiertes Absenden) antwortet einmal, unter 400 ms, mit einer Marke, die bleibt. Ein Feld, das weiter zittert, ist eine Animation, kein Fehlerzustand.
+- **Ein Auftritt** ist höchstens einer pro Seite, auf dem Objekt, um das es geht, und nie einer, der Inhalt unsichtbar hält, bis dorthin gescrollt wird. Ein Fade-in auf jeder Sektion ist dieselbe Geste wiederholt, und es verzögert genau das, was zuerst gelesen werden sollte.
+
+Animiere `transform` und `opacity`; halte `height`, `width`, `top` und `margin` aus Interaktionspfaden heraus. Unter `prefers-reduced-motion: reduce` wird jeder Übergang ein sofortiger Zustandswechsel, der den Endzustand trotzdem zeigt: nie ein fehlender Zustand und nie dieselbe Dekoration in schnellerer Schleife. Dann prüfe: Benenne jeden Übergang, den der Nutzer nicht ausgelöst hat, und gib ihm einen Satz oder entferne ihn, und drücke die Hauptaktion und die beiden Zustandswechsel daneben, um zu sehen, ob sich überhaupt etwas bewegt.
 
 ## 6. Abschluss-Gate: Konvergenz und die Standard-Tells
 
@@ -164,6 +200,7 @@ Miss, behaupte nicht. Führe diese billigen Prüfungen am gerenderten Bildschirm
 - Prüfe die Kernaufgabe, den Rückweg oder das Rückgängig und die relevanten Zustände leer, ladend, Fehler und abgeschlossen. Betrachte die gerenderte Seite, nicht nur ihre Quelle. Prüfe schmale Breite und vergrößerten Text: feste Bedienelemente, die Inhalt verdecken, Umbruch- und Scrollfallen, verlorener Fokus. Übe Tastaturbedienung, sichtbaren Fokus, Hinweise ohne Farbe und reduzierte Bewegung, wo relevant. Ein Fokusring in Grundfarbe auf einer dunklen Fußzeile ist ein gescheiterter Ring.
 - Stelle eine beobachtbare Frage: „Welche Aktion wirkt als nächste?", „Zu welchem Bedienelement gehört dieser Status?", „Kann ich abschließen, ohne die Wiederherstellungsaktion zu verpassen?". Vergleiche bei gleichem Inhalt, Zustand und Viewport. Berichte Beobachtetes getrennt vom Urteil der Prüferin oder einem vorgeschlagenen Nutzertest. Haben keine unabhängigen Nutzer teilgenommen, nenne den Vergleich keine Usability-Studie und behaupte keinen gemessenen Nutzervorteil — eine zitierte Studie ist Evidenz über ihre Stichprobe, nicht über diesen Bildschirm.
 - Behalte bestehende Produktidentität, Barrierefreiheit und Verhalten, außer die Anfrage verlangt Änderung. Bei hardwaregekoppelter UI bewahre Geometrie und Timing des funktionalen Signals und berichte visuelle und Echtgeräte-Prüfungen getrennt. Veröffentliche oder bearbeite eine bestehende Seite nicht allein für ein Design-Audit.
+- **Führe den Selbst-Audit vor dem Bericht durch.** 1440 und 390 px sind zwei Punkte, nicht die Spanne: rendere auch 900, 768 und 430 px, wo Teilungen zusammenfallen, feste Leisten beißen und ein Raster eine Spalte verliert. Schneide die kleinen Bedienelemente bei 2× aus (Icon, Tab-Label, Chip, Fokusring, gedrückter Zustand) und vergleiche Grund- und Tintenwerte jedes Kandidaten: Drei Bildschirme, die auf demselben Creme landen, haben ihre Palette aus den Beispielen genommen, nicht aus dem Produkt. Behebe, was der Durchgang findet, rendere dieselben Zustände neu und berichte danach; der erste Render ist ein Entwurf.
 
 Falls hilfreich, liefere: Problem des Ausgangszustands → zwei Richtungen und Abwägung → Empfehlung → Prüfungen und Grenzen. Siehe [Referenzrichtungen und Quellen](references/example.md) für zehn Richtungen und die oben zitierten Studien.
 

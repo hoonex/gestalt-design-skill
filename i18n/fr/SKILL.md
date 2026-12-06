@@ -17,6 +17,16 @@ Fixez un contrat de design léger avant d'explorer les maquettes. Suivez le syst
 
 Pour un design visuel substantiel, cherchez vous-même des références avant d'arrêter une direction : posez une question visuelle, cherchez un précédent proche et un autre qui contraste, et ouvrez les sources réelles. Tenez le registre d'exploration du guide et formez votre propre thèse de design avant d'implémenter. Si vous ne pouvez pas naviguer, dites-le et poursuivez avec une direction explicitement non vérifiée ; des liens fournis ou livrés avec la compétence ne prouvent pas une découverte personnelle.
 
+### Les ressources se cherchent, elles ne se transportent pas
+
+Un jeu d'icônes figé, un pack d'illustrations de stock ou une bibliothèque de composants que chaque build attrape est ce qui fait ressembler des produits différents au même gabarit. Traitez chaque icône, image, police et référence de mouvement comme une matière pour cet écran :
+
+- **Un service ou une marque existants.** Extrayez ce qu'il utilise vraiment avant de dessiner : ouvrez le site en ligne, prenez les SVG et les images produit, et lisez les jetons de couleur et la typographie dans la feuille de style ou le paquet du design system. Utilisez ces fichiers plutôt que de redessiner. Gardez licence et source pour chacun. Un logo redessiné, une icône générique recolorée ou une couleur de marque approchée est un défaut que le relecteur voit avant tout problème de mise en page.
+- **Un produit nouveau.** Cherchez des sources d'icônes, d'illustrations, de photos et de mouvement sous licence ouverte qui conviennent au domaine — une étude géologique n'utilise pas les mêmes glyphes qu'une appli de messagerie — et consignez la requête, la source, la licence et le pourquoi. Cette recherche se fait par projet ; le jeu de la dernière fois n'est pas un point de départ parce qu'il est encore dans le dossier.
+- **Ni l'un ni l'autre.** Dessinez les quelques marques dont l'écran a vraiment besoin, ou portez le sens par la typographie et la géométrie au lieu d'icônes, et dites lequel. Un petit jeu fait pour cet écran bat un grand jeu emprunté ailleurs.
+
+Contrôle : si vous ne pouvez pas nommer l'origine d'une ressource, elle vient d'une habitude. Si deux produits sur lesquels vous avez travaillé portent la même famille d'icônes, l'un des deux n'a pas été regardé.
+
 ## 2. Regrouper avant de décorer
 
 ### 2.1 Qui gagne d'abord
@@ -107,6 +117,20 @@ Avant de rendre l'une ou l'autre direction, remplissez ce tableau. Si une ligne 
 
 Puis faites le test des blocs en niveaux de gris à 390 px et en largeur bureau : retirez la couleur, puis le rayon. L'ordre de lecture, les frontières de groupe et l'emplacement de l'action suivante doivent encore différer dans le couple. Un couple qui ne fait que recolorer, retyper ou re-arrondir un même squelette échoue et n'est pas une seconde direction. Consignez le succès, l'échec et l'unique idée gardée de la direction rejetée.
 
+### Rythme de bandes
+
+Un couple peut passer ce tableau et sortir avec un défaut partagé : chaque section commence au même bord gauche, à la même densité, sur une colonne, donc la page se lit comme une liste de blocs et non comme une suite d'idées. Fixez le rythme avant de rendre en dessinant la page en bandes — une ligne par section avec la position de son titre, son nombre de colonnes et sa densité — et en donnant à chaque bande la composition que son travail demande :
+
+| Ce que fait la section | Composition | Pourquoi celle-ci |
+| --- | --- | --- |
+| dit une chose et s'arrête (un lancement, un résultat unique, la frame de fin) | centrée, mesure étroite | la symétrie se lit comme une arrivée ; l'œil reçoit un objet |
+| est là où l'utilisateur travaille (un tableau, une carte, un tableau de bord en direct, un outil de comparaison) | établi pleine largeur, bords utilisés | l'espace de travail gagne la largeur, et des marges l'étoufferaient |
+| énumère des pairs (fonctions, spécifications, un catalogue, une gamme) | grille de trois ou quatre colonnes | similarité et nombre, lus en parallèle |
+| oppose deux choses, ou en place une au-dessus de sa preuve (avant/après, texte à côté de la preuve, détail à côté de son contexte) | division asymétrique, 1:2 ou 2:1 | un poids inégal rendu visible ; la paire se fixe d'un regard |
+| donne de l'air entre des bandes fortes (une note, une consigne, un avertissement) | une colonne, marges larges, densité basse | le repos est aussi une composition |
+
+Lisez ensuite le croquis pour la monotonie : si trois bandes consécutives partagent position du titre, nombre de colonnes et densité, au moins une fait un travail que sa composition nie. L'alternance pour elle-même est l'autre échec : centre, gauche, centre, gauche sans raison est un motif, pas un rythme ; chaque bascule doit répondre à ce que fait la section. Une direction peut tenir une colonne exprès, une lecture éditoriale le fait, mais la variation passe alors dans la mesure, la densité et le filet entre les bandes, et elle doit rester visible. Revoyez la carte des bandes à 900 et 430 px, là où une division s'effondre et où une grille perd une colonne : le rythme doit survivre au reflow, pas seulement au bureau.
+
 ## 5. Métier visuel et direction tactile
 
 Le groupement décide où vont les choses ; le métier décide si le résultat mérite le regard. Choisissez une thèse par direction et portez-la sur les cinq paramètres — en mélanger deux produit le juste milieu prudent qui se lit comme générique.
@@ -125,6 +149,18 @@ Quelle que soit la thèse, tenez ces planchers. Chacun est un mécanisme percept
 - **La couleur comme matériau.** Un fond qui n'est ni `#fff` ni gris neutre, une encre qui n'est pas `#000`, un accent tiré d'un matériau (argile, glaçure, minéral, encre) et non de l'orange par défaut des interfaces. Une paire sémantique pour l'attention et la réussite, pas de troisième accent. Un seul accent, c'est aussi l'effet d'isolement au niveau de la couleur : accentuez tout et rien ne ressort.
 - **Appuyable veut dire appuyable.** Ce qu'un doigt peut toucher paraît surélevé et s'enfonce à l'appui : `scale(.97)` avec 1 px vers le bas et une ombre resserrée, 120–160 ms — assez rapide pour accuser l'appui dans le seuil de 400 ms. Le survol se lève de 1–2 px en 180 ms. Le mouvement utilise un ressort ou `cubic-bezier(.22,1,.36,1)` entre 180 et 260 ms ; respectez `prefers-reduced-motion` et n'animez jamais ce qui déplace le focus.
 - **Rythme d'espacement.** Une échelle de cinq à sept pas (4, 8, 12, 20, 32, 52). La proximité ne se lit que si l'écart entre groupes dépasse l'écart interne : tenez ce rapport à 2:1 ou plus ; l'échelle est l'instrument qui rend le rapport visible.
+
+### Le mouvement est un état, pas une décoration
+
+Un état qui apparaît sans transition se lit comme un rechargement de page, et une entrée sur chaque bande se lit comme un gabarit de stock. Les transitions vont là où quelque chose que l'utilisateur a fait ou que l'appli a découvert devient visible, et leur temps suit l'événement :
+
+- **Un remplacement** (onglet, filtre, étape, segment, accordéon) fait entrer le nouveau panneau depuis le côté où il vit, 180–260 ms, pendant que l'ancien sort du même mouvement. Laissez le défilement et le focus où ils étaient. Un fondu là où il fallait un glissement cache de quelle direction le contenu vient.
+- **Une mesure** (progression, téléversement, un total qui court) interpole la valeur qu'elle a vraiment. Une barre qui saute à 60 % et s'arrête est une décoration de la progression, et un indicateur qui dépasse 1 s a besoin d'un mot d'état.
+- **Une conséquence en plusieurs parties** (une porte qui s'ouvre, un verrou qui lâche, un tiroir qui se déplie) les ordonne selon la causalité, chaque partie dans la bande de 180–260 ms ci-dessus, 300–500 ms au total. C'est le pic de l'écran, donc le seul endroit où les cent millisecondes de plus valent la peine.
+- **Un refus** (mauvais code, envoi bloqué) répond une fois, sous 400 ms, avec une marque qui reste. Un champ qui tremble encore est une animation, pas un état d'erreur.
+- **Une entrée** est unique par page au plus, sur l'objet dont la page parle, et jamais une qui garde du contenu invisible jusqu'au défilement. Un fondu sur chaque section est le même geste répété, et il retarde exactement ce qui devait être lu en premier.
+
+Animez `transform` et `opacity` ; gardez `height`, `width`, `top` et `margin` hors des chemins d'interaction. Sous `prefers-reduced-motion: reduce`, chaque transition devient un changement d'état instantané qui montre quand même l'état final : jamais un état absent, et jamais la même décoration en boucle plus rapide. Puis vérifiez : nommez chaque transition que l'utilisateur n'a pas déclenchée et donnez-lui une phrase ou retirez-la, et appuyez sur l'action principale et les deux changements d'état à côté pour voir si quelque chose bouge.
 
 ## 6. Porte de finition : convergence et tics par défaut
 
@@ -164,6 +200,7 @@ Mesurez, n'affirmez pas. Passez ces contrôles bon marché sur l'écran rendu et
 - Essayez la tâche centrale, le chemin de retour ou d'annulation, et les états vide, chargement, erreur et terminé pertinents. Inspectez la page rendue, pas seulement sa source. Vérifiez une largeur étroite et un texte agrandi : contrôles fixes qui masquent du contenu, pièges de retour à la ligne ou de défilement, focus perdu. Exercez le clavier, un focus visible net, des indices non colorés et la réduction de mouvement si besoin. Un anneau de focus de la couleur du fond sur un pied de page sombre est un anneau raté.
 - Posez une question observable : « quelle action semble la suivante ? », « à quel contrôle appartient cet état ? », « puis-je terminer sans manquer l'action de reprise ? ». Comparez à contenu, état et viewport égaux. Rapportez l'observation à part du jugement du relecteur ou d'un test utilisateur proposé. Si aucun utilisateur indépendant n'a participé, n'appelez pas la comparaison une étude d'utilisabilité et n'affirmez pas un bénéfice mesuré : une étude citée est une preuve sur sa population, pas sur cet écran.
 - Conservez l'identité, l'accessibilité et le comportement existants sauf si la demande vise à les changer. Pour une interface couplée au matériel, préservez la géométrie et le timing du signal fonctionnel, et rapportez séparément les vérifications visuelles et sur appareil réel. Ne publiez ni ne modifiez un site existant pour un simple audit de design.
+- **Passez l'audit personnel avant de rendre compte.** 1440 et 390 px sont deux points, pas la plage : rendez aussi 900, 768 et 430 px, là où les divisions s'effondrent, où les barres fixes mordent et où une grille perd une colonne. Recadrez et agrandissez à 2× les petits contrôles (icône, libellé d'onglet, puce, anneau de focus, état appuyé), et comparez les valeurs de fond et d'encre de chaque candidat : trois écrans qui se posent sur le même crème ont pris leur palette dans les exemples, pas dans le produit. Corrigez ce que la passe trouve, re-rendez les mêmes états, et rendez compte ensuite ; le premier rendu est un brouillon.
 
 Si utile, rendez : problème de base → deux directions et compromis → recommandation → vérifications et limites. Voir les [directions de référence et sources](references/example.md) pour dix directions et les études citées.
 

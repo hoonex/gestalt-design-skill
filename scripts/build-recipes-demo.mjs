@@ -39,6 +39,9 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
 .stage.dark{background:#232019;border-color:#3a352b;color:#f3ece0}
 .g-button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--rule);cursor:pointer}
 .g-button:hover{background:#fff}
+.g-nav-link{color:#f3ece0;text-decoration:none;font:500 15px/1 ui-sans-serif,system-ui,sans-serif}
+.g-nav-link:hover{background:rgba(255,255,255,.08)}
+.g-nav-link:focus-visible{outline:2px solid #e8c9a8;outline-offset:2px}
 .g-card{background:var(--white);max-width:340px;font-family:ui-sans-serif,system-ui,sans-serif}
 .g-card h3{margin:0 0 4px;font-size:18px}
 .g-card p{margin:0 0 12px;color:#5b5449;font-size:14px}

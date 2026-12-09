@@ -29,6 +29,11 @@
 .g-tab > a {
   flex: 1;
   min-inline-size: 0;
+  /* The label is a control on its own: 24px is the floor even when the row is
+     taller than its text, and a pixel of padding each way gets there without
+     moving the words. */
+  min-block-size: 24px;
+  padding-block: 1px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

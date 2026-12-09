@@ -29,7 +29,7 @@ main{max-width:1080px;margin:0 auto;padding:64px 24px 96px}
 header.top{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:14ch}
 .lede{margin:8px 0 0;max-width:52ch;color:#4a443b;font-size:17px}
-.back{font:500 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:4px}
+.back{font:500 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding:6px 0 4px;margin-top:-6px}
 section{border-top:1px solid var(--rule);padding:36px 0 48px;display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:24px 40px;align-items:start}
 section h2{font-size:15px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 6px;font-weight:600}
 section .note{font-size:14px;color:#5b5449;margin:0;max-width:32ch}
@@ -49,6 +49,10 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
 .rowline{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .rowline .g-card{flex:1 1 260px;max-width:none}
 @media (max-width:860px){section{grid-template-columns:1fr}}
+/* At 360 the stage's 28px padding leaves too little room: the nav wraps and the
+   order rows lose their word ends. 16px, and the 15px nav labels fit on one line
+   even where glyph widths round up to whole pixels. */
+@media (max-width:400px){.stage{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 `;
 

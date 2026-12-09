@@ -13,7 +13,7 @@ Diego Haz construit [Ariakit](https://ariakit.com), une bibliothèque de composa
 | 3 | Icône près du texte | `align-items: center` aligne des boîtes, pas de l'encre | icône carrée de `1lh`, `margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | Coins imbriqués en trois étapes | même rayon sur la carte et le bouton : 4 px au bord, presque 6 px dans le coin | `inner = outer − border − padding`, plancher à `outer/2`, retour à `2×outer` | `recipes/nested-corners.css` |
 | 5 | Polygone de sécurité | un sous-menu se ferme pendant que le pointeur y va | quatre coins, redessiné à chaque mouvement, 50 ms d'arrêt | `recipes/safe-polygon.js` |
-| 6 | Écart de navigation | l'espace entre deux liens appartient à la liste : le survol meurt là et le clic ne fait rien | `::before` sur chaque élément sauf le premier, exactement l'écart | `recipes/nav-hit-area.css` |
+| 6 | Écart de navigation | l'espace entre deux liens appartient à la liste : le survol meurt là et le clic ne fait rien | `::before` sur chaque élément sauf le premier, exactement l'écart ; un demi-écart en haut et en bas, pour que les lignes repliées se rejoignent | `recipes/nav-hit-area.css` |
 | 7 | Zone de clic du bout rond | hors de la courbe, le pointeur atteint le parent | anneau découpé jusqu'à la moitié de chaque côté, recouvrement de 0,5 px | `recipes/nav-hit-area.css` |
 | 8 | Onglets dossier | l'onglet actif et son panneau se lisent comme deux boîtes, pas un dossier | un dégradé radial de la taille du rayon par coin inférieur, adouci à 0,2 px | `recipes/folder-tabs.css` |
 | 9 | Fermeture destructive | un bouton de fermeture révélé au survol apparaît sous le pointeur déjà présent | toujours visible, `min-width` évite le saut du libellé | `recipes/destructive-close.css` |

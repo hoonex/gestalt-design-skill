@@ -13,7 +13,7 @@ Léelo como material, no como librería de componentes. Nada aquí es una depend
 | 3 | Icono junto a texto | `align-items: center` centra cajas, no tinta | icono de `1lh` cuadrado, `margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | Esquinas anidadas en tres pasos | el mismo radio en tarjeta y botón deja 4px en el borde y casi 6px en la esquina | `inner = outer − border − padding`, suelo en `outer/2`, retorno a `2×outer` | `recipes/nested-corners.css` |
 | 5 | Polígono seguro | un submenú se cierra mientras el puntero va hacia él | cuatro esquinas, redibujado en cada movimiento, 50 ms de reposo | `recipes/safe-polygon.js` |
-| 6 | Hueco de navegación | el espacio entre dos enlaces pertenece a la lista: el hover muere y el clic no hace nada | `::before` en cada elemento menos el primero, justo el hueco | `recipes/nav-hit-area.css` |
+| 6 | Hueco de navegación | el espacio entre dos enlaces pertenece a la lista: el hover muere y el clic no hace nada | `::before` en cada elemento menos el primero, justo el hueco; medio hueco arriba y abajo, para que las filas partidas se toquen | `recipes/nav-hit-area.css` |
 | 7 | Área de impacto del extremo redondo | fuera de la curva el puntero alcanza al padre | anillo con corte de hasta medio lado, solape de 0,5 px | `recipes/nav-hit-area.css` |
 | 8 | Pestañas de carpeta | la pestaña activa y su panel se leen como dos cajas, no como una carpeta | un degradado radial del tamaño del radio por esquina inferior, suavizado 0,2 px | `recipes/folder-tabs.css` |
 | 9 | Cierre destructivo | un botón de cerrar que aparece al pasar el puntero queda bajo el puntero que ya estaba ahí | siempre visible, `min-width` evita el salto de la etiqueta | `recipes/destructive-close.css` |

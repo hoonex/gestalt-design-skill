@@ -13,7 +13,7 @@ Diego Haz 构建无样式的 React 组件库 [Ariakit](https://ariakit.com)，�
 | 3 | 文字旁的图标 | `align-items: center` 对齐盒子，不对齐墨迹 | 图标为 `1lh` 正方形，`margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | 嵌套圆角三步 | 卡片与按钮同半径时，边上 4px 的缝隙在角上变成近 6px | `inner = outer − border − padding`，`outer/2` 为下限，`2×outer` 时回归 | `recipes/nested-corners.css` |
 | 5 | 安全多边形 | 指针前往子菜单时菜单关闭 | 四个角，每次移动重画，停顿 50ms | `recipes/safe-polygon.js` |
-| 6 | 导航间隙 | 两个链接之间的空间属于列表：悬停中断，点击无效 | 除首个外每项加 `::before`，宽度正好等于间隙 | `recipes/nav-hit-area.css` |
+| 6 | 导航间隙 | 两个链接之间的空间属于列表：悬停中断，点击无效 | 除首个外每项加 `::before`，宽度正好等于间隙。上下各扩展半个间隙，折行后的两行彼此相接 | `recipes/nav-hit-area.css` |
 | 7 | 圆端命中区 | 胶囊曲线之外指针落到父元素上 | 每边最多切去一半的环，重叠 0.5px | `recipes/nav-hit-area.css` |
 | 8 | 文件夹标签 | 选中的标签与面板读成两个盒子而不是一个文件夹 | 每个下角一张半径大小的径向渐变，0.2px 羽化 | `recipes/folder-tabs.css` |
 | 9 | 破坏性关闭 | 悬停才出现的关闭按钮正好落在本已存在的指针下 | 始终可见，`min-width` 防止标签跳动 | `recipes/destructive-close.css` |

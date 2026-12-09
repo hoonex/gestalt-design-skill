@@ -13,7 +13,7 @@ Read it as material, not as a component library. Nothing here is a dependency, a
 | 3 | Icon beside text | `align-items: center` centres boxes, not ink | icon is `1lh` square, margin-inline `py − px` | `recipes/optical-padding.css` |
 | 4 | Nested corners, three steps | equal radii on a card and its button make the gap 4px at the edge and almost 6px at the corner | `inner = outer − border − padding`, floor at `outer/2`, ease back by `2×outer` | `recipes/nested-corners.css` |
 | 5 | Safe polygon | a submenu closes while the pointer travels to it | four corners, redrawn each move, 50 ms settle | `recipes/safe-polygon.js` |
-| 6 | Nav gap | the gap between two links belongs to the list: hover dies there and a click does nothing | `::before` on every item but the first, reached back by exactly the gap | `recipes/nav-hit-area.css` |
+| 6 | Nav gap | the gap between two links belongs to the list: hover dies there and a click does nothing | `::before` on every item but the first, reached back by exactly the gap; half the gap above and below, so a wrapped row meets | `recipes/nav-hit-area.css` |
 | 7 | Round-end hit area | outside a pill's curve the pointer hits the parent, not the link | ring with a corner cut of at most half each side, 0.5px overlap | `recipes/nav-hit-area.css` |
 | 8 | Folder tabs | a selected tab and its panel read as two boxes instead of one folder | a radius-sized radial gradient per bottom corner, softened by 0.2px | `recipes/folder-tabs.css` |
 | 9 | Destructive close | a close button revealed by hover sits under the pointer that was already there | always visible, `min-width` keeps the label from jumping | `recipes/destructive-close.css` |

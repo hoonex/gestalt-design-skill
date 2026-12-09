@@ -13,7 +13,7 @@ Diego Haz는 스타일 없는 React 컴포넌트 라이브러리 [Ariakit](https
 | 3 | 글자 옆 아이콘 | `align-items: center`는 상자를 맞추지 잉크를 맞추지 않는다 | 아이콘 `1lh` 정사각, `margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | 모서리 중첩 3단계 | 카드와 버튼에 같은 반경을 쓰면 가장자리 간격 4px이 모서리에서 거의 6px이 된다 | `inner = outer − border − padding`, `outer/2` 바닥, `2×outer`에서 복귀 | `recipes/nested-corners.css` |
 | 5 | 세이프 폴리곤 | 서브메뉴로 가는 도중 메뉴가 닫힌다 | 네 모서리, 이동마다 재계산, 50ms 정지 | `recipes/safe-polygon.js` |
-| 6 | 내비 간격 | 두 링크 사이 공간이 목록의 것이라 호버가 끊기고 클릭이 죽는다 | 첫 항목을 뺀 모든 항목에 `::before`, 정확히 간격만큼 | `recipes/nav-hit-area.css` |
+| 6 | 내비 간격 | 두 링크 사이 공간이 목록의 것이라 호버가 끊기고 클릭이 죽는다 | 첫 항목을 뺀 모든 항목에 `::before`, 정확히 간격만큼. 위아래로는 간격의 절반씩 넓혀 줄바꿈한 행끼리 맞닿는다 | `recipes/nav-hit-area.css` |
 | 7 | 둥근 끝 히트 영역 | 알약 곡선 바깥에서는 포인터가 부모에 닿는다 | 각 변의 절반까지만 자른 링, 0.5px 겹침 | `recipes/nav-hit-area.css` |
 | 8 | 폴더형 탭 | 선택된 탭과 패널이 한 폴더가 아니라 상자 두 개로 읽힌다 | 아래 모서리마다 반경 크기 방사형 그라디언트, 0.2px 페더 | `recipes/folder-tabs.css` |
 | 9 | 파괴적 닫기 | 호버로 나타나는 닫기 버튼이 이미 있던 포인터 아래에 생긴다 | 항상 보이게, `min-width`로 라벨 흔들림 방지 | `recipes/destructive-close.css` |

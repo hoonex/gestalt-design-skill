@@ -13,7 +13,7 @@ Diego Haz はスタイルなしの React コンポーネントライブラリ [A
 | 3 | 文字の隣のアイコン | `align-items: center` は箱を合わせるがインクを合わせない | アイコンは `1lh` の正方形、`margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | 角の入れ子 3 段 | カードとボタンに同じ半径を使うと、辺の隙間 4px が角でほぼ 6px になる | `inner = outer − border − padding`、`outer/2` の床、`2×outer` で復帰 | `recipes/nested-corners.css` |
 | 5 | セーフポリゴン | サブメニューへ向かう途中でメニューが閉じる | 四隅、移動ごとに再計算、50ms の停止 | `recipes/safe-polygon.js` |
-| 6 | ナビの隙間 | 二つのリンクの間はリストのもので、ホバーが切れクリックが効かない | 最初以外の各項目に `::before`、隙間と同じ幅 | `recipes/nav-hit-area.css` |
+| 6 | ナビの隙間 | 二つのリンクの間はリストのもので、ホバーが切れクリックが効かない | 最初以外の各項目に `::before`、隙間と同じ幅。上下は隙間の半分ずつ広げ、折り返した行どうしが接する | `recipes/nav-hit-area.css` |
 | 7 | 丸い端のヒット領域 | ピルの曲線の外ではポインタが親に当たる | 各辺の半分まで切り欠いたリング、0.5px の重なり | `recipes/nav-hit-area.css` |
 | 8 | フォルダ型タブ | 選択タブとパネルが一つのフォルダでなく二つの箱に見える | 下の角ごとに半径大の放射グラデーション、0.2px のぼかし | `recipes/folder-tabs.css` |
 | 9 | 破壊的な閉じる | ホバーで出る閉じるボタンが、すでにあったポインタの下に現れる | 常に表示、`min-width` でラベルの揺れを防ぐ | `recipes/destructive-close.css` |

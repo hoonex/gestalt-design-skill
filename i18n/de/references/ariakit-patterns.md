@@ -13,7 +13,7 @@ Als Material lesen, nicht als Komponentenbibliothek. Nichts hier ist eine Abhän
 | 3 | Icon neben Text | `align-items: center` zentriert Boxen, nicht Tinte | Icon `1lh` quadratisch, `margin-inline: py − px` | `recipes/optical-padding.css` |
 | 4 | Genestete Ecken in drei Schritten | gleicher Radius auf Karte und Button: 4 px an der Kante, fast 6 px in der Ecke | `inner = outer − border − padding`, Untergrenze `outer/2`, Rückkehr bei `2×outer` | `recipes/nested-corners.css` |
 | 5 | Sichere Fläche (Polygon) | ein Untermenü schließt, während der Zeiger darauf zugeht | vier Ecken, bei jeder Bewegung neu, 50 ms Ruhe | `recipes/safe-polygon.js` |
-| 6 | Navigationslücke | der Raum zwischen zwei Links gehört der Liste: Hover stirbt dort, Klick tut nichts | `::before` auf jedem Element außer dem ersten, genau die Lücke | `recipes/nav-hit-area.css` |
+| 6 | Navigationslücke | der Raum zwischen zwei Links gehört der Liste: Hover stirbt dort, Klick tut nichts | `::before` auf jedem Element außer dem ersten, genau die Lücke; oben und unten die halbe Lücke, damit umbrochene Zeilen sich treffen | `recipes/nav-hit-area.css` |
 | 7 | Trefferfläche am runden Ende | außerhalb der Kurve trifft der Zeiger den Elternteil | Ring mit Ausschnitt bis zur halben Seite, 0,5 px Überlappung | `recipes/nav-hit-area.css` |
 | 8 | Ordner-Tabs | aktiver Tab und Panel lesen sich als zwei Boxen statt als ein Ordner | ein radialer Verlauf in Radiusgröße pro unterer Ecke, 0,2 px weichgezeichnet | `recipes/folder-tabs.css` |
 | 9 | Destruktives Schließen | ein erst bei Hover sichtbarer Schließen-Button liegt unter dem schon wartenden Zeiger | immer sichtbar, `min-width` verhindert Springen des Labels | `recipes/destructive-close.css` |

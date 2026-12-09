@@ -15,7 +15,7 @@ main{max-width:1080px;margin:0 auto;padding:64px 24px 96px}
 header.top{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
 h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:14ch}
 .lede{margin:8px 0 0;max-width:52ch;color:#4a443b;font-size:17px}
-.back{font:500 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:4px}
+.back{font:500 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding:6px 0 4px;margin-top:-6px}
 section{border-top:1px solid var(--rule);padding:36px 0 48px;display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:24px 40px;align-items:start}
 section h2{font-size:15px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 6px;font-weight:600}
 section .note{font-size:14px;color:#5b5449;margin:0;max-width:32ch}
@@ -35,6 +35,10 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
 .rowline{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
 .rowline .g-card{flex:1 1 260px;max-width:none}
 @media (max-width:860px){section{grid-template-columns:1fr}}
+/* At 360 the stage's 28px padding leaves too little room: the nav wraps and the
+   order rows lose their word ends. 16px, and the 15px nav labels fit on one line
+   even where glyph widths round up to whole pixels. */
+@media (max-width:400px){.stage{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 </style>
@@ -200,9 +204,11 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
  */
 
 .g-nav {
+  /* One value for both gaps: the block outset below is derived from it. */
+  --gap: 8px;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--gap);
   padding: 4px;
 }
 
@@ -214,11 +220,12 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
 }
 
 /* Every link but the first takes the gap before it: the band reaches back by
- * exactly the gap, so the two hit areas meet with no seam. In rows the band
- * runs inline; add a second pair of rules for wrapped rows if the list has
- * `flex-wrap` and `row-gap`. */
+ * exactly the gap, so the two hit areas meet with no seam. That covers the row
+ * the pointer is on. A list that wraps has a gap between rows as well, and it
+ * belongs to the list the same way, so the block outset is half the gap: the
+ * bottom band of one row and the top band of the next meet in its middle. */
 .g-nav-link + .g-nav-link {
-  --hit-inline-start: 8px;
+  --hit-inline-start: var(--gap, 8px);
 }
 
 .g-nav-link::before {
@@ -238,8 +245,8 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
  * to. Keep a visible hover surface on the box itself; the ring paints nothing. */
 .g-nav-link {
   --hit-inline-end: 4px;
-  --hit-block-start: 2px;
-  --hit-block-end: 2px;
+  --hit-block-start: calc(var(--gap, 8px) / 2);
+  --hit-block-end: calc(var(--gap, 8px) / 2);
 }
 
 /* If the control holds a positioned child (an input inside a field group, a
@@ -404,6 +411,11 @@ section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-
 .g-tab > a {
   flex: 1;
   min-inline-size: 0;
+  /* The label is a control on its own: 24px is the floor even when the row is
+     taller than its text, and a pixel of padding each way gets there without
+     moving the words. */
+  min-block-size: 24px;
+  padding-block: 1px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

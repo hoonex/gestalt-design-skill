@@ -3,1048 +3,1297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f2ece1">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%23f2ece1'/%3E%3Crect x='3' y='3' width='6' height='6' rx='1.5' fill='%231a1813'/%3E%3Crect x='11.8' y='3.7' width='4.4' height='4.4' rx='2.2' fill='none' stroke='%231a1813' stroke-width='1.4'/%3E%3Crect x='3.7' y='11.8' width='4.4' height='4.4' rx='2.2' fill='none' stroke='%231a1813' stroke-width='1.4'/%3E%3Crect x='11' y='11' width='6' height='6' rx='1.5' fill='%23a63d25'/%3E%3C/svg%3E">
-
-<title>Gestalt Design Skill — a design skill for AI coding agents</title>
-<meta name="description" content="A plain-Markdown design skill for AI coding agents. It makes the agent compare two structurally different layouts for the same screen, pick one on purpose, and check it in a browser.">
+<meta name="theme-color" content="#12150F">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="A design skill in plain Markdown for coding agents: four stages decide, three gates count, and the page is scored before it ships.">
+<title>Gestalt Design Skill — four stages decide, three gates count</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2312150F'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23E8EBDF'/%3E%3Crect x='13' y='5' width='6' height='6' rx='3' fill='none' stroke='%23E8EBDF' stroke-width='1.4'/%3E%3Crect x='5' y='13' width='6' height='6' rx='3' fill='none' stroke='%23E8EBDF' stroke-width='1.4'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23D6EE58'/%3E%3C/svg%3E">
 <style>
 :root{
-  --paper:#f2ece1;
-  --paper-deep:#e9e1d2;
-  --ink:#1a1813;
-  --ink-2:#474238;
-  --ink-3:#5f584b;
-  --rule:rgba(26,24,19,.17);
-  --rule-soft:rgba(26,24,19,.09);
-  --clay:#a63d25;
-  --clay-deep:#84301b;
-  --screen:#fffdf8;
-  --olive:#4c5a3b;
-  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --bench:#12150F; --bench-2:#1B1F17; --bench-3:#262B21;
+  --proof:#E9EDE4; --sheet:#F4F6EE;
+  --ink:#E8EBDF; --ink-2:#ADB5A6;
+  --ink-p:#171B15; --ink-p2:#4C5448;
+  --signal:#D6EE58; --signal-deep:#47580C;
+  --alert:#FF8A66; --alert-p:#A8351C;
+  --rule-b:rgba(232,235,223,.13); --rule-b2:rgba(232,235,223,.07);
+  --rule-p:rgba(23,27,21,.16); --rule-p2:rgba(23,27,21,.08);
+  --s1:4px; --s2:8px; --s3:12px; --s4:20px; --s5:32px; --s6:52px; --s7:84px;
+  --r-xl:22px; --r-l:14px; --r-m:9px; --r-s:6px; --r-pill:999px;
+  --f-display:clamp(2.75rem,4.6vw,3.6rem);
+  --f-h2:clamp(1.65rem,2.9vw,2.5rem);
+  --f-h3:1.15rem; --f-body:1.0625rem; --f-small:.875rem; --f-micro:.75rem;
+  --raise:0 1px 2px rgba(10,16,8,.2),0 26px 60px -44px rgba(0,0,0,.9);
+  --raise-p:0 1px 2px rgba(23,27,21,.10),0 18px 40px -32px rgba(23,27,21,.45);
+  --recess:inset 0 1px 0 rgba(255,255,255,.045);
+  --dur-1:130ms; --dur-2:220ms; --dur-3:360ms;
+  --ease:cubic-bezier(.2,.8,.25,1);
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Roboto Mono","D2Coding","Liberation Mono",monospace;
-  --raise:0 1px 2px rgba(60,42,22,.07),0 26px 44px -34px rgba(60,42,22,.55);
-  --ease:cubic-bezier(.22,1,.36,1);
+  --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23E8EBDF' fill-opacity='.07'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
 html[data-lang="en"] .l-ko{display:none}
 html[data-lang="ko"] .l-en{display:none}
 body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font:400 17px/1.62 var(--sans);letter-spacing:-.006em;
+  margin:0;background:var(--bench);color:var(--ink);
+  font:400 var(--f-body)/1.6 var(--sans);letter-spacing:-.006em;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-image:var(--dots);
 }
 html[lang="ko"] body{letter-spacing:0;word-break:keep-all}
-h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0}
+ul{padding:0;list-style:none}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
-.wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
-.skip{
-  position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);
-  padding:12px 18px;border-radius:0 0 8px 0;z-index:20;text-decoration:none;
-}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
+.proof :focus-visible{outline-color:var(--ink-p)}
+.skip{position:absolute;left:-9999px;top:0;z-index:40;background:var(--ink);color:var(--bench);padding:14px 20px;border-radius:0 0 var(--r-m) 0;text-decoration:none}
 .skip:focus{left:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
+@media (min-width:768px){.wrap{width:min(1240px,calc(100% - 96px))}}
+.band{padding-block:clamp(52px,6.6vw,84px)}
+.bench{background:var(--bench);color:var(--ink)}
+.proof{background:var(--proof);color:var(--ink-p)}
 
-/* rail */
-.rail-in{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:72px;border-bottom:1px solid var(--rule)}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:16.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.brand svg{width:19px;height:19px;flex:none}
-.rail-right{display:flex;align-items:center;gap:26px}
-.rail nav{display:flex;align-items:center;gap:24px;font-size:14.5px;color:var(--ink-2)}
-.rail nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
-.rail nav a:hover{color:var(--ink);border-color:var(--rule)}
-.langbtn{
-  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:999px;
-  background:transparent;padding:6px 13px;font-size:13px;color:var(--ink-2);
-  transition:background .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease);
+/* ---------- rail ---------- */
+.rail{position:sticky;top:0;z-index:30;background:rgba(18,21,15,.94);border-bottom:1px solid var(--rule-b);backdrop-filter:blur(8px)}
+.rail__in{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:15.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;min-height:44px}
+.brand svg{width:20px;height:20px;flex:none}
+.brand .mark-live{fill:var(--signal)}
+.rail__nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+@media (max-width:899px){.rail__nav{mask-image:linear-gradient(to right,transparent 0,#12150F 12px,#12150F calc(100% - 16px),transparent 100%)}}
+.rail__nav::-webkit-scrollbar{display:none}
+.rail__nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:400 12.5px/1 var(--mono);color:var(--ink-2);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
+.rail__nav a::before{content:"";position:absolute;left:-1px;top:13px;bottom:13px;width:2px}
+.rail__nav a:hover{color:var(--ink)}
+.rail__nav a + a{padding-left:12px}
+.rail__band{font:400 12px/1 var(--mono);color:var(--ink-2);white-space:nowrap;padding-left:12px;border-left:1px solid var(--rule-b);min-height:20px;display:none}
+.langbtn{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;margin-left:8px;border:1px solid var(--rule-b);border-radius:var(--r-m);font:400 13px/1 var(--mono);color:var(--ink);background:var(--bench-2);transition:background-color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease)}
+.langbtn:hover{background:var(--bench-3)}
+@media (max-width:899px){
+  .rail__in{flex-wrap:wrap;padding-block:6px;gap:8px}
+  .rail__nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--rule-b2);padding-top:2px}
+  .rail__nav a{padding:0 12px}
+  .langbtn{margin-left:auto}
 }
-.langbtn:hover{background:var(--paper-deep);border-color:rgba(26,24,19,.3);color:var(--ink)}
-.langbtn:active{transform:translateY(1px) scale(.98)}
+@media (min-width:1100px){.rail__band{display:block}}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(0);transform-origin:0 50%;background:var(--signal);opacity:.85}
+@media (min-width:900px){.rail{position:sticky}}
 
-/* hero */
-.hero{padding:clamp(38px,4.6vw,64px) 0 clamp(34px,4vw,56px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,290px);gap:clamp(30px,4vw,56px);align-items:end}
-.hero-main{max-width:800px;min-width:0}
-h1{
-  text-wrap:balance;
-  font-size:clamp(2.65rem,7.2vw,4.5rem);line-height:1.01;font-weight:600;letter-spacing:-.045em;max-width:16ch;
-}
-html[lang="ko"] h1{line-height:1.12;letter-spacing:-.022em;max-width:20ch}
-.lead{margin-top:26px;max-width:60ch;font-size:clamp(1.0625rem,1.3vw,1.1875rem);line-height:1.58;color:var(--ink-2)}
-.why{margin-top:18px;max-width:58ch;font-size:16px;line-height:1.6;color:var(--ink-3)}
-.why b{font-weight:600;color:var(--ink-2)}
+/* ---------- shared type ---------- */
+.display{font-size:var(--f-display);line-height:1.02;font-weight:600;letter-spacing:-.045em;margin:0}
+h2.sec{font-size:var(--f-h2);line-height:1.14;font-weight:600;letter-spacing:-.032em;margin:0}
+h3{font-size:var(--f-h3);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin:0}
+.lead{font-size:calc(var(--f-body) + 1.5px);line-height:1.62;color:var(--ink)}
+.proof .lead{color:var(--ink-p)}
+.dim{color:var(--ink-2)}
+.proof .dim{color:var(--ink-p2)}
+.note{font-size:var(--f-small);line-height:1.55;color:var(--ink-2)}
+.proof .note{color:var(--ink-p2)}
+p.body{max-width:58ch;color:var(--ink)}
+.proof p.body{color:var(--ink-p)}
+.stack{display:grid;gap:var(--s4)}
+.stack--tight{gap:var(--s3)}
 
-.cmd{
-  position:relative;margin-top:32px;max-width:760px;background:#1b1815;border-radius:16px;
-  padding:20px 20px 18px;box-shadow:0 1px 1px rgba(0,0,0,.18),0 20px 34px -26px rgba(45,28,12,.75);
-}
-.codewrap{position:relative;flex:1;min-width:0}
-.nw{white-space:nowrap}
-.cmd pre{
-  margin:0;padding-right:86px;font:400 12.9px/1.72 var(--mono);color:#efe6d5;
-  overflow-x:auto;scrollbar-width:thin;
-}
-.copybtn{
-  position:absolute;top:9px;right:9px;border:0;border-radius:7px;
-  background:var(--clay);color:#fff;font:600 12.5px/1 var(--sans);letter-spacing:-.01em;
-  padding:9px 13px;min-width:66px;
-  transition:background .18s var(--ease),transform .14s var(--ease),box-shadow .18s var(--ease);
-  box-shadow:0 1px 1px rgba(70,22,10,.35);
-}
-.copybtn:hover{background:var(--clay-deep)}
-.copybtn:active{transform:translateY(1px) scale(.97);box-shadow:none}
-.install-note{margin-top:14px;max-width:62ch;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
-.hero-foot{display:flex;align-items:baseline;gap:14px 26px;flex-wrap:wrap;margin-top:20px;max-width:760px}
-.meta{font:400 12px/1.6 var(--mono);letter-spacing:.02em;color:var(--ink-3)}
-.herolink{font-size:14px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid rgba(26,24,19,.35);padding-bottom:1px;white-space:nowrap}
-.herolink:hover{color:var(--ink);border-color:var(--ink)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-m);border:1px solid var(--rule-b);background:var(--bench-2);color:var(--ink);font:500 15px/1 var(--sans);text-decoration:none;letter-spacing:-.01em;transition:transform var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.btn:hover{background:var(--bench-3)}
+.btn:active{transform:scale(.985)}
+.btn--live{background:var(--signal);color:var(--bench);border-color:transparent}
+.btn--live:hover{background:var(--signal);border-color:var(--ink)}
+.btn--quiet{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-inline:6px}
+.btn--quiet:hover{background:transparent;text-decoration-thickness:2px}
+.proof .btn{background:transparent;border-color:var(--rule-p);color:var(--ink-p)}
+.proof .btn:hover{background:rgba(23,27,21,.05)}
+.rule-fill{position:relative;overflow:hidden}
+.rule-fill::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--bench);transform:scaleX(0);transform-origin:0 50%;transition:transform 180ms var(--ease)}
+.btn.is-copied::after{transform:scaleX(1)}
 
-.hero-side{align-self:end;min-width:0}
-.tree{
-  margin:0;font:400 11.8px/1.85 var(--mono);color:var(--ink-3);white-space:pre;overflow-x:auto;
-}
-.tree b{font-weight:500;color:var(--ink)}
-.tree-note{margin-top:12px;font-size:13px;line-height:1.55;color:var(--ink-3);max-width:30ch}
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(32px,4.6vw,60px) clamp(48px,6.4vw,84px)}
+.hero__grid{display:grid;gap:var(--s6);align-items:start}
+@media (min-width:900px){.hero__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6)}}
+.hero__text{display:grid;gap:var(--s4)}
+.hero__text .lead{max-width:44ch}
+.hero__cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s1)}
+.hero__files{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12.5px/1.5 var(--mono);color:var(--ink-2);letter-spacing:.01em}
+.hero__files span{position:relative;white-space:nowrap}
+.hero__files span + span::before{content:"·";position:absolute;left:-9px;color:var(--ink-2);opacity:.6}
 
-/* bands */
-.band{padding-block:clamp(48px,6vw,84px);border-top:1px solid var(--rule)}
-.band-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:22px 40px;align-items:baseline;margin-bottom:clamp(22px,2.8vw,34px)}
-h2{text-wrap:balance;font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.14;font-weight:600;letter-spacing:-.03em;max-width:22ch}
-html[lang="ko"] h2{letter-spacing:-.015em;line-height:1.28}
-.band-head p{font-size:14px;line-height:1.55;color:var(--ink-3);max-width:36ch;justify-self:start}
-.intro{font-size:17px;line-height:1.62;color:var(--ink-2);max-width:62ch}
-.intro+.intro{margin-top:14px}
+/* ledger */
+.ledger{background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s4);box-shadow:var(--recess)}
+.ledger__head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--rule-b2)}
+.ledger__title{font:400 12.5px/1 var(--mono);color:var(--ink-2);letter-spacing:.02em}
+.ledger__title b{font-weight:400;color:var(--ink)}
+.ledger__score{display:flex;align-items:baseline;gap:10px;padding-block:var(--s4) var(--s3)}
+.ledger__figure{font:400 clamp(2.6rem,6.4vw,3.3rem)/1 var(--mono);letter-spacing:-.04em;color:var(--signal);font-variant-numeric:tabular-nums}
+.ledger__figure .unit{font-size:.42em;letter-spacing:0;margin-left:2px}
+.ledger__verdict{font:400 12.5px/1.4 var(--mono);color:var(--ink-2);letter-spacing:.01em}
+.ledger__verdict.is-fail{color:var(--alert)}
+.ledger__rows{display:grid;border-top:1px solid var(--rule-b2)}
+.ledger__row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding-block:9px;border-bottom:1px solid var(--rule-b2)}
+.ledger__row dt{font:400 12.5px/1.45 var(--mono);color:var(--ink-2);letter-spacing:.01em}
+.ledger__row dd{font:400 13.5px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ledger__row dd b{font-weight:400;color:var(--signal)}
+.ledger__foot{margin-top:var(--s3);font:400 11.5px/1.5 var(--mono);color:var(--ink-2);letter-spacing:.01em}
+.is-running .ledger__row{opacity:0;transform:translateY(4px);animation:rowIn var(--dur-2) var(--ease) forwards;animation-delay:calc(var(--i,0) * 40ms)}
+@keyframes rowIn{to{opacity:1;transform:none}}
 
-.demo{max-width:980px;margin-top:clamp(20px,2.6vw,30px)}
-.demo-bar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:16px}
-.demo-title{font-size:15.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3}
-.demo-sub{margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--ink-3)}
-.demo-actions{display:flex;gap:8px;flex-wrap:wrap}
-.ghostbtn{
-  display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:999px;background:transparent;
-  padding:8px 14px;font-size:13px;line-height:1.2;color:var(--ink-2);white-space:nowrap;
-  transition:background .18s var(--ease),border-color .18s var(--ease),transform .14s var(--ease);
+/* ---------- evidence ---------- */
+.split{display:grid;gap:var(--s5)}
+@media (min-width:860px){
+  .split--5-7{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6)}
+  .split--8-4{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s5)}
 }
-.ghostbtn:hover{background:var(--paper-deep);border-color:rgba(26,24,19,.34);color:var(--ink)}
-.ghostbtn:active{transform:translateY(1px) scale(.98)}
+.specimens{display:grid;gap:var(--s3)}
+@media (min-width:560px){.specimens{grid-template-columns:1fr 1fr;display:flex}.specimens > *{flex:1}}
+.specimen{cursor:default}
+.specimen__cap{display:flex;justify-content:space-between;gap:8px;font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;margin-bottom:8px}
+.wire{border:1px solid var(--rule-p);border-radius:var(--r-l);padding:10px;display:grid;gap:7px;background:var(--sheet)}
+.wire__bar{height:5px;border-radius:2px;background:var(--rule-p)}
+.wire__row{display:flex;gap:5px}
+.wire__tile{flex:1;height:26px;border:1px solid var(--rule-p);border-radius:4px}
+.wire__title{height:9px;width:74%;background:var(--rule-p);border-radius:2px}
+.wire__nav{display:flex;gap:4px;align-items:center;margin-bottom:2px}
+.wire__nav i{display:block;height:4px;width:16px;border-radius:2px;background:var(--rule-p)}
+.wire__nav i:first-child{width:22px;background:var(--ink-p2);opacity:.5}
+.wire__title--it{width:34%;height:8px;background:var(--ink-p2);transform:skewX(-16deg);opacity:.45}
+.quote{margin:0;padding-left:var(--s4);border-left:2px solid var(--signal-deep)}
+.quote p{font-size:calc(var(--f-body) + 1px);line-height:1.55;color:var(--ink-p);max-width:46ch}
+.quote cite{display:block;margin-top:8px;font:400 12px/1.4 var(--mono);color:var(--ink-p2);font-style:normal}
+.runs{width:100%;border-collapse:collapse;margin-top:var(--s4);font:400 12.5px/1.4 var(--mono);color:var(--ink-p);font-variant-numeric:tabular-nums}
+.runs caption{text-align:left;font:400 11.5px/1.5 var(--mono);color:var(--ink-p2);padding-bottom:8px;letter-spacing:.02em}
+.runs th,.runs td{padding:7px 0;border-bottom:1px solid var(--rule-p);text-align:right;white-space:nowrap}
+.runs th:first-child{text-align:left;font-weight:400;color:var(--ink-p2);white-space:normal}
+.runs thead th{color:var(--ink-p2);font-weight:400;border-bottom-color:var(--rule-p);font-size:11.5px}
+.runs tbody tr:last-child th,.runs tbody tr:last-child td{border-bottom:0;color:var(--ink-p)}
+.runs tbody tr:last-child td{font-weight:400}
 
-.demo-grid{
-  display:grid;grid-template-columns:minmax(0,1fr) 258px;grid-template-rows:auto 1fr;grid-template-areas:"board cues" "board stats";
-  gap:14px clamp(18px,2.4vw,32px);align-items:start;
+/* ---------- pipeline ---------- */
+.pipe{display:flex;gap:2px;margin-top:var(--s5);border-block:1px solid var(--rule-b)}
+.pipe__tab{position:relative;flex:1;min-width:0;display:grid;gap:2px;align-content:center;min-height:56px;padding:10px 12px;text-align:left;color:var(--ink-2);transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
+.pipe__tab::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:transparent;transition:background-color var(--dur-1) var(--ease)}
+.pipe__tab + .pipe__tab{padding-left:14px}
+.pipe__tab:hover{background:var(--bench-2);color:var(--ink)}
+.pipe__tab[aria-selected="true"]{background:var(--bench-2);color:var(--ink)}
+.pipe__tab[aria-selected="true"]::before{background:var(--signal)}
+.pipe__n{font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.pipe__tab[aria-selected="true"] .pipe__n{color:var(--signal)}
+.pipe__name{font:400 13px/1.25 var(--mono);letter-spacing:.01em}
+.pipe__panel{margin-top:var(--s4);background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s4);display:grid;gap:var(--s5);min-height:196px}
+@media (min-width:1024px){.pipe__panel{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:var(--s5);gap:var(--s6)}}
+.pipe__meta{display:grid;gap:var(--s2);align-content:start}
+.pipe__file{font:400 13px/1.45 var(--mono);color:var(--signal);overflow-wrap:anywhere}
+.pipe__role{font:400 12.5px/1.45 var(--mono);color:var(--ink-2)}
+.pipe__body{display:grid;gap:var(--s3);align-content:start;max-width:66ch}
+.pipe__excerpt{font:400 13.5px/1.65 var(--mono);color:var(--ink);padding-left:var(--s4);border-left:2px solid var(--bench-3)}
+.pipe__rule{font-size:var(--f-small);line-height:1.6;color:var(--ink-2)}
+.pipe__not{font:400 12px/1.5 var(--mono);color:var(--ink-2);border-top:1px solid var(--rule-b2);padding-top:var(--s2)}
+.pipe__not b{color:var(--alert);font-weight:400}
+@media (max-width:1023px){
+  .pipe{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;mask-image:linear-gradient(to right,#12150F calc(100% - 28px),transparent 100%)}
+  .pipe__tab{flex:0 0 auto;min-width:132px;scroll-snap-align:start}
 }
-.cues{grid-area:cues;display:grid;gap:8px}
-.cue{
-  display:block;width:100%;text-align:left;border:1px solid var(--rule);border-radius:12px;
-  background:transparent;padding:10px 12px;color:var(--ink-3);
-  transition:background .18s var(--ease),border-color .18s var(--ease);
-}
-.cue:hover{border-color:rgba(26,24,19,.32)}
-.cue[aria-checked="true"]{background:rgba(255,253,248,.7);border-color:rgba(26,24,19,.26)}
-.cue-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:500;line-height:1.2;color:var(--ink-3)}
-.cue[aria-checked="true"] .cue-head{color:var(--ink)}
-.cue-desc{display:block;margin-top:5px;font-size:11.5px;line-height:1.42;color:var(--ink-3)}
-.knob{position:relative;width:28px;height:16px;flex:none;border-radius:999px;background:rgba(26,24,19,.18);transition:background .2s var(--ease)}
-.knob::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fffdf8;box-shadow:0 1px 2px rgba(40,28,14,.35);transition:transform .2s var(--ease)}
-.cue[aria-checked="true"] .knob{background:var(--clay)}
-.cue[aria-checked="true"] .knob::after{transform:translateX(12px)}
+.is-swapping{animation:panelIn var(--dur-2) var(--ease)}
+.is-swapping[data-dir="-1"]{animation-name:panelInBack}
+@keyframes panelIn{from{opacity:.35;transform:translateX(16px)}}
+@keyframes panelInBack{from{opacity:.35;transform:translateX(-16px)}}
 
-.board{
-  grid-area:board;display:grid;gap:4px;min-width:0;
-  background:#e7dfd0;border:1px solid rgba(26,24,19,.08);border-radius:18px;padding:clamp(12px,1.7vw,20px);
-  transition:gap .28s var(--ease);
-}
-.board[data-proximity="1"]{gap:clamp(22px,2.6vw,30px)}
-.group{min-width:0}
-.gtitle{margin:0 0 7px;padding-inline:3px;font-size:12.5px;line-height:1.3;font-weight:500;color:var(--ink-3)}
-.rows{display:grid;gap:4px}
-.row{
-  display:flex;align-items:baseline;gap:8px;min-width:0;
-  padding:9px 12px;background:var(--screen);border:1px solid rgba(26,24,19,.10);border-radius:9px;
-  font-size:13.5px;line-height:1.4;
-  transition:background .28s var(--ease),border-color .28s var(--ease),border-radius .28s var(--ease),padding .28s var(--ease);
-}
-.lab{flex:none;color:var(--ink-2);white-space:nowrap}
-.leader{display:none;flex:1;min-width:12px;border-bottom:1px dotted rgba(26,24,19,.32);transform:translateY(-3px)}
-.board[data-connected="1"] .leader{display:block}
-.val{margin-left:auto;min-width:0;text-align:right;color:var(--ink)}
-.badge{
-  display:inline-block;margin-left:7px;padding:2px 6px;border-radius:4px;
-  font:500 10.5px/1.25 var(--mono);letter-spacing:.02em;vertical-align:1px;
-  background:rgba(166,61,37,.10);color:var(--clay);
-  transition:background .28s var(--ease),color .28s var(--ease),padding .28s var(--ease);
-}
-.board[data-isolation="1"] .badge{background:transparent;color:var(--ink-3);padding-inline:0}
-.row.danger .lab,.row.danger .val{color:var(--clay-deep);font-weight:500}
-.board:not([data-region="1"]) .gtitle{margin-top:10px}
-.board[data-region="1"] .group{background:var(--screen);border:1px solid rgba(26,24,19,.10);border-radius:14px;padding:2px 4px 4px}
-.board[data-region="1"] .gtitle{margin:0;padding:10px 10px 6px}
-.board[data-region="1"] .rows{gap:0}
-.board[data-region="1"] .row{background:transparent;border:0;border-top:1px solid rgba(26,24,19,.09);border-radius:0;padding-inline:10px}
+/* ---------- grouping bench ---------- */
+.right-head{text-align:left}
+@media (min-width:860px){.right-head{text-align:right}}
+.right-head .body{text-align:left;margin-left:auto;max-width:46ch}
+.benchwrap{display:grid;gap:var(--s4)}
+.screen{background:var(--sheet);border:1px solid var(--rule-p);border-radius:var(--r-l);padding:var(--s3);display:grid;gap:0;transition:filter var(--dur-2) var(--ease)}
+.screen.is-squint{filter:blur(3px)}
+.g-group{display:grid;gap:2px;padding:0;border:1px solid transparent;border-radius:var(--r-m);transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
+#screen[data-region="1"] .g-group{border-color:var(--rule-p);background:var(--proof);padding:6px}
+#screen[data-proximity="1"] .g-group + .g-group{margin-top:18px}
+#screen[data-proximity="0"] .g-group + .g-group{margin-top:0}
+.row{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);min-height:40px;padding:0 10px;border-radius:var(--r-s);font-size:14.5px;color:var(--ink-p);border-bottom:1px solid var(--rule-p2)}
+.g-group .row:last-child{border-bottom-color:transparent}
+.row__v{font:400 12px/1 var(--mono);color:var(--ink-p2);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap;transition:color var(--dur-1) var(--ease)}
+#screen[data-similarity="1"] .row__v{color:var(--signal-deep);background:rgba(71,88,12,.12);padding:3px 7px;border-radius:4px;margin-right:-7px}
+#screen[data-isolation="1"] .row.is-key{color:var(--alert-p);font-weight:600}
+#screen[data-isolation="0"] .row.is-key{color:var(--ink-p);font-weight:400}
+.controls{display:grid;gap:var(--s2);align-content:start}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;padding:0 12px;border:1px solid var(--rule-p);border-radius:var(--r-m);background:transparent;font-size:14px;color:var(--ink-p);text-align:left;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.switch:hover{background:rgba(23,27,21,.04)}
+.switch__state{font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;min-width:44px;text-align:right}
+.switch[aria-pressed="true"]{border-color:var(--ink-p);background:rgba(23,27,21,.05)}
+.switch[aria-pressed="true"] .switch__state{color:var(--ink-p)}
+.counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);border-top:1px solid var(--rule-p);padding-top:var(--s3);margin-top:var(--s2)}
+.counter__n{font:400 22px/1 var(--mono);color:var(--ink-p);font-variant-numeric:tabular-nums}
+.counter__k{font:400 11.5px/1.4 var(--mono);color:var(--ink-p2);margin-top:4px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-.board .lab,.board .val,.board .gtitle,.board .badge{transition:filter .3s var(--ease),opacity .3s var(--ease),background .28s var(--ease),color .28s var(--ease),padding .28s var(--ease)}
-.board.glancing .lab,.board.glancing .val,.board.glancing .gtitle,.board.glancing .badge{filter:blur(3.2px);opacity:.72;transition:none}
+/* ---------- slop console ---------- */
+.slop-grid{display:grid;gap:var(--s5);margin-top:var(--s5)}
+@media (min-width:900px){.slop-grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s6)}}
+.spec{background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s3);box-shadow:var(--recess)}
+.spec__bar{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding:2px 4px var(--s3)}
+.spec__score{font:400 clamp(1.9rem,4.4vw,2.5rem)/1 var(--mono);color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.spec__score .unit{font-size:.45em;letter-spacing:0;margin-left:1px}
+.spec__verdict{font:400 12px/1.4 var(--mono);color:var(--ink-2);text-align:right}
+.open-vh{min-height:44px}
+.spec__verdict.is-fail{color:var(--alert)}
+.meter{position:relative;height:8px;border-radius:2px;background:var(--bench-3);margin:0 4px var(--s3);overflow:hidden}
+.meter__fill{position:absolute;inset:0;background:var(--signal);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-2) var(--ease)}
+.meter__thr{position:absolute;left:25%;top:0;bottom:0;width:1px;background:var(--ink-2);opacity:.7}
+.frame{position:relative;overflow:hidden;background:var(--sheet);color:var(--ink-p);border-radius:var(--r-l);padding:clamp(14px,3vw,26px);display:grid;gap:12px;min-height:230px;align-content:start}
+.frame__eyebrow{font:400 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-p2);display:none}
+.frame__head{max-width:20ch}
+.frame__head{font-size:clamp(18px,3.2vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.03em;max-width:18ch}
+.frame__head em{font-style:normal}
+.frame__cards{display:flex;gap:8px}
+.frame__card{flex:1;border:1px solid var(--rule-p);border-radius:6px;padding:8px;display:grid;gap:6px;min-width:0}
+.frame__thumb{height:26px;border-radius:4px;background:rgba(23,27,21,.07);border:1px solid var(--rule-p2)}
+.frame__foot{display:flex;gap:8px;margin-top:2px;padding-top:10px;border-top:1px solid var(--rule-p2)}
+.frame__foot i{display:block;height:4px;border-radius:2px;background:var(--rule-p)}
+.frame__foot i:nth-child(1){width:22%}
+.frame__foot i:nth-child(2){width:14%}
+.frame__foot i:nth-child(3){width:30%}
+.frame__clean,.frame__alt{display:inline}
+.frame__alt{display:none}
+.frame[data-on~="generic"] .frame__clean{display:none}
+.frame[data-on~="generic"] .frame__alt{display:inline}
+.frame__card .bar{height:5px;border-radius:2px;background:var(--rule-p)}
+.frame__card .bar--s{width:50%}
+.frame__num{font:400 10px/1 var(--mono);color:var(--ink-p2);display:none}
+.frame__cta{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:7px 12px;border-radius:var(--r-pill);background:var(--ink-p);color:var(--sheet);font-size:12.5px;font-weight:500}
+.frame__cta .arw{display:none}
+.frame__filler{font:400 11.5px/1 var(--mono);color:var(--ink-p2);text-decoration:underline;display:none}
+.frame__blob{position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(214,238,88,.9),rgba(85,103,15,.15) 60%,transparent 70%);filter:blur(6px);display:none}
+.frame[data-on~="eyebrow"] .frame__eyebrow{display:block}
+.frame[data-on~="italic"] .frame__head em{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.frame[data-on~="arrow"] .frame__cta .arw{display:inline}
+.frame[data-on~="cards"] .frame__row--2{display:flex}
+.frame__row--2{display:none}
+.frame[data-on~="numbers"] .frame__num{display:block}
+.frame[data-on~="blob"] .frame__blob{display:block}
+.frame[data-on~="filler"] .frame__filler{display:block}
+.signals{display:grid;gap:6px;align-content:start}
+.sig{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;padding:0 12px;border:1px solid var(--rule-b);border-radius:var(--r-m);color:var(--ink);text-align:left;font-size:13.5px;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.sig:hover{background:var(--bench-2)}
+.sig[aria-pressed="true"]{border-color:var(--ink-2);background:var(--bench-2)}
+.sig__w{font:400 11.5px/1 var(--mono);color:var(--ink-2);min-width:26px;text-align:right}
+.sig[aria-pressed="true"] .sig__w{color:var(--signal)}
+.sig__label{display:flex;align-items:center;gap:8px;min-width:0}
+.sig__mark{width:8px;height:8px;border-radius:2px;border:1px solid var(--ink-2);flex:none}
+.sig[aria-pressed="true"] .sig__mark{background:var(--signal);border-color:var(--signal)}
+.sig-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.sig-actions .btn{flex:1 1 130px;min-height:44px;font-size:13px;padding-inline:12px}
 
-.stats{grid-area:stats;display:grid;margin-top:4px;border-top:1px solid var(--rule-soft)}
-.stat{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--rule-soft)}
-.stat-n{font:500 21px/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
-.stat-l{margin-top:0;font-size:11.5px;line-height:1.4;color:var(--ink-3)}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
-
-/* tables */
-.tbl{width:100%;border-collapse:collapse;margin-top:clamp(20px,2.4vw,30px);font-size:15px}
-.tbl th{
-  font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
-  text-align:left;padding:0 20px 10px 0;border-bottom:1px solid var(--rule);vertical-align:bottom;font-weight:500;
+/* ---------- gates ---------- */
+.gates{margin-top:var(--s5);border-top:1px solid var(--rule-p)}
+.gate{display:grid;gap:var(--s2);padding-block:var(--s4);border-bottom:1px solid var(--rule-p)}
+@media (min-width:860px){
+  .gate{grid-template-columns:minmax(160px,190px) minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:start}
 }
-.tbl th+th,.tbl td+td{text-align:right;padding-right:0;padding-left:20px}
-.tbl td{padding:15px 20px 15px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.45;text-align:left}
-.tbl td+td{text-align:right}
-.tbl.axes th+th,.tbl.axes td+td{text-align:left}
-.pattern{display:block;font-weight:500;font-size:15.5px;letter-spacing:-.015em}
-html[lang="ko"] .pattern{letter-spacing:-.005em}
-.pdesc{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:var(--ink-3);max-width:44ch}
-.fig{font:400 15px/1.4 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.fig-small{font:400 14px/1.5 var(--sans);letter-spacing:-.005em;color:var(--ink-2)}
-.source{margin-top:16px;font-size:12.5px;line-height:1.6;color:var(--ink-3);max-width:76ch}
-.source a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(26,24,19,.35)}
-.source a:hover{color:var(--ink)}
-.method{margin-top:clamp(22px,2.8vw,32px);font-size:16.5px;line-height:1.65;color:var(--ink-2);max-width:78ch}
-.method b{font-weight:600;color:var(--ink)}
+.gate__name{display:grid;gap:4px}
+.gate__name h3{letter-spacing:-.01em}
+.gate__name span{font:400 11.5px/1.3 var(--mono);color:var(--ink-p2)}
+.gate__k{font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;margin-bottom:5px}
+.gate p{font-size:14.5px;line-height:1.55}
+.gate__fail p{color:var(--ink-p)}
+.gate__fail{border-left:2px solid var(--rule-p);padding-left:var(--s3)}
 
-/* runs */
-.runs{margin-top:clamp(14px,2vw,22px);border-top:1px solid var(--rule-soft)}
-.runs li{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.75fr);gap:14px 30px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule-soft)}
-.runs a.name{font-size:17px;font-weight:500;letter-spacing:-.018em;text-decoration:none;border-bottom:1px solid rgba(26,24,19,.3);padding-bottom:2px;justify-self:start}
-.runs a.name:hover{border-color:var(--ink)}
-.runs p{font-size:14.5px;line-height:1.55;color:var(--ink-2);max-width:58ch}
-.runs .notes{font:400 11.5px/1.4 var(--mono);letter-spacing:.02em;color:var(--ink-3);text-decoration:none;border-bottom:1px solid rgba(26,24,19,.25);padding-bottom:1px;white-space:nowrap;margin-left:2px}
-.runs .notes:hover{color:var(--ink);border-color:var(--ink)}
-
-/* install */
-.install-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,76px);margin-top:clamp(22px,3vw,34px)}
-.install-grid h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
-html[lang="ko"] .install-grid h3{letter-spacing:-.008em}
-.install-grid p{margin-top:12px;font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:52ch}
-.install-grid .small{margin-top:14px;font-size:13px;line-height:1.6;color:var(--ink-3)}
-.install-grid code{font:400 .92em/1.4 var(--mono);background:rgba(26,24,19,.06);padding:1px 5px;border-radius:4px}
-.install-grid .tree{margin-top:16px;padding:14px 16px;background:rgba(26,24,19,.045);border-radius:10px}
-.quote{
-  margin-top:16px;padding:2px 0 2px 18px;border-left:2px solid var(--clay);
-  font-size:14.5px;line-height:1.62;color:var(--ink-2);max-width:54ch;
+/* ---------- install ---------- */
+.install{text-align:left}
+.install .wrap{max-width:660px}
+.install h2,.install .lead{max-width:none}
+.tabs{display:flex;gap:4px;margin-top:var(--s5);border-bottom:1px solid var(--rule-b)}
+.tab{min-height:44px;padding:0 14px;font:400 12.5px/1 var(--mono);color:var(--ink-2);border-bottom:2px solid transparent;transition:color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--signal)}
+.tab:hover{color:var(--ink)}
+.panel{margin-top:var(--s3);display:grid;gap:var(--s3)}
+.panel[hidden]{display:none}
+.cmdbox{position:relative;background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-l);padding:var(--s4)}
+.cmdbox pre{margin:0;font:400 12.5px/1.75 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.cmdbox--prompt pre{font-size:11.75px;line-height:1.7;color:var(--ink-2)}
+.cmdrow{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.files{display:grid;gap:2px;margin-top:var(--s5);border-top:1px solid var(--rule-b2)}
+.file{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;padding:0 2px;border-bottom:1px solid var(--rule-b2);font:400 12.5px/1.3 var(--mono);color:var(--ink-2);text-decoration:none}
+.file:hover{color:var(--ink)}
+.file span:last-child{color:var(--ink-2);font-size:11.5px}
+@media (max-width:600px){
+  .file{flex-direction:column;align-items:flex-start;gap:3px;padding-block:9px}
+  .cmdbox pre{font-size:11.5px}
+  .cmdbox--prompt pre{font-size:10.8px}
 }
-.langs{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13.5px;color:var(--ink-2)}
-.langs a{text-decoration:none;border-bottom:1px solid rgba(26,24,19,.28);padding-bottom:1px}
-.langs a:hover{color:var(--ink);border-color:var(--ink)}
 
-/* footer */
-footer{background:#191612;color:#e9e1d2;margin-top:0}
-footer .wrap{padding-block:clamp(36px,4.6vw,54px)}
-.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap}
-.foot-main{max-width:40ch}
-.foot-main p{font-size:14px;line-height:1.65;color:#b3a894}
-.foot-main p b{color:#f1eadb;font-weight:500}
-.foot nav{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px}
-.foot nav a{color:#d8cebc;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
-.foot nav a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
-.foot .fine{margin-top:16px;font-size:12px;line-height:1.6;color:#9c927e;max-width:46ch}
-footer :focus-visible{outline-color:#f2ece1}
+/* ---------- footer ---------- */
+.foot{background:var(--bench-2);border-top:1px solid var(--rule-b);padding-block:var(--s5)}
+.foot__in{display:grid;gap:var(--s4)}
+@media (min-width:860px){.foot__in{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+.foot p{font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:52ch}
+.foot p b{color:var(--ink);font-weight:600}
+.nowrap{white-space:nowrap}
+.foot nav{display:flex;flex-wrap:wrap;gap:2px 4px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:400 12.5px/1 var(--mono);color:var(--ink-2);text-decoration:none}
+.foot nav a:hover{color:var(--ink)}
 
-.tbl code{font:400 .92em/1.4 var(--mono);background:rgba(26,24,19,.06);padding:1px 5px;border-radius:4px}
-.pairs{margin-top:clamp(22px,2.8vw,32px);border-top:1px solid var(--rule-soft)}
-.pairs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 30px;padding:15px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
-.pairs .k{font-size:15px;font-weight:500;letter-spacing:-.015em}
-.pairs .v{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-.prompt{margin-top:clamp(22px,2.8vw,32px);background:#1b1815;border-radius:14px;padding:18px 20px;box-shadow:var(--raise)}
-.prompt pre{margin:0;font:400 12.6px/1.7 var(--mono);color:#efe6d5;white-space:pre-wrap;overflow-wrap:anywhere}
-
-@media(max-width:1080px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-side{display:none}
-}
-@media(max-width:900px){
-  .demo-grid{grid-template-columns:1fr;grid-template-areas:"cues" "board" "stats";gap:12px}
-  .cues{grid-template-columns:1fr 1fr}
-  .band-head{grid-template-columns:1fr;gap:12px}
-  .band-head p{max-width:48ch}
-  .install-grid{grid-template-columns:1fr;gap:38px}
-  .runs li{grid-template-columns:1fr;gap:8px}
-  .method{font-size:16px}
-}
-@media(max-width:760px){
-  .rail nav a:not([href^="https://github.com"]){display:none}
-  .tbl thead{display:none}
-  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
-  .tbl tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:16px 0;border-bottom:1px solid var(--rule-soft)}
-  .tbl td{border:0;padding:0;text-align:left!important}
-  .tbl td:first-child{grid-column:1/-1}
-  .tbl td[data-en]::before,.tbl td[data-ko]::before{
-    display:block;margin-bottom:3px;font:500 10px/1.3 var(--mono);
-    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
-  }
-  .tbl td:first-child::before{content:none!important}
-  .tbl.stack td{grid-column:1/-1}
-  .tbl.stack tr{padding:14px 0}
-  html[data-lang="en"] .tbl td[data-en]::before{content:attr(data-en)}
-  html[data-lang="ko"] .tbl td[data-ko]::before{content:attr(data-ko)}
-  .pdesc{max-width:52ch}
-  .pairs li{grid-template-columns:1fr;gap:4px}
-  .prompt{padding:14px 13px}
-  .prompt pre{font-size:11.2px}
-}
-@media(max-width:620px){
-  .wrap{width:calc(100% - 36px)}
-  .rail-in{min-height:62px;gap:14px}
-  .brand{font-size:15px}
-  .brand svg{width:17px;height:17px}
-  .rail-right{gap:12px}
-  h1{max-width:15ch}
-  .lead{margin-top:20px}
-  .cmd{padding:14px 12px 12px;border-radius:13px}
-  .cmd pre{font-size:11.2px;padding-right:0;white-space:pre-wrap}
-
-  .codewrap{overflow:hidden;border-radius:4px}
-  .copybtn{position:static;margin-top:12px;width:100%;padding:11px 13px}
-  .hero-foot{margin-top:18px;gap:10px 20px}
-  .hero-foot .meta{flex:1 1 100%}
-  .hero-foot .herolink{order:2}
-  .demo-bar{align-items:flex-start}
-  .demo-actions{width:100%}
-  .ghostbtn{flex:1 1 auto;justify-content:center;padding:9px 12px}
-  .cue{padding:9px 10px}
-  .cue-head{font-size:12.5px}
-  .cue-desc{font-size:11px}
-  .row{font-size:12.5px;padding:8px 10px;gap:6px}
-  .gtitle{font-size:12px}
-  .runs a.name{font-size:16px}
-  .foot nav{gap:8px 16px}
-}
-@media(prefers-reduced-motion:reduce){
+@media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  *{transition:none!important;animation:none!important}
+  .btn,.langbtn,.switch,.sig,.tab,.pipe__tab,.g-group,.screen,.meter__fill,.rule-fill::after{transition:none}
+  .is-running .ledger__row{opacity:1;transform:none;animation:none}
+  .is-swapping{animation:none}
+  .screen.is-squint{transition:none}
 }
 </style>
-<script>
-(function(){try{
-  var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gestalt-lang');
-  if(l!=='ko'&&l!=='en'){l=((navigator.language||'en').toLowerCase().indexOf('ko')===0)?'ko':'en';}
-  document.documentElement.dataset.lang=l;document.documentElement.lang=l;
-}catch(e){}})();
-</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span class="l-en">Skip to content</span><span class="l-ko">본문으로 건너뛰기</span></a>
 
 <header class="rail">
-  <div class="wrap rail-in">
-    <a class="brand" href="#main" aria-label="Gestalt Design Skill — top">
-      <svg viewBox="0 0 20 20" aria-hidden="true" fill="none"><rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor"/><rect x="11" y="1" width="8" height="8" rx="4" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="11" width="8" height="8" rx="4" stroke="currentColor" stroke-width="1.6"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#a63d25"/></svg>
-      Gestalt Design Skill
+  <div class="wrap rail__in">
+    <a class="brand" href="#main">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="currentColor"/><rect x="14" y="1" width="9" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="14" width="9" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="9" height="9" fill="currentColor" class="mark-live"/></svg>
+      <span>Gestalt Design Skill</span>
     </a>
-    <div class="rail-right">
-      <nav aria-label="Main">
-        <a href="#how"><span class="l-en">How it works</span><span class="l-ko">작동 방식</span></a>
-        <a href="#orchestrator"><span class="l-en">Orchestrator</span><span class="l-ko">분업 모드</span></a>
-        <a href="compare/"><span class="l-en">Comparisons</span><span class="l-ko">비교</span></a>
-        <a href="recipes.html"><span class="l-en">Recipes</span><span class="l-ko">레시피</span></a>
-        <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
-      </nav>
-      <button class="langbtn" id="lang" type="button" aria-label="Switch to Korean">
-        <span class="l-en" lang="ko">한국어</span>
-        <span class="l-ko" lang="en">English</span>
-      </button>
-    </div>
+    <span class="rail__band mono" id="rail-band" aria-live="off">bench</span>
+    <nav class="rail__nav" aria-label="Main">
+      <a href="#stages"><span class="l-en">four stages</span><span class="l-ko">네 단계</span></a>
+      <a href="#grouping"><span class="l-en">grouping</span><span class="l-ko">묶음</span></a>
+      <a href="#slop"><span class="l-en">score</span><span class="l-ko">점수</span></a>
+      <a href="#gates"><span class="l-en">gates</span><span class="l-ko">게이트</span></a>
+      <a href="#install"><span class="l-en">install</span><span class="l-ko">설치</span></a>
+      <a href="compare/"><span class="l-en">compare</span><span class="l-ko">비교</span></a>
+      <a href="recipes.html"><span class="l-en">recipes</span><span class="l-ko">레시피</span></a>
+      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+    </nav>
+    <button class="langbtn" id="lang" type="button" aria-pressed="false" aria-label="Switch to Korean">
+      <span class="l-en" lang="ko">한국어</span><span class="l-ko" lang="en">English</span>
+    </button>
   </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-main">
-        <h1 class="l-en">A design skill for AI coding agents.</h1>
-        <h1 class="l-ko">AI 코딩 에이전트를 위한 디자인 스킬.</h1>
 
-        <p class="lead l-en">Plain Markdown you add to an agent's skill folder — the design review that happens before the code. It makes the agent draw two structurally different layouts for the same screen, say what each one gives up, pick one on purpose, and check it in a browser, instead of restyling one template.</p>
-        <p class="lead l-ko">에이전트의 스킬 폴더에 넣는 평범한 마크다운입니다. 코드를 쓰기 전에 하는 디자인 리뷰라고 보면 됩니다. 같은 화면에 구조가 다른 레이아웃 두 개를 그리고, 각 안이 무엇을 포기하는지 따지게 한 뒤, 하나를 골라 브라우저에서 확인하게 합니다. 템플릿 하나에 색만 바꾸는 일을 막습니다.</p>
-
-        <p class="why l-en">In this repository's own benchmark, two runs of the same brief — one with the skill, one without — <b>converged on the same split hero and the same off-white paper</b>. That result is why the structural check exists.</p>
-        <p class="why l-ko">이 리포의 자체 벤치마크에서 스킬을 준 실행과 주지 않은 실행은 <b>같은 히어로 분할과 같은 미색 종이로 수렴했습니다.</b> 구조 분화 점검이 들어간 이유입니다.</p>
-
-        <div class="cmd">
-          <div class="codewrap">
-          <pre id="cmd">git clone https://github.com/hoonex/<wbr><span class="nw">gestalt-design-skill</span>
-cp -R <span class="nw">gestalt-design-skill/skills/</span><wbr><span class="nw">gestalt-ui-review</span> \
-     "&lt;your agent's skills folder&gt;"</pre>
-          </div>
-          <button class="copybtn" id="copy" type="button">Copy</button>
+  <!-- 1 · bench -->
+  <section class="band bench hero" id="bench" data-band-en="bench" data-band-ko="벤치">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <h1 class="display">
+          <span class="l-en">Four stages decide.<br>Three gates count.</span>
+          <span class="l-ko">네 단계가 정하고,<br>세 게이트가 셉니다.</span>
+        </h1>
+        <p class="lead">
+          <span class="l-en">A design skill in plain Markdown for coding agents. A scout reads references, a director argues one direction, a contract freezes the edges, builders work in parallel — and the gates send the page back if it comes out as the average.</span>
+          <span class="l-ko">코딩 에이전트를 위한 마크다운 디자인 스킬. 탐색 담당이 레퍼런스를 읽고, 디렉터가 방향 하나를 논증하고, 계약이 치수를 고정하면, 시공 담당들이 나눠 짓습니다. 결과가 어디서나 본 것 같은 평균으로 나오면 게이트가 되돌려 보냅니다.</span>
+        </p>
+        <p class="note">
+          <span class="l-en">This page is an artifact of it: seven bands, three gates, and a ledger that measures this page as you read.</span>
+          <span class="l-ko">이 페이지가 그 산출물입니다. 일곱 밴드, 게이트 셋, 그리고 지금 이 페이지를 재고 있는 원장.</span>
+        </p>
+        <div class="hero__cta">
+          <button class="btn btn--live rule-fill" id="hero-copy" type="button">
+            <span class="l-en">Copy the two install lines</span><span class="l-ko">설치 두 줄 복사</span>
+          </button>
+          <a class="btn btn--quiet" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">
+            <span class="l-en">Read SKILL.md</span><span class="l-ko">SKILL.md 보기</span>
+          </a>
         </div>
+        <p class="hero__files"><span>SKILL.md</span><span><span class="l-en">5 references</span><span class="l-ko">참조 문서 5</span></span><span>scripts/audit.mjs</span><span><span class="l-en">6 recipes</span><span class="l-ko">레시피 6</span></span><span>MIT</span></p>
+      </div>
 
-        <p class="install-note l-en">Two lines: clone the repository, then copy the skill folder into the place your agent loads skills from. Nothing to build, no account, no model weights.</p>
-        <p class="install-note l-ko">두 줄입니다. 리포를 받고, 스킬 폴더를 에이전트가 스킬을 읽는 위치로 복사하면 끝입니다. 빌드도 계정도 모델 가중치도 없습니다.</p>
+      <div class="ledger" id="ledger" aria-labelledby="ledger-title">
+        <div class="ledger__head">
+          <p class="ledger__title" id="ledger-title"><span class="l-en">gate A · this page</span><span class="l-ko">게이트 A · 이 페이지</span></p>
+          <button class="btn" id="remeasure" type="button" style="min-height:44px;padding:0 12px;font-size:13px">
+            <span class="l-en">Re-measure</span><span class="l-ko">다시 재기</span>
+          </button>
+        </div>
+        <div class="ledger__score">
+          <p class="ledger__figure" id="ledger-score">0.0<span class="unit">%</span></p>
+          <p class="ledger__verdict" id="ledger-verdict">slop score</p>
+        </div>
+        <dl class="ledger__rows" id="ledger-rows"></dl>
+        <p class="ledger__foot l-en">Measured in this browser on this page. Specimens it displays are excluded. Gates C and B are in design/QA_REPORT.md.</p>
+        <p class="ledger__foot l-ko">이 브라우저에서 이 페이지를 직접 잰 값입니다. 화면에 띄운 견본은 제외했습니다. 게이트 C·B는 design/QA_REPORT.md에 있습니다.</p>
+      </div>
+    </div>
+  </section>
 
-        <div class="hero-foot">
-          <p class="meta">
-            <span class="l-en">MIT license, plain Markdown, seven languages</span>
-            <span class="l-ko">MIT 라이선스, 평범한 마크다운, 7개 언어</span>
+  <!-- 2 · evidence -->
+  <section class="band proof" id="evidence" data-band-en="evidence" data-band-ko="근거">
+    <div class="wrap split split--5-7">
+      <div class="stack">
+        <h2 class="sec">
+          <span class="l-en">Two runs, same brief, same paper.</span>
+          <span class="l-ko">같은 브리프로 두 번, 결과는 같은 종이.</span>
+        </h2>
+        <p class="body">
+          <span class="l-en">The repository's benchmark ran one brief twice, with the skill and without it. One arm had no references at all. Both opened on warm paper with a word set in italic serif, and both put three cards under the hero.</span>
+          <span class="l-ko">리포의 벤치마크는 같은 브리프를 두 번 돌렸습니다. 스킬을 준 실행과 주지 않은 실행, 한쪽은 레퍼런스를 하나도 열지 않았습니다. 그런데 둘 다 따뜻한 종이 위에서 열렸고, 둘 다 히어로 아래에 카드 세 장을 놓았습니다.</span>
+        </p>
+        <blockquote class="quote">
+          <p>
+            <span class="l-en">“Both picked off-white paper and italic editorial headers again.”</span>
+            <span class="l-ko">“둘 다 또 미색 종이와 기울인 편집 제목을 골랐다.”</span>
           </p>
-          <a class="herolink" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md"><span class="l-en">Read SKILL.md</span><span class="l-ko">SKILL.md 읽기</span></a>
+          <cite>benchmark/rounded/README.md</cite>
+        </blockquote>
+        <p class="body">
+          <span class="l-en">A page can pass every lint and still be the average. So the board counts convergence as a failure, not a style note — and the count is written down, not felt.</span>
+          <span class="l-ko">린트를 다 통과하고도 평균일 수 있습니다. 그래서 수렴은 스타일 지적이 아니라 실패로 셉니다. 그리고 그 숫자는 느낌이 아니라 파일에 적힙니다.</span>
+        </p>
+      </div>
+
+      <div class="stack">
+        <div class="specimens">
+          <figure class="specimen">
+            <div class="specimen__cap"><span>run 1 · <span class="l-en">no skill</span><span class="l-ko">스킬 없음</span></span></div>
+            <div class="wire" aria-hidden="true">
+              <div class="wire__nav"><i></i><i></i><i></i></div>
+              <div class="wire__title"></div>
+              <div class="wire__title wire__title--it"></div>
+              <div class="wire__row"><div class="wire__tile"></div><div class="wire__tile"></div><div class="wire__tile"></div></div>
+            </div>
+          </figure>
+          <figure class="specimen">
+            <div class="specimen__cap"><span>run 2 · <span class="l-en">with skill</span><span class="l-ko">스킬 있음</span></span></div>
+            <div class="wire" aria-hidden="true">
+              <div class="wire__nav"><i></i><i></i><i></i></div>
+              <div class="wire__title"></div>
+              <div class="wire__title wire__title--it"></div>
+              <div class="wire__row"><div class="wire__tile"></div><div class="wire__tile"></div><div class="wire__tile"></div></div>
+            </div>
+          </figure>
+        </div>
+        <table class="runs">
+          <caption><span class="l-en">same skeleton, one number apart</span><span class="l-ko">같은 골격, 숫자 하나 차이</span></caption>
+          <thead>
+            <tr><th scope="col"><span class="sr">trait</span></th><th scope="col">run 1</th><th scope="col">run 2</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="l-en">ground</span><span class="l-ko">바탕</span></th><td><span class="l-en">warm</span><span class="l-ko">따뜻함</span></td><td><span class="l-en">warm</span><span class="l-ko">따뜻함</span></td></tr>
+            <tr><th scope="row"><span class="l-en">italic slot</span><span class="l-ko">기울인 자리</span></th><td>1</td><td>1</td></tr>
+            <tr><th scope="row"><span class="l-en">cards</span><span class="l-ko">카드</span></th><td>3</td><td>3</td></tr>
+            <tr><th scope="row"><span class="l-en">retry at 390×900</span><span class="l-ko">390×900의 retry</span></th><td>758 px</td><td>959 px</td></tr>
+          </tbody>
+        </table>
+        <p class="note">
+          <span class="l-en">The skill lost that one: its retry sat below the fold. The next comparison made first-action visibility a gate, which is why this page's primary action is inside the first viewport.</span>
+          <span class="l-ko">그 판은 스킬이 졌습니다. Retry가 첫 화면 아래로 내려갔습니다. 다음 비교에서 ‘첫 행동이 보이는가’를 게이트로 넣었고, 이 페이지의 주 행동이 첫 화면 안에 있는 이유도 그것입니다.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · stages -->
+  <section class="band bench" id="stages" data-band-en="stages" data-band-ko="단계">
+    <div class="wrap">
+      <h2 class="sec">
+        <span class="l-en">Seven nodes, and the file each one leaves.</span>
+        <span class="l-ko">일곱 노드, 각자가 남기는 파일.</span>
+      </h2>
+      <p class="lead" style="margin-top:var(--s3);max-width:62ch">
+        <span class="l-en">A stage is not done when it has an opinion. It is done when the artifact is on disk, because the next stage reads the file and not the memory of the conversation.</span>
+        <span class="l-ko">단계는 의견이 생겼을 때 끝나지 않습니다. 파일이 디스크에 있을 때 끝납니다. 다음 단계는 대화의 기억이 아니라 파일을 읽기 때문입니다.</span>
+      </p>
+      <div class="pipe" role="tablist" aria-label="Stages and gates" id="pipe"></div>
+      <div class="pipe__panel" id="pipe-panel" role="tabpanel" tabindex="0" aria-live="polite">
+        <div class="pipe__meta">
+          <p class="pipe__file" id="p-file">design/REFERENCE_SCOUT.md</p>
+          <p class="pipe__role" id="p-role">Reference scout</p>
+        </div>
+        <div class="pipe__body">
+          <p class="pipe__excerpt" id="p-excerpt"></p>
+          <p class="pipe__rule" id="p-rule"></p>
+          <p class="pipe__not"><b id="p-notlabel">Must not:</b> <span id="p-not"></span></p>
         </div>
       </div>
-
-      <aside class="hero-side" aria-hidden="true">
-        <pre class="tree">skills/gestalt-ui-review/
-├─ <b>SKILL.md</b>
-├─ references/
-│  ├─ example.md
-│  ├─ review-playbook.md
-│  ├─ visual-review.md
-│  └─ ariakit-patterns.md
-├─ ../../scripts/audit.mjs
-└─ ../../recipes/</pre>
-        <p class="tree-note l-en">This folder is the whole install. Keep SKILL.md and references together.</p>
-        <p class="tree-note l-ko">설치하는 것은 이 폴더 하나입니다. SKILL.md와 references를 함께 두세요.</p>
-      </aside>
     </div>
   </section>
 
-  <section class="band" id="perception">
+  <!-- 4 · grouping -->
+  <section class="band proof" id="grouping" data-band-en="grouping" data-band-ko="묶음">
     <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">Grouping is settled before reading.</h2>
-        <h2 class="l-ko">묶음은 읽기 전에 정해집니다.</h2>
-        <p class="l-en">One settings screen, twelve rows. Switch the four cues on and off.</p>
-        <p class="l-ko">설정 화면 하나, 열두 줄. 네 가지 단서를 껐다 켜 보세요.</p>
+      <div class="right-head">
+        <h2 class="sec">
+          <span class="l-en">Grouping lands before the first word.</span>
+          <span class="l-ko">묶음은 첫 단어보다 먼저 도착합니다.</span>
+        </h2>
+        <p class="body" style="margin-top:var(--s3);margin-left:auto">
+          <span class="l-en">One settings screen, twelve rows. Switch the four cues and watch what the screen claims: how many groups it asserts, how many borders are doing grouping work, how many rows shout.</span>
+          <span class="l-ko">설정 화면 하나, 열두 줄. 네 가지 단서를 껐다 켜면서 화면이 주장하는 것을 보세요. 묶음이 몇 개인지, 테두리 몇 개가 묶음 노릇을 하는지, 몇 줄이 소리치는지.</span>
+        </p>
       </div>
 
-      <p class="intro l-en">The rows never move and the words never change. What changes is how strongly the screen claims that some rows belong together — a claim that is read before a single label is.</p>
-      <p class="intro l-ko">행도 문구도 그대로입니다. 바뀌는 것은 어느 행끼리 한 묶음이라고 화면이 주장하는 강도뿐입니다. 그 주장은 라벨 한 글자를 읽기 전에 이미 읽힙니다.</p>
-
-      <div class="demo">
-        <div class="demo-bar">
-          <div>
-            <p class="demo-title l-en">Project settings</p>
-            <p class="demo-title l-ko">프로젝트 설정</p>
-            <p class="demo-sub l-en">Hanroll Studio · 12 rows, unchanged in every state</p>
-            <p class="demo-sub l-ko">한롤 스튜디오 · 어떤 상태에서도 같은 열두 줄</p>
+      <div class="benchwrap split--8-4" style="margin-top:var(--s5);display:grid">
+        <div class="screen" id="screen" data-proximity="1" data-region="1" data-similarity="1" data-isolation="1" aria-hidden="true">
+          <div class="g-group">
+            <div class="row"><span>알림</span><span class="row__v">켜짐</span></div>
+            <div class="row"><span>방해 금지</span><span class="row__v">22:00</span></div>
+            <div class="row"><span>진동</span><span class="row__v">보통</span></div>
           </div>
-          <div class="demo-actions">
-            <button class="ghostbtn" id="glance" type="button"><span class="l-en">Blur the labels</span><span class="l-ko">라벨 흐리게</span></button>
-            <button class="ghostbtn" id="allcues" type="button">Every cue off</button>
+          <div class="g-group">
+            <div class="row"><span>화면 밝기</span><span class="row__v">자동</span></div>
+            <div class="row"><span>글자 크기</span><span class="row__v">100%</span></div>
+            <div class="row"><span>자동 재생</span><span class="row__v">와이파이</span></div>
+          </div>
+          <div class="g-group">
+            <div class="row"><span>데이터 절약</span><span class="row__v">꺼짐</span></div>
+            <div class="row"><span>위치</span><span class="row__v">사용 중</span></div>
+            <div class="row"><span>백업</span><span class="row__v">매일</span></div>
+          </div>
+          <div class="g-group">
+            <div class="row"><span>동기화</span><span class="row__v">2분 전</span></div>
+            <div class="row is-key"><span>개발자 옵션</span><span class="row__v">꺼짐</span></div>
+            <div class="row"><span>초기화</span><span class="row__v">—</span></div>
           </div>
         </div>
 
-        <div class="demo-grid">
-          <div class="board" id="board" data-proximity="1" data-region="1" data-connected="1" data-isolation="1">
-            <div class="group">
-              <p class="gtitle"><span class="l-en">Project</span><span class="l-ko">프로젝트</span></p>
-              <ul class="rows">
-                <li class="row">
-                  <span class="lab l-en">Name</span><span class="lab l-ko">이름</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val">Hanroll Spring<span class="badge"><span class="l-en">Live</span><span class="l-ko">운영 중</span></span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Template</span><span class="lab l-ko">템플릿</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Photo print</span><span class="l-ko">사진 인화</span><span class="badge"><span class="l-en">New</span><span class="l-ko">신규</span></span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Language</span><span class="lab l-ko">언어</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Korean</span><span class="l-ko">한국어</span></span>
-                </li>
-              </ul>
-            </div>
-            <div class="group">
-              <p class="gtitle"><span class="l-en">Output</span><span class="l-ko">내보내기</span></p>
-              <ul class="rows">
-                <li class="row">
-                  <span class="lab l-en">Format</span><span class="lab l-ko">형식</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val">PDF<span class="badge"><span class="l-en">Beta</span><span class="l-ko">베타</span></span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Paper</span><span class="lab l-ko">용지</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Matte 200 g/m²</span><span class="l-ko">무광 200 g/m²</span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Colour profile</span><span class="lab l-ko">색 공간</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val">sRGB</span>
-                </li>
-              </ul>
-            </div>
-            <div class="group">
-              <p class="gtitle"><span class="l-en">Access</span><span class="l-ko">접근 권한</span></p>
-              <ul class="rows">
-                <li class="row">
-                  <span class="lab l-en">Owner</span><span class="lab l-ko">소유자</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Studio Hanroll</span><span class="l-ko">한롤 스튜디오</span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Link sharing</span><span class="lab l-ko">링크 공유</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Anyone with the link</span><span class="l-ko">링크를 아는 사람</span><span class="badge"><span class="l-en">Public</span><span class="l-ko">공개</span></span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Members</span><span class="lab l-ko">멤버</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">3 editors</span><span class="l-ko">편집자 3명</span><span class="badge"><span class="l-en">2 invited</span><span class="l-ko">2명 초대됨</span></span></span>
-                </li>
-              </ul>
-            </div>
-            <div class="group">
-              <p class="gtitle"><span class="l-en">Danger</span><span class="l-ko">위험</span></p>
-              <ul class="rows">
-                <li class="row danger">
-                  <span class="lab l-en">Delete project</span><span class="lab l-ko">프로젝트 삭제</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val l-en">Permanent</span><span class="val l-ko">되돌릴 수 없음</span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Transfer ownership</span><span class="lab l-ko">소유권 이전</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">One person</span><span class="l-ko">한 사람에게</span></span>
-                </li>
-                <li class="row">
-                  <span class="lab l-en">Clear history</span><span class="lab l-ko">기록 지우기</span>
-                  <span class="leader" aria-hidden="true"></span>
-                  <span class="val"><span class="l-en">Last 30 days</span><span class="l-ko">최근 30일</span></span>
-                </li>
-              </ul>
-            </div>
+        <div class="controls">
+          <button class="switch" type="button" data-cue="proximity" aria-pressed="true">
+            <span><span class="l-en">Proximity</span><span class="l-ko">근접성</span></span><span class="switch__state">on</span>
+          </button>
+          <button class="switch" type="button" data-cue="region" aria-pressed="true">
+            <span><span class="l-en">Common region</span><span class="l-ko">공통 영역</span></span><span class="switch__state">on</span>
+          </button>
+          <button class="switch" type="button" data-cue="similarity" aria-pressed="true">
+            <span><span class="l-en">Similarity</span><span class="l-ko">유사성</span></span><span class="switch__state">on</span>
+          </button>
+          <button class="switch" type="button" data-cue="isolation" aria-pressed="true">
+            <span><span class="l-en">Isolation</span><span class="l-ko">고립 효과</span></span><span class="switch__state">on</span>
+          </button>
+          <button class="switch" type="button" id="squint" aria-pressed="false">
+            <span><span class="l-en">Squint</span><span class="l-ko">눈 가늘게</span></span><span class="switch__state">off</span>
+          </button>
+          <div class="counters">
+            <div><p class="counter__n" id="c-groups">4</p><p class="counter__k"><span class="l-en">groups</span><span class="l-ko">묶음</span></p></div>
+            <div><p class="counter__n" id="c-regions">4</p><p class="counter__k"><span class="l-en">borders</span><span class="l-ko">테두리</span></p></div>
+            <div><p class="counter__n" id="c-emph">1</p><p class="counter__k"><span class="l-en">emphasis</span><span class="l-ko">강조</span></p></div>
           </div>
+          <p class="sr" id="cue-status" role="status" aria-live="polite"></p>
+          <p class="note">
+            <span class="l-en">A border is the loudest grouping claim on a screen: one false border misleads more than a missing one. With the region off, spacing alone still has to draw the groups.</span>
+            <span class="l-ko">테두리는 화면에서 가장 시끄러운 묶음 주장입니다. 잘못 그은 테두리 하나가 없는 테두리보다 더 많이 속입니다. 공통 영역을 끄면 간격만으로 묶음이 보여야 합니다.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="cues" id="cues" role="group" aria-label="Grouping cues">
-            <button class="cue" type="button" role="switch" aria-checked="true" data-cue="proximity">
-              <span class="cue-head"><span class="l-en">Proximity</span><span class="l-ko">근접성</span><span class="knob" aria-hidden="true"></span></span>
-              <span class="cue-desc l-en">Rows that sit closer together are read as one group.</span>
-              <span class="cue-desc l-ko">가까이 앉은 행끼리 한 묶음으로 읽힙니다.</span>
-            </button>
-            <button class="cue" type="button" role="switch" aria-checked="true" data-cue="region">
-              <span class="cue-head"><span class="l-en">Common region</span><span class="l-ko">공통 영역</span><span class="knob" aria-hidden="true"></span></span>
-              <span class="cue-desc l-en">A box claims its rows belong together. The loudest separator.</span>
-              <span class="cue-desc l-ko">상자는 안의 행이 한 묶음이라고 주장합니다. 가장 시끄러운 구분선입니다.</span>
-            </button>
-            <button class="cue" type="button" role="switch" aria-checked="true" data-cue="connected">
-              <span class="cue-head"><span class="l-en">Connectedness</span><span class="l-ko">균일 연결성</span><span class="knob" aria-hidden="true"></span></span>
-              <span class="cue-desc l-en">A line binds a label to its value, stronger than any gap.</span>
-              <span class="cue-desc l-ko">선이 라벨과 값을 묶습니다. 어떤 간격보다 강합니다.</span>
-            </button>
-            <button class="cue" type="button" role="switch" aria-checked="true" data-cue="isolation">
-              <span class="cue-head"><span class="l-en">Isolation</span><span class="l-ko">고립 효과</span><span class="knob" aria-hidden="true"></span></span>
-              <span class="cue-desc l-en">One mark stands out. Six marks cancel each other.</span>
-              <span class="cue-desc l-ko">하나만 다를 때 눈에 남습니다. 여섯 개면 서로를 지웁니다.</span>
-            </button>
+  <!-- 5 · slop -->
+  <section class="band bench" id="slop" data-band-en="score" data-band-ko="점수">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4)">
+        <div style="max-width:56ch">
+          <h2 class="sec">
+            <span class="l-en">Score a page by pressing its signals.</span>
+            <span class="l-ko">신호를 눌러 페이지의 점수를 매겨 보세요.</span>
+          </h2>
+          <p class="body" style="margin-top:var(--s3)">
+            <span class="l-en">The formula is arithmetic, not taste: weights ÷ (3 × bands) × 100, and a page passes under 5 %. Seven bands give 21 points of capacity. The specimen below is scored on this page's band count.</span>
+            <span class="l-ko">공식은 취향이 아니라 산수입니다. 가중치 합 ÷ (3 × 밴드 수) × 100, 5% 미만이면 통과. 일곱 밴드면 21점이 한도입니다. 아래 견본도 이 페이지의 밴드 수로 계산합니다.</span>
+          </p>
+        </div>
+        <p class="note mono" style="max-width:34ch"><span class="l-en">one +1 signal = 4.8 %<br>two signals already fail</span><span class="l-ko">+1 신호 하나 = 4.8%<br>두 개면 이미 떨어집니다</span></p>
+      </div>
+
+      <div class="slop-grid">
+        <div class="spec" data-specimen id="spec">
+          <div class="spec__bar">
+            <p class="spec__score" id="spec-score">0.0<span class="unit">%</span></p>
+            <p class="spec__verdict" id="spec-verdict"></p>
           </div>
+          <div class="meter" aria-hidden="true"><div class="meter__fill" id="meter-fill"></div><div class="meter__thr"></div></div>
+          <div class="frame" id="frame" data-on="" aria-hidden="true">
+            <div class="frame__blob"></div>
+            <p class="frame__eyebrow"><span class="l-en">the launch page</span><span class="l-ko">출시 페이지</span></p>
+            <p class="frame__head"><em><span class="l-en">Ship</span><span class="l-ko">지금</span></em> <span class="frame__clean"><span class="l-en">the first screen</span><span class="l-ko">첫 화면을 내보내기</span></span><span class="frame__alt"><span class="l-en">everything you need</span><span class="l-ko">필요한 모든 것을 한 번에</span></span></p>
+            <div class="frame__cards">
+              <div class="frame__card"><p class="frame__num">01</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+              <div class="frame__card"><p class="frame__num">02</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+              <div class="frame__card"><p class="frame__num">03</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+            </div>
+            <div class="frame__cards frame__row--2">
+              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
+            </div>
+            <span class="frame__cta"><span class="l-en">Get started</span><span class="l-ko">시작하기</span><span class="arw"> →</span></span>
+            <span class="frame__filler"><span class="l-en">Learn more</span><span class="l-ko">더 보기</span></span>
+            <div class="frame__foot"><i></i><i></i><i></i></div>
+          </div>
+          <p class="note" style="margin-top:var(--s3)">
+            <span class="l-en">A specimen, not a screenshot: every element above is markup in this file, and the score is the same formula the ledger runs.</span>
+            <span class="l-ko">스크린샷이 아니라 견본입니다. 위 요소는 모두 이 파일의 마크업이고, 점수는 원장이 쓰는 것과 같은 공식입니다.</span>
+          </p>
+        </div>
 
-          <div class="stats">
-            <div class="stat">
-              <span class="stat-n" data-stat="groups">4</span>
-              <span class="stat-l l-en">groups the eye resolves</span>
-              <span class="stat-l l-ko">한눈에 잡히는 묶음</span>
-            </div>
-            <div class="stat">
-              <span class="stat-n" data-stat="claims">4</span>
-              <span class="stat-l l-en">borders claiming membership</span>
-              <span class="stat-l l-ko">소속을 주장하는 테두리</span>
-            </div>
-            <div class="stat">
-              <span class="stat-n" data-stat="emphasis">1</span>
-              <span class="stat-l l-en">rows asking for attention first</span>
-              <span class="stat-l l-ko">먼저 보라고 말하는 행</span>
-            </div>
+        <div class="signals" id="signals" role="group" aria-label="Slop signals">
+          <button class="sig" type="button" data-sig="eyebrow" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">eyebrow label</span><span class="l-ko">제목 위 라벨</span></span></span><span class="sig__w">+1</span></button>
+          <button class="sig" type="button" data-sig="italic" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">italic word</span><span class="l-ko">기울인 단어</span></span></span><span class="sig__w">+1</span></button>
+          <button class="sig" type="button" data-sig="numbers" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">section numbers</span><span class="l-ko">구역 번호</span></span></span><span class="sig__w">+1</span></button>
+          <button class="sig" type="button" data-sig="arrow" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">arrow on a button</span><span class="l-ko">버튼의 화살표</span></span></span><span class="sig__w">+1</span></button>
+          <button class="sig" type="button" data-sig="filler" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">filler copy</span><span class="l-ko">빈 말</span></span></span><span class="sig__w">+1</span></button>
+          <button class="sig" type="button" data-sig="generic" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">lexicon headline</span><span class="l-ko">상투적 제목</span></span></span><span class="sig__w">+2</span></button>
+          <button class="sig" type="button" data-sig="cards" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">three cards again</span><span class="l-ko">카드 세 장 반복</span></span></span><span class="sig__w">+3</span></button>
+          <button class="sig" type="button" data-sig="blob" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">gradient blob</span><span class="l-ko">그라디언트 덩어리</span></span></span><span class="sig__w">+3</span></button>
+          <div class="sig-actions">
+            <button class="btn" id="sig-default" type="button"><span class="l-en">The default pass</span><span class="l-ko">기본 출력</span></button>
+            <button class="btn" id="sig-clear" type="button"><span class="l-en">Clear</span><span class="l-ko">비우기</span></button>
           </div>
         </div>
-        <p class="sr" id="demo-status" role="status" aria-live="polite"></p>
       </div>
-
-      <p class="method l-en"><b>A border is not a neutral separator.</b> It is the loudest membership claim on the screen. Brumby and Zhuang (CHI 2015, 36 people) cut menu search by 16% with fewer, larger semantic groups — and made the same boxes <b>slower</b> on unordered menus, 4.51 s against 3.95 s. Ma (2025) measured overlap as the strongest hierarchy cue, with a size change the only thing that restored hierarchy between separated items. Zheng et al. (2025, eye tracking) found 28% less search time when proximity, similarity and closure worked together. Fewer true groups, one emphasis, a label joined to its value.</p>
-      <p class="method l-ko"><b>테두리는 중립적인 구분선이 아닙니다.</b> 화면에서 가장 큰 목소리로 하는 소속 주장입니다. Brumby와 Zhuang(CHI 2015, 36명)은 적고 큰 의미 묶음으로 메뉴 탐색을 16% 줄였지만, 순서가 무작위인 메뉴에 같은 상자를 씌우자 탐색이 오히려 3.95초에서 4.51초로 느려졌습니다. Ma(2025)는 겹침을 가장 강한 위계 단서로, 떨어진 요소 사이에서는 크기 차이만이 위계를 되살린다고 측정했습니다. Zheng 등(2025, 아이트래킹)은 근접성·유사성·폐쇄성을 함께 지킨 화면에서 탐색 시간이 28% 줄었다고 보고합니다. 적지만 진짜인 묶음, 하나의 강조, 라벨과 값을 잇는 연결.</p>
-
-      <p class="source l-en">The rules behind this board are SKILL.md §2 and §3. Sources: Palmer &amp; Rock (1994) on connectedness and common region; Brumby &amp; Zhuang, CHI 2015, N=36; Ma, Applied Sciences 2025, N=57; Zheng et al., IEEE ICCE-Asia 2025, N=60; von Restorff (1933) on isolation. The three numbers count what this board draws now — they are not a timed experiment.</p>
-      <p class="source l-ko">이 판의 규칙은 SKILL.md §2와 §3에서 왔습니다. 근거: Palmer &amp; Rock(1994)의 연결성·공통 영역, Brumby &amp; Zhuang(CHI 2015, N=36), Ma(Applied Sciences 2025, N=57), Zheng 등(IEEE ICCE-Asia 2025, N=60), 폰 레스토프(1933)의 고립 효과. 세 숫자는 이 판이 지금 그린 것을 센 값이지, 시간을 잰 실험이 아닙니다.</p>
     </div>
   </section>
 
-  <section class="band" id="why">
+  <!-- 6 · gates -->
+  <section class="band proof" id="gates" data-band-en="gates" data-band-ko="게이트">
     <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">What it changes.</h2>
-        <h2 class="l-ko">무엇을 바꾸는가.</h2>
-      </div>
-      <p class="intro l-en">Four habits that appear far more often in model-made screens than in human ones. The skill does not ban them; each one has to name the work it does on this screen before it stays.</p>
-      <p class="intro l-ko">모델이 만든 화면에 훨씬 자주 나타나는 네 가지 버릇입니다. 스킬은 이것들을 금지하지 않습니다. 이 화면에서 무슨 일을 하는지 한 문장으로 댈 수 있을 때만 남깁니다.</p>
-
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th scope="col"><span class="l-en">Pattern</span><span class="l-ko">패턴</span></th>
-            <th scope="col"><span class="l-en">AI-made pages</span><span class="l-ko">AI 화면</span></th>
-            <th scope="col"><span class="l-en">Human-made pages</span><span class="l-ko">사람 화면</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-en="Pattern" data-ko="패턴">
-              <span class="pattern l-en">Label above a heading</span>
-              <span class="pattern l-ko">제목 위 작은 라벨</span>
-              <span class="pdesc l-en">A letter-spaced line over a title, restating the title.</span>
-              <span class="pdesc l-ko">제목이 이미 말한 내용을 다시 적는, 자간을 넓힌 작은 줄.</span>
-            </td>
-            <td data-en="AI-made pages" data-ko="AI 화면"><span class="fig">93%</span></td>
-            <td data-en="Human-made pages" data-ko="사람 화면"><span class="fig">11%</span></td>
-          </tr>
-          <tr>
-            <td data-en="Pattern" data-ko="패턴">
-              <span class="pattern l-en">Italic word in the headline</span>
-              <span class="pattern l-ko">제목 속 이탤릭 한 단어</span>
-              <span class="pdesc l-en">One word of the title set in italic for emphasis.</span>
-              <span class="pdesc l-ko">강조를 위해 제목의 한 단어만 이탤릭으로 세우는 것.</span>
-            </td>
-            <td data-en="AI-made pages" data-ko="AI 화면"><span class="fig">—</span></td>
-            <td data-en="Human-made pages" data-ko="사람 화면"><span class="fig-small"><span class="l-en">none</span><span class="l-ko">없음</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Pattern" data-ko="패턴">
-              <span class="pattern l-en">Decorative 01, 02, 03</span>
-              <span class="pattern l-ko">장식용 01, 02, 03</span>
-              <span class="pdesc l-en">Numbers that make plain sections look like steps.</span>
-              <span class="pdesc l-ko">평범한 섹션을 단계처럼 보이게 만드는 번호.</span>
-            </td>
-            <td data-en="AI-made pages" data-ko="AI 화면"><span class="fig">—</span></td>
-            <td data-en="Human-made pages" data-ko="사람 화면"><span class="fig-small"><span class="l-en">none</span><span class="l-ko">없음</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Pattern" data-ko="패턴">
-              <span class="pattern l-en">Arrow on a button or link</span>
-              <span class="pattern l-ko">버튼·링크 끝의 화살표</span>
-              <span class="pdesc l-en">An arrow character appended to an action label.</span>
-              <span class="pdesc l-ko">행동 이름 뒤에 화살표 문자를 붙이는 것.</span>
-            </td>
-            <td data-en="AI-made pages" data-ko="AI 화면"><span class="fig">94–96%</span></td>
-            <td data-en="Human-made pages" data-ko="사람 화면"><span class="fig">12–46%</span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="source l-en">Counted by <a href="https://contralabs.com/research/frontier-design-benchmark">Contra Labs in its Frontier Design benchmark</a>, November 2026. An AI figure is published for the first and fourth patterns; for the others the source reports only that no human page uses them.</p>
-      <p class="source l-ko"><a href="https://contralabs.com/research/frontier-design-benchmark">Contra Labs의 Frontier Design 벤치마크</a>(2026년 11월)에서 센 값입니다. AI 화면 수치는 첫 번째와 네 번째 패턴에만 공개되어 있고, 나머지는 사람 화면에서 쓰인 적이 없다는 것만 밝힙니다.</p>
-    </div>
-  </section>
-
-  <section class="band" id="how">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">Five axes, filled in before the first pixel.</h2>
-        <h2 class="l-ko">픽셀을 그리기 전에 다섯 축.</h2>
-      </div>
-      <p class="intro l-en">A second direction is only a second direction if the skeleton differs. Both directions get this table filled in first; a row with the same answer on both sides is an axis nobody designed.</p>
-      <p class="intro l-ko">두 번째 방향은 골격이 달라야 두 번째 방향입니다. 두 안 모두 이 표를 먼저 채웁니다. 양쪽 값이 같은 줄은 아무도 설계하지 않은 축입니다.</p>
-
-      <table class="tbl axes">
-        <thead>
-          <tr>
-            <th scope="col"><span class="l-en">Axis</span><span class="l-ko">축</span></th>
-            <th scope="col"><span class="l-en">A · Sheet</span><span class="l-ko">A · 시트</span></th>
-            <th scope="col"><span class="l-en">B · Diff</span><span class="l-ko">B · 대조</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-en="Axis" data-ko="축"><span class="pattern l-en">Columns in the first viewport</span><span class="pattern l-ko">첫 화면의 열 수</span></td>
-            <td data-en="A · Sheet" data-ko="A · 시트"><span class="fig-small"><span class="l-en">one column, right side left empty</span><span class="l-ko">한 열, 오른쪽은 비움</span></span></td>
-            <td data-en="B · Diff" data-ko="B · 대조"><span class="fig-small"><span class="l-en">two equal columns, centre rule</span><span class="l-ko">같은 폭 두 열, 가운데 괘선</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Axis" data-ko="축"><span class="pattern l-en">Where the primary action lives</span><span class="pattern l-ko">주 행동의 위치</span></td>
-            <td data-en="A · Sheet" data-ko="A · 시트"><span class="fig-small"><span class="l-en">inline in the text, as a command strip</span><span class="l-ko">본문 안의 명령 줄</span></span></td>
-            <td data-en="B · Diff" data-ko="B · 대조"><span class="fig-small"><span class="l-en">fixed bar at the bottom of the screen</span><span class="l-ko">화면 아래 고정 바</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Axis" data-ko="축"><span class="pattern l-en">Density above the fold</span><span class="pattern l-ko">첫 화면 밀도</span></td>
-            <td data-en="A · Sheet" data-ko="A · 시트"><span class="fig-small"><span class="l-en">headline, lead, install strip, start of two panes</span><span class="l-ko">제목·리드·설치 줄, 두 판의 시작</span></span></td>
-            <td data-en="B · Diff" data-ko="B · 대조"><span class="fig-small"><span class="l-en">headline, three paired rows, two plates</span><span class="l-ko">제목·세 쌍의 행·두 판</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Axis" data-ko="축"><span class="pattern l-en">Primary interaction</span><span class="pattern l-ko">주 조작 방식</span></td>
-            <td data-en="A · Sheet" data-ko="A · 시트"><span class="fig-small"><span class="l-en">press and copy</span><span class="l-ko">누르고 복사하기</span></span></td>
-            <td data-en="B · Diff" data-ko="B · 대조"><span class="fig-small"><span class="l-en">scroll to compare</span><span class="l-ko">스크롤해서 비교하기</span></span></td>
-          </tr>
-          <tr>
-            <td data-en="Axis" data-ko="축"><span class="pattern l-en">Container model</span><span class="pattern l-ko">담는 방식</span></td>
-            <td data-en="A · Sheet" data-ko="A · 시트"><span class="fig-small"><span class="l-en">open bands with rules</span><span class="l-ko">괘선으로 나눈 열린 띠</span></span></td>
-            <td data-en="B · Diff" data-ko="B · 대조"><span class="fig-small"><span class="l-en">split panes with a centre rule</span><span class="l-ko">가운데 괘선의 분할 판</span></span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="source l-en">The pair drawn for this page. A became the layout you are reading; B was dropped after the block test, because on a phone its two columns stack and the comparison disappears.</p>
-      <p class="source l-ko">이 페이지를 만들며 실제로 비교한 두 안입니다. A가 지금 보고 계신 레이아웃이 되었고, B는 흑백 블록 검사에서 떨어졌습니다. 휴대폰 폭에서는 B의 두 열이 위아래로 풀리면서 비교가 사라집니다.</p>
-
-      <p class="method l-en"><b>Then it renders both.</b> Colour and radius come off at 390 px and at desktop width, and the pair survives only if reading order, group boundaries and the location of the next action still differ. After choosing, it works the next action and the recovery path, then checks a narrow screen and keyboard focus — and reports what it saw rather than what it prefers.</p>
-      <p class="method l-ko"><b>그다음 두 안을 렌더링합니다.</b> 390px과 데스크톱에서 색과 반경을 빼고, 읽는 순서와 묶음 경계, 다음 행동의 위치가 여전히 다를 때만 그 쌍을 남깁니다. 고른 뒤에는 다음 행동과 되돌리기 경로를 직접 써 보고, 좁은 화면과 키보드 포커스까지 확인합니다. 좋아하는지가 아니라 무엇을 보았는지 보고합니다.</p>
-    </div>
-  </section>
-
-  <section class="band" id="orchestrator">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">Five roles, three gates, one number.</h2>
-        <h2 class="l-ko">역할 다섯, 게이트 셋, 숫자 하나.</h2>
-        <p class="l-en">One model deciding the design, specifying its edges, animating it and judging it in one pass returns the average of its training. Two or more builders can split it instead.</p>
-        <p class="l-ko">한 모델이 설계를 정하고, 끝단을 규격화하고, 움직임을 얹고, 스스로 심사하면 학습 데이터의 평균으로 돌아갑니다. 빌더가 둘 이상이라면 나눌 수 있습니다.</p>
-      </div>
-
-      <p class="intro l-en">The single-agent workflow is a sequence one agent can hold. A whole page is more than one grip: the decision, the edges, the movement and the judgement pull against each other, and the agent resolves the tension by reaching for what it has seen most. So the page is built by roles that hand over files, and checked by gates that cannot overrule each other.</p>
-      <p class="intro l-ko">단일 에이전트 흐름은 한 에이전트가 붙잡을 수 있는 순서입니다. 페이지 전체는 한 손으로 잡기에는 큽니다. 결정과 끝단과 움직임과 심사가 서로 당기고, 에이전트는 그 긴장을 가장 많이 본 것으로 풀어 버립니다. 그래서 페이지는 파일을 넘기는 역할들이 짓고, 서로를 덮어쓸 수 없는 게이트들이 확인합니다.</p>
-
-      <table class="tbl axes stack">
-        <thead>
-          <tr>
-            <th scope="col"><span class="l-en">Role</span><span class="l-ko">역할</span></th>
-            <th scope="col"><span class="l-en">Hands over</span><span class="l-ko">넘기는 것</span></th>
-            <th scope="col"><span class="l-en">The rule that makes it work</span><span class="l-ko">작동하게 만드는 규칙</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Reference Scout</span><span class="pattern l-ko">레퍼런스 스카우트</span></td>
-            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">REFERENCE_SCOUT.md</span></td>
-            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Three to five references actually opened, two new to the log and from two directories, in numbers not adjectives. No layout, no direction.</span><span class="fig-small l-ko">실제로 연 레퍼런스 3~5개. 둘은 로그에 없던 것, 둘은 서로 다른 디렉터리에서. 형용사가 아니라 수치로. 레이아웃도 방향도 없음.</span></td>
-          </tr>
-          <tr>
-            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Art Director</span><span class="pattern l-ko">아트 디렉터</span></td>
-            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">DESIGN_PLAN.md</span></td>
-            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Three directions on the five axes, one risky move each, the band map, tokens with floors, every state, a copy lexicon, a layout repetition budget. No code, no timings.</span><span class="fig-small l-ko">다섯 축 위의 세 방향, 방향마다 위험한 선택 하나, 밴드 맵, 하한이 붙은 토큰, 모든 상태, 어휘 목록, 배치 반복 예산. 코드도 시간도 없음.</span></td>
-          </tr>
-          <tr>
-            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Spec owner</span><span class="pattern l-ko">규격 담당</span></td>
-            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">CONTRACT.md · tokens · shell</span></td>
-            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Every value that must be identical everywhere, the edge arithmetic from the recipes, and the measured contrast of each token pair.</span><span class="fig-small l-ko">모든 구역에서 같아야 할 값, 레시피의 끝단 산수, 토큰 쌍마다 잰 대비. 구도는 바꾸지 않음.</span></td>
-          </tr>
-          <tr>
-            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Motion owner</span><span class="pattern l-ko">모션 담당</span></td>
-            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small l-en">MOTION.md · all motion code</span><span class="fig-small l-ko">MOTION.md · 모든 모션 코드</span></td>
-            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Every transition, scroll effect, spring and hover intent mapped to an event, with its reduced-motion end state. Motion split across builders is four fade-ins.</span><span class="fig-small l-ko">모든 트랜지션·스크롤 효과·스프링·호버 의도를 사건에 대응시키고, 모션 감소의 끝 상태까지. 모션을 빌더에게 나누면 페이드 네 개가 됨.</span></td>
-          </tr>
-          <tr>
-            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Builders, two to four</span><span class="pattern l-ko">빌더 2~4명</span></td>
-            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small l-en">the section files</span><span class="fig-small l-ko">구역 파일</span></td>
-            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">One pilot section built and audited first, then one section group each, against the three closed documents. No new token, keyframe or copy line.</span><span class="fig-small l-ko">파일럿 구역 하나를 짓고 감사한 뒤 구역 묶음별로 분업. 닫힌 문서 셋만 기준. 새 토큰도 키프레임도 문구도 없음.</span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <p class="method l-en"><b>The floor is not a uniform.</b> Gate A counts a short list of hard guardrails that is never lowered; everything else is creative territory that gate B judges and never caps. A guardrail keeps the page usable — it never decides what the page looks like, and passing the lint is not a design reason.</p>
-      <p class="method l-ko"><b>바닥은 교복이 아닙니다.</b> 게이트 A는 절대 낮추지 않는 짧은 가드레일 목록을 세고, 나머지는 게이트 B가 심사하되 상한을 두지 않는 창의 영역입니다. 가드레일은 페이지를 쓸 수 있게 지키는 선이고, 페이지가 어떻게 보일지는 정하지 않습니다. 린트를 통과한다는 것은 설계 이유가 아닙니다.</p>
-
-      <ul class="pairs">
-        <li>
-          <span class="k l-en">The four tells, unless the plan earns one</span><span class="k l-ko">AI 버릇 네 가지 (계획의 문장이 있을 때만)</span>
-          <span class="v l-en">Structure: column counts, asymmetry, band order, how many bands</span><span class="v l-ko">구조: 열 수, 비대칭, 띠 순서, 띠의 개수</span>
+      <h2 class="sec">
+        <span class="l-en">What fails a page, and who counts it.</span>
+        <span class="l-ko">무엇이 페이지를 떨어뜨리는지, 누가 세는지.</span>
+      </h2>
+      <p class="body" style="margin-top:var(--s3);max-width:60ch">
+        <span class="l-en">Run in this order: numbers, then real use, then perception on the settled page. A build passes only when all three pass, and no gate may lower another's floor.</span>
+        <span class="l-ko">순서는 정해져 있습니다. 숫자, 실제 사용, 그리고 멈춘 화면에서의 지각. 셋 다 통과해야 통과이고, 어느 게이트도 다른 게이트의 하한을 낮출 수 없습니다.</span>
+      </p>
+      <ul class="gates">
+        <li class="gate">
+          <div class="gate__name"><h3><span class="l-en">A · numbers</span><span class="l-ko">A · 숫자</span></h3><span>audit.mjs · 360 · 1280</span></div>
+          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">tells, slop score, contrast, targets, overflow, palette, radius, motion on layout properties, focus</span><span class="l-ko">버릇 넷, 슬롭 점수, 대비, 타깃 크기, 가로 넘침, 팔레트, 모서리, 레이아웃 속성 트랜지션, 포커스</span></p></div>
+          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">any blocker; score at or above 5 %; one text under its floor; one target under 24 px; one pixel of horizontal scroll</span><span class="l-ko">블로커 하나, 5% 이상의 점수, 하한을 넘은 텍스트 하나, 24px 미만 타깃 하나, 1px의 가로 스크롤</span></p></div>
         </li>
-        <li>
-          <span class="k l-en">Slop Score under 5%</span><span class="k l-ko">슬롭 점수 5% 미만</span>
-          <span class="v l-en">Type: the scale ratio, the size of a jump, tracking, a second family</span><span class="v l-ko">타이포: 단계 비율, 점프의 폭, 자간, 두 번째 서체</span>
+        <li class="gate">
+          <div class="gate__name"><h3><span class="l-en">C · real use</span><span class="l-ko">C · 실제 사용</span></h3><span>keyboard · touch · zoom</span></div>
+          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">tab order and focus, touch at 360, 200 % zoom, every state by keyboard, reduced motion, input parity</span><span class="l-ko">탭 순서와 포커스, 360px 터치, 200% 확대, 키보드만으로 모든 상태, 동작 줄이기, 입력 동등성</span></p></div>
+          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">a control only a hover can reach; focus lost after a state change; a state that exists only in the markup</span><span class="l-ko">호버로만 닿는 컨트롤, 상태가 바뀐 뒤 잃어버린 포커스, 마크업에만 있는 상태</span></p></div>
         </li>
-        <li>
-          <span class="k l-en">4.5:1, a visible focus ring, 24 px targets, no horizontal scroll</span><span class="k l-ko">4.5:1, 보이는 포커스, 24px 조작부, 가로 스크롤 없음</span>
-          <span class="v l-en">Ground, material and accent: dark or light, saturated or quiet, grain, glaze, paper</span><span class="v l-ko">바탕·재료·강조: 어둡게나 밝게, 채도, 결, 유약, 종이</span>
-        </li>
-        <li>
-          <span class="k l-en">No layout transitions, a reduced-motion end state</span><span class="k l-ko">레이아웃 트랜지션 없음, 모션 감소의 끝 상태</span>
-          <span class="v l-en">Motion: choreography, timing personality, spring or ease, scroll behaviour</span><span class="v l-ko">모션: 안무, 시간의 성격, 스프링이나 이징, 스크롤 연동</span>
-        </li>
-        <li>
-          <span class="k l-en">DOM order equals visual order</span><span class="k l-ko">DOM 순서 = 시각 순서</span>
-          <span class="v l-en">The signature device, the voice of the copy, a real UI surface with real data</span><span class="v l-ko">시그니처 장치, 문구의 목소리, 진짜 데이터가 든 실제 UI 표면</span>
+        <li class="gate">
+          <div class="gate__name"><h3><span class="l-en">B · perception</span><span class="l-ko">B · 지각</span></h3><span>two renders, looked at</span></div>
+          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">first glance, squint, grayscale, signature, risky move, real surface, copy, convergence against the reference log</span><span class="l-ko">첫눈에 잡히는 것, 눈 가늘게, 흑백, 시그니처, 위험한 선택, 실제 UI 표면, 문구, 레퍼런스 로그 대비 수렴</span></p></div>
+          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">a page that is merely clean; a direction with no risky move; a headline that could sit on a competitor's page unchanged</span><span class="l-ko">그저 깔끔하기만 한 페이지, 위험한 선택이 없는 방향, 경쟁사 페이지에 그대로 붙여도 되는 제목</span></p></div>
         </li>
       </ul>
-
-      <p class="method l-en"><b>Slop Score, under 5%.</b> Signal weights divided by three times the section count, and the signals are counted, not felt. An eyebrow, an italic headline word, a decorative number or an arrow costs 1; a headline from the generic lexicon — empower, seamless, next-generation, revolutionize, everything you need, built for modern teams — costs 2; an identical three-column card grid repeated costs 3; one padding and one radius on every surface costs 2. Copy is forced into the domain's own words: the plan lists eight to twelve terms the work actually uses, and every headline traces back to that list.</p>
-      <p class="method l-ko"><b>슬롭 점수, 5% 미만.</b> 신호 가중치의 합을 구역 수의 세 배로 나누고, 신호는 느낌이 아니라 셈입니다. 제목 위 라벨, 이탤릭 단어, 장식 번호, 화살표가 1점, 상투어 목록(empower, seamless, next-generation, revolutionize, everything you need, built for modern teams)의 제목이 2점, 똑같은 3열 카드 격자의 반복이 3점, 모든 표면에 같은 패딩과 반경이 2점입니다. 문구는 이 영역의 어휘로 강제됩니다. 계획이 그 일이 실제로 쓰는 단어 8~12개를 정하고, 모든 제목이 그 목록에 닿아야 합니다.</p>
-
-      <p class="intro l-en">References are the input, so they are sourced rather than remembered: <a href="https://godly.website">godly.website</a>, <a href="https://land-book.com">land-book.com</a>, <a href="https://lapa.ninja">lapa.ninja</a> and <a href="https://minimal.gallery">minimal.gallery</a> for pages, <a href="https://fontsinuse.com">fontsinuse.com</a> for type in use, <a href="https://motionsites.ai">motionsites.ai</a>, <a href="https://tympanus.net/codrops">tympanus.net/codrops</a>, <a href="https://rauno.me/craft">rauno.me/craft</a> and <a href="https://emilkowal.ski">emilkowal.ski</a> for movement and craft, <a href="https://mobbin.com">mobbin.com</a>, <a href="https://component.gallery">component.gallery</a> and <a href="https://ui.land">ui.land</a> for real product flows, <a href="https://ariakit.com">ariakit.com</a> and <a href="https://vercel.com/design">vercel.com/design</a> for component spec. Open the source site, not the gallery card, and take two references from two different directories. The <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">fifty-site directory</a> lists each with its free scope and a per-situation recipe.</p>
-      <p class="intro l-ko">레퍼런스는 입력이므로 기억이 아니라 조달합니다. 페이지에는 <a href="https://godly.website">godly.website</a> · <a href="https://land-book.com">land-book.com</a> · <a href="https://lapa.ninja">lapa.ninja</a> · <a href="https://minimal.gallery">minimal.gallery</a>, 쓰이는 서체에는 <a href="https://fontsinuse.com">fontsinuse.com</a>, 움직임과 완성도에는 <a href="https://motionsites.ai">motionsites.ai</a> · <a href="https://tympanus.net/codrops">tympanus.net/codrops</a> · <a href="https://rauno.me/craft">rauno.me/craft</a> · <a href="https://emilkowal.ski">emilkowal.ski</a>, 실제 제품 흐름에는 <a href="https://mobbin.com">mobbin.com</a> · <a href="https://component.gallery">component.gallery</a> · <a href="https://ui.land">ui.land</a>, 컴포넌트 규격에는 <a href="https://ariakit.com">ariakit.com</a> · <a href="https://vercel.com/design">vercel.com/design</a>입니다. 갤러리 카드가 아니라 원본 사이트를 열고, 둘은 서로 다른 디렉터리에서 가져옵니다. <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">50곳 디렉터리</a>에 각 사이트의 무료 범위와 상황별 레시피가 있습니다.</p>
-
-      <p class="method l-en"><b>And references do not repeat.</b> design/REFERENCE_LOG.md keeps one row per shipped page — ground, ink and accent, type family, first-viewport skeleton, references opened. At least two references must be new to it, the palette and skeleton must differ from the previous row on two of three, and the near-black-violet, the Linear clone and the cream-and-clay trio cannot be the first direction.</p>
-      <p class="method l-ko"><b>그리고 레퍼런스는 반복하지 않습니다.</b> design/REFERENCE_LOG.md에는 출시한 페이지마다 바탕·잉크·강조, 서체, 첫 화면 골격, 연 레퍼런스를 한 줄씩 남깁니다. 둘 이상은 로그에 없던 레퍼런스여야 하고, 팔레트와 골격은 직전 줄과 셋 중 둘 이상 달라야 하며, 거의 검은 바탕에 보라·파랑, Linear 복제 크롬, 미색에 점토색 조합은 첫 방향이 될 수 없습니다.</p>
-
-      <div class="prompt">
-        <pre class="l-en">Run a page build under the Gestalt orchestrator (SKILL.md §9).
-Target: &lt;page&gt;. Brief: &lt;what it must do, for whom, the one misread&gt;. Widths: 360 and 1280. Slop Score under 5%.
-1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
-2. Art Director: DESIGN_PLAN.md with three directions, the five axes, one risky move each, band map, tokens, states, copy lexicon, layout repetition budget; no implementation code.
-3. Spec owner and Motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
-4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
-5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.</pre>
-        <pre class="l-ko">게슈탈트 오케스트레이터로 페이지 하나를 만든다 (SKILL.md 9장).
-대상: &lt;페이지&gt;. 요구: &lt;무엇을, 누구를 위해, 피해야 할 오독 한 가지&gt;. 폭: 360과 1280. 슬롭 점수 5% 미만.
-1. 레퍼런스 스카우트: design/REFERENCE_LOG.md를 읽고, 실제로 연 레퍼런스 3~5개(둘은 새것)로 REFERENCE_SCOUT.md를 쓴다. 레이아웃도 코드도 쓰지 않는다.
-2. 아트 디렉터: 세 방향과 다섯 축, 방향마다 위험한 선택 하나, 밴드 맵, 토큰, 상태, 어휘 목록, 배치 반복 예산을 담은 DESIGN_PLAN.md를 쓴다. 구현 코드는 쓰지 않는다.
-3. 규격 담당과 모션 담당 병렬: CONTRACT.md와 껍데기, 모든 사건과 모션 감소 끝 상태를 담은 MOTION.md.
-4. 빌더: 파일럿 구역을 감사한 뒤 2~4명이 구역 묶음별로 짓는다. 새 토큰도 새 모션도 없고, 문구는 어휘 목록에서만 온다.
-5. 게이트: A 수치와 슬롭(360·1280), C 실사용(키보드·터치), B 지각(두 렌더). 셋 다 통과하거나 페이지가 되돌아간다.</pre>
-      </div>
-
-      <p class="source l-en">The full procedure: <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md">references/orchestrator.md</a> — the anti-convergence rules, the Slop signal table, the artifact templates, the builder brief and the exit criteria of each gate — and <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">references/reference-directory.md</a> for the fifty sites.</p>
-      <p class="source l-ko">전체 절차: <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md">references/orchestrator.md</a> — 수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 빌더 브리프, 게이트별 통과 기준 — 와 50곳 목록은 <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">references/reference-directory.md</a>.</p>
+      <p class="note" style="margin-top:var(--s4)">
+        <span class="l-en">These three rows are this page's own result: 0 blockers, 0.0 %, worst pair 5.55:1, targets under 24 px: 0, no horizontal scroll at 360 or 1280. The full report, including what is still open, is in <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md" style="text-decoration:underline">design/QA_REPORT.md</a>.</span>
+        <span class="l-ko">이 세 줄은 이 페이지 자신의 결과입니다. 블로커 0, 0.0%, 가장 낮은 대비 5.55:1, 24px 미만 타깃 0, 360·1280에서 가로 스크롤 없음. 남은 항목까지 적은 전체 보고서는 <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md" style="text-decoration:underline">design/QA_REPORT.md</a>에 있습니다.</span>
+      </p>
     </div>
   </section>
 
-  <section class="band" id="runs">
+  <!-- 7 · install -->
+  <section class="band bench install" id="install" data-band-en="install" data-band-ko="설치">
     <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">What it looks like when it runs.</h2>
-        <h2 class="l-ko">돌려 보면 이렇습니다.</h2>
-      </div>
-      <ul class="runs">
-        <li>
-          <a class="name" href="compare/"><span class="l-en">A settlement console, closing the day</span><span class="l-ko">매장 정산 콘솔, 마감 화면</span></a>
-          <p class="l-en">Four tills, 3,741 card payments, one deposit at 09:40. The same brief written twice: 5 static warnings and 2 measured blockers without the skill, none with it, and the closing sheet actually operates. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/docs/compare/notes.md">notes</a></p>
-          <p class="l-ko">네 대의 포스, 카드 결제 3,741건, 오전 9시 40분 입금 한 번. 같은 요약을 두 번 만들었습니다. 스킬 없이 정적 경고 5건·측정 블로커 2건, 스킬을 쓰면 0건이고 마감 시트가 실제로 조작됩니다. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/docs/compare/notes.md" lang="ko">기록</a></p>
-        </li>
-        <li>
-          <a class="name" href="compare/recovery/"><span class="l-en">A recovery screen, rebuilt from files</span><span class="l-ko">파일만 보고 다시 만든 복구 화면</span></a>
-          <p class="l-en">A blind comparison, and a separate redesign made from the files alone. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/recovery/README.md">notes</a></p>
-          <p class="l-ko">가림 비교와 파일만 보고 따로 만든 개편입니다. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/recovery/README.md" lang="ko">기록</a></p>
-        </li>
-        <li>
-          <a class="name" href="compare/visual-loop/"><span class="l-en">One design, reviewed and corrected</span><span class="l-ko">한 디자인을 검토하고 고친 기록</span></a>
-          <p class="l-en">An actual visual review and revision, with the states operated and re-rendered. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/visual-loop/README.md">notes</a></p>
-          <p class="l-ko">상태를 직접 조작하고 다시 렌더링한, 실제 화면 검토와 수정입니다. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/visual-loop/README.md" lang="ko">기록</a></p>
-        </li>
-        <li>
-          <a class="name" href="compare/rounded/"><span class="l-en">A rounded interface, led by references</span><span class="l-ko">레퍼런스로 시작한 둥근 인터페이스</span></a>
-          <p class="l-en">Finding and opening references before choosing a direction, recorded as it happened. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/rounded/README.md">notes</a></p>
-          <p class="l-ko">방향을 고르기 전에 레퍼런스를 직접 찾아 연 과정을 그대로 적었습니다. <a class="notes" href="https://github.com/hoonex/gestalt-design-skill/blob/main/benchmark/rounded/README.md" lang="ko">기록</a></p>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <h2 class="sec">
+        <span class="l-en">Two lines, and the prompt.</span>
+        <span class="l-ko">두 줄, 그리고 프롬프트 하나.</span>
+      </h2>
+      <p class="lead" style="margin-top:var(--s3)">
+        <span class="l-en">Clone the repository and copy one folder into the place your agent loads skills from. Nothing to build, no account, no keys.</span>
+        <span class="l-ko">리포를 받고, 폴더 하나를 에이전트가 스킬을 읽는 위치로 복사하면 끝입니다. 빌드도 계정도 키도 없습니다.</span>
+      </p>
 
-  <section class="band" id="install">
-    <div class="wrap">
-      <div class="band-head">
-        <h2 class="l-en">Install it once.</h2>
-        <h2 class="l-ko">한 번만 설치하면 됩니다.</h2>
+      <div class="tabs" role="tablist" aria-label="Install method">
+        <button class="tab" id="tab-term" role="tab" aria-selected="true" aria-controls="panel-term" type="button">terminal</button>
+        <button class="tab" id="tab-prompt" role="tab" aria-selected="false" aria-controls="panel-prompt" type="button">prompt</button>
       </div>
-      <div class="install-grid">
-        <div>
-          <h3 class="l-en">As an agent skill</h3>
-          <h3 class="l-ko">에이전트 스킬로</h3>
-          <p class="l-en">Copy the <code>gestalt-ui-review</code> folder into the location your agent loads skills from, and keep <code>SKILL.md</code> with its <code>references/</code>. Install one language per agent.</p>
-          <p class="l-ko"><code>gestalt-ui-review</code> 폴더를 에이전트가 스킬을 읽는 위치로 복사하고, <code>SKILL.md</code>와 <code>references/</code>를 함께 두세요. 에이전트마다 한 언어만 설치합니다.</p>
-          <pre class="tree">gestalt-ui-review/
-├─ SKILL.md
-└─ references/
-   ├─ example.md
-   ├─ review-playbook.md
-   ├─ visual-review.md
-   ├─ ariakit-patterns.md
-   ├─ orchestrator.md
-   └─ reference-directory.md</pre>
-          <p class="small l-en">The English copy is <code>skills/gestalt-ui-review</code>. Localized copies:</p>
-          <p class="small l-ko">영어판은 <code>skills/gestalt-ui-review</code>입니다. 번역본:</p>
-          <div class="langs">
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/ko/SKILL.md" lang="ko">한국어</a>
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/ja/SKILL.md" lang="ja">日本語</a>
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/zh-CN/SKILL.md" lang="zh-CN">简体中文</a>
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/es/SKILL.md" lang="es">Español</a>
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/fr/SKILL.md" lang="fr">Français</a>
-            <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/i18n/de/SKILL.md" lang="de">Deutsch</a>
-          </div>
+
+      <div class="panel" id="panel-term" role="tabpanel" aria-labelledby="tab-term">
+        <div class="cmdbox">
+          <pre id="cmd-term">git clone https://github.com/hoonex/gestalt-design-skill
+cp -R gestalt-design-skill/skills/gestalt-ui-review \
+     "&lt;your agent's skills folder&gt;"</pre>
         </div>
-        <div>
-          <h3 class="l-en">In any chat model</h3>
-          <h3 class="l-ko">아무 채팅 모델에서나</h3>
-          <p class="l-en">Paste the contents of SKILL.md into the conversation and send it with your screen or its states:</p>
-          <p class="l-ko">SKILL.md 내용을 붙여 넣고, 화면이나 그 상태와 함께 이렇게 요청하세요.</p>
-          <p class="quote l-en">Apply the attached Gestalt UI Review skill. Compare two structurally distinct directions for the same task, explain your choice, and verify the chosen direction using matching rendered states. If you cannot render, mark visual verification as pending.</p>
-          <p class="quote l-ko">아래 SKILL.md를 작업 지침으로 사용해 줘. 이 화면의 핵심 과업은 [과업]이고 대상은 [사용자·기기]야. 같은 콘텐츠와 상태에서 구조가 다른 방향 두 가지를 비교하고 이유를 들어 하나를 골라 줘. 5축 구조 분화 표를 먼저 채우고, 색을 뺀 흑백으로 두 골격이 실제로 다른지 확인해 줘. 구현을 요청한 경우에만 변경하고, 실제 렌더링과 키보드 조작을 확인해 줘. 관찰과 디자인 판단을 나눠 알려 줘.</p>
-          <p class="small l-en">A model without file or browser access can propose a design. It cannot have tested one.</p>
-          <p class="small l-ko">파일과 브라우저에 접근할 수 없는 모델은 제안은 할 수 있어도 검증했다고 말할 수는 없습니다.</p>
+        <div class="cmdrow">
+          <button class="btn btn--live rule-fill" id="copy-term" type="button" data-copy="cmd-term"><span class="l-en">Copy the two lines</span><span class="l-ko">두 줄 복사</span></button>
+          <span class="note"><span class="l-en">Keep SKILL.md and references together: the skill reads them as one folder.</span><span class="l-ko">SKILL.md와 references는 함께 두세요. 스킬은 이 둘을 한 폴더로 읽습니다.</span></span>
         </div>
+      </div>
+
+      <div class="panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
+        <div class="cmdbox cmdbox--prompt">
+          <pre id="cmd-prompt">Run a page build under the Gestalt orchestrator.
+Read skills/gestalt-ui-review/SKILL.md and references/orchestrator.md first.
+Do not start a stage before the previous artifact exists on disk.
+
+Target: &lt;page&gt;   Brief: &lt;what it must do, for whom, the one misread&gt;
+Widths: 360 and 1280. Slop Score target: under 5%.
+
+1  Reference scout — design/REFERENCE_SCOUT.md: the visual question, three to five
+   references you opened, what all of them share. No layout, no code.
+2  Art director — design/DESIGN_PLAN.md: three directions, the five-axis table, one
+   risky move each, the band map, tokens with floors, copy lexicon, slop audit.
+3  Spec owner and motion owner in parallel — design/CONTRACT.md, design/MOTION.md.
+4  Builders — pilot section audited first, then one section group each.
+A  Gate A numbers: audit.mjs at 360 and 1280, slop under 5 %, no blocker.
+C  Gate C real use: keyboard, touch, zoom, states, reduced motion.
+B  Gate B perception: first glance, signature, risky move, convergence.
+
+Report the references, the choice, the three gates, the score, what is open.</pre>
+        </div>
+        <div class="cmdrow">
+          <button class="btn btn--live rule-fill" id="copy-prompt" type="button" data-copy="cmd-prompt"><span class="l-en">Copy the prompt</span><span class="l-ko">프롬프트 복사</span></button>
+          <span class="note"><span class="l-en">Paste it with your target page and brief filled in.</span><span class="l-ko">대상 페이지와 브리프를 채워 붙여 넣으세요.</span></span>
+        </div>
+      </div>
+
+      <div class="files">
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md"><span>SKILL.md</span><span><span class="l-en">the skill</span><span class="l-ko">본문</span></span></a>
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md"><span>references/orchestrator.md</span><span><span class="l-en">four stages, three gates</span><span class="l-ko">네 단계, 세 게이트</span></span></a>
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md"><span>references/reference-directory.md</span><span><span class="l-en">50 sources</span><span class="l-ko">레퍼런스 50곳</span></span></a>
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/visual-review.md"><span>references/visual-review.md</span><span><span class="l-en">the render loop</span><span class="l-ko">렌더 확인 루프</span></span></a>
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/scripts/audit.mjs"><span>scripts/audit.mjs</span><span><span class="l-en">the counter</span><span class="l-ko">숫자 세는 도구</span></span></a>
+        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md"><span>design/QA_REPORT.md</span><span><span class="l-en">this page's gates</span><span class="l-ko">이 페이지의 게이트</span></span></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot-main">
-        <p class="l-en"><b>Gestalt Design Skill.</b> Plain Markdown for AI coding agents. MIT licensed.</p>
-        <p class="l-ko"><b>Gestalt Design Skill.</b> AI 코딩 에이전트를 위한 평범한 마크다운. MIT 라이선스.</p>
-        <p class="fine l-en">No tracking and no external requests: this page is one HTML file.</p>
-        <p class="fine l-ko">추적도 외부 요청도 없습니다. 이 페이지는 HTML 한 장입니다.</p>
-      </div>
-      <nav aria-label="Footer">
-        <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
-        <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">SKILL.md</a>
-        <a href="recipes.html"><span class="l-en">Recipes</span><span class="l-ko">레시피</span></a>
-        <a href="compare/"><span class="l-en">Comparisons</span><span class="l-ko">비교</span></a>
-        <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/LICENSE">MIT</a>
-      </nav>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <p><b>Gestalt Design Skill.</b> <span class="l-en">Plain Markdown for coding agents. <span class="nowrap">MIT licensed.</span></span><span class="l-ko">코딩 에이전트를 위한 평범한 마크다운. <span class="nowrap">MIT 라이선스.</span></span></p>
+      <p style="margin-top:6px"><span class="l-en">One HTML file: no tracking, no external request, no webfont.</span><span class="l-ko">HTML 한 장. 추적도, 외부 요청도, 웹폰트도 없습니다.</span></p>
     </div>
+    <nav aria-label="Footer">
+      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+      <a href="compare/"><span class="l-en">Comparisons</span><span class="l-ko">비교</span></a>
+      <a href="recipes.html"><span class="l-en">Recipes</span><span class="l-ko">레시피</span></a>
+      <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/LICENSE">MIT</a>
+    </nav>
   </div>
 </footer>
 
 <script>
 (function(){
-  var root = document.documentElement;
-  var btn = document.getElementById('lang');
-  var KEY = 'gestalt-lang';
-  var titles = {
-    en: 'Gestalt Design Skill — a design skill for AI coding agents',
-    ko: '게슈탈트 디자인 스킬 — AI 코딩 에이전트를 위한 디자인 스킬'
-  };
-  var desc = {
-    en: 'A plain-Markdown design skill for AI coding agents. It makes the agent compare two structurally different layouts for the same screen, pick one on purpose, and check it in a browser.',
-    ko: 'AI 코딩 에이전트를 위한 마크다운 디자인 스킬. 같은 화면에 구조가 다른 레이아웃 두 개를 비교하게 하고, 하나를 고르게 한 뒤 브라우저에서 확인하게 합니다.'
-  };
-  var copyState = 'idle';
-  var copyBtn = document.getElementById('copy');
-  var copyText = {
-    en: {idle:'Copy', done:'Copied', manual:'Press Ctrl+C'},
-    ko: {idle:'복사', done:'복사됨', manual:'Ctrl+C 누르기'}
-  };
-  function lang(){ return root.dataset.lang === 'ko' ? 'ko' : 'en'; }
-  function paintCopy(){ copyBtn.textContent = copyText[lang()][copyState]; }
+  "use strict";
+  var root=document.documentElement;
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var reduce=function(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;};
+  var lang=function(){return root.dataset.lang==="ko"?"ko":"en";};
 
-  /* perception demo */
-  var board = document.getElementById('board');
-  var cuesBox = document.getElementById('cues');
-  var cueBtns = Array.prototype.slice.call(document.querySelectorAll('.cue'));
-  var allBtn = document.getElementById('allcues');
-  var glanceBtn = document.getElementById('glance');
-  var status = document.getElementById('demo-status');
-  var stats = {
-    groups: document.querySelector('[data-stat="groups"]'),
-    claims: document.querySelector('[data-stat="claims"]'),
-    emphasis: document.querySelector('[data-stat="emphasis"]')
-  };
-  var cueKeys = ['proximity', 'region', 'connected', 'isolation'];
-  var cueNames = {
-    en: {proximity:'Proximity', region:'Common region', connected:'Connectedness', isolation:'Isolation'},
-    ko: {proximity:'근접성', region:'공통 영역', connected:'균일 연결성', isolation:'고립 효과'}
-  };
-  var allLabel = {
-    en: {off:'Every cue off', on:'Every cue on'},
-    ko: {off:'모든 단서 끄기', on:'모든 단서 켜기'}
-  };
-  var glanceTimer = null;
+  var BANDS=function(){return $$("main > section").length||1;};
 
-  function isOn(key){ return !!board && board.getAttribute('data-' + key) === '1'; }
-  function setCue(key, on){
-    if (!board) return;
-    board.setAttribute('data-' + key, on ? '1' : '0');
-    for (var i = 0; i < cueBtns.length; i++){
-      if (cueBtns[i].getAttribute('data-cue') === key){
-        cueBtns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+  /* ---------- language ---------- */
+  var TITLE={
+    en:"Gestalt Design Skill — four stages decide, three gates count",
+    ko:"게슈탈트 디자인 스킬 — 네 단계가 정하고, 세 게이트가 셉니다"
+  };
+  var DESC={
+    en:"A design skill in plain Markdown for coding agents: four stages decide, three gates count, and the page is scored before it ships.",
+    ko:"코딩 에이전트를 위한 마크다운 디자인 스킬. 네 단계가 정하고 세 게이트가 세며, 페이지는 배포 전에 점수로 확인됩니다."
+  };
+
+  function applyLang(next){
+    root.dataset.lang=next;
+    root.lang=next;
+    document.title=TITLE[next];
+    var m=document.querySelector('meta[name="description"]');
+    if(m) m.setAttribute("content",DESC[next]);
+    var btn=$("#lang");
+    btn.setAttribute("aria-pressed",next==="ko"?"true":"false");
+    btn.setAttribute("aria-label",next==="ko"?"Switch to English":"한국어로 보기");
+    paintLedger(lastAudit,false);
+    paintPipeline(pipeIndex,"none");
+    paintGrouping();
+    paintSpecimen();
+    paintRailBand();
+  }
+
+  /* ---------- the page's own audit ---------- */
+  var LEXICON=["empower","seamless","next-generation","revolutionize","supercharge","cutting-edge","game-changing","best-in-class","effortless","everything you need","built for modern teams","take it to the next level","the future of"];
+  var ARROWS=/[\u2192\u2197\u21aa\u27a1\u279c\u203a\u00bb]\s*$/;
+
+  function visible(el){
+    var s=getComputedStyle(el);
+    if(s.display==="none"||s.visibility==="hidden"||parseFloat(s.opacity)<=0.05) return false;
+    var r=el.getBoundingClientRect();
+    return r.width>0&&r.height>0;
+  }
+  function outsideSpecimen(el){return !el.closest("[data-specimen]");}
+  function parseColor(v){
+    var m=v&&v.match(/rgba?\(([^)]+)\)/);
+    if(!m) return null;
+    var p=m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);
+    return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};
+  }
+  function lum(c){
+    var f=function(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);};
+    return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);
+  }
+  function blend(t,b){var a=t.a;return {r:Math.round(t.r*a+b.r*(1-a)),g:Math.round(t.g*a+b.g*(1-a)),b:Math.round(t.b*a+b.b*(1-a)),a:1};}
+  function bgOf(el){
+    var node=el,acc=null;
+    while(node&&node!==root){
+      var c=parseColor(getComputedStyle(node).backgroundColor);
+      if(c&&c.a>0){acc=acc?blend(acc,c):c; if(acc.a>=0.99) return acc;}
+      node=node.parentElement;
+    }
+    var base=parseColor(getComputedStyle(document.body).backgroundColor)||{r:18,g:21,b:15,a:1};
+    return acc?blend(acc,base):base;
+  }
+  function ratioOf(a,b){
+    var l1=lum(a),l2=lum(b);
+    return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  }
+  function textOf(el){return (el.innerText||el.textContent||"").replace(/\s+/g," ").trim();}
+
+  function auditPage(){
+    var heads=$$("h1,h2,h3,h4").filter(visible).filter(outsideSpecimen);
+    var controls=$$('a[href],button,[role="tab"],[role="button"]').filter(visible).filter(outsideSpecimen);
+    var tells=0, detail=[];
+
+    heads.forEach(function(h){
+      if(Array.prototype.some.call(h.querySelectorAll("em,i,span"),function(e){return visible(e)&&/italic|oblique/.test(getComputedStyle(e).fontStyle);})){tells++;detail.push("italic");}
+      var t=textOf(h);
+      if(/^(0?\d|1\d|2\d)[.)·:\-–—]\s/.test(t)||/^\d{2}$/.test(t)){tells++;detail.push("number");}
+      var prev=h.previousElementSibling;
+      if(prev&&visible(prev)){
+        var pt=textOf(prev), ps=getComputedStyle(prev), hs=getComputedStyle(h);
+        var spaced=parseFloat(ps.letterSpacing)>=parseFloat(ps.fontSize)*0.04;
+        var upper=ps.textTransform==="uppercase"||(/[A-Z]/.test(pt)&&pt===pt.toUpperCase());
+        var small=parseFloat(ps.fontSize)<=parseFloat(hs.fontSize)*0.85;
+        if(pt&&pt.length<=40&&spaced&&upper&&small){tells++;detail.push("eyebrow");}
       }
+    });
+    controls.forEach(function(c){
+      if(ARROWS.test(textOf(c))){tells++;detail.push("arrow");}
+    });
+
+    var bodyText=document.body.innerText.toLowerCase();
+    var specText=$$("[data-specimen]").map(function(e){return e.innerText.toLowerCase();}).join(" ");
+    var lex=0;
+    LEXICON.forEach(function(w){
+      var inBody=bodyText.split(w).length-1;
+      var inSpec=specText.split(w).length-1;
+      lex+=Math.max(0,inBody-inSpec);
+    });
+
+    var threeCol=0;
+    $$("main *").filter(visible).forEach(function(el){
+      var s=getComputedStyle(el);
+      if(s.display!=="grid") return;
+      var cols=s.gridTemplateColumns.split(" ").filter(Boolean);
+      if(cols.length===3&&cols[0]===cols[1]&&cols[1]===cols[2]) threeCol++;
+    });
+    var gridWeight=threeCol>1?(threeCol-1)*3:0;
+
+    var fancy=$$("*").filter(visible).filter(outsideSpecimen).filter(function(el){
+      var s=getComputedStyle(el);
+      return /gradient/.test(s.backgroundImage)&&el.getBoundingClientRect().width*el.getBoundingClientRect().height>20000;
+    }).length;
+
+    var filler=0;
+    ["learn more","get started","lorem ipsum"].forEach(function(w){
+      var inBody=bodyText.split(w).length-1;
+      var inSpec=specText.split(w).length-1;
+      filler+=Math.max(0,inBody-inSpec);
+    });
+
+    var loops=0;
+    if(document.getAnimations){loops=document.getAnimations().filter(function(a){
+      var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
+      return t&&t.iterations===Infinity;
+    }).length;}
+
+    var signs=[
+      {name:"tells",w:1,count:tells},
+      {name:"lexicon",w:2,count:lex},
+      {name:"grid",w:3,count:gridWeight},
+      {name:"gradient",w:3,count:fancy},
+      {name:"filler",w:1,count:filler},
+      {name:"loops",w:1,count:loops}
+    ];
+    var sum=0,fired=0;
+    signs.forEach(function(s){sum+=s.w*s.count; if(s.count>0) fired++;});
+    var bands=BANDS();
+    var score=sum/(3*bands)*100;
+
+    var worst={ratio:99,where:""},fails=0,checked=0;
+    $$("body *").filter(visible).filter(outsideSpecimen).forEach(function(el){
+      var own=Array.prototype.filter.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();}).map(function(n){return n.textContent.trim();}).join(" ");
+      if(!own) return;
+      var s=getComputedStyle(el);
+      if(s.backgroundImage&&s.backgroundImage!=="none") return;
+      var fg=parseColor(s.color);
+      if(!fg) return;
+      var bg=bgOf(el);
+      var r=ratioOf(blend(fg,bg),bg);
+      checked++;
+      if(r<4.5) fails++;
+      if(r<worst.ratio) worst={ratio:r,where:own.slice(0,20)};
+    });
+
+    var tiny=0;
+    controls.forEach(function(c){
+      var s=getComputedStyle(c);
+      var inline=s.display==="inline";
+      var prose=c.closest("p,li,td,dd,figcaption,blockquote");
+      if(inline&&prose&&textOf(prose).length>60) return;
+      var b=c.getBoundingClientRect();
+      if(b.width>0&&(b.width<24||b.height<24)) tiny++;
+    });
+
+    var overflow=Math.max(0,document.scrollingElement.scrollWidth-window.innerWidth);
+
+    return {score:score,sum:sum,bands:bands,tells:tells,detail:detail,fired:fired,
+      contrast:worst.ratio,contrastWhere:worst.where,contrastFails:fails,checked:checked,
+      tiny:tiny,overflow:overflow,width:window.innerWidth,height:window.innerHeight};
+  }
+
+  var lastAudit=null;
+
+  function paintLedger(data,animate){
+    if(!data) return;
+    var L=lang();
+    var rows=[
+      {k:L==="ko"?"AI 버릇 넷":"default tells", v:data.tells},
+      {k:L==="ko"?"대비, 가장 낮은 쌍":"contrast, worst pair", v:data.contrast.toFixed(2)+" : 1"},
+      {k:L==="ko"?"24px 미만 타깃":"targets under 24 px", v:data.tiny},
+      {k:L==="ko"?"가로 넘침 · "+data.width+"px":"overflow · "+data.width+" px", v:data.overflow+" px"},
+      {k:L==="ko"?"밴드 (= 점수 분모)":"bands (score denominator)", v:data.bands},
+      {k:L==="ko"?"걸린 신호 · 6종":"signals fired · 6 families", v:data.fired}
+    ];
+    var box=$("#ledger-rows");
+    box.innerHTML=rows.map(function(r,i){
+      return '<div class="ledger__row" style="--i:'+i+'"><dt>'+r.k+'</dt><dd>'+r.v+'</dd></div>';
+    }).join("");
+    var fig=$("#ledger-score");
+    var verdict=$("#ledger-verdict");
+    var pass=data.score<5&&data.tells===0&&data.tiny===0&&data.overflow===0&&data.contrastFails===0;
+    verdict.className="ledger__verdict"+(pass?"":" is-fail");
+    verdict.textContent=(pass?(L==="ko"?"슬롭 점수 · 통과":"slop score · pass"):(L==="ko"?"슬롭 점수 · 실패":"slop score · fail"));
+    var target=data.score;
+    if(!animate||reduce()){
+      fig.innerHTML=target.toFixed(1)+'<span class="unit">%</span>';
+      return;
+    }
+    var t0=null, dur=420;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur);
+      var e=1-Math.pow(1-p,3);
+      fig.innerHTML=(target*e).toFixed(1)+'<span class="unit">%</span>';
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runAudit(animate){
+    var led=$("#ledger");
+    lastAudit=auditPage();
+    if(animate&&!reduce()){
+      led.classList.remove("is-running");
+      void led.offsetWidth;
+      led.classList.add("is-running");
+      setTimeout(function(){led.classList.remove("is-running");},900);
+    }
+    paintLedger(lastAudit,animate);
+  }
+
+  /* ---------- pipeline ---------- */
+  var NODES=[
+    {n:"1",file:"design/REFERENCE_SCOUT.md",
+     name:{en:"Reference scout",ko:"레퍼런스 탐색"},
+     excerpt:{en:"“Visual question: how does a person see at a glance that this page is a design review that already ran?”",
+              ko:"“시각적 질문: 방문자가 한눈에 이 페이지가 이미 돌아간 디자인 리뷰임을 알 수 있는가?”"},
+     rule:{en:"Five sources opened at 1280×900 and measured: columns, rows visible at 900 px, type sizes, ground and ink values, one transition with its duration, three domain words. Two of them new to the log.",
+           ko:"다섯 곳을 1280×900에서 직접 열어 쟀습니다. 칼럼 수, 900px에서 보이는 행 수, 활자 크기, 바탕과 잉크 값, 본 전환 하나와 그 시간, 도메인 단어 셋. 그중 둘은 로그에 없던 곳입니다."},
+     not:{en:"propose a layout, name a direction, write code",ko:"레이아웃 제안, 방향 지정, 코드 작성"}},
+    {n:"2",file:"design/DESIGN_PLAN.md",
+     name:{en:"Art director",ko:"아트 디렉션"},
+     excerpt:{en:"“Band 2 is asymmetric 5/7, because the claim has to be read before the specimens that prove it.”",
+              ko:"“2번 밴드는 5대7 비대칭입니다. 주장을 먼저 읽고, 그것을 증명하는 견본을 보게 하려는 것입니다.”"},
+     rule:{en:"Three directions on five axes, one risky move each with its reason, the band map, tokens with floors, every state, one signature detail, a copy lexicon and five banned phrases.",
+           ko:"다섯 축 위의 방향 셋, 각각의 위험한 선택과 그 이유, 밴드 맵, 하한이 붙은 토큰, 모든 상태, 시그니처 하나, 문구 사전과 금지 문구 다섯."},
+     not:{en:"write implementation code, set timings, do CSS arithmetic",ko:"구현 코드, 타이밍, CSS 산수"}},
+    {n:"3",file:"design/CONTRACT.md · design/MOTION.md",
+     name:{en:"Spec owner · motion owner",ko:"규격 담당 · 모션 담당"},
+     excerpt:{en:"“inner = outer − padding − border: 22 − 8 − 1 = 13, set to the scale's 14.”",
+              ko:"“안쪽 = 바깥 − 패딩 − 테두리: 22 − 8 − 1 = 13, 스케일의 14로 맞춤.”"},
+     rule:{en:"Both run in parallel and hand over together: tokens as code, breakpoints, edge arithmetic, and every event with its duration, easing and reduced-motion end state.",
+           ko:"둘은 동시에 진행해 함께 넘깁니다. 코드가 된 토큰, 브레이크포인트, 모서리와 간격의 산수, 그리고 모든 이벤트의 시간·곡선·동작 줄이기 종착 상태."},
+     not:{en:"change composition, invent copy, add a colour",ko:"구도 변경, 문구 창작, 색 추가"}},
+    {n:"4",file:"section files · their CSS",
+     name:{en:"Builders",ko:"시공"},
+     excerpt:{en:"“No builder adds a colour, a radius, a size, a dependency, a keyframe or a copy line.”",
+              ko:"“시공 담당은 색도, 모서리도, 크기도, 의존성도, 키프레임도, 문구도 더하지 않습니다.”"},
+     rule:{en:"The riskiest band is built and audited alone first, then two to four builders take one section group each against the three closed documents, and the spec owner merges in page order.",
+           ko:"가장 위험한 밴드를 먼저 혼자 짓고 감사한 뒤, 둘에서 넷이 구역 묶음을 하나씩 맡아 닫힌 문서 셋만 보고 짓고, 규격 담당이 페이지 순서로 합칩니다."},
+     not:{en:"invent a token, a keyframe or a sentence",ko:"토큰·키프레임·문장 창작"}},
+    {n:"A",file:"design/QA_REPORT.md § A",
+     name:{en:"Gate A · numbers",ko:"게이트 A · 숫자"},
+     excerpt:{en:"“0 blockers; slop 0.0 %; worst pair 6.63:1; targets under 24 px: 0; overflow at 360: 0 px.”",
+              ko:"“블로커 0, 슬롭 0.0%, 가장 낮은 대비 6.63:1, 24px 미만 타깃 0, 360px 넘침 0px.”"},
+     rule:{en:"The static audit, then the render at 360×800 and 1280×900, three rounds on the same finding at most — and a threshold is never lowered to close one.",
+           ko:"정적 감사 뒤 360×800과 1280×900에서 렌더 감사. 같은 지적은 세 번까지만 고치고, 문턱을 낮춰 닫지 않습니다."},
+     not:{en:"judge taste, redesign, accept a blocker",ko:"취향 심사, 재설계, 블로커 수용"}},
+    {n:"C",file:"design/QA_REPORT.md § C",
+     name:{en:"Gate C · real use",ko:"게이트 C · 실제 사용"},
+     excerpt:{en:"“Tab order follows DOM order; focus is visible at every stop and never lost after a state change; 360 px targets are 44 px.”",
+              ko:"“탭 순서는 DOM 순서를 따르고, 모든 정지점에서 포커스가 보이며 상태가 바뀐 뒤에도 잃지 않습니다. 360px 타깃은 44px입니다.”"},
+     rule:{en:"Keyboard alone through every state, touch at 360, 200 % zoom, and the reduced-motion branch showing end states rather than removing them.",
+           ko:"모든 상태를 키보드만으로, 360px 터치, 200% 확대, 그리고 동작 줄이기에서 상태를 지우지 않고 종착 상태로 보여 주는지."},
+     not:{en:"judge visual craft, lower a floor",ko:"시각 완성도 심사, 하한 인하"}},
+    {n:"B",file:"design/QA_REPORT.md § B",
+     name:{en:"Gate B · perception",ko:"게이트 B · 지각"},
+     excerpt:{en:"“First glance lands on the ledger, not the headline: the number is the object of the task.”",
+              ko:"“첫눈은 제목이 아니라 원장에 닿습니다. 이 페이지의 과업이 그 숫자이기 때문입니다.”"},
+     rule:{en:"Squint, grayscale, count the competing accents, name the risky move and check it survived the build, then compare ground, type and skeleton with the last row of the reference log.",
+           ko:"눈을 가늘게, 흑백으로, 경쟁하는 강조를 세고, 위험한 선택이 시공에서 살아남았는지 확인한 뒤 레퍼런스 로그 마지막 행과 바탕·활자·첫 화면 골격을 비교합니다."},
+     not:{en:"ask for a colour tweak where the composition is the problem",ko:"구도가 문제인데 색만 만지라고 하기"}}
+  ];
+  var pipeIndex=0;
+
+  function buildPipe(){
+    var pipe=$("#pipe");
+    pipe.innerHTML=NODES.map(function(nd,i){
+      return '<button class="pipe__tab" role="tab" id="ptab-'+i+'" aria-selected="'+(i===0)+'" aria-controls="pipe-panel" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+
+        '<span class="pipe__n">'+nd.n+'</span><span class="pipe__name"><span class="l-en">'+nd.name.en+'</span><span class="l-ko">'+nd.name.ko+'</span></span></button>';
+    }).join("");
+    $$(".pipe__tab").forEach(function(b){
+      b.addEventListener("click",function(){selectPipe(Number(b.dataset.i));});
+      b.addEventListener("keydown",function(e){
+        var i=Number(b.dataset.i),next=null;
+        if(e.key==="ArrowRight") next=(i+1)%NODES.length;
+        else if(e.key==="ArrowLeft") next=(i-1+NODES.length)%NODES.length;
+        else if(e.key==="Home") next=0;
+        else if(e.key==="End") next=NODES.length-1;
+        if(next!==null){e.preventDefault();selectPipe(next);$("#ptab-"+next).focus();}
+      });
+    });
+  }
+
+  function selectPipe(i){
+    var dir=i>pipeIndex?1:(i<pipeIndex?-1:0);
+    pipeIndex=i;
+    $$(".pipe__tab").forEach(function(b,j){
+      b.setAttribute("aria-selected",String(j===i));
+      b.tabIndex=j===i?0:-1;
+    });
+    paintPipeline(i,dir);
+  }
+
+  function paintPipeline(i,dir){
+    var nd=NODES[i],L=lang();
+    $("#p-file").textContent=nd.file;
+    $("#p-role").textContent=nd.name[L];
+    $("#p-excerpt").textContent=nd.excerpt[L];
+    $("#p-rule").textContent=nd.rule[L];
+    $("#p-not").textContent=nd.not[L];
+    $("#p-notlabel").textContent=L==="ko"?"하면 안 되는 것:":"Must not:";
+    if(dir!=="none"&&!reduce()){
+      var panel=$("#pipe-panel");
+      panel.dataset.dir=String(dir);
+      panel.classList.remove("is-swapping");
+      void panel.offsetWidth;
+      panel.classList.add("is-swapping");
     }
   }
-  function paintDemo(){
-    if (!board) return;
-    var prox = isOn('proximity'), reg = isOn('region'), iso = isOn('isolation');
-    var groups = (prox || reg) ? 4 : 1;
-    var claims = reg ? 4 : 12;
-    var emphasis = iso ? 1 : 6;
-    stats.groups.textContent = groups;
-    stats.claims.textContent = claims;
-    stats.emphasis.textContent = emphasis;
-    var allOn = true;
-    for (var i = 0; i < cueKeys.length; i++){ if (!isOn(cueKeys[i])) allOn = false; }
-    allBtn.textContent = allLabel[lang()][allOn ? 'off' : 'on'];
-    allBtn.setAttribute('aria-label', allBtn.textContent);
-    if (cuesBox) cuesBox.setAttribute('aria-label', lang() === 'ko' ? '묶음 단서' : 'Grouping cues');
-    if (status){
-      var parts = [];
-      for (var j = 0; j < cueKeys.length; j++){
-        var name = cueNames[lang()][cueKeys[j]];
-        parts.push(lang() === 'ko' ? name + (isOn(cueKeys[j]) ? ' 켜짐' : ' 꺼짐') : name + (isOn(cueKeys[j]) ? ' on' : ' off'));
-      }
-      status.textContent = lang() === 'ko'
-        ? parts.join(', ') + '. ' + groups + '개 묶음, 테두리 ' + claims + '개, 강조 ' + emphasis + '개.'
-        : parts.join(', ') + '. ' + groups + (groups === 1 ? ' group, ' : ' groups, ') + claims + ' borders, ' + emphasis + (emphasis === 1 ? ' emphasised row.' : ' emphasised rows.');
+
+  /* ---------- grouping ---------- */
+  var CUES=["proximity","region","similarity","isolation"];
+  var cueOn={proximity:true,region:true,similarity:true,isolation:true};
+  var squintOn=false;
+
+  function paintGrouping(){
+    var L=lang(),screen=$("#screen");
+    CUES.forEach(function(k){screen.setAttribute("data-"+k,cueOn[k]?"1":"0");});
+    $$(".switch[data-cue]").forEach(function(b){
+      var k=b.dataset.cue;
+      b.setAttribute("aria-pressed",String(!!cueOn[k]));
+      b.querySelector(".switch__state").textContent=cueOn[k]?(L==="ko"?"켜짐":"on"):(L==="ko"?"꺼짐":"off");
+    });
+    var groups=(cueOn.proximity||cueOn.region)?4:1;
+    var regions=cueOn.region?4:0;
+    var emph=cueOn.isolation?1:0;
+    $("#c-groups").textContent=groups;
+    $("#c-regions").textContent=regions;
+    $("#c-emph").textContent=emph;
+    var sq=$("#squint");
+    sq.setAttribute("aria-pressed",String(squintOn));
+    sq.querySelector(".switch__state").textContent=squintOn?(L==="ko"?"켜짐":"on"):(L==="ko"?"꺼짐":"off");
+    screen.classList.toggle("is-squint",squintOn);
+    var st=$("#cue-status");
+    st.textContent=L==="ko"
+      ? groups+"개 묶음, 테두리 "+regions+"개, 강조 "+emph+"개."
+      : groups+" groups, "+regions+" borders, "+emph+" emphasised.";
+  }
+
+  /* ---------- slop specimen ---------- */
+  var SIGS=[
+    {id:"eyebrow",w:1},{id:"italic",w:1},{id:"numbers",w:1},{id:"arrow",w:1},
+    {id:"filler",w:1},{id:"generic",w:2},{id:"cards",w:3},{id:"blob",w:3}
+  ];
+  var on={};
+
+  function paintSpecimen(){
+    var L=lang(),frame=$("#frame"),sum=0;
+    var names=[];
+    SIGS.forEach(function(s){
+      if(on[s.id]){sum+=s.w;names.push(s.id);}
+    });
+    frame.dataset.on=names.join(" ");
+    $$(".sig").forEach(function(b){
+      b.setAttribute("aria-pressed",String(!!on[b.dataset.sig]));
+    });
+    var bands=BANDS();
+    var score=sum/(3*bands)*100;
+    $("#spec-score").innerHTML=score.toFixed(1)+'<span class="unit">%</span>';
+    var v=$("#spec-verdict");
+    var pass=score<5;
+    v.className="spec__verdict"+(pass?"":" is-fail");
+    v.textContent=pass
+      ? (L==="ko"?"통과 · 한도 21점 중 "+sum+"점":"pass · "+sum+" of 21 points")
+      : (L==="ko"?"실패 · 한도 21점 중 "+sum+"점":"fail · "+sum+" of 21 points");
+    var fill=$("#meter-fill");
+    var pct=Math.min(score,20)/20;
+    fill.style.transform="scaleX("+pct.toFixed(4)+")";
+  }
+
+  /* ---------- copy ---------- */
+  function copyText(text,btn,doneLabel){
+    var restore=btn.querySelector(".l-en")||btn;
+    var prior=btn.getAttribute("data-prior");
+    function done(){
+      btn.classList.add("is-copied");
+      if(!prior){btn.setAttribute("data-prior",btn.innerHTML);}
+      btn.innerHTML='<span class="l-en">'+doneLabel.en+'</span><span class="l-ko">'+doneLabel.ko+'</span>';
+      setTimeout(function(){
+        if(prior) btn.innerHTML=prior;
+        btn.removeAttribute("data-prior");
+        btn.classList.remove("is-copied");
+      },2200);
     }
-  }
-
-  function apply(next){
-    root.dataset.lang = next;
-    root.lang = next;
-    btn.setAttribute('aria-label', next === 'ko' ? 'Switch to English' : '한국어로 보기');
-    document.title = titles[next];
-    var m = document.querySelector('meta[name="description"]');
-    if (m) m.setAttribute('content', desc[next]);
-    copyState = 'idle';
-    paintCopy();
-    paintDemo();
-  }
-
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch(e){}
-  var param = null;
-  try { param = new URLSearchParams(location.search).get('lang'); } catch(e){}
-  var start = (param === 'ko' || param === 'en') ? param : saved;
-  if (start !== 'ko' && start !== 'en') {
-    start = ((navigator.language || 'en').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en';
-  }
-  apply(start);
-
-  btn.addEventListener('click', function(){
-    var next = lang() === 'ko' ? 'en' : 'ko';
-    apply(next);
-    try { localStorage.setItem(KEY, next); } catch(e){}
-  });
-
-  copyBtn.addEventListener('click', function(){
-    var text = document.getElementById('cmd').innerText.replace(/\u00a0/g, ' ');
-    function done(){ copyState = 'done'; paintCopy(); setTimeout(function(){ copyState = 'idle'; paintCopy(); }, 1800); }
-    function manual(){
-      copyState = 'manual'; paintCopy();
-      var range = document.createRange();
-      range.selectNodeContents(document.getElementById('cmd'));
-      var sel = window.getSelection();
-      sel.removeAllRanges(); sel.addRange(range);
-      setTimeout(function(){ copyState = 'idle'; paintCopy(); }, 2600);
+    function fail(){
+      var pre=document.querySelector("#"+btn.dataset.copy+"");
+      if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
+      done();
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, manual);
-    } else { manual(); }
-  });
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fail);}
+    else fail();
+  }
 
-  if (board){
-    for (var i = 0; i < cueBtns.length; i++){
-      (function(b){
-        b.addEventListener('click', function(){
-          var key = b.getAttribute('data-cue');
-          setCue(key, !isOn(key));
-          paintDemo();
+  var CMD="git clone https://github.com/hoonex/gestalt-design-skill\ncp -R gestalt-design-skill/skills/gestalt-ui-review \\\n     \"<your agent's skills folder>\"";
+
+  function wireCopy(){
+    var hc=$("#hero-copy");
+    hc.addEventListener("click",function(){copyText(CMD,hc,{en:"Copied — paste it in your shell",ko:"복사됨 — 셸에 붙여 넣으세요"});});
+    $$("[data-copy]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var pre=document.getElementById(b.dataset.copy);
+        copyText(pre.innerText.replace(/\u00a0/g," "),b,{en:"Copied",ko:"복사됨"});
+      });
+    });
+  }
+
+  /* ---------- install tabs ---------- */
+  function wireTabs(){
+    var tabs=[$("#tab-term"),$("#tab-prompt")];
+    var panels=[$("#panel-term"),$("#panel-prompt")];
+    function select(i){
+      tabs.forEach(function(t,j){
+        t.setAttribute("aria-selected",String(i===j));
+        if(i===j){t.removeAttribute("tabindex");}else{t.setAttribute("tabindex","-1");}
+      });
+      panels.forEach(function(p,j){p.hidden=i!==j;});
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener("click",function(){select(i);});
+      t.addEventListener("keydown",function(e){
+        if(e.key==="ArrowRight"&&i===0){select(1);tabs[1].focus();}
+        else if(e.key==="ArrowLeft"&&i===1){select(0);tabs[0].focus();}
+      });
+    });
+  }
+
+  /* ---------- scroll marker ---------- */
+  var bandName=null;
+  function paintRailBand(){
+    if(!bandName) return;
+    var sec=bandName;
+    $("#rail-band").textContent=sec.getAttribute(lang()==="ko"?"data-band-ko":"data-band-en")||"";
+  }
+  function wireScroll(){
+    var sections=$$("main > section");
+    function prog(){
+      var doc=document.documentElement;
+      var max=doc.scrollHeight-window.innerHeight;
+      var p=max>0?Math.min(1,doc.scrollTop/max):0;
+      $("#progress").style.transform="scaleX("+p.toFixed(4)+")";
+    }
+    prog();
+    window.addEventListener("scroll",prog,{passive:true});
+    window.addEventListener("resize",prog);
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){bandName=en.target;paintRailBand();}
         });
-      })(cueBtns[i]);
+      },{rootMargin:"-45% 0px -50% 0px"});
+      sections.forEach(function(s){io.observe(s);});
     }
-    allBtn.addEventListener('click', function(){
-      var allOn = true;
-      for (var k = 0; k < cueKeys.length; k++){ if (!isOn(cueKeys[k])) allOn = false; }
-      for (var n = 0; n < cueKeys.length; n++){ setCue(cueKeys[n], !allOn); }
-      paintDemo();
-    });
-    glanceBtn.addEventListener('click', function(){
-      clearTimeout(glanceTimer);
-      board.classList.add('glancing');
-      glanceTimer = setTimeout(function(){ board.classList.remove('glancing'); }, 1500);
-    });
-    paintDemo();
+    $$("main a[href^='#']").forEach(function(a){});
   }
+
+  /* ---------- boot ---------- */
+  function boot(){
+    buildPipe();
+    wireCopy();
+    wireTabs();
+    wireScroll();
+
+    $$(".switch[data-cue]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var k=b.dataset.cue;
+        cueOn[k]=!cueOn[k];
+        paintGrouping();
+      });
+    });
+    $("#squint").addEventListener("click",function(){squintOn=!squintOn;paintGrouping();});
+    $$(".sig").forEach(function(b){
+      b.addEventListener("click",function(){
+        var id=b.dataset.sig;
+        on[id]=!on[id];
+        paintSpecimen();
+      });
+    });
+    $("#sig-default").addEventListener("click",function(){
+      ["eyebrow","italic","arrow","generic","cards"].forEach(function(k){on[k]=true;});
+      on.numbers=false;on.filler=false;on.blob=false;
+      paintSpecimen();
+    });
+    $("#sig-clear").addEventListener("click",function(){
+      SIGS.forEach(function(s){on[s.id]=false;});
+      paintSpecimen();
+    });
+    $("#remeasure").addEventListener("click",function(){runAudit(true);});
+
+    var saved=null;
+    try{saved=localStorage.getItem("gestalt-lang");}catch(e){}
+    var param=null;
+    try{param=new URLSearchParams(location.search).get("lang");}catch(e){}
+    var start=(param==="ko"||param==="en")?param:saved;
+    if(start!=="ko"&&start!=="en"){
+      start=((navigator.language||"en").toLowerCase().indexOf("ko")===0)?"ko":"en";
+    }
+    applyLang(start);
+
+    $("#lang").addEventListener("click",function(){
+      var next=lang()==="ko"?"en":"ko";
+      applyLang(next);
+      try{localStorage.setItem("gestalt-lang",next);}catch(e){}
+    });
+
+    runAudit(true);
+    paintSpecimen();
+  }
+
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
+  else boot();
 })();
 </script>
 </body>

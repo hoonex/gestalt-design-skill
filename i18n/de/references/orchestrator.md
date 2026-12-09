@@ -326,8 +326,11 @@ Ohne Playwright oder ohne Node in der Umgebung: führe `scripts/measure.js` als 
 | Zweck der Bewegung | jeder Übergang nennt ein vom Nutzer ausgelöstes Ereignis oder eine Entdeckung; nichts Dekoratives wiederholt sich pro Band |
 | Konvergenz | liest sich nicht wie die Seite des letzten Projekts: Grund, Schrift und Skelett unterscheiden sich, oder der Satz steht im Plan |
 | Unterscheidbarkeit | auf „Was ist dieses Produkt?“ antwortet jemand, der es zum ersten Mal sieht, mit diesem Produkt, nicht mit seiner Kategorie |
+| Vorlagen-Varianten | ein dunkler Grund mit Neon-Akzent, eine durchscheinende Zahlenkarte rechts oder eine graue Skelettbox statt Inhalt fällt auf den ersten Blick durch, unabhängig vom Slop-Score |
 
 Gate B senkt keine Leitplanke, um eine Seite interessanter zu machen, und verlangt keine Farbkorrektur, wo die Komposition das Problem ist. Sein Urteil ist besteht, fällt oder ungeprüft, mit einer konkreten Beobachtung pro Zeile; „fühlt sich gut an“ ist kein Urteil.
+
+**Eine Variante ist keine Ausnahme.** Der dunkle Grund mit Neon-Akzent, die durchscheinende Zahlenkarte rechts und die graue Skelettbox (run 1 / run 2, gleiche graue Balken, wo Inhalt stehen sollte) sind dieselbe Vorlage in anderen Kleidern. Eine Seite mit auch nur einer davon fällt bei Gate B durch, selbst wenn Gate A einen Slop-Score von 0 % meldet; das Urteil benennt die Variante. Kein Score kauft sie zurück.
 
 ### Gate C — echte Nutzung, mobil und Tastatur
 

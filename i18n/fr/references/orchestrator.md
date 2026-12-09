@@ -326,8 +326,11 @@ Sans Playwright, ou sans Node dans l'environnement : exécutez `scripts/measure.
 | But du mouvement | chaque transition nomme un événement de l'utilisateur ou une découverte ; rien de décoratif ne se répète par bande |
 | Convergence | ne se lit pas comme la page du projet précédent : fond, typographie et squelette diffèrent, ou la phrase est dans le plan |
 | Distinction | à « qu'est-ce que ce produit ? », une personne qui le voit pour la première fois répond ce produit, pas sa catégorie |
+| Variantes de gabarit | un fond sombre à accent néon, une carte chiffrée translucide à droite ou une boîte squelette grise à la place du contenu échoue au premier regard, quel que soit le score de slop |
 
 La porte B ne baisse pas un garde-fou pour rendre la page plus intéressante et ne demande pas un réglage de couleur là où la composition est le problème. Son verdict est passe, échoue ou non vérifié, avec une observation concrète par ligne ; « ça a l'air bien » n'est pas un verdict.
+
+**Une variante n’est pas une exception.** Le fond sombre à accent néon, la carte chiffrée translucide à droite et la boîte squelette grise (run 1 / run 2, deux barres grises identiques là où devrait être le contenu) sont le même gabarit sous d’autres habits. Une page qui en porte une seule échoue au port B même quand la porte A annonce 0 % de slop, et le verdict nomme la variante. Aucun score ne la rachète.
 
 ### Porte C — usage réel, mobile et clavier
 

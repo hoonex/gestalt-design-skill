@@ -326,8 +326,11 @@ No Playwright, or no Node in the environment: run `scripts/measure.js` as an exp
 | Motion purpose | every transition names a user-triggered event or a discovery; nothing decorative repeats per band |
 | Convergence | the page does not read as the previous project's page: ground, type and skeleton differ, or the sentence is in the plan |
 | Distinctiveness | a first-time viewer asked "what is this product" answers with this product, not with its category |
+| Template variants | a dark ground with a neon accent, a translucent figure card on the right, or a grey skeleton box standing in for content fails on sight, whatever the slop score says |
 
 Gate B may not lower a guardrail to make a page more interesting, and may not ask for a colour tweak where the composition is the problem. Its verdict is pass, fail or unverified, with one concrete observation per row; "feels fine" is not a verdict.
+
+**A variant is not an exception.** The dark ground with a neon accent, the translucent figure card on the right and the grey skeleton box (run 1 / run 2, equal grey bars where content should be) are the same template in other clothes. A page carrying any of them fails gate B even when gate A reports a 0% slop score, and the verdict names which variant it is. No score buys it back.
 
 ### Gate C — real use, mobile and keyboard
 

@@ -1,100 +1,57 @@
-# Gate report
+# QA report — landing v4 (proof sheet)
 
-Page: `docs/index.html` (mirrored to `site/index.html`) · build of 2026-12-09 · four stages, then three gates, run under `skills/gestalt-ui-review/references/orchestrator.md`.
-Widths rendered: 360×800 and 1280×900 in Chromium (Playwright 1.65, headless), both languages (`?lang=en`, `?lang=ko`).
+Local build, 2026-12-09. Target `docs/index.html` (mirrored to `site/index.html`). Nothing pushed; this file records what was measured, and by what.
 
-## A · numbers
+## Gate A — numbers
 
-```sh
-node scripts/audit.mjs docs/index.html
-python3 scripts/measure-playwright.py docs/index.html qa 360 1280
-node scripts/audit.mjs docs/index.html --report qa/report-360.json
-node scripts/audit.mjs docs/index.html --report qa/report-1280.json
-```
+| Count | 1280×900 | 768×900 | 360×800 | 640×450 (200 % zoom of 1280) |
+| --- | --- | --- | --- | --- |
+| Horizontal overflow | 0 px | 0 px | 0 px | 0 px |
+| Targets under 24 px | 0 | 0 | 0 | 0 |
+| Duplicate ids | 0 | 0 | 0 | 0 |
+| Console / page errors | 0 | 0 | 0 | 0 |
+| Fonts loaded (GS Serif, GS Sans) | yes / yes | yes / yes | yes / yes | yes / yes |
+| Page height | 6,377 px | 7,638 px | 8,749 px | 8,053 px |
 
-`--render` launches Chromium through Node's Playwright, which is not installed in this environment, so the render pass evaluated the same expression (`scripts/measure.js`) through Python Playwright and merged it with `--report`. `scripts/measure-playwright.py` is that driver, committed so the pass can be repeated.
+Measured on `http://127.0.0.1/…/index.html` (a real origin, not `file://`, so the self-hosted fonts load under CORS as they will on Pages).
 
-| Round | Command | Viewport | Slop | Blockers | Tells | Contrast fails | Targets < 24 | H-scroll |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | static | — | — | 0 | 0 | — | — | — |
-| 2 | render | 360×800 | 0.0 % | 0 | 0 | 0 | 0 | 0 (scrollWidth 360 = innerWidth) |
-| 3 | render | 1280×900 | 0.0 % | 0 | 0 | 0 | 0 | 0 (scrollWidth 1280 = innerWidth) |
+**The four tells:** eyebrow label above a heading 0 · italic word in a heading 0 · decorative 01/02/03 0 · arrow on a button or link 0. Checked by grep for `→ ↗ › »` (0 hits) and by reading every heading. The stage numerals 1–4 in the procedure table are sequence markers inside a table, not section numbers over headings; the running head on each band is a full-width rule carrying the book title and the section, not a coloured kicker.
 
-Slop signals: **none fired.** The page computes the score on itself on every load — six measurable families (tells, lexicon, three-column grids, gradient blobs, filler copy, infinite loops) divided by `3 × bands` — and prints `0.0 %` in the hero ledger. Checked by hand as well:
+**Slop score:** 0.0 % at load — 7 bands, capacity 21 points, 0 signals present. Pressing the scorecard's "reproduce the default pass" sets every signal and returns 61.9 % (fail); one +1 signal returns 4.8 % (pass), two return 9.5 % (fail), which is the arithmetic the band describes.
 
-| Signal | On this page |
+**Contrast, measured in the browser:** body/paper 7.6 : 1 · secondary/paper 7.6 : 1 · paper/ink band 15.5 : 1. The palette's smallest text (`--ink-3` `#5F5A4E` on `#F2EEE4`) measures 5.9 : 1, above the 4.5 floor.
+
+**Weight:** 97 KB single file, 136 KB of self-hosted woff2 (subset to the 485 characters the page uses), no dependency, no external request, no analytics.
+
+## Gate C — real use
+
+- Keyboard: 40 tab stops walked; every stop showed a 2 px outline (0 stops without). The first stop is the skip link, which moves focus to `#main`.
+- The stage list is a real tablist: arrow keys move selection and focus, Home/End jump to the ends.
+- The bench and install tab strips answer to click and Left/Right arrows after focus.
+- Copy buttons fall back to `document.execCommand` when the Clipboard API is refused, and the label returns after 1.6 s.
+- Reduced motion: every transition computes to 1e-06 s; all values are present in their end state on first paint (the meter, the score, the corners).
+- Touch: the grouping switches are 52 px tall, the slop rows 44 px, the stage tabs 44 px; the range handles are 11 × 20 px with a 26 px hit band.
+- Zoom: 640 × 450 (the layout a 1280 screen sees at 200 %) has no overflow and keeps the four-item nav on one row.
+
+## Gate B — perception
+
+| Check | Observation |
 | --- | --- |
-| eyebrow label above a heading | 0 (no small tracked label precedes any heading) |
-| italic word in a headline | 0 (`em` in the specimen only, which is excluded) |
-| decorative section numbers | 0 (the `1 2 3 4 A C B` in the stage strip is the orchestrator's real order) |
-| arrow on a button or link | 0 (the one `→` is inside the specimen's mock button) |
-| lexicon headline | 0 |
-| identical three-column card grid | 0 (the two diagrams use flex rows on purpose) |
-| gradient blob as the page's device | 0 (the only radial gradient is the specimen's) |
-| filler copy | 0 |
-| three identical consecutive bands | 0 (band map alternates: ledger, 5/7 split, workbench, right-headed bench, console, open table, centred finish) |
-| decorative motion | 0 (no entrance per band, no loop) |
+| First glance | the headline is the largest object, then the procedure table; nothing floats over the paper |
+| Squint | the four stage cells and the gate cell survive; the hero reads as three blocks |
+| Grayscale | groups and boundaries are hairlines and tints, not colour; only the vermilion note loses meaning without hue, and it is a note |
+| Count | one accent (vermilion `#A9401F`) on: the hero note, the selected stage rule, the pressed switches, the two chosen seats, the 5 % threshold, the gate letters and the admission in band 2 |
+| Signature | the procedure table in the fold, the dimension bar that measures the screen's own gap, the running head + folio, crop marks |
+| Risky move | the page argues against convergence while being warm paper with a serif — and says so, in the correction colour, in band 2 |
+| Real surface | the booking screen is real markup with real rows; the instruments read their values from the DOM (`getComputedStyle`), not from constants |
+| Copy | no sentence could move to another product's page; the lexicon is band, gate, stage, artefact, cue, measure |
+| Template variants | no dark ground with neon, no translucent figure card, no grey skeleton box (the v3 build's three failures) |
 
-Also measured: 13 distinct hex values (the token table), 7 distinct radii, 4 ground colours, 1 accent colour, display/body 2.59× at 360 and 3.41× at 1280, 207–208 text elements contrast-checked with 0 failures, worst pair 5.55:1, 0 targets under 44 px, 0 nested-radius mismatches.
+Verdict: pass, with one judgement call worth recording — the page is deliberately quiet above the fold, and its instruments start in band 4. A viewer who only sees the first screen sees type, a table and five measured numbers; that is the direction, not an omission.
 
-Two render notes are open by choice:
+## What was not done
 
-- **Four ground colours** (advisory, threshold 3): ink field, ink-raised well, proof sheet, and the specimen's own paper inside a labelled frame.
-- **19–20 regions** (advisory, threshold 14): most are controls (stage chips, switches, signal rows) that are expected to look operable; the content regions are the ledger, the artifact panel, the screen and the specimen console.
-
-## B · perception
-
-Looked at: `documents/gestalt-site-v3-qa/gestalt-v3-en-1280.png`, `-360.png`, the Korean pair, and grayscale and 4 px blur derivatives of the 1280 first viewport.
-
-- **First glance** — the ledger plate and its `0.0 %` figure. The headline is larger in area but the accent puts the measurement first, and the measurement is the object of the task.
-- **Squint** — two clusters survive: the headline block, and the raised ledger. Nothing else competes above the fold.
-- **Grayscale** — the band boundary (ink → proof), the ledger's frame and the primary button all remain without colour; the accent carries no meaning alone.
-- **Count** — 7 bands, 2 emphases above the fold (the figure, the primary button), 1 accent, 1 first-viewport decision: the measurement sits beside the headline instead of a screenshot.
-- **Signature** — the gate-A ledger: operable (press *Re-measure* and it measures the page in front of you), informative (every row is a real measurement), and the same instrument the slop console uses on a specimen.
-- **Risky move** — present, not softened: the largest object in the first viewport is a number the page computes about itself, and the page never shows a picture of the skill.
-- **Real surface** — four: the live ledger, the artifact panel carrying this build's actual `design/*.md` excerpts, the twelve-row settings screen, the specimen console.
-- **Copy** — domain language (band, gate, tell, slop score, common region, measure, pilot section). The two claims that could have been generic are sourced: the convergence quote and the 758/959 px tradeoff both come from `benchmark/rounded/README.md`.
-- **Motion purpose** — every transition maps to a row in `MOTION.md`: the ledger filling once on load, a panel sliding from the side it lives in, a meter interpolating, a press acknowledging. No entrance per band, nothing loops.
-- **Convergence** — against the previous row of `design/REFERENCE_LOG.md`: ground (cream → olive-black), accent (clay → phosphor), first-viewport skeleton (split hero with a file tree → console beside the headline) differ on 3 of 3.
-- **Distinctiveness** — asked what this is, a first-time viewer answers "a design skill that scores pages", not "another design guide".
-
-Verdict: **pass**.
-
-## C · real use
-
-- **Tab order** — DOM order, 26 stops walked at 1280: skip link → brand → 8 nav links → language switch → hero copy → SKILL.md → Re-measure → stage tab → artifact panel → grouping switches → signal switches. No trap, no unreachable control.
-- **Focus** — a 2 px ring at every stop (lime on ink, ink on proof); no stop focused a clipped element. The skip link is the only off-screen stop, by design.
-- **Stage strip by keyboard** — Arrow keys, Home and End move selection and focus; `aria-selected` and the panel's file name follow (`design/DESIGN_PLAN.md` → `design/QA_REPORT.md § B`).
-- **Touch at 360** — every control is ≥ 44 px in both dimensions; the primary action is in the first viewport; switches and chips are 44 px tall with 2 px gaps covered by `::before` bands.
-- **Zoom** — 200 % text and a 640 px viewport (200 % page zoom): scrollWidth equals innerWidth, no control crosses the viewport edge, layout reflows to one column.
-- **States by keyboard** — language switch, five grouping switches, eight slop signals, both presets, both install tabs and their panels: operable and announced (`aria-pressed`, `aria-selected`), with a `role="status"` line for the grouping result.
-- **Reduced motion** — with the preference on, the ledger paints final values (rows at opacity 1), the meter is at its end value, panel swaps and press scale are off. States are shown, not removed.
-- **Input parity** — nothing needs hover or a precise pointer; the squint check is a button.
-
-## Fixed
-
-| Finding (gate) | Element | Change | Re-checked |
-| --- | --- | --- | --- |
-| A · nested radius 999 inside a 22 px panel | `.meter` | 2 px bar, not a pill | render clean at both widths |
-| A · 3 targets at 36–40 px | `#remeasure`, presets | 44 px | 0 under 44 |
-| A · headline wrapped to 4 lines | `.hero__text` | removed the `ch` cap; the column sets the measure | 2 lines at 1280 |
-| A · stage strip spilled 48 px past its measure | `.pipe__tab` | `min-width:0`, wrapping, scroll strip below 1024 | nothing past the right edge |
-| A · both install panels visible | `.panel[hidden]` | `display:none` | the prompt tab hides the terminal block |
-| A · specimen headline read as one word | `.frame__head` | clean and alternate spans instead of one hidden span | reads as a page at both widths |
-| C · grouping rows centred by their pseudo-element | `.row` | value pushed with `margin-left:auto`; dot replaced by the value's own similar style | rows align left at 360/900/1280 |
-| C · file-list labels collided at 360 | `.file` | stacked below 600 px | readable |
-| B · two wireframes labelled at four corners; the convergence was asserted in prose only | `.specimen__cap`, comparison | one left label per specimen, and the traits moved into a four-row table whose first three rows are identical and whose last row is the one number that differs | the diagram now shows the convergence instead of claiming it |
-| B · the specimen was three empty bars | `#frame` | thumbnail plus two text bars per card, a footer rule, page-like proportions | looks like a page, still a specimen |
-
-## Open
-
-- **Four ground colours** (A, advisory). Kept: the fourth is the specimen's paper inside its frame, not a section ground. A fifth would be a palette fault.
-- **19–20 regions** (A, advisory). Kept: most are controls.
-- **Korean headline breaks to three lines at 360** ("세 게이트가 / 셉니다."). Accepted: a 44 px display is the floor that keeps display/body at 2.5× against a 17 px body, and "세 게이트가 셉니다." does not fit 320 px. Shrinking the display would fail gate A's type-contrast check.
-- **Safari was not rendered.** Two horizontal scrollers use `mask-image` for the edge fade; without it the strip still scrolls, only the fade is missing.
-
-## Not verified
-
-- No screen reader was run. Keyboard order and ARIA state were verified by script, not by an assistive technology.
-- The GitHub Pages deployment was verified by the workflow run and by fetching the published page, not on physical hardware. The phone render here is Chromium at 360 CSS px, DPR 2.
-- No independent viewer was asked "what is this": the distinctiveness row is my reading, marked as such.
+- Not pushed, not deployed. Nothing on `hoonex.github.io` changed.
+- `compare/` and `recipes.html` were not touched; both are linked from the nav, the index and the footer.
+- `screenshots/` (README captures) still shows the v3 landing; it becomes stale when this merges.
+- Gate B is a judgement from rendered screenshots by one agent, not a second reader; it is reported as such.

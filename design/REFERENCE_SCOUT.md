@@ -1,4 +1,27 @@
-# Reference scout
+# Reference scout — v4, a proof sheet
+
+Visual question: **how does a person see at a glance that this is a printed method with instruments on it, and not a notepad of rules or a developer console?**
+The misread it answers: v3 read as AI slop at a glance (dark olive, lime, a translucent figure card on the right, grey skeleton boxes). The correction is not "more colour" — it is a printed object: paper, ink, one correction colour, tables, and two instruments set into the sheet.
+
+Opened 2026-12-09 at 1280×900 in Chromium, read from the DOM and the pixels.
+
+| Source | Grid | Type | Material | Adopted | Rejected |
+| --- | --- | --- | --- | --- | --- |
+| `rauno.me/craft` | full-bleed masonry, 3 columns, 8 px gutters, no max-width | 16 px system sans; display lives in the artefacts, not the page | #fcfcfc ground, #f2f2f2 card, black ink, no accent at all | the page as a catalogue of *working* things, tiny captions, one accent per object | a wall of same-size tiles: 60+ cards is a catalogue, not a page |
+| `emilkowal.ski` | one centred column ≈ 640 px inside a 1280 viewport; blocks separated by 64 px of nothing | 16/26 px; section labels 15 px, no heading weights | #fff ground, #111 ink, #8a8a8a secondary; no border, no card, no chrome | negative space as the main material; no box around anything | a page with no instruments: this page has to prove, not only state |
+| `muuuuu.org` | 1075 px content, 4 columns of 269 px, a 56 px left spine carrying a vertical index | body 14 px, metadata smaller than body | #ededeb ground, #262626 ink, white display type used as a field | the edge spine with a real index in vertical type; metadata rows split by single hairlines | dense gallery rhythm; a white display word behind the content |
+| `fontsinuse.com` | left facet rail with topics/formats/typefaces and counts, then a two-up specimen grid | record metadata at 11–13 px, specimen titles set in the typeface being catalogued | white ground, blue links, photographs doing the colour | the catalogue index with counts, and a caption row that names the file/typeface | photo-led records: this page has no artefacts to photograph |
+
+Consulted through `documents/gestalt-reference-directory.md` but not opened this round: `sankoudesign.com` (layout filters for one-column and horizontal-scroll mobile), `story.pxd.co.kr` (Korean UX writing).
+
+**What they share:** a light ground, one measure, headings that are not bigger than they need to be, metadata in small type on hairlines, and no floating card over the page.
+
+**What this page keeps:** the measure discipline (1152 px), metadata on rules, the vertical spine as a running folio, and one accent.
+**What it refuses:** the masonry of tiles, the boxed card, and the empty page with nothing to operate.
+
+---
+
+# Reference scout — v3 (kept for the log)
 
 Visual question: **how does a person see at a glance that this page is a design review that already ran, and not another design guide that only talks about reviewing?**
 The misread it answers: the visitor lands, reads a clean cream page of paragraphs, and files it as a notepad of rules — the same mistake a coding agent makes when it treats the skill as a style guide.

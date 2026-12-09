@@ -1,1299 +1,1535 @@
-<!doctype html>
-<html lang="en" data-lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12150F">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="A design skill in plain Markdown for coding agents: four stages decide, three gates count, and the page is scored before it ships.">
-<title>Gestalt Design Skill — four stages decide, three gates count</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%2312150F'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23E8EBDF'/%3E%3Crect x='13' y='5' width='6' height='6' rx='3' fill='none' stroke='%23E8EBDF' stroke-width='1.4'/%3E%3Crect x='5' y='13' width='6' height='6' rx='3' fill='none' stroke='%23E8EBDF' stroke-width='1.4'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23D6EE58'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F2EEE4'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23191712'/%3E%3Ccircle cx='22.5' cy='10.5' r='4.5' fill='%23191712'/%3E%3Crect x='6.5' y='17.5' width='8' height='8' fill='none' stroke='%23191712'/%3E%3Ccircle cx='22.5' cy='21.5' r='4.5' fill='%23A9401F'/%3E%3C/svg%3E">
+<title>게슈탈트 디자인 스킬 — 네 단계, 세 게이트</title>
+<meta name="description" content="코딩 에이전트를 위한 디자인 스킬. 화면 하나를 네 단계로 나누고, 세 게이트로 채점합니다. 이 페이지는 그 절차로 지어졌고, 스스로를 잽니다.">
+<link rel="preload" href="../docs/assets/fonts/serif-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../docs/assets/fonts/sans-kr.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"GS Serif";src:url("../docs/assets/fonts/serif-kr.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GS Sans";src:url("../docs/assets/fonts/sans-kr.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GS Sans";src:url("../docs/assets/fonts/sans-md.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
 :root{
-  --bench:#12150F; --bench-2:#1B1F17; --bench-3:#262B21;
-  --proof:#E9EDE4; --sheet:#F4F6EE;
-  --ink:#E8EBDF; --ink-2:#ADB5A6;
-  --ink-p:#171B15; --ink-p2:#4C5448;
-  --signal:#D6EE58; --signal-deep:#47580C;
-  --alert:#FF8A66; --alert-p:#A8351C;
-  --rule-b:rgba(232,235,223,.13); --rule-b2:rgba(232,235,223,.07);
-  --rule-p:rgba(23,27,21,.16); --rule-p2:rgba(23,27,21,.08);
-  --s1:4px; --s2:8px; --s3:12px; --s4:20px; --s5:32px; --s6:52px; --s7:84px;
-  --r-xl:22px; --r-l:14px; --r-m:9px; --r-s:6px; --r-pill:999px;
-  --f-display:clamp(2.75rem,4.6vw,3.6rem);
-  --f-h2:clamp(1.65rem,2.9vw,2.5rem);
-  --f-h3:1.15rem; --f-body:1.0625rem; --f-small:.875rem; --f-micro:.75rem;
-  --raise:0 1px 2px rgba(10,16,8,.2),0 26px 60px -44px rgba(0,0,0,.9);
-  --raise-p:0 1px 2px rgba(23,27,21,.10),0 18px 40px -32px rgba(23,27,21,.45);
-  --recess:inset 0 1px 0 rgba(255,255,255,.045);
-  --dur-1:130ms; --dur-2:220ms; --dur-3:360ms;
-  --ease:cubic-bezier(.2,.8,.25,1);
-  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Roboto Mono","D2Coding","Liberation Mono",monospace;
-  --dots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23E8EBDF' fill-opacity='.07'/%3E%3C/svg%3E");
+  --paper:#F2EEE4;
+  --paper-2:#E9E3D3;
+  --paper-3:#FBF8F1;
+  --ink:#191712;
+  --ink-2:#4E4A41;
+  --ink-3:#5F5A4E;
+  --rule:#D6CFBE;
+  --rule-2:#E4DECF;
+  --mark:#A9401F;
+  --mark-tint:#F1DFD6;
+  --deep:#191712;
+  --on-deep:#F2EEE4;
+  --on-deep-2:#B6AE9E;
+  --rule-deep:rgba(242,238,228,.2);
+
+  --serif:"GS Serif","Noto Serif CJK KR","Nanum Myeongjo","Source Serif Pro",Georgia,serif;
+  --sans:"GS Sans",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"D2Coding",monospace;
+
+  --f-d:clamp(2.5rem,5.6vw,4.4rem);
+  --f-h2:clamp(1.55rem,2.9vw,2.4rem);
+  --f-h3:1.0625rem;
+  --f-b:1.0625rem;
+  --f-s:.9063rem;
+  --f-m:.6875rem;
+  --pad-x:clamp(18px,3.2vw,44px);
+  --ease:cubic-bezier(.22,.72,.24,1);
 }
+
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
-html[data-lang="en"] .l-ko{display:none}
-html[data-lang="ko"] .l-en{display:none}
+html{-webkit-text-size-adjust:100%}
 body{
-  margin:0;background:var(--bench);color:var(--ink);
-  font:400 var(--f-body)/1.6 var(--sans);letter-spacing:-.006em;
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:var(--f-b);line-height:1.72;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  background-image:var(--dots);
+  font-feature-settings:"kern" 1;
 }
-html[lang="ko"] body{letter-spacing:0;word-break:keep-all}
-h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0}
-ul{padding:0;list-style:none}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+img,svg{max-width:100%}
+h1,h2,h3,p,ul,ol,dl,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
 a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
-img,svg{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:2px}
-.proof :focus-visible{outline-color:var(--ink-p)}
-.skip{position:absolute;left:-9999px;top:0;z-index:40;background:var(--ink);color:var(--bench);padding:14px 20px;border-radius:0 0 var(--r-m) 0;text-decoration:none}
-.skip:focus{left:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+
+.ko{}
+html[lang="en"] .ko{display:none}
+html[lang="ko"] .en{display:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--on-deep);padding:10px 16px;font-size:14px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- sheet ---------- */
+.sheet{position:relative;z-index:1;max-width:1280px;margin:0 auto;background:var(--paper)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad-x)}
+.crop{position:absolute;width:14px;height:14px;pointer-events:none;display:none}
+.crop--tl{left:22px;top:22px;border-left:1px solid var(--ink-3);border-top:1px solid var(--ink-3)}
+.crop--tr{right:22px;top:22px;border-right:1px solid var(--ink-3);border-top:1px solid var(--ink-3)}
+.crop--bl{left:22px;bottom:22px;border-left:1px solid var(--ink-3);border-bottom:1px solid var(--ink-3)}
+.crop--br{right:22px;bottom:22px;border-right:1px solid var(--ink-3);border-bottom:1px solid var(--ink-3)}
+
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink)}
+.mast__in{display:flex;align-items:center;gap:26px;min-height:58px;padding:0 var(--pad-x);max-width:1240px;margin:0 auto}
+.mark{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:8px 0}
+.mark__n{font-family:var(--serif);font-size:1.0625rem;letter-spacing:-.01em}
+.mark__s{font-family:var(--sans);font-size:.625rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+.nav{display:flex;gap:30px;margin-left:auto}
+.nav a{position:relative;display:inline-flex;align-items:center;min-height:34px;font-size:.8438rem;letter-spacing:.02em;color:var(--ink-2);text-decoration:none}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:var(--mark);transform:scaleX(0);transform-origin:left;transition:transform .18s var(--ease)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.nav2{display:flex;gap:18px;padding-left:26px;border-left:1px solid var(--rule)}
+.nav2 a{display:inline-flex;align-items:center;min-width:24px;min-height:30px;font-size:.75rem;color:var(--ink-3);text-decoration:none}
+.nav2 a:hover{color:var(--ink)}
+.lang{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;border:1px solid var(--rule);border-radius:2px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;color:var(--ink-2);margin-left:4px}
+.lang:hover{border-color:var(--ink)}
+
+/* ---------- shared ---------- */
+.band{position:relative;scroll-margin-top:72px;padding:clamp(48px,7vw,86px) 0 clamp(52px,7.4vw,92px);border-top:1px solid var(--ink)}
+.band--hero{border-top:0;padding-top:clamp(26px,3.4vw,40px)}
+.runhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:8px;margin-bottom:clamp(26px,4vw,46px)}
+.runhead span{font-size:.625rem;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.runhead .ko{letter-spacing:.1em}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,32px)}
+h1{font-family:var(--serif);font-weight:400;font-size:var(--f-d);line-height:1.06;letter-spacing:-.022em;margin:0}
+h2{font-family:var(--serif);font-weight:400;font-size:var(--f-h2);line-height:1.2;letter-spacing:-.016em;margin:0 0 clamp(14px,1.6vw,22px);word-break:keep-all}
+h3{font-family:var(--sans);font-weight:500;font-size:var(--f-h3);line-height:1.45;letter-spacing:-.005em}
+p{word-break:keep-all}
+.lede{font-size:1.0313rem;line-height:1.78;color:var(--ink-2)}
+.lede strong,.body strong{color:var(--ink);font-weight:500}
+.body p+p{margin-top:1em}
+.small{font-size:var(--f-s);line-height:1.7;color:var(--ink-3)}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.wrap{width:min(1240px,calc(100% - 40px));margin-inline:auto}
-@media (min-width:768px){.wrap{width:min(1240px,calc(100% - 96px))}}
-.band{padding-block:clamp(52px,6.6vw,84px)}
-.bench{background:var(--bench);color:var(--ink)}
-.proof{background:var(--proof);color:var(--ink-p)}
+.num{font-family:var(--serif);font-variant-numeric:tabular-nums}
 
-/* ---------- rail ---------- */
-.rail{position:sticky;top:0;z-index:30;background:rgba(18,21,15,.94);border-bottom:1px solid var(--rule-b);backdrop-filter:blur(8px)}
-.rail__in{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:15.5px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;min-height:44px}
-.brand svg{width:20px;height:20px;flex:none}
-.brand .mark-live{fill:var(--signal)}
-.rail__nav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-@media (max-width:899px){.rail__nav{mask-image:linear-gradient(to right,transparent 0,#12150F 12px,#12150F calc(100% - 16px),transparent 100%)}}
-.rail__nav::-webkit-scrollbar{display:none}
-.rail__nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:400 12.5px/1 var(--mono);color:var(--ink-2);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
-.rail__nav a::before{content:"";position:absolute;left:-1px;top:13px;bottom:13px;width:2px}
-.rail__nav a:hover{color:var(--ink)}
-.rail__nav a + a{padding-left:12px}
-.rail__band{font:400 12px/1 var(--mono);color:var(--ink-2);white-space:nowrap;padding-left:12px;border-left:1px solid var(--rule-b);min-height:20px;display:none}
-.langbtn{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;margin-left:8px;border:1px solid var(--rule-b);border-radius:var(--r-m);font:400 13px/1 var(--mono);color:var(--ink);background:var(--bench-2);transition:background-color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease)}
-.langbtn:hover{background:var(--bench-3)}
-@media (max-width:899px){
-  .rail__in{flex-wrap:wrap;padding-block:6px;gap:8px}
-  .rail__nav{order:3;width:100%;margin-left:0;border-top:1px solid var(--rule-b2);padding-top:2px}
-  .rail__nav a{padding:0 12px}
-  .langbtn{margin-left:auto}
-}
-@media (min-width:1100px){.rail__band{display:block}}
-.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;transform:scaleX(0);transform-origin:0 50%;background:var(--signal);opacity:.85}
-@media (min-width:900px){.rail{position:sticky}}
-
-/* ---------- shared type ---------- */
-.display{font-size:var(--f-display);line-height:1.02;font-weight:600;letter-spacing:-.045em;margin:0}
-h2.sec{font-size:var(--f-h2);line-height:1.14;font-weight:600;letter-spacing:-.032em;margin:0}
-h3{font-size:var(--f-h3);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin:0}
-.lead{font-size:calc(var(--f-body) + 1.5px);line-height:1.62;color:var(--ink)}
-.proof .lead{color:var(--ink-p)}
-.dim{color:var(--ink-2)}
-.proof .dim{color:var(--ink-p2)}
-.note{font-size:var(--f-small);line-height:1.55;color:var(--ink-2)}
-.proof .note{color:var(--ink-p2)}
-p.body{max-width:58ch;color:var(--ink)}
-.proof p.body{color:var(--ink-p)}
-.stack{display:grid;gap:var(--s4)}
-.stack--tight{gap:var(--s3)}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-m);border:1px solid var(--rule-b);background:var(--bench-2);color:var(--ink);font:500 15px/1 var(--sans);text-decoration:none;letter-spacing:-.01em;transition:transform var(--dur-1) var(--ease),background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
-.btn:hover{background:var(--bench-3)}
-.btn:active{transform:scale(.985)}
-.btn--live{background:var(--signal);color:var(--bench);border-color:transparent}
-.btn--live:hover{background:var(--signal);border-color:var(--ink)}
-.btn--quiet{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding-inline:6px}
-.btn--quiet:hover{background:transparent;text-decoration-thickness:2px}
-.proof .btn{background:transparent;border-color:var(--rule-p);color:var(--ink-p)}
-.proof .btn:hover{background:rgba(23,27,21,.05)}
-.rule-fill{position:relative;overflow:hidden}
-.rule-fill::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--bench);transform:scaleX(0);transform-origin:0 50%;transition:transform 180ms var(--ease)}
-.btn.is-copied::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:2px;font-size:.9063rem;text-decoration:none;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease)}
+.btn--solid{background:var(--ink);color:var(--on-deep)}
+.btn--solid:hover{background:#2C2820}
+.btn--line{border:1px solid var(--rule);color:var(--ink)}
+.btn--line:hover{border-color:var(--ink)}
+.btn--quiet{min-height:34px;padding:0 12px;border:1px solid var(--rule);border-radius:2px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;color:var(--ink-2)}
+.btn--quiet:hover{border-color:var(--ink);color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero{padding-block:clamp(32px,4.6vw,60px) clamp(48px,6.4vw,84px)}
-.hero__grid{display:grid;gap:var(--s6);align-items:start}
-@media (min-width:900px){.hero__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s6)}}
-.hero__text{display:grid;gap:var(--s4)}
-.hero__text .lead{max-width:44ch}
-.hero__cta{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s1)}
-.hero__files{display:flex;flex-wrap:wrap;gap:4px 14px;font:400 12.5px/1.5 var(--mono);color:var(--ink-2);letter-spacing:.01em}
-.hero__files span{position:relative;white-space:nowrap}
-.hero__files span + span::before{content:"·";position:absolute;left:-9px;color:var(--ink-2);opacity:.6}
+.folio-line{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--ink);padding-top:8px;margin-bottom:clamp(28px,4.6vw,56px)}
+.folio-line span{font-size:.625rem;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-3)}
+.folio-line .ko{letter-spacing:.1em}
+.hero__h{grid-column:1/9}
+.hero__note{grid-column:10/13;align-self:end;padding-bottom:.5em}
+.hero__note p{font-size:.8125rem;line-height:1.65;color:var(--mark);border-top:1px solid var(--mark);paddingTop:0;padding-top:10px;max-width:22ch}
+.hero__sub{margin-top:clamp(24px,3.4vw,40px)}
+.hero__act{grid-column:1/6;grid-row:1;display:flex;flex-wrap:wrap;gap:10px;align-self:end}
+.hero__copy{grid-column:7/12;grid-row:1}
+.hero__copy .lede{max-width:44ch}
+.hero__meta{grid-column:1/6;grid-row:2;margin-top:18px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--ink-3)}
 
-/* ledger */
-.ledger{background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s4);box-shadow:var(--recess)}
-.ledger__head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--rule-b2)}
-.ledger__title{font:400 12.5px/1 var(--mono);color:var(--ink-2);letter-spacing:.02em}
-.ledger__title b{font-weight:400;color:var(--ink)}
-.ledger__score{display:flex;align-items:baseline;gap:10px;padding-block:var(--s4) var(--s3)}
-.ledger__figure{font:400 clamp(2.6rem,6.4vw,3.3rem)/1 var(--mono);letter-spacing:-.04em;color:var(--signal);font-variant-numeric:tabular-nums}
-.ledger__figure .unit{font-size:.42em;letter-spacing:0;margin-left:2px}
-.ledger__verdict{font:400 12.5px/1.4 var(--mono);color:var(--ink-2);letter-spacing:.01em}
-.ledger__verdict.is-fail{color:var(--alert)}
-.ledger__rows{display:grid;border-top:1px solid var(--rule-b2)}
-.ledger__row{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding-block:9px;border-bottom:1px solid var(--rule-b2)}
-.ledger__row dt{font:400 12.5px/1.45 var(--mono);color:var(--ink-2);letter-spacing:.01em}
-.ledger__row dd{font:400 13.5px/1.3 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ledger__row dd b{font-weight:400;color:var(--signal)}
-.ledger__foot{margin-top:var(--s3);font:400 11.5px/1.5 var(--mono);color:var(--ink-2);letter-spacing:.01em}
-.is-running .ledger__row{opacity:0;transform:translateY(4px);animation:rowIn var(--dur-2) var(--ease) forwards;animation-delay:calc(var(--i,0) * 40ms)}
-@keyframes rowIn{to{opacity:1;transform:none}}
+/* ---------- stage table ---------- */
+.stagewrap{margin-top:clamp(34px,4.6vw,58px)}
+.stagehead{display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding-bottom:8px}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.18fr;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.stage{border-right:1px solid var(--rule);position:relative}
+.stage__btn{display:block;width:100%;text-align:left;padding:16px 16px 20px;text-decoration:none;color:inherit;transition:background .16s var(--ease)}
+.stage__btn:hover{background:var(--paper-3)}
+.stage__btn:hover .stage__f{text-decoration:underline;text-underline-offset:3px}
+.stage__btn:focus-visible{outline-offset:-3px}
+.stage:first-child .stage__btn{padding-left:0}
+.stage:last-child{border-right:0}
+.stage__n{font-family:var(--mono);font-size:.6875rem;color:var(--ink-3);letter-spacing:.06em}
+.stage__t{font-family:var(--sans);font-weight:500;font-size:.9375rem;margin:6px 0 3px}
+.stage__j{font-size:.8125rem;line-height:1.55;color:var(--ink-2);min-height:2.6em}
+.stage__f{font-family:var(--mono);font-size:.6875rem;letter-spacing:.01em;color:var(--ink-2);margin-top:10px;overflow-wrap:anywhere}
+.stage--gate{background:var(--paper-2)}
+.stage--gate .stage__n{color:var(--mark)}
 
-/* ---------- evidence ---------- */
-.split{display:grid;gap:var(--s5)}
-@media (min-width:860px){
-  .split--5-7{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6)}
-  .split--8-4{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s5)}
-}
-.specimens{display:grid;gap:var(--s3)}
-@media (min-width:560px){.specimens{grid-template-columns:1fr 1fr;display:flex}.specimens > *{flex:1}}
-.specimen{cursor:default}
-.specimen__cap{display:flex;justify-content:space-between;gap:8px;font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;margin-bottom:8px}
-.wire{border:1px solid var(--rule-p);border-radius:var(--r-l);padding:10px;display:grid;gap:7px;background:var(--sheet)}
-.wire__bar{height:5px;border-radius:2px;background:var(--rule-p)}
-.wire__row{display:flex;gap:5px}
-.wire__tile{flex:1;height:26px;border:1px solid var(--rule-p);border-radius:4px}
-.wire__title{height:9px;width:74%;background:var(--rule-p);border-radius:2px}
-.wire__nav{display:flex;gap:4px;align-items:center;margin-bottom:2px}
-.wire__nav i{display:block;height:4px;width:16px;border-radius:2px;background:var(--rule-p)}
-.wire__nav i:first-child{width:22px;background:var(--ink-p2);opacity:.5}
-.wire__title--it{width:34%;height:8px;background:var(--ink-p2);transform:skewX(-16deg);opacity:.45}
-.quote{margin:0;padding-left:var(--s4);border-left:2px solid var(--signal-deep)}
-.quote p{font-size:calc(var(--f-body) + 1px);line-height:1.55;color:var(--ink-p);max-width:46ch}
-.quote cite{display:block;margin-top:8px;font:400 12px/1.4 var(--mono);color:var(--ink-p2);font-style:normal}
-.runs{width:100%;border-collapse:collapse;margin-top:var(--s4);font:400 12.5px/1.4 var(--mono);color:var(--ink-p);font-variant-numeric:tabular-nums}
-.runs caption{text-align:left;font:400 11.5px/1.5 var(--mono);color:var(--ink-p2);padding-bottom:8px;letter-spacing:.02em}
-.runs th,.runs td{padding:7px 0;border-bottom:1px solid var(--rule-p);text-align:right;white-space:nowrap}
-.runs th:first-child{text-align:left;font-weight:400;color:var(--ink-p2);white-space:normal}
-.runs thead th{color:var(--ink-p2);font-weight:400;border-bottom-color:var(--rule-p);font-size:11.5px}
-.runs tbody tr:last-child th,.runs tbody tr:last-child td{border-bottom:0;color:var(--ink-p)}
-.runs tbody tr:last-child td{font-weight:400}
+/* ---------- proof strip ---------- */
+.proof{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--rule);margin-top:clamp(22px,3vw,34px)}
+.proof__h{display:flex;align-items:center;font-size:.75rem;color:var(--ink-2);padding:12px 18px 12px 0;letter-spacing:.02em}
+.proof__items{display:flex;flex-wrap:wrap;flex:1}
+.pi{display:flex;align-items:baseline;gap:7px;padding:12px 16px;border-left:1px solid var(--rule)}
+.pi dt{font-size:.6875rem;color:var(--ink-3);letter-spacing:.02em}
+.pi dd{margin:0;font-family:var(--mono);font-size:.8125rem;font-variant-numeric:tabular-nums;color:var(--ink)}
+.proof button{margin-left:auto;align-self:center}
+.pi--mark dd{color:var(--mark)}
 
-/* ---------- pipeline ---------- */
-.pipe{display:flex;gap:0;margin-top:var(--s5);border-block:1px solid var(--rule-b)}
-.pipe__tab{position:relative;flex:1;min-width:0;display:grid;gap:2px;align-content:center;min-height:56px;padding:10px 12px;text-align:left;color:var(--ink-2);transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease)}
-.pipe__tab::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:transparent;transition:background-color var(--dur-1) var(--ease)}
-.pipe__tab + .pipe__tab{padding-left:14px;border-left:1px solid var(--rule-b2)}
-.pipe__tab:hover{background:var(--bench-2);color:var(--ink)}
-.pipe__tab[aria-selected="true"]{background:var(--bench-2);color:var(--ink)}
-.pipe__tab[aria-selected="true"]::before{background:var(--signal)}
-.pipe__n{font:400 11px/1 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
-.pipe__tab[aria-selected="true"] .pipe__n{color:var(--signal)}
-.pipe__name{font:400 13px/1.25 var(--mono);letter-spacing:.01em}
-.pipe__panel{margin-top:var(--s4);background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s4);display:grid;gap:var(--s5);min-height:196px}
-@media (min-width:1024px){.pipe__panel{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding:var(--s5);gap:var(--s6)}}
-.pipe__meta{display:grid;gap:var(--s2);align-content:start}
-.pipe__file{font:400 13px/1.45 var(--mono);color:var(--signal);overflow-wrap:anywhere}
-.pipe__role{font:400 12.5px/1.45 var(--mono);color:var(--ink-2)}
-.pipe__body{display:grid;gap:var(--s3);align-content:start;max-width:66ch}
-.pipe__excerpt{font:400 13.5px/1.65 var(--mono);color:var(--ink);padding-left:var(--s4);border-left:2px solid var(--bench-3)}
-.pipe__rule{font-size:var(--f-small);line-height:1.6;color:var(--ink-2)}
-.pipe__not{font:400 12px/1.5 var(--mono);color:var(--ink-2);border-top:1px solid var(--rule-b2);padding-top:var(--s2)}
-.pipe__not b{color:var(--alert);font-weight:400}
-@media (max-width:1023px){
-  .pipe{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;mask-image:linear-gradient(to right,#12150F calc(100% - 28px),transparent 100%)}
-  .pipe__tab{flex:0 0 auto;min-width:132px;scroll-snap-align:start}
-}
-.is-swapping{animation:panelIn var(--dur-2) var(--ease)}
-.is-swapping[data-dir="-1"]{animation-name:panelInBack}
-@keyframes panelIn{from{opacity:.35;transform:translateX(16px)}}
-@keyframes panelInBack{from{opacity:.35;transform:translateX(-16px)}}
+/* ---------- why ---------- */
+.why__h{grid-column:1/-1;margin-bottom:clamp(24px,3.4vw,40px)}
+.whygrid .why__l{grid-column:1/6}
+.whygrid .why__r{grid-column:7/13}
 
-/* ---------- grouping bench ---------- */
-.right-head{text-align:left}
-@media (min-width:860px){.right-head{text-align:right}}
-.right-head .body{text-align:left;margin-left:auto;max-width:46ch}
-.benchwrap{display:grid;gap:var(--s4)}
-.screen{background:var(--sheet);border:1px solid var(--rule-p);border-radius:var(--r-l);padding:var(--s3);display:grid;gap:0;transition:filter var(--dur-2) var(--ease)}
-.screen.is-squint{filter:blur(3px)}
-.g-group{display:grid;gap:2px;padding:0;border:1px solid transparent;border-radius:var(--r-m);transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
-#screen[data-region="1"] .g-group{border-color:var(--rule-p);background:var(--proof);padding:6px}
-#screen[data-proximity="1"] .g-group + .g-group{margin-top:18px}
-#screen[data-proximity="0"] .g-group + .g-group{margin-top:0}
-.row{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);min-height:40px;padding:0 10px;border-radius:var(--r-s);font-size:14.5px;color:var(--ink-p);border-bottom:1px solid var(--rule-p2)}
-.g-group .row:last-child{border-bottom-color:transparent}
-.row__v{font:400 12px/1 var(--mono);color:var(--ink-p2);font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap;transition:color var(--dur-1) var(--ease)}
-#screen[data-similarity="1"] .row__v{color:var(--signal-deep);background:rgba(71,88,12,.12);padding:3px 7px;border-radius:4px;margin-right:-7px}
-#screen[data-isolation="1"] .row.is-key{color:var(--alert-p);font-weight:600}
-#screen[data-isolation="0"] .row.is-key{color:var(--ink-p);font-weight:400}
-.controls{display:grid;gap:var(--s2);align-content:start}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;padding:0 12px;border:1px solid var(--rule-p);border-radius:var(--r-m);background:transparent;font-size:14px;color:var(--ink-p);text-align:left;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
-.switch:hover{background:rgba(23,27,21,.04)}
-.switch__state{font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;min-width:44px;text-align:right}
-.switch[aria-pressed="true"]{border-color:var(--ink-p);background:rgba(23,27,21,.05)}
-.switch[aria-pressed="true"] .switch__state{color:var(--ink-p)}
-.counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);border-top:1px solid var(--rule-p);padding-top:var(--s3);margin-top:var(--s2)}
-.counter__n{font:400 22px/1 var(--mono);color:var(--ink-p);font-variant-numeric:tabular-nums}
-.counter__k{font:400 11.5px/1.4 var(--mono);color:var(--ink-p2);margin-top:4px}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.tbl{width:100%;border-collapse:collapse;margin:26px 0 0;font-size:.875rem}
+.tbl caption{text-align:left;font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;color:var(--ink-3);padding-bottom:8px;text-transform:uppercase}
+.tbl th,.tbl td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+.tbl thead th{font-family:var(--mono);font-size:.625rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+.tbl td:first-child{color:var(--ink-2)}
+.tbl th,.tbl td{word-break:keep-all}
+.tbl td+td,.tbl th+th{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;padding-right:0}
+.tbl tr.is-lost td+td{color:var(--mark)}
+.tblnote{margin-top:14px;font-size:.8125rem;line-height:1.65;color:var(--ink-3);max-width:44ch;padding-left:12px;border-left:1px solid var(--rule)}
+.quote{margin:0;padding:2px 0 2px 18px;border-left:1px solid var(--mark)}
+.quote p{font-family:var(--serif);font-size:1.375rem;line-height:1.5;letter-spacing:-.01em}
+.quote cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
+.marginnote{margin-top:clamp(20px,3vw,34px);padding-top:12px;border-top:1px solid var(--rule);font-size:.8125rem;line-height:1.7;color:var(--ink-2);max-width:30ch}
+.fig{margin-top:clamp(24px,3vw,34px);max-width:360px;width:100%}
+.fig__t{font-family:var(--mono);font-size:.625rem;letter-spacing:.05em;line-height:1.6;color:var(--ink-3)}
+.fig__rows{margin-top:14px;display:grid;gap:11px}
+.fig__row{display:grid;grid-template-columns:6.2em 1fr 2.2em;align-items:center;gap:8px}
+.fig__l{font-size:.6875rem;color:var(--ink-3)}
+.fig__track{position:relative;height:2px;background:var(--rule)}
+.fig__track i{position:absolute;left:0;top:0;height:2px;background:var(--ink)}
+.fig__track i.over{background:var(--mark)}
+.fig__track::after{content:"";position:absolute;left:90%;top:-5px;bottom:-5px;width:1px;background:repeating-linear-gradient(180deg,var(--mark) 0 2px,transparent 2px 4px);opacity:.75}
+.fig__v{font-family:var(--mono);font-size:.6875rem;text-align:right}
+.fig__v.over{color:var(--mark)}
+.fig__n{margin-top:12px;font-size:.6875rem;line-height:1.6;color:var(--ink-3);max-width:36ch}
+.quote{margin-top:clamp(24px,3vw,34px)}
+.admit{margin-top:18px;padding-top:12px;border-top:1px solid var(--mark);color:var(--mark);font-size:.8125rem;line-height:1.7;max-width:40ch}
 
-/* ---------- slop console ---------- */
-.slop-grid{display:grid;gap:var(--s5);margin-top:var(--s5)}
-@media (min-width:900px){.slop-grid{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s6)}}
-.spec{background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-xl);padding:var(--s3);box-shadow:var(--recess)}
-.spec__bar{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3);padding:2px 4px var(--s3)}
-.spec__score{font:400 clamp(1.9rem,4.4vw,2.5rem)/1 var(--mono);color:var(--signal);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.spec__score .unit{font-size:.45em;letter-spacing:0;margin-left:1px}
-.spec__verdict{font:400 12px/1.4 var(--mono);color:var(--ink-2);text-align:right}
-.open-vh{min-height:44px}
-.spec__verdict.is-fail{color:var(--alert)}
-.meter{position:relative;height:8px;border-radius:2px;background:var(--bench-3);margin:0 4px var(--s3);overflow:hidden}
-.meter__fill{position:absolute;inset:0;background:var(--signal);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur-2) var(--ease)}
-.meter__thr{position:absolute;left:25%;top:-2px;bottom:-2px;width:2px;background:var(--bench);z-index:2}
-.frame{position:relative;overflow:hidden;background:var(--sheet);color:var(--ink-p);border-radius:var(--r-l);padding:clamp(14px,3vw,26px);display:grid;gap:12px;min-height:230px;align-content:start}
-.frame__eyebrow{font:400 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-p2);display:none}
-.frame__head{max-width:20ch}
-.frame__head{font-size:clamp(18px,3.2vw,26px);line-height:1.15;font-weight:600;letter-spacing:-.03em;max-width:18ch}
-.frame__head em{font-style:normal}
-.frame__cards{display:flex;gap:8px}
-.frame__card{flex:1;border:1px solid var(--rule-p);border-radius:6px;padding:8px;display:grid;gap:6px;min-width:0}
-.frame__thumb{height:26px;border-radius:4px;background:rgba(23,27,21,.07);border:1px solid var(--rule-p2)}
-.frame__foot{display:flex;gap:8px;margin-top:2px;padding-top:10px;border-top:1px solid var(--rule-p2)}
-.frame__foot i{display:block;height:4px;border-radius:2px;background:var(--rule-p)}
-.frame__foot i:nth-child(1){width:22%}
-.frame__foot i:nth-child(2){width:14%}
-.frame__foot i:nth-child(3){width:30%}
-.frame__clean,.frame__alt{display:inline}
-.frame__alt{display:none}
-.frame[data-on~="generic"] .frame__clean{display:none}
-.frame[data-on~="generic"] .frame__alt{display:inline}
-.frame__card .bar{height:5px;border-radius:2px;background:var(--rule-p)}
-.frame__card .bar--s{width:50%}
-.frame__num{font:400 10px/1 var(--mono);color:var(--ink-p2);display:none}
-.frame__cta{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:7px 12px;border-radius:var(--r-pill);background:var(--ink-p);color:var(--sheet);font-size:12.5px;font-weight:500}
-.frame__cta .arw{display:none}
-.frame__filler{font:400 11.5px/1 var(--mono);color:var(--ink-p2);text-decoration:underline;display:none}
-.frame__blob{position:absolute;right:-40px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(214,238,88,.9),rgba(85,103,15,.15) 60%,transparent 70%);filter:blur(6px);display:none}
-.frame[data-on~="eyebrow"] .frame__eyebrow{display:block}
-.frame[data-on~="italic"] .frame__head em{font-style:italic;font-family:Georgia,"Times New Roman",serif}
-.frame[data-on~="arrow"] .frame__cta .arw{display:inline}
-.frame[data-on~="cards"] .frame__row--2{display:flex}
-.frame__row--2{display:none}
-.frame[data-on~="numbers"] .frame__num{display:block}
-.frame[data-on~="blob"] .frame__blob{display:block}
-.frame[data-on~="filler"] .frame__filler{display:block}
-.signals{display:grid;gap:6px;align-content:start}
-.sig{display:flex;align-items:center;gap:10px;justify-content:space-between;min-height:44px;padding:0 12px;border:1px solid var(--rule-b);border-radius:var(--r-m);color:var(--ink);text-align:left;font-size:13.5px;transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
-.sig:hover{background:var(--bench-2)}
-.sig[aria-pressed="true"]{border-color:var(--ink-2);background:var(--bench-2)}
-.sig__w{font:400 11.5px/1 var(--mono);color:var(--ink-2);min-width:26px;text-align:right}
-.sig[aria-pressed="true"] .sig__w{color:var(--signal)}
-.sig__label{display:flex;align-items:center;gap:8px;min-width:0}
-.sig__mark{width:8px;height:8px;border-radius:2px;border:1px solid var(--ink-2);flex:none}
-.sig[aria-pressed="true"] .sig__mark{background:var(--signal);border-color:var(--signal)}
-.sig-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.sig-actions .btn{flex:1 1 130px;min-height:44px;font-size:13px;padding-inline:12px}
+/* ---------- stages ---------- */
+.stages__h{grid-column:1/6}
+.stages__b{grid-column:7/13;margin-bottom:clamp(26px,3.4vw,38px)}
+.stages__b .lede{max-width:50ch}
+.stepper{display:grid;grid-template-columns:4fr 8fr;column-gap:clamp(20px,2.4vw,32px);border-top:1px solid var(--ink);padding-top:0}
+.slist{border-right:1px solid var(--rule)}
+.sbtn{display:block;width:100%;text-align:left;padding:16px 18px 16px 0;border-bottom:1px solid var(--rule);border-top:1px solid transparent;transition:background .16s var(--ease),padding .16s var(--ease)}
+.sbtn:first-child{border-top:0}
+.sbtn__t{display:block;font-family:var(--sans);font-weight:500;font-size:1rem;letter-spacing:-.005em}
+.sbtn__f{display:block;font-family:var(--mono);font-size:.625rem;color:var(--ink-3);margin-top:3px;letter-spacing:.02em}
+.sbtn[aria-selected="true"]{padding-left:16px;background:var(--paper-2);box-shadow:inset 2px 0 0 var(--mark)}
+.sbtn[aria-selected="true"] .sbtn__t{color:var(--ink)}
+.sbtn:hover{background:var(--paper-3)}
+.spanel{padding:2px 0 0 clamp(0px,1.4vw,20px)}
+.spanel__top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.spanel__role{font-family:var(--serif);font-size:1.5rem;letter-spacing:-.01em}
+.spanel__file{font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
+.spanel__body{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;margin-top:16px}
+.spanel__k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.spanel li{position:relative;padding-left:14px;font-size:.9375rem;line-height:1.6;color:var(--ink-2)}
+.spanel li+li{margin-top:6px}
+.spanel li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:1px;background:var(--ink-3)}
+.spanel__quote{margin-top:20px;border-left:1px solid var(--ink);padding-left:14px}
+.spanel__quote p{font-family:var(--serif);font-size:1.0625rem;line-height:1.6;color:var(--ink)}
+.spanel__quote span{display:block;margin-top:5px;font-family:var(--mono);font-size:.625rem;color:var(--ink-3)}
+.spanel__foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
+.spanel__foot p{font-size:.8438rem;line-height:1.6;color:var(--ink-2)}
+.panel[hidden]{display:none}
 
-/* ---------- gates ---------- */
-.gates{margin-top:var(--s5);border-top:1px solid var(--rule-p)}
-.gate{display:grid;gap:var(--s2);padding-block:var(--s4);border-bottom:1px solid var(--rule-p)}
-@media (min-width:860px){
-  .gate{grid-template-columns:minmax(160px,190px) minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:start}
-}
-.gate__name{display:grid;gap:4px}
-.gate__name h3{letter-spacing:-.01em}
-.gate__name span{font:400 11.5px/1.3 var(--mono);color:var(--ink-p2)}
-.gate__k{font:400 11.5px/1 var(--mono);color:var(--ink-p2);letter-spacing:.02em;margin-bottom:5px}
-.gate p{font-size:14.5px;line-height:1.55}
-.gate__fail p{color:var(--ink-p)}
-.gate__fail{border-left:2px solid var(--rule-p);padding-left:var(--s3)}
+/* ---------- bench ---------- */
+.bench__h{grid-column:6/13;text-align:left}
+.bench__b{grid-column:1/6;grid-row:1;align-self:end;padding-bottom:6px}
+.bench__b .lede{max-width:40ch}
+.tool{margin-top:clamp(26px,3.4vw,40px);border-top:1px solid var(--ink)}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--rule)}
+.tab{position:relative;min-height:44px;font-size:.875rem;letter-spacing:.02em;color:var(--ink-3);padding:0 2px}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--mark);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:hover{color:var(--ink)}
+.benchgrid{display:grid;grid-template-columns:7fr 5fr;column-gap:clamp(24px,3vw,44px);padding-top:clamp(20px,2.6vw,32px)}
+.stagebox{position:relative;padding:clamp(16px,2vw,26px) 0 clamp(16px,2vw,26px)}
+.screen{display:grid;gap:var(--gap,20px);background:var(--paper-3);border:1px solid var(--ink);padding:clamp(16px,2.2vw,26px);transition:gap .18s var(--ease)}
+.screen[data-prox="off"]{--gap:6px}
+.screen__bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.screen__name{font-family:var(--serif);font-size:1.1875rem;letter-spacing:-.01em}
+.screen__date{font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
+.sgrp{display:grid;gap:0}
+.screen[data-region="on"] .sgrp{padding:12px 14px;border:1px solid var(--rule)}
+.sgrp__k{font-family:var(--sans);font-weight:500;font-size:.6875rem;letter-spacing:.1em;color:var(--ink-3);margin-bottom:4px;transition:font-size .16s var(--ease),letter-spacing .16s var(--ease),color .16s var(--ease)}
+.screen[data-sim="off"] .sgrp:nth-of-type(2) .sgrp__k{font-size:.8125rem;letter-spacing:0;color:var(--ink-2)}
+.screen[data-sim="off"] .sgrp:nth-of-type(3) .sgrp__k{font-size:.5625rem;letter-spacing:.2em;color:var(--ink-3)}
+.srow{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--rule-2);font-size:.875rem}
+.sgrp .srow:last-child{border-bottom:0}
+.srow span{color:var(--ink-3);font-size:.8125rem;flex:0 0 auto}
+.srow b{font-weight:400;color:var(--ink);text-align:right}
+.srow--sum b{font-family:var(--mono);font-size:.9375rem}
+.seatmap{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:10px;margin-bottom:8px}
+.seatmap span{aspect-ratio:1;background:var(--paper-2);border:1px solid var(--rule)}
+.seatmap span.on{background:var(--mark);border-color:var(--mark)}
+.screen.is-squint .screen__bar,.screen.is-squint .sgrp{filter:blur(3px)}
+.screen.is-measuring,.screen.is-measuring *{transition:none !important}
+.demo{margin-top:12px;font-family:var(--mono);font-size:.625rem;letter-spacing:.04em;color:var(--ink-3)}
+.screenwrap{position:relative}
+.cues{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.cue{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;min-height:52px;padding:11px 0;border-bottom:1px solid var(--rule);transition:color .16s var(--ease)}
+.cue__box{flex:0 0 auto;width:13px;height:13px;border:1px solid var(--ink-3);margin-top:5px;transition:background .16s var(--ease),border-color .16s var(--ease)}
+.cue[aria-pressed="true"] .cue__box{background:var(--mark);border-color:var(--mark)}
+.cue__t{display:block;font-size:.9375rem;color:var(--ink)}
+.cue__d{display:block;font-size:.75rem;color:var(--ink-3);line-height:1.5;margin-top:1px}
+.cue[aria-pressed="false"] .cue__t{color:var(--ink-2)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin-top:clamp(20px,2.6vw,28px)}
+.read{padding:12px 12px 12px 0;border-right:1px solid var(--rule)}
+.read:last-child{border-right:0;padding-left:12px;padding-right:0}
+.read:first-child{padding-left:0}
+.read dt{font-size:.6875rem;color:var(--ink-3);letter-spacing:.02em}
+.read dd{margin:2px 0 0;font-family:var(--mono);font-size:1.125rem;font-variant-numeric:tabular-nums}
+.read .unit{font-size:.6875rem;color:var(--ink-3);margin-left:2px}
+.dim{display:block;height:1px;background:var(--mark);position:relative;margin-top:6px;width:0;transition:width .18s var(--ease);max-width:100%}
+.dim::before,.dim::after{content:"";position:absolute;top:-3px;width:1px;height:7px;background:var(--mark)}
+.dim::before{left:0}
+.dim::after{right:0}
+.verdict{margin-top:16px;font-size:.8125rem;line-height:1.65;color:var(--ink-2);max-width:38ch;min-height:2.6em}
+.held{font-family:var(--mono);font-size:.75rem;color:var(--ink-3);min-height:1.4em}
+
+/* corners */
+.corner{display:grid;grid-template-columns:1fr .92fr;gap:clamp(20px,2.6vw,34px);align-items:start;padding-top:clamp(20px,2.6vw,32px)}
+.cstage{background:var(--paper-3);border:1px solid var(--ink);padding:clamp(22px,3vw,40px);display:grid;place-items:center;min-height:260px}
+.ccard{--ro:20px;--pad:10px;width:min(100%,280px);padding:var(--pad);border:1px solid var(--ink);border-radius:var(--ro);background:var(--paper)}
+.ccard__in{display:grid;gap:8px}
+.ccard__t{font-size:.8125rem;color:var(--ink-3);font-family:var(--sans)}
+.cbtn{display:flex;align-items:center;justify-content:center;height:40px;background:var(--ink);color:var(--on-deep);border-radius:max(0px,calc(var(--ro) - var(--pad)));font-size:.875rem}
+.cctrl{display:grid;gap:18px}
+.slider{display:grid;gap:6px}
+.slider__row{display:flex;justify-content:space-between;align-items:baseline;font-size:.8125rem;color:var(--ink-2)}
+.slider output{font-family:var(--mono);font-size:.75rem;color:var(--ink)}
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0}
+input[type="range"]::-webkit-slider-runnable-track{height:1px;background:var(--ink-3)}
+input[type="range"]::-moz-range-track{height:1px;background:var(--ink-3)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:20px;background:var(--paper);border:1px solid var(--ink);border-radius:1px;margin-top:-10px;cursor:ew-resize}
+input[type="range"]::-moz-range-thumb{width:11px;height:20px;background:var(--paper);border:1px solid var(--ink);border-radius:1px;cursor:ew-resize}
+.formula{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.75rem;line-height:1.7;color:var(--ink-2)}
+.formula b{font-weight:400;color:var(--ink)}
+.cverdict{font-size:.8125rem;color:var(--ink-2)}
+.cverdict.bad{color:var(--mark)}
+.creset{justify-self:start}
+
+/* ---------- score ---------- */
+.score{grid-column:1/8}
+.gates{grid-column:9/13}
+.score__h{font-size:1.625rem;margin-bottom:6px}
+.score__lead{font-size:.8438rem;color:var(--ink-3);margin-bottom:clamp(14px,2vw,20px)}
+.sfigure{display:flex;align-items:baseline;gap:6px}
+.sfigure .n{font-family:var(--serif);font-size:clamp(3.4rem,7vw,5.6rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sfigure .p{font-family:var(--serif);font-size:1.5rem;color:var(--ink-3)}
+.sverdict{margin-left:14px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding-bottom:8px;color:var(--ink-2)}
+.sverdict.fail{color:var(--mark)}
+.sform{margin-top:8px;font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
+.meter{position:relative;height:1px;background:var(--rule);margin:30px 0 0}
+.meter::before{content:"";position:absolute;left:0;right:0;top:-2px;height:5px;z-index:0;background-image:linear-gradient(90deg,var(--rule) 0 1px,transparent 1px);background-size:calc(100% / 15) 100%;background-repeat:repeat-x}
+.meter__fill{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:0;z-index:1;transition:width .26s var(--ease)}
+.meter__fill.fail{background:var(--mark)}
+.meter__thr{position:absolute;left:33.33%;top:-7px;width:1px;height:15px;background:var(--mark);z-index:2}
+.meter__scale{position:relative;height:17px;margin-top:9px;font-family:var(--mono);font-size:.625rem;color:var(--ink-3)}
+.meter__scale span{position:absolute;top:0;white-space:nowrap}
+.meter__scale .s0{left:0}
+.meter__scale .s5{left:33.33%;transform:translateX(-50%)}
+.meter__scale .s15{right:0}
+.meter__scale .t{color:var(--mark)}
+.signals{margin-top:clamp(24px,3vw,34px);border-top:1px solid var(--ink)}
+.sig{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:44px;padding:9px 0;border-bottom:1px solid var(--rule);transition:background .14s var(--ease)}
+.sig:hover{background:var(--paper-3)}
+.sig__box{flex:0 0 auto;width:13px;height:13px;border:1px solid var(--ink-3);transition:background .14s var(--ease),border-color .14s var(--ease)}
+.sig[aria-pressed="true"] .sig__box{background:var(--mark);border-color:var(--mark)}
+.sig__t{font-size:.875rem;color:var(--ink-2);flex:1}
+.sig[aria-pressed="true"] .sig__t{color:var(--ink)}
+.sig__w{font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
+.sigacts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.contrast{width:100%;border-collapse:collapse;margin-top:clamp(22px,3vw,30px);font-size:.8125rem}
+.contrast caption{text-align:left;font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-bottom:7px}
+.contrast td{padding:7px 0;border-bottom:1px solid var(--rule-2);color:var(--ink-2)}
+.contrast td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.contrast tr:last-child td{border-bottom:0;color:var(--ink)}
+
+.gate{padding:16px 0;border-top:1px solid var(--ink)}
+.gate:first-child{border-top:0;padding-top:0}
+.gate__t{display:flex;align-items:baseline;gap:10px;font-size:.9375rem}
+.gate__k{font-family:var(--mono);font-size:.6875rem;color:var(--mark);letter-spacing:.06em}
+.gate p{font-size:.8125rem;line-height:1.65;color:var(--ink-2);margin-top:6px}
+.gate .fail{color:var(--ink-3)}
+.gates__note{margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:.8125rem;line-height:1.65;color:var(--ink-3)}
+.gate__new{margin-top:10px;padding-left:11px;border-left:1px solid var(--mark);color:var(--mark) !important;font-size:.8125rem}
+
+/* ---------- index ---------- */
+.idx__h{grid-column:3/7}
+.idx__b{grid-column:8/13}
+.idx{margin-top:clamp(24px,3vw,34px);border-top:1px solid var(--ink)}
+.idx li{border-bottom:1px solid var(--rule)}
+.idx a{display:grid;grid-template-columns:14em 1fr auto;align-items:baseline;gap:18px;padding:16px 0;text-decoration:none;transition:padding .16s var(--ease)}
+.idx a:hover{padding-left:8px}
+.idx__t{font-family:var(--serif);font-size:1.1875rem;letter-spacing:-.01em}
+.idx__d{font-size:.8438rem;color:var(--ink-3);line-height:1.55}
+.idx__f{font-family:var(--mono);font-size:.6875rem;color:var(--ink-2);white-space:nowrap}
+.idx a:hover .idx__f{color:var(--mark)}
 
 /* ---------- install ---------- */
-.install{text-align:left}
-.install .wrap{max-width:660px}
-.install h2,.install .lead{max-width:none}
-.tabs{display:flex;gap:4px;margin-top:var(--s5);border-bottom:1px solid var(--rule-b)}
-.tab{min-height:44px;padding:0 14px;font:400 12.5px/1 var(--mono);color:var(--ink-2);border-bottom:2px solid transparent;transition:color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
-.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--signal)}
-.tab:hover{color:var(--ink)}
-.panel{margin-top:var(--s3);display:grid;gap:var(--s3)}
-.panel[hidden]{display:none}
-.cmdbox{position:relative;background:var(--bench-2);border:1px solid var(--bench-3);border-radius:var(--r-l);padding:var(--s4)}
-.cmdbox pre{margin:0;font:400 12.5px/1.75 var(--mono);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-.cmdbox--prompt pre{font-size:11.75px;line-height:1.7;color:var(--ink-2)}
-.cmdrow{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
-.files{display:grid;gap:2px;margin-top:var(--s5);border-top:1px solid var(--rule-b2)}
-.file{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:44px;padding:0 2px;border-bottom:1px solid var(--rule-b2);font:400 12.5px/1.3 var(--mono);color:var(--ink-2);text-decoration:none}
-.file:hover{color:var(--ink)}
-.file span:last-child{color:var(--ink-2);font-size:11.5px}
-@media (max-width:600px){
-  .file{flex-direction:column;align-items:flex-start;gap:3px;padding-block:9px}
-  .cmdbox pre{font-size:11.5px}
-  .cmdbox--prompt pre{font-size:10.8px}
-}
+.install{background:var(--deep);color:var(--on-deep);border-top:1px solid var(--ink)}
+.install .runhead{border-top-color:var(--rule-deep)}
+.install .runhead span{color:var(--on-deep-2)}
+.install h2{color:var(--on-deep);max-width:16ch}
+.install__lead{font-size:1.0313rem;line-height:1.75;color:var(--on-deep-2);max-width:44ch;margin-bottom:clamp(24px,3vw,34px)}
+.install .runhead{margin-bottom:clamp(26px,3.4vw,40px)}
+.termwrap{max-width:760px}
+.tabbar{display:flex;gap:24px;border-bottom:1px solid var(--rule-deep)}
+.tabbar .tab{color:var(--on-deep-2);min-height:40px;font-size:.8125rem}
+.tabbar .tab[aria-selected="true"]{color:var(--on-deep)}
+.tabbar .tab::after{background:var(--on-deep)}
+.term{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:18px 0 0}
+.term pre{margin:0;min-width:0;font-family:var(--mono);font-size:.8125rem;line-height:2;color:var(--on-deep);overflow-x:auto;white-space:pre;flex:1}
+.term .cmt{color:var(--on-deep-2)}
+.copy{flex:0 0 auto;min-height:34px;padding:0 13px;border:1px solid var(--rule-deep);border-radius:2px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--on-deep)}
+.copy:hover{border-color:var(--on-deep)}
+.copy[data-done="1"]{background:var(--on-deep);color:var(--deep);border-color:var(--on-deep)}
+.termfoot{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:.6875rem;color:var(--on-deep-2)}
+.termfoot a{color:var(--on-deep);text-decoration:none;border-bottom:1px solid var(--rule-deep);min-height:24px;display:inline-flex;align-items:center}
+.termfoot a:hover{border-bottom-color:var(--on-deep)}
 
 /* ---------- footer ---------- */
-.foot{background:var(--bench-2);border-top:1px solid var(--rule-b);padding-block:var(--s5)}
-.foot__in{display:grid;gap:var(--s4)}
-@media (min-width:860px){.foot__in{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
-.foot p{font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:52ch}
-.foot p b{color:var(--ink);font-weight:600}
-.nowrap{white-space:nowrap}
-.foot nav{display:flex;flex-wrap:wrap;gap:2px 4px}
-.foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:400 12.5px/1 var(--mono);color:var(--ink-2);text-decoration:none}
-.foot nav a:hover{color:var(--ink)}
+.foot{border-top:1px solid var(--ink);padding:clamp(28px,3.6vw,44px) 0 clamp(34px,4vw,50px)}
+.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(20px,3vw,40px)}
+.foot__t{font-family:var(--serif);font-size:1.0625rem;letter-spacing:-.01em}
+.foot p{font-size:.7813rem;line-height:1.7;color:var(--ink-3);margin-top:8px}
+.foot__k{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.foot ul{display:grid;gap:2px}
+.foot li a{display:inline-flex;align-items:center;min-width:24px;min-height:30px;font-size:.8125rem;color:var(--ink-2);text-decoration:none}
+.foot li a:hover{color:var(--ink)}
+.foot__measure{margin-top:clamp(24px,3vw,34px);padding-top:10px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.6875rem;color:var(--ink-3)}
 
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  .btn,.langbtn,.switch,.sig,.tab,.pipe__tab,.g-group,.screen,.meter__fill,.rule-fill::after{transition:none}
-  .is-running .ledger__row{opacity:1;transform:none;animation:none}
-  .is-swapping{animation:none}
-  .screen.is-squint{transition:none}
+/* ---------- folio ---------- */
+.folio{position:fixed;left:16px;bottom:64px;z-index:5;writing-mode:vertical-rl;font-family:var(--mono);font-size:.625rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);display:none;pointer-events:none}
+.folio span{display:block}
+
+/* ---------- responsive ---------- */
+@media (min-width:1180px){
+  .crop{display:block}
+  .folio{display:block}
+}
+@media (max-width:980px){
+  .split > *{grid-column:1/-1 !important;grid-row:auto !important}
+  .mast__in{gap:18px}
+  .nav{gap:20px}
+  .nav2{display:none}
+  .hero__h{grid-column:1/11}
+  .hero__note{display:none}
+  .whygrid .why__l,.whygrid .why__r,.why__h,.why__b,.stages__h,.stages__b,.bench__h,.bench__b,.score,.gates,.idx__h,.idx__b{grid-column:1/-1;grid-row:auto}
+  #bench .split{display:flex;flex-direction:column}
+  #bench .bench__h{order:1;margin-bottom:14px}
+  #bench .bench__b{order:2;margin-bottom:18px}
+  .stages{grid-template-columns:1fr 1fr}
+  .stage{border-bottom:1px solid var(--rule)}
+  .stage__btn{padding:14px}
+  .stage:nth-child(2n){border-right:0}
+  .stage:nth-child(-n+2) .stage__j{min-height:2.6em}
+  .stage:first-child .stage__btn{padding-left:14px}
+  .stage--gate{background:var(--paper-2);grid-column:1/-1;border-right:0}
+  .stage__j{min-height:0}
+  .stepper{grid-template-columns:1fr}
+  .slist{border-right:0;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .sbtn{padding:12px 10px;border-bottom:0;border-left:1px solid var(--rule)}
+  .sbtn:first-child{border-left:0}
+  .sbtn[aria-selected="true"]{padding-left:10px;box-shadow:inset 0 -2px 0 var(--mark)}
+  .sbtn__f{display:none}
+  .spanel{padding:22px 0 0}
+  .spanel__top{display:block}
+  .spanel__file{margin-top:4px;display:block}
+  .benchgrid{grid-template-columns:1fr}
+  .score,.gates{grid-column:1/-1}
+  .gates{margin-top:clamp(30px,4vw,44px);border-top:1px solid var(--ink);padding-top:clamp(22px,3vw,30px)}
+  .corner{grid-template-columns:1fr}
+  .foot__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .runhead span:nth-child(n+3){display:none}
+  .mast{position:static}
+  .mast__in{display:grid;grid-template-columns:1fr auto;gap:0;padding-top:8px;min-height:0}
+  .mark{grid-column:1;align-self:center;padding:6px 0}
+  .lang{grid-column:2;align-self:center}
+  .nav{grid-column:1/-1;grid-row:2;margin:8px calc(var(--pad-x) * -1) 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .nav a{justify-content:center;min-height:44px;font-size:.8125rem;letter-spacing:.01em;border-right:1px solid var(--rule-2)}
+  .nav a:last-child{border-right:0}
+  .nav a::after{display:none}
+  .hero__h{grid-column:1/-1;font-size:clamp(2.05rem,9.2vw,2.9rem)}
+  .hero__act,.hero__copy{grid-column:1/-1;grid-row:auto}
+  .hero__copy{order:-1}
+  .hero__copy .lede{font-size:1rem;line-height:1.75}
+  .hero__meta{grid-column:1/-1;grid-row:auto}
+
+  .proof{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid var(--rule);border-bottom:0}
+  .proof__h{grid-column:1;grid-row:1;padding:12px 0 4px;width:auto}
+  .proof button{grid-column:2;grid-row:1;justify-self:end;margin:0}
+.proof__items{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .pi{border-left:0;border-top:1px solid var(--rule);padding:10px 0}
+  .pi:nth-child(2n){padding-left:12px;border-left:1px solid var(--rule)}
+  .pi:last-child{grid-column:1/-1;border-left:0}
+  .spanel__body{grid-template-columns:1fr;row-gap:16px}
+  .tab{gap:20px}
+  .tabs{gap:20px}
+  .reads{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .read{padding:10px 8px 10px 0}
+  .read:first-child{padding-left:0}
+  .read:last-child{padding-left:8px;border-right:0}
+  .read dt{font-size:.625rem}
+  .read dd{font-size:1rem}
+  .idx a{grid-template-columns:1fr;gap:4px}
+  .idx__f{color:var(--ink-3)}
+  .foot__grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .slist{grid-template-columns:1fr 1fr}
+  .sbtn:nth-child(3){border-left:0}
+  .sbtn:nth-child(n+3){border-top:1px solid var(--rule)}
+  .term{display:block}
+  .term pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.75rem;line-height:1.9}
+  .copy{margin-top:12px}
+  .tbl{font-size:.7813rem;table-layout:fixed}
+  .tbl caption{font-size:.5625rem}
+  .tbl th:first-child,.tbl td:first-child{width:40%}
+  .tbl th+th,.tbl td+td{width:30%;padding-left:6px}
+}
+@media (max-width:420px){
+  .nav a{font-size:.75rem}
+  .mark__s{display:none}
+  .sfigure .n{font-size:3.2rem}
+  .hero__meta{font-size:.625rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main"><span class="l-en">Skip to content</span><span class="l-ko">본문으로 건너뛰기</span></a>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="rail">
-  <div class="wrap rail__in">
-    <a class="brand" href="#main">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="currentColor"/><rect x="14" y="1" width="9" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="1" y="14" width="9" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="9" height="9" fill="currentColor" class="mark-live"/></svg>
-      <span>Gestalt Design Skill</span>
+<header class="mast">
+  <div class="mast__in">
+    <a class="mark" href="#start" aria-label="게슈탈트 디자인 스킬, 맨 위로">
+      <span class="mark__n"><span class="ko">게슈탈트</span><span class="en">Gestalt</span></span>
+      <span class="mark__s">design skill</span>
     </a>
-    <span class="rail__band mono" id="rail-band" aria-live="off">bench</span>
-    <nav class="rail__nav" aria-label="Main">
-      <a href="#stages"><span class="l-en">four stages</span><span class="l-ko">네 단계</span></a>
-      <a href="#grouping"><span class="l-en">grouping</span><span class="l-ko">묶음</span></a>
-      <a href="#slop"><span class="l-en">score</span><span class="l-ko">점수</span></a>
-      <a href="#gates"><span class="l-en">gates</span><span class="l-ko">게이트</span></a>
-      <a href="#install"><span class="l-en">install</span><span class="l-ko">설치</span></a>
-      <a href="compare/"><span class="l-en">compare</span><span class="l-ko">비교</span></a>
-      <a href="recipes.html"><span class="l-en">recipes</span><span class="l-ko">레시피</span></a>
-      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+    <nav class="nav" aria-label="이 페이지의 목차">
+      <a href="#stages"><span class="ko">단계</span><span class="en">Stages</span></a>
+      <a href="#bench"><span class="ko">검수대</span><span class="en">Bench</span></a>
+      <a href="#score"><span class="ko">채점</span><span class="en">Score</span></a>
+      <a href="#install"><span class="ko">설치</span><span class="en">Install</span></a>
     </nav>
-    <button class="langbtn" id="lang" type="button" aria-pressed="false" aria-label="Switch to Korean">
-      <span class="l-en" lang="ko">한국어</span><span class="l-ko" lang="en">English</span>
-    </button>
+    <div class="nav2">
+      <a href="compare/"><span class="ko">비교</span><span class="en">Compare</span></a>
+      <a href="recipes.html"><span class="ko">레시피</span><span class="en">Recipes</span></a>
+      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+    </div>
+    <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
   </div>
-  <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
+<div class="sheet">
+  <span class="crop crop--tl" aria-hidden="true"></span>
+  <span class="crop crop--tr" aria-hidden="true"></span>
+  <span class="crop crop--bl" aria-hidden="true"></span>
+  <span class="crop crop--br" aria-hidden="true"></span>
 
-  <!-- 1 · bench -->
-  <section class="band bench hero" id="bench" data-band-en="bench" data-band-ko="벤치">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <h1 class="display">
-          <span class="l-en">Four stages decide.<br>Three gates count.</span>
-          <span class="l-ko">네 단계가 정하고,<br>세 게이트가 셉니다.</span>
-        </h1>
-        <p class="lead">
-          <span class="l-en">A design skill in plain Markdown for coding agents. A scout reads references, a director argues one direction, a contract freezes the edges, builders work in parallel — and the gates send the page back if it comes out as the average.</span>
-          <span class="l-ko">코딩 에이전트를 위한 마크다운 디자인 스킬. 탐색 담당이 레퍼런스를 읽고, 디렉터가 방향 하나를 논증하고, 계약이 치수를 고정하면, 시공 담당들이 나눠 짓습니다. 결과가 어디서나 본 것 같은 평균으로 나오면 게이트가 되돌려 보냅니다.</span>
-        </p>
-        <p class="note">
-          <span class="l-en">This page is an artifact of it: seven bands, three gates, and a ledger that measures this page as you read.</span>
-          <span class="l-ko">이 페이지가 그 산출물입니다. 일곱 밴드, 게이트 셋, 그리고 지금 이 페이지를 재고 있는 원장.</span>
-        </p>
-        <div class="hero__cta">
-          <button class="btn btn--live rule-fill" id="hero-copy" type="button">
-            <span class="l-en">Copy the two install lines</span><span class="l-ko">설치 두 줄 복사</span>
-          </button>
-          <a class="btn btn--quiet" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">
-            <span class="l-en">Read SKILL.md</span><span class="l-ko">SKILL.md 보기</span>
-          </a>
-        </div>
-        <p class="hero__files"><span>SKILL.md</span><span><span class="l-en">5 references</span><span class="l-ko">참조 문서 5</span></span><span>scripts/audit.mjs</span><span><span class="l-en">6 recipes</span><span class="l-ko">레시피 6</span></span><span>MIT</span></p>
-      </div>
-
-      <div class="ledger" id="ledger" aria-labelledby="ledger-title">
-        <div class="ledger__head">
-          <p class="ledger__title" id="ledger-title"><span class="l-en">gate A · this page</span><span class="l-ko">게이트 A · 이 페이지</span></p>
-          <button class="btn" id="remeasure" type="button" style="min-height:44px;padding:0 12px;font-size:13px">
-            <span class="l-en">Re-measure</span><span class="l-ko">다시 재기</span>
-          </button>
-        </div>
-        <div class="ledger__score">
-          <p class="ledger__figure" id="ledger-score">0.0<span class="unit">%</span></p>
-          <p class="ledger__verdict" id="ledger-verdict">slop score</p>
-        </div>
-        <dl class="ledger__rows" id="ledger-rows"></dl>
-        <p class="ledger__foot l-en">Measured in this browser on this page. Specimens it displays are excluded. Gates C and B are in design/QA_REPORT.md.</p>
-        <p class="ledger__foot l-ko">이 브라우저에서 이 페이지를 직접 잰 값입니다. 화면에 띄운 견본은 제외했습니다. 게이트 C·B는 design/QA_REPORT.md에 있습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 · evidence -->
-  <section class="band proof" id="evidence" data-band-en="evidence" data-band-ko="근거">
-    <div class="wrap split split--5-7">
-      <div class="stack">
-        <h2 class="sec">
-          <span class="l-en">Two runs, same brief, same paper.</span>
-          <span class="l-ko">같은 브리프로 두 번, 결과는 같은 종이.</span>
-        </h2>
-        <p class="body">
-          <span class="l-en">The repository's benchmark ran one brief twice, with the skill and without it. One arm had no references at all. Both opened on warm paper with a word set in italic serif, and both put three cards under the hero.</span>
-          <span class="l-ko">리포의 벤치마크는 같은 브리프를 두 번 돌렸습니다. 스킬을 준 실행과 주지 않은 실행, 한쪽은 레퍼런스를 하나도 열지 않았습니다. 그런데 둘 다 따뜻한 종이 위에서 열렸고, 둘 다 히어로 아래에 카드 세 장을 놓았습니다.</span>
-        </p>
-        <blockquote class="quote">
-          <p>
-            <span class="l-en">“Both picked off-white paper and italic editorial headers again.”</span>
-            <span class="l-ko">“둘 다 또 미색 종이와 기울인 편집 제목을 골랐다.”</span>
-          </p>
-          <cite>benchmark/rounded/README.md</cite>
-        </blockquote>
-        <p class="body">
-          <span class="l-en">A page can pass every lint and still be the average. So the board counts convergence as a failure, not a style note — and the count is written down, not felt.</span>
-          <span class="l-ko">린트를 다 통과하고도 평균일 수 있습니다. 그래서 수렴은 스타일 지적이 아니라 실패로 셉니다. 그리고 그 숫자는 느낌이 아니라 파일에 적힙니다.</span>
-        </p>
-      </div>
-
-      <div class="stack">
-        <div class="specimens">
-          <figure class="specimen">
-            <div class="specimen__cap"><span>run 1 · <span class="l-en">no skill</span><span class="l-ko">스킬 없음</span></span></div>
-            <div class="wire" aria-hidden="true">
-              <div class="wire__nav"><i></i><i></i><i></i></div>
-              <div class="wire__title"></div>
-              <div class="wire__title wire__title--it"></div>
-              <div class="wire__row"><div class="wire__tile"></div><div class="wire__tile"></div><div class="wire__tile"></div></div>
-            </div>
-          </figure>
-          <figure class="specimen">
-            <div class="specimen__cap"><span>run 2 · <span class="l-en">with skill</span><span class="l-ko">스킬 있음</span></span></div>
-            <div class="wire" aria-hidden="true">
-              <div class="wire__nav"><i></i><i></i><i></i></div>
-              <div class="wire__title"></div>
-              <div class="wire__title wire__title--it"></div>
-              <div class="wire__row"><div class="wire__tile"></div><div class="wire__tile"></div><div class="wire__tile"></div></div>
-            </div>
-          </figure>
-        </div>
-        <table class="runs">
-          <caption><span class="l-en">same skeleton, one number apart</span><span class="l-ko">같은 골격, 숫자 하나 차이</span></caption>
-          <thead>
-            <tr><th scope="col"><span class="sr">trait</span></th><th scope="col">run 1</th><th scope="col">run 2</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row"><span class="l-en">ground</span><span class="l-ko">바탕</span></th><td><span class="l-en">warm</span><span class="l-ko">따뜻함</span></td><td><span class="l-en">warm</span><span class="l-ko">따뜻함</span></td></tr>
-            <tr><th scope="row"><span class="l-en">italic slot</span><span class="l-ko">기울인 자리</span></th><td>1</td><td>1</td></tr>
-            <tr><th scope="row"><span class="l-en">cards</span><span class="l-ko">카드</span></th><td>3</td><td>3</td></tr>
-            <tr><th scope="row"><span class="l-en">retry at 390×900</span><span class="l-ko">390×900의 retry</span></th><td>758 px</td><td>959 px</td></tr>
-          </tbody>
-        </table>
-        <p class="note">
-          <span class="l-en">The skill lost that one: its retry sat below the fold. The next comparison made first-action visibility a gate, which is why this page's primary action is inside the first viewport.</span>
-          <span class="l-ko">그 판은 스킬이 졌습니다. Retry가 첫 화면 아래로 내려갔습니다. 다음 비교에서 ‘첫 행동이 보이는가’를 게이트로 넣었고, 이 페이지의 주 행동이 첫 화면 안에 있는 이유도 그것입니다.</span>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 · stages -->
-  <section class="band bench" id="stages" data-band-en="stages" data-band-ko="단계">
+  <!-- ============ 1 · START ============ -->
+  <section class="band band--hero" id="start" data-band data-folio-ko="시작" data-folio-en="start">
     <div class="wrap">
-      <h2 class="sec">
-        <span class="l-en">Seven nodes, and the file each one leaves.</span>
-        <span class="l-ko">일곱 노드, 각자가 남기는 파일.</span>
-      </h2>
-      <p class="lead" style="margin-top:var(--s3);max-width:62ch">
-        <span class="l-en">A stage is not done when it has an opinion. It is done when the artifact is on disk, because the next stage reads the file and not the memory of the conversation.</span>
-        <span class="l-ko">단계는 의견이 생겼을 때 끝나지 않습니다. 파일이 디스크에 있을 때 끝납니다. 다음 단계는 대화의 기억이 아니라 파일을 읽기 때문입니다.</span>
-      </p>
-      <div class="pipe" role="tablist" aria-label="Stages and gates" id="pipe"></div>
-      <div class="pipe__panel" id="pipe-panel" role="tabpanel" tabindex="0" aria-live="polite">
-        <div class="pipe__meta">
-          <p class="pipe__file" id="p-file">design/REFERENCE_SCOUT.md</p>
-          <p class="pipe__role" id="p-role">Reference scout</p>
-        </div>
-        <div class="pipe__body">
-          <p class="pipe__excerpt" id="p-excerpt"></p>
-          <p class="pipe__rule" id="p-rule"></p>
-          <p class="pipe__not"><b id="p-notlabel">Must not:</b> <span id="p-not"></span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 · grouping -->
-  <section class="band proof" id="grouping" data-band-en="grouping" data-band-ko="묶음">
-    <div class="wrap">
-      <div class="right-head">
-        <h2 class="sec">
-          <span class="l-en">Grouping lands before the first word.</span>
-          <span class="l-ko">묶음은 첫 단어보다 먼저 도착합니다.</span>
-        </h2>
-        <p class="body" style="margin-top:var(--s3);margin-left:auto">
-          <span class="l-en">One settings screen, twelve rows. Switch the four cues and watch what the screen claims: how many groups it asserts, how many borders are doing grouping work, how many rows shout.</span>
-          <span class="l-ko">설정 화면 하나, 열두 줄. 네 가지 단서를 껐다 켜면서 화면이 주장하는 것을 보세요. 묶음이 몇 개인지, 테두리 몇 개가 묶음 노릇을 하는지, 몇 줄이 소리치는지.</span>
-        </p>
+      <div class="folio-line">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">제4판 · 2026년 12월</span><span class="en">Fourth edition · December 2026</span>
       </div>
 
-      <div class="benchwrap split--8-4" style="margin-top:var(--s5);display:grid">
-        <div class="screen" id="screen" data-proximity="1" data-region="1" data-similarity="1" data-isolation="1" aria-hidden="true">
-          <div class="g-group">
-            <div class="row"><span>알림</span><span class="row__v">켜짐</span></div>
-            <div class="row"><span>방해 금지</span><span class="row__v">22:00</span></div>
-            <div class="row"><span>진동</span><span class="row__v">보통</span></div>
-          </div>
-          <div class="g-group">
-            <div class="row"><span>화면 밝기</span><span class="row__v">자동</span></div>
-            <div class="row"><span>글자 크기</span><span class="row__v">100%</span></div>
-            <div class="row"><span>자동 재생</span><span class="row__v">와이파이</span></div>
-          </div>
-          <div class="g-group">
-            <div class="row"><span>데이터 절약</span><span class="row__v">꺼짐</span></div>
-            <div class="row"><span>위치</span><span class="row__v">사용 중</span></div>
-            <div class="row"><span>백업</span><span class="row__v">매일</span></div>
-          </div>
-          <div class="g-group">
-            <div class="row"><span>동기화</span><span class="row__v">2분 전</span></div>
-            <div class="row is-key"><span>개발자 옵션</span><span class="row__v">꺼짐</span></div>
-            <div class="row"><span>초기화</span><span class="row__v">—</span></div>
-          </div>
+      <div class="split">
+        <div class="hero__h">
+          <h1>
+            <span class="ko">한 번에 다 그리면,<br>결국 모두 같은<br>화면이 나온다.</span>
+            <span class="en">Draw it all at once,<br>and everyone gets<br>the same screen.</span>
+          </h1>
         </div>
+        <div class="hero__note">
+          <p class="ko">이 페이지도 같은 절차로 지었습니다. 수치는 지금 이 브라우저가 직접 읽은 값입니다.</p>
+          <p class="en">This page was built the same way. Every figure below is read by this browser, now.</p>
+        </div>
+      </div>
 
-        <div class="controls">
-          <button class="switch" type="button" data-cue="proximity" aria-pressed="true">
-            <span><span class="l-en">Proximity</span><span class="l-ko">근접성</span></span><span class="switch__state">on</span>
-          </button>
-          <button class="switch" type="button" data-cue="region" aria-pressed="true">
-            <span><span class="l-en">Common region</span><span class="l-ko">공통 영역</span></span><span class="switch__state">on</span>
-          </button>
-          <button class="switch" type="button" data-cue="similarity" aria-pressed="true">
-            <span><span class="l-en">Similarity</span><span class="l-ko">유사성</span></span><span class="switch__state">on</span>
-          </button>
-          <button class="switch" type="button" data-cue="isolation" aria-pressed="true">
-            <span><span class="l-en">Isolation</span><span class="l-ko">고립 효과</span></span><span class="switch__state">on</span>
-          </button>
-          <button class="switch" type="button" id="squint" aria-pressed="false">
-            <span><span class="l-en">Squint</span><span class="l-ko">눈 가늘게</span></span><span class="switch__state">off</span>
-          </button>
-          <div class="counters">
-            <div><p class="counter__n" id="c-groups">4</p><p class="counter__k"><span class="l-en">groups</span><span class="l-ko">묶음</span></p></div>
-            <div><p class="counter__n" id="c-regions">4</p><p class="counter__k"><span class="l-en">borders</span><span class="l-ko">테두리</span></p></div>
-            <div><p class="counter__n" id="c-emph">1</p><p class="counter__k"><span class="l-en">emphasis</span><span class="l-ko">강조</span></p></div>
-          </div>
-          <p class="sr" id="cue-status" role="status" aria-live="polite"></p>
-          <p class="note">
-            <span class="l-en">A border is the loudest grouping claim on a screen: one false border misleads more than a missing one. With the region off, spacing alone still has to draw the groups.</span>
-            <span class="l-ko">테두리는 화면에서 가장 시끄러운 묶음 주장입니다. 잘못 그은 테두리 하나가 없는 테두리보다 더 많이 속입니다. 공통 영역을 끄면 간격만으로 묶음이 보여야 합니다.</span>
+      <div class="split hero__sub">
+        <div class="hero__copy">
+          <p class="lede">
+            <span class="ko">게슈탈트 디자인 스킬은 화면 하나를 네 단계로 나눕니다. 레퍼런스를 읽는 사람, 방향을 하나로 정하는 사람, 여백과 모서리를 계산하는 사람, 멈춘 화면을 판정하는 사람. 한 사람이 네 가지를 한 번에 하면 결과는 학습 데이터의 평균으로 되돌아갑니다.</span>
+            <span class="en">The Gestalt design skill splits one screen into four stages: someone reads references, someone argues for a single direction, someone computes the edges, someone judges the settled page. One person doing all four at once returns the average of the training data.</span>
           </p>
         </div>
+        <div class="hero__act">
+          <a class="btn btn--solid" href="#install"><span class="ko">설치 두 줄</span><span class="en">Two install lines</span></a>
+          <a class="btn btn--line" href="#score"><span class="ko">채점표 보기</span><span class="en">See the scorecard</span></a>
+        </div>
+        <p class="hero__meta">MIT · no dependency · 7 languages</p>
+      </div>
+
+      <div class="stagewrap">
+        <div class="stagehead">
+          <span class="ko">절차와 남는 파일</span><span class="en">The procedure, and the file it leaves</span>
+          <span class="ko">단계를 누르면 설명으로</span><span class="en">press a stage for its brief</span>
+        </div>
+        <ol class="stages">
+          <li class="stage"><a class="stage__btn" href="#stages" data-stage="0">
+            <p class="stage__n">1</p>
+            <h3 class="stage__t"><span class="ko">탐색</span><span class="en">Scout</span></h3>
+            <p class="stage__j"><span class="ko">레퍼런스를 열고 숫자로 옮긴다</span><span class="en">Opens references, writes down numbers</span></p>
+            <p class="stage__f">REFERENCE_SCOUT.md</p>
+          </a></li>
+          <li class="stage"><a class="stage__btn" href="#stages" data-stage="1">
+            <p class="stage__n">2</p>
+            <h3 class="stage__t"><span class="ko">미술 감독</span><span class="en">Art director</span></h3>
+            <p class="stage__j"><span class="ko">방향 셋 중 하나를 논증한다</span><span class="en">Argues one of three directions</span></p>
+            <p class="stage__f">DESIGN_PLAN.md</p>
+          </a></li>
+          <li class="stage"><a class="stage__btn" href="#stages" data-stage="2">
+            <p class="stage__n">3</p>
+            <h3 class="stage__t"><span class="ko">계약 · 모션</span><span class="en">Contract · motion</span></h3>
+            <p class="stage__j"><span class="ko">치수를 고정하고 움직임을 정한다</span><span class="en">Freezes the edges, names the motion</span></p>
+            <p class="stage__f">CONTRACT.md · MOTION.md</p>
+          </a></li>
+          <li class="stage"><a class="stage__btn" href="#stages" data-stage="3">
+            <p class="stage__n">4</p>
+            <h3 class="stage__t"><span class="ko">시공</span><span class="en">Builders</span></h3>
+            <p class="stage__j"><span class="ko">계획 안에서만 짓는다</span><span class="en">Builds inside the plan only</span></p>
+            <p class="stage__f">section files</p>
+          </a></li>
+          <li class="stage stage--gate"><a class="stage__btn" href="#score">
+            <p class="stage__n"><span class="ko">게이트</span><span class="en">gates</span></p>
+            <h3 class="stage__t">A · B · C</h3>
+            <p class="stage__j"><span class="ko">숫자, 지각, 실제 사용</span><span class="en">Numbers, perception, real use</span></p>
+            <p class="stage__f">QA_REPORT.md</p>
+          </a></li>
+        </ol>
+      </div>
+
+      <div class="proof" role="group" aria-label="이 페이지의 측정값">
+        <p class="proof__h"><span class="ko">이 페이지 · 게이트 A</span><span class="en">This page · gate A</span></p>
+        <dl class="proof__items">
+          <div class="pi"><dt><span class="ko">슬롭</span><span class="en">slop</span></dt><dd id="m-slop">0.0%</dd></div>
+          <div class="pi"><dt><span class="ko">최저 대비</span><span class="en">contrast</span></dt><dd id="m-contrast">—</dd></div>
+          <div class="pi"><dt><span class="ko">24px 미만 타깃</span><span class="en">targets &lt; 24px</span></dt><dd id="m-targets">—</dd></div>
+          <div class="pi"><dt><span class="ko">가로 넘침</span><span class="en">overflow</span></dt><dd id="m-overflow">—</dd></div>
+          <div class="pi"><dt><span class="ko">밴드</span><span class="en">bands</span></dt><dd id="m-bands">—</dd></div>
+        </dl>
+        <button class="btn btn--quiet" id="remeasure" type="button"><span class="ko">다시 재기</span><span class="en">Re-measure</span></button>
       </div>
     </div>
   </section>
 
-  <!-- 5 · slop -->
-  <section class="band bench" id="slop" data-band-en="score" data-band-ko="점수">
+  <!-- ============ 2 · WHY ============ -->
+  <section class="band" id="why" data-band data-folio-ko="왜 같은가" data-folio-en="why">
     <div class="wrap">
-      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--s4)">
-        <div style="max-width:56ch">
-          <h2 class="sec">
-            <span class="l-en">Score a page by pressing its signals.</span>
-            <span class="l-ko">신호를 눌러 페이지의 점수를 매겨 보세요.</span>
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">왜 같은 화면이 나오는가</span><span class="en">why the same screen comes out</span>
+      </div>
+      <div class="split">
+        <div class="why__h">
+          <h2>
+            <span class="ko">같은 브리프로 두 번.<br>결과는 같은 골격이었다.</span>
+            <span class="en">One brief, run twice.<br>The skeleton was the same.</span>
           </h2>
-          <p class="body" style="margin-top:var(--s3)">
-            <span class="l-en">The formula is arithmetic, not taste: weights ÷ (3 × bands) × 100, and a page passes under 5 %. Seven bands give 21 points of capacity. The specimen below is scored on this page's band count.</span>
-            <span class="l-ko">공식은 취향이 아니라 산수입니다. 가중치 합 ÷ (3 × 밴드 수) × 100, 5% 미만이면 통과. 일곱 밴드면 21점이 한도입니다. 아래 견본도 이 페이지의 밴드 수로 계산합니다.</span>
+        </div>
+      </div>
+      <div class="split whygrid">
+        <div class="why__l">
+          <p class="lede">
+            <span class="ko">저장소에는 같은 브리프를 두 번 돌린 기록이 있습니다. 한쪽은 스킬과 함께, 한쪽은 스킬 없이. 스킬 없는 쪽은 레퍼런스를 하나도 열지 않았습니다.</span>
+            <span class="en">The repository holds one brief run twice: once with the skill, once without it. The run without the skill opened no references at all.</span>
+          </p>
+          <p class="lede" style="margin-top:.9em">
+            <span class="ko">두 결과는 모두 따뜻한 종이 위에서 열렸고, 제목 한 단어를 기울였고, 첫 화면에서 같은 순서의 블록으로 읽혔습니다. 스킬을 준 쪽도 구조는 바꾸지 못했습니다.</span>
+            <span class="en">Both opened on warm paper, both set one word of the headline in italic, and both read as the same sequence of blocks in the first viewport. The arm with the skill did not change the structure either.</span>
+          </p>
+          <p class="marginnote">
+            <span class="ko">그 판은 스킬이 졌습니다. 다시 시도 버튼이 첫 화면 아래로 내려갔기 때문입니다. 다음 판부터 ‘주 행동이 첫 화면 안에 있는가’가 게이트가 됐고, 이 페이지의 주 행동이 첫 화면 안에 있는 이유도 그것입니다.</span>
+            <span class="en">The skill lost that round: its retry fell below the first viewport. From the next round on, “is the primary action in the first viewport” became a gate — which is why this page’s primary action sits inside the fold.</span>
+          </p>
+          <div class="fig" role="img" aria-label="390×900에서 다시 시도 버튼의 세로 위치. 스킬 없이는 758px, 스킬과 함께는 959px이고 첫 화면은 900px에서 끝난다.">
+            <p class="fig__t"><span class="ko">다시 시도 버튼의 세로 위치 · 390×900</span><span class="en">retry button’s vertical position · 390×900</span></p>
+            <div class="fig__rows">
+              <div class="fig__row">
+                <span class="fig__l"><span class="ko">스킬 없이</span><span class="en">without</span></span>
+                <span class="fig__track"><i style="width:75.8%"></i></span>
+                <span class="fig__v">758</span>
+              </div>
+              <div class="fig__row">
+                <span class="fig__l"><span class="ko">스킬과 함께</span><span class="en">with</span></span>
+                <span class="fig__track"><i class="over" style="width:95.9%"></i></span>
+                <span class="fig__v over">959</span>
+              </div>
+            </div>
+            <p class="fig__n"><span class="ko">점선은 900px, 첫 화면이 끝나는 자리입니다.</span><span class="en">The dashed line is 900px, where the first viewport ends.</span></p>
+          </div>
+        </div>
+        <div class="why__r">
+          <table class="tbl">
+            <caption>benchmark/rounded/ · results.json · visual-review.md</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="ko">측정</span><span class="en">Measure</span></th>
+                <th scope="col"><span class="ko">스킬 없이</span><span class="en">without</span></th>
+                <th scope="col"><span class="ko">스킬과 함께</span><span class="en">with</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ko">바탕</span><span class="en">ground</span></td><td><span class="ko">따뜻한 미색</span><span class="en">warm</span></td><td><span class="ko">따뜻한 미색</span><span class="en">warm</span></td></tr>
+              <tr><td><span class="ko">기울인 제목 단어</span><span class="en">italic headline word</span></td><td>1</td><td>1</td></tr>
+              <tr class="is-lost"><td><span class="ko">390×900에서 다시 시도 버튼 끝</span><span class="en">retry bottom at 390×900</span></td><td>758px</td><td>959px</td></tr>
+              <tr class="is-lost"><td><span class="ko">첫 화면 안의 주 행동</span><span class="en">primary action in view</span></td><td><span class="ko">있음</span><span class="en">yes</span></td><td><span class="ko">없음</span><span class="en">no</span></td></tr>
+              <tr><td><span class="ko">다시 시도 후 상태</span><span class="en">after retry</span></td><td><span class="ko">개수 그대로</span><span class="en">counts unchanged</span></td><td><span class="ko">완료 개수 갱신</span><span class="en">count updated</span></td></tr>
+            </tbody>
+          </table>
+          <p class="tblnote">
+            <span class="ko">재검토는 이렇게 적었습니다. “두 모바일 화면 모두 브랜드 행, 라벨과 큰 편집 제목, 문단, 설치 링크, 데모 순서로 읽힌다.”</span>
+            <span class="en">The re-review wrote: “Both mobile screens read as brand row → label and large editorial heading → paragraph → installation link → rounded demo.”</span>
+          </p>
+          <blockquote class="quote">
+            <p class="ko">“둘 다 또 미색 종이와 기울인 편집 제목을 골랐다.”</p>
+            <p class="en">“Both picked off-white paper and an italic editorial headline again.”</p>
+            <cite>benchmark/rounded/README.md</cite>
+          </blockquote>
+          <p class="admit">
+            <span class="ko">이 페이지도 미색 종이에 명조 제목입니다. 수렴은 색이 아니라 결정의 수에서 나옵니다. 그 판의 스킬은 첫 화면 구조를 바꾸지 못했고, 그래서 다음 판부터 구조가 게이트가 됐습니다.</span>
+            <span class="en">This page is warm paper with a serif headline too. Convergence is not a colour; it is the number of decisions that repeat. The skill did not change the structure that round, which is why structure became a gate from the next one on.</span>
           </p>
         </div>
-        <p class="note mono" style="max-width:34ch"><span class="l-en">one +1 signal = 4.8 %<br>two signals already fail</span><span class="l-ko">+1 신호 하나 = 4.8%<br>두 개면 이미 떨어집니다</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · STAGES ============ -->
+  <section class="band" id="stages" data-band data-folio-ko="단계" data-folio-en="stages">
+    <div class="wrap">
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">네 단계</span><span class="en">four stages</span>
+      </div>
+      <div class="split">
+        <div class="stages__h">
+          <h2>
+            <span class="ko">단계는 의견이 아니라<br>파일에서 끝난다.</span>
+            <span class="en">A stage ends in a file,<br>not in an opinion.</span>
+          </h2>
+        </div>
+        <div class="stages__b">
+          <p class="lede">
+            <span class="ko">다음 단계는 대화의 기억이 아니라 디스크의 파일을 읽습니다. 그래서 각 단계는 자기 문서를 남기고, 문서가 없으면 다음 단계는 시작하지 않습니다. 아래 넷을 눌러 각 단계가 남기는 것과 하지 않는 것을 보세요.</span>
+            <span class="en">The next stage reads the file on disk, not the memory of a conversation. Each stage leaves its own document, and without one the next stage does not start. Press the four to see what each owns and what it must not do.</span>
+          </p>
+        </div>
       </div>
 
-      <div class="slop-grid">
-        <div class="spec" data-specimen id="spec">
-          <div class="spec__bar">
-            <p class="spec__score" id="spec-score">0.0<span class="unit">%</span></p>
-            <p class="spec__verdict" id="spec-verdict"></p>
-          </div>
-          <div class="meter" aria-hidden="true"><div class="meter__fill" id="meter-fill"></div><div class="meter__thr"></div></div>
-          <div class="frame" id="frame" data-on="" aria-hidden="true">
-            <div class="frame__blob"></div>
-            <p class="frame__eyebrow"><span class="l-en">the launch page</span><span class="l-ko">출시 페이지</span></p>
-            <p class="frame__head"><em><span class="l-en">Ship</span><span class="l-ko">지금</span></em> <span class="frame__clean"><span class="l-en">the first screen</span><span class="l-ko">첫 화면을 내보내기</span></span><span class="frame__alt"><span class="l-en">everything you need</span><span class="l-ko">필요한 모든 것을 한 번에</span></span></p>
-            <div class="frame__cards">
-              <div class="frame__card"><p class="frame__num">01</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-              <div class="frame__card"><p class="frame__num">02</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-              <div class="frame__card"><p class="frame__num">03</p><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-            </div>
-            <div class="frame__cards frame__row--2">
-              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-              <div class="frame__card"><div class="frame__thumb"></div><div class="bar bar--s"></div><div class="bar"></div></div>
-            </div>
-            <span class="frame__cta"><span class="l-en">Get started</span><span class="l-ko">시작하기</span><span class="arw"> →</span></span>
-            <span class="frame__filler"><span class="l-en">Learn more</span><span class="l-ko">더 보기</span></span>
-            <div class="frame__foot"><i></i><i></i><i></i></div>
-          </div>
-          <p class="note" style="margin-top:var(--s3)">
-            <span class="l-en">A specimen, not a screenshot: every element above is markup in this file, and the score is the same formula the ledger runs.</span>
-            <span class="l-ko">스크린샷이 아니라 견본입니다. 위 요소는 모두 이 파일의 마크업이고, 점수는 원장이 쓰는 것과 같은 공식입니다.</span>
-          </p>
+      <div class="stepper">
+        <div class="slist" role="tablist" aria-label="네 단계" aria-orientation="vertical">
+          <button class="sbtn" role="tab" id="t-1" aria-controls="p-1" aria-selected="true">
+            <span class="sbtn__t"><span class="ko">탐색</span><span class="en">Scout</span></span>
+            <span class="sbtn__f">REFERENCE_SCOUT.md</span>
+          </button>
+          <button class="sbtn" role="tab" id="t-2" aria-controls="p-2" aria-selected="false" tabindex="-1">
+            <span class="sbtn__t"><span class="ko">미술 감독</span><span class="en">Art director</span></span>
+            <span class="sbtn__f">DESIGN_PLAN.md</span>
+          </button>
+          <button class="sbtn" role="tab" id="t-3" aria-controls="p-3" aria-selected="false" tabindex="-1">
+            <span class="sbtn__t"><span class="ko">계약 · 모션</span><span class="en">Contract · motion</span></span>
+            <span class="sbtn__f">CONTRACT.md · MOTION.md</span>
+          </button>
+          <button class="sbtn" role="tab" id="t-4" aria-controls="p-4" aria-selected="false" tabindex="-1">
+            <span class="sbtn__t"><span class="ko">시공</span><span class="en">Builders</span></span>
+            <span class="sbtn__f">section files</span>
+          </button>
         </div>
 
-        <div class="signals" id="signals" role="group" aria-label="Slop signals">
-          <button class="sig" type="button" data-sig="eyebrow" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">eyebrow label</span><span class="l-ko">제목 위 라벨</span></span></span><span class="sig__w">+1</span></button>
-          <button class="sig" type="button" data-sig="italic" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">italic word</span><span class="l-ko">기울인 단어</span></span></span><span class="sig__w">+1</span></button>
-          <button class="sig" type="button" data-sig="numbers" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">section numbers</span><span class="l-ko">구역 번호</span></span></span><span class="sig__w">+1</span></button>
-          <button class="sig" type="button" data-sig="arrow" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">arrow on a button</span><span class="l-ko">버튼의 화살표</span></span></span><span class="sig__w">+1</span></button>
-          <button class="sig" type="button" data-sig="filler" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">filler copy</span><span class="l-ko">빈 말</span></span></span><span class="sig__w">+1</span></button>
-          <button class="sig" type="button" data-sig="generic" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">lexicon headline</span><span class="l-ko">상투적 제목</span></span></span><span class="sig__w">+2</span></button>
-          <button class="sig" type="button" data-sig="cards" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">three cards again</span><span class="l-ko">카드 세 장 반복</span></span></span><span class="sig__w">+3</span></button>
-          <button class="sig" type="button" data-sig="blob" aria-pressed="false"><span class="sig__label"><span class="sig__mark"></span><span><span class="l-en">gradient blob</span><span class="l-ko">그라디언트 덩어리</span></span></span><span class="sig__w">+3</span></button>
-          <div class="sig-actions">
-            <button class="btn" id="sig-default" type="button"><span class="l-en">The default pass</span><span class="l-ko">기본 출력</span></button>
-            <button class="btn" id="sig-clear" type="button"><span class="l-en">Clear</span><span class="l-ko">비우기</span></button>
+        <div class="panelwrap">
+          <div class="panel spanel" role="tabpanel" id="p-1" aria-labelledby="t-1" tabindex="0">
+            <div class="spanel__top">
+              <p class="spanel__role"><span class="ko">탐색 담당</span><span class="en">Reference scout</span></p>
+              <p class="spanel__file">design/REFERENCE_SCOUT.md</p>
+            </div>
+            <div class="spanel__body">
+              <div>
+                <p class="spanel__k"><span class="ko">맡는 것</span><span class="en">owns</span></p>
+                <ul>
+                  <li><span class="ko">시각적 질문을 먼저 쓴다</span><span class="en">writes the visual question first</span></li>
+                  <li><span class="ko">레퍼런스 3~5개를 실제로 연다</span><span class="en">opens three to five references</span></li>
+                  <li><span class="ko">칼럼·행 높이·글자 크기를 숫자로 남긴다</span><span class="en">records columns, row height, type size as numbers</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="spanel__k"><span class="ko">하지 않는 것</span><span class="en">must not</span></p>
+                <ul>
+                  <li><span class="ko">레이아웃을 제안하지 않는다</span><span class="en">propose a layout</span></li>
+                  <li><span class="ko">방향을 정하지 않는다</span><span class="en">name a direction</span></li>
+                  <li><span class="ko">코드를 쓰지 않는다</span><span class="en">write code</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="spanel__quote">
+              <p class="ko">“숫자를 모아라, 형용사가 아니라.”</p>
+              <p class="en">“Extract numbers, not adjectives.”</p>
+              <span>orchestrator.md · Stage 1</span>
+            </div>
+            <div class="spanel__foot">
+              <span class="spanel__k"><span class="ko">다음 단계가 읽는 것</span><span class="en">what the next stage reads</span></span>
+              <p><span class="ko">칼럼 폭과 행 높이, 열린 레퍼런스 목록. 방향은 아직 없습니다.</span><span class="en">Column widths, row heights, the list of opened references. No direction yet.</span></p>
+            </div>
+          </div>
+
+          <div class="panel spanel" role="tabpanel" id="p-2" aria-labelledby="t-2" tabindex="0" hidden>
+            <div class="spanel__top">
+              <p class="spanel__role"><span class="ko">미술 감독</span><span class="en">Art director</span></p>
+              <p class="spanel__file">design/DESIGN_PLAN.md</p>
+            </div>
+            <div class="spanel__body">
+              <div>
+                <p class="spanel__k"><span class="ko">맡는 것</span><span class="en">owns</span></p>
+                <ul>
+                  <li><span class="ko">이 페이지의 오독 하나를 정한다</span><span class="en">names the one misread</span></li>
+                  <li><span class="ko">방향 셋을 만들고 하나를 고른다</span><span class="en">builds three directions, chooses one</span></li>
+                  <li><span class="ko">위험한 결정 하나를 남긴다</span><span class="en">keeps one risky move</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="spanel__k"><span class="ko">하지 않는 것</span><span class="en">must not</span></p>
+                <ul>
+                  <li><span class="ko">구현 코드를 쓰지 않는다</span><span class="en">write implementation code</span></li>
+                  <li><span class="ko">모션 타이밍을 정하지 않는다</span><span class="en">set motion timings</span></li>
+                  <li><span class="ko">CSS 산수를 하지 않는다</span><span class="en">do CSS arithmetic</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="spanel__quote">
+              <p class="ko">“위험한 결정이 없는 방향은 안전한 방향이고, 안전한 방향은 수렴한다.”</p>
+              <p class="en">“A direction with no risky move is a safe direction, and safe directions converge.”</p>
+              <span>orchestrator.md · The floor is not a uniform</span>
+            </div>
+            <div class="spanel__foot">
+              <span class="spanel__k"><span class="ko">다음 단계가 읽는 것</span><span class="en">what the next stage reads</span></span>
+              <p><span class="ko">고른 방향 하나와 그 위험. 치수는 아직 없습니다.</span><span class="en">One chosen direction and its risk. No measurements yet.</span></p>
+            </div>
+          </div>
+
+          <div class="panel spanel" role="tabpanel" id="p-3" aria-labelledby="t-3" tabindex="0" hidden>
+            <div class="spanel__top">
+              <p class="spanel__role"><span class="ko">계약 · 모션</span><span class="en">Contract · motion</span></p>
+              <p class="spanel__file">design/CONTRACT.md · design/MOTION.md</p>
+            </div>
+            <div class="spanel__body">
+              <div>
+                <p class="spanel__k"><span class="ko">맡는 것</span><span class="en">owns</span></p>
+                <ul>
+                  <li><span class="ko">토큰을 코드로 고정한다</span><span class="en">tokens as code, one place for a hex value</span></li>
+                  <li><span class="ko">모서리와 여백을 계산한다</span><span class="en">edge and radius arithmetic</span></li>
+                  <li><span class="ko">브레이크포인트와 상태를 정한다</span><span class="en">breakpoints and states</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="spanel__k"><span class="ko">하지 않는 것</span><span class="en">must not</span></p>
+                <ul>
+                  <li><span class="ko">구성을 바꾸지 않는다</span><span class="en">change composition</span></li>
+                  <li><span class="ko">모션을 새로 만들지 않는다</span><span class="en">invent motion</span></li>
+                  <li><span class="ko">카피를 쓰지 않는다</span><span class="en">write copy</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="spanel__quote">
+              <p class="ko">“안쪽 모서리 = 바깥 모서리 − 여백. 이 한 줄이 4px 틈을 없앤다.”</p>
+              <p class="en">“Inner radius = outer radius − padding. This one line removes the 4px gap.”</p>
+              <span>recipes/nested-corners.css</span>
+            </div>
+            <div class="spanel__foot">
+              <span class="spanel__k"><span class="ko">다음 단계가 읽는 것</span><span class="en">what the next stage reads</span></span>
+              <p><span class="ko">토큰, 브레이크포인트, 상태 표. 코드는 아직 없습니다.</span><span class="en">Tokens, breakpoints, a state table. No code yet.</span></p>
+            </div>
+          </div>
+
+          <div class="panel spanel" role="tabpanel" id="p-4" aria-labelledby="t-4" tabindex="0" hidden>
+            <div class="spanel__top">
+              <p class="spanel__role"><span class="ko">시공 담당</span><span class="en">Builders</span></p>
+              <p class="spanel__file"><span class="ko">섹션 파일과 그 CSS</span><span class="en">section files and their CSS</span></p>
+            </div>
+            <div class="spanel__body">
+              <div>
+                <p class="spanel__k"><span class="ko">맡는 것</span><span class="en">owns</span></p>
+                <ul>
+                  <li><span class="ko">계획 안에서만 짓는다</span><span class="en">builds inside the plan</span></li>
+                  <li><span class="ko">첫 섹션은 먼저 감사받는다</span><span class="en">pilot section audited first</span></li>
+                  <li><span class="ko">나머지 섹션을 나눠 짓는다</span><span class="en">one section group each</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="spanel__k"><span class="ko">하지 않는 것</span><span class="en">must not</span></p>
+                <ul>
+                  <li><span class="ko">토큰·색·크기를 더하지 않는다</span><span class="en">add a token, colour or size</span></li>
+                  <li><span class="ko">의존성을 더하지 않는다</span><span class="en">add a dependency</span></li>
+                  <li><span class="ko">카피를 고치지 않는다</span><span class="en">change a copy line</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="spanel__quote">
+              <p class="ko">“계획이 답하지 않는 것은 수정 요청으로 돌아온다.”</p>
+              <p class="en">“Anything the plan does not answer comes back as an amendment request.”</p>
+              <span>design/CONTRACT.md</span>
+            </div>
+            <div class="spanel__foot">
+              <span class="spanel__k"><span class="ko">다음 단계가 읽는 것</span><span class="en">what the next stage reads</span></span>
+              <p><span class="ko">섹션 파일과 그 CSS. 새 토큰은 없습니다.</span><span class="en">Section files and their CSS. No new tokens.</span></p>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6 · gates -->
-  <section class="band proof" id="gates" data-band-en="gates" data-band-ko="게이트">
+  <!-- ============ 4 · BENCH ============ -->
+  <section class="band" id="bench" data-band data-folio-ko="검수대" data-folio-en="bench">
     <div class="wrap">
-      <h2 class="sec">
-        <span class="l-en">What fails a page, and who counts it.</span>
-        <span class="l-ko">무엇이 페이지를 떨어뜨리는지, 누가 세는지.</span>
-      </h2>
-      <p class="body" style="margin-top:var(--s3);max-width:60ch">
-        <span class="l-en">Run in this order: numbers, then real use, then perception on the settled page. A build passes only when all three pass, and no gate may lower another's floor.</span>
-        <span class="l-ko">순서는 정해져 있습니다. 숫자, 실제 사용, 그리고 멈춘 화면에서의 지각. 셋 다 통과해야 통과이고, 어느 게이트도 다른 게이트의 하한을 낮출 수 없습니다.</span>
-      </p>
-      <ul class="gates">
-        <li class="gate">
-          <div class="gate__name"><h3><span class="l-en">A · numbers</span><span class="l-ko">A · 숫자</span></h3><span>audit.mjs · 360 · 1280</span></div>
-          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">tells, slop score, contrast, targets, overflow, palette, radius, motion on layout properties, focus</span><span class="l-ko">버릇 넷, 슬롭 점수, 대비, 타깃 크기, 가로 넘침, 팔레트, 모서리, 레이아웃 속성 트랜지션, 포커스</span></p></div>
-          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">any blocker; score at or above 5 %; one text under its floor; one target under 24 px; one pixel of horizontal scroll</span><span class="l-ko">블로커 하나, 5% 이상의 점수, 하한을 넘은 텍스트 하나, 24px 미만 타깃 하나, 1px의 가로 스크롤</span></p></div>
-        </li>
-        <li class="gate">
-          <div class="gate__name"><h3><span class="l-en">C · real use</span><span class="l-ko">C · 실제 사용</span></h3><span>keyboard · touch · zoom</span></div>
-          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">tab order and focus, touch at 360, 200 % zoom, every state by keyboard, reduced motion, input parity</span><span class="l-ko">탭 순서와 포커스, 360px 터치, 200% 확대, 키보드만으로 모든 상태, 동작 줄이기, 입력 동등성</span></p></div>
-          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">a control only a hover can reach; focus lost after a state change; a state that exists only in the markup</span><span class="l-ko">호버로만 닿는 컨트롤, 상태가 바뀐 뒤 잃어버린 포커스, 마크업에만 있는 상태</span></p></div>
-        </li>
-        <li class="gate">
-          <div class="gate__name"><h3><span class="l-en">B · perception</span><span class="l-ko">B · 지각</span></h3><span>two renders, looked at</span></div>
-          <div><p class="gate__k"><span class="l-en">counts</span><span class="l-ko">세는 것</span></p><p><span class="l-en">first glance, squint, grayscale, signature, risky move, real surface, copy, convergence against the reference log</span><span class="l-ko">첫눈에 잡히는 것, 눈 가늘게, 흑백, 시그니처, 위험한 선택, 실제 UI 표면, 문구, 레퍼런스 로그 대비 수렴</span></p></div>
-          <div class="gate__fail"><p class="gate__k"><span class="l-en">fails when</span><span class="l-ko">떨어뜨리는 것</span></p><p><span class="l-en">a page that is merely clean; a direction with no risky move; a headline that could sit on a competitor's page unchanged</span><span class="l-ko">그저 깔끔하기만 한 페이지, 위험한 선택이 없는 방향, 경쟁사 페이지에 그대로 붙여도 되는 제목</span></p></div>
-        </li>
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">검수대</span><span class="en">the bench</span>
+      </div>
+      <div class="split">
+        <div class="bench__b">
+          <p class="lede">
+            <span class="ko">아래는 공연 예매 화면 하나입니다. 단서를 끄고 켜면 같은 정보가 다른 묶음으로 읽힙니다. 화면 옆의 숫자는 이 페이지가 그 화면에서 실제로 읽은 값입니다.</span>
+            <span class="en">Below is one ticket-booking screen. Turn the cues off and on and the same information reads as a different set of groups. The figures beside it are read from that screen, now.</span>
+          </p>
+        </div>
+        <div class="bench__h">
+          <h2>
+            <span class="ko">묶음은 첫 단어보다<br>먼저 도착한다.</span>
+            <span class="en">Grouping arrives<br>before the first word.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="tool">
+        <div class="tabs" role="tablist" aria-label="검수대 도구">
+          <button class="tab" role="tab" id="tb-group" aria-controls="pg-group" aria-selected="true"><span class="ko">묶음</span><span class="en">Grouping</span></button>
+          <button class="tab" role="tab" id="tb-corner" aria-controls="pg-corner" aria-selected="false" tabindex="-1"><span class="ko">모서리</span><span class="en">Corners</span></button>
+        </div>
+
+        <div id="pg-group" role="tabpanel" aria-labelledby="tb-group">
+          <div class="benchgrid">
+            <div class="stagebox">
+              <div class="screenwrap">
+                <div class="screen" id="screen" data-prox="on" data-region="on" data-sim="on">
+                  <div class="screen__bar">
+                    <p class="screen__name"><span class="ko">겨울 산책</span><span class="en">Winter Walk</span></p>
+                    <p class="screen__date">12.19 — 12.28</p>
+                  </div>
+                  <div class="sgrp">
+                    <p class="sgrp__k"><span class="ko">공연</span><span class="en">SHOW</span></p>
+                    <div class="srow"><span><span class="ko">날짜</span><span class="en">Date</span></span><b><span class="ko">12.19 (금) 19:30</span><span class="en">Fri 19 Dec, 19:30</span></b></div>
+                    <div class="srow"><span><span class="ko">장소</span><span class="en">Venue</span></span><b><span class="ko">예술의전당 토월극장</span><span class="en">Towol Theater</span></b></div>
+                  </div>
+                  <div class="sgrp">
+                    <p class="sgrp__k"><span class="ko">좌석</span><span class="en">SEATS</span></p>
+                    <div class="srow"><span><span class="ko">구역</span><span class="en">Section</span></span><b><span class="ko">R석 · A열</span><span class="en">R · row A</span></b></div>
+                    <div class="srow"><span><span class="ko">번호</span><span class="en">Seat</span></span><b>12, 13</b></div>
+                    <div class="seatmap" aria-hidden="true">
+                      <span></span><span></span><span></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="sgrp">
+                    <p class="sgrp__k"><span class="ko">결제</span><span class="en">PAYMENT</span></p>
+                    <div class="srow"><span><span class="ko">수단</span><span class="en">Method</span></span><b><span class="ko">등록한 카드</span><span class="en">Saved card</span></b></div>
+                    <div class="srow srow--sum"><span><span class="ko">금액</span><span class="en">Total</span></span><b><span class="ko">176,000원</span><span class="en">₩176,000</span></b></div>
+                  </div>
+                </div>
+              </div>
+              <p class="demo"><span class="ko">예시 화면 · 실제 예매가 아닙니다</span><span class="en">A demo screen, not a real booking</span></p>
+              <p class="held" id="held" role="status" aria-live="polite"></p>
+            </div>
+
+            <div>
+              <div class="cues" role="group" aria-label="지각 단서">
+                <button class="cue" data-cue="prox" aria-pressed="true" type="button">
+                  <span class="cue__box" aria-hidden="true"></span>
+                  <span><span class="cue__t"><span class="ko">근접성</span><span class="en">Proximity</span></span><span class="cue__d"><span class="ko">묶음 사이의 간격</span><span class="en">the gap between groups</span></span></span>
+                </button>
+                <button class="cue" data-cue="region" aria-pressed="true" type="button">
+                  <span class="cue__box" aria-hidden="true"></span>
+                  <span><span class="cue__t"><span class="ko">공통 영역</span><span class="en">Common region</span></span><span class="cue__d"><span class="ko">테두리가 묶음을 나눈다</span><span class="en">a border does the grouping</span></span></span>
+                </button>
+                <button class="cue" data-cue="sim" aria-pressed="true" type="button">
+                  <span class="cue__box" aria-hidden="true"></span>
+                  <span><span class="cue__t"><span class="ko">유사성</span><span class="en">Similarity</span></span><span class="cue__d"><span class="ko">세 라벨이 같은 스타일</span><span class="en">three labels, one style</span></span></span>
+                </button>
+                <button class="cue" data-cue="squint" aria-pressed="false" type="button">
+                  <span class="cue__box" aria-hidden="true"></span>
+                  <span><span class="cue__t"><span class="ko">가늘게 보기</span><span class="en">Squint</span></span><span class="cue__d"><span class="ko">세부를 지우고 묶음만 남긴다</span><span class="en">erases detail, leaves groups</span></span></span>
+                </button>
+              </div>
+
+              <dl class="reads">
+                <div class="read"><dt><span class="ko">묶음 간격</span><span class="en">group gap</span></dt><dd><span id="r-gap">20</span><span class="unit">px</span><span class="dim" id="r-dim"></span></dd></div>
+                <div class="read"><dt><span class="ko">테두리</span><span class="en">borders</span></dt><dd><span id="r-border">3</span></dd></div>
+                <div class="read"><dt><span class="ko">같은 라벨</span><span class="en">same label</span></dt><dd><span id="r-label">3</span><span class="unit">/3</span></dd></div>
+              </dl>
+              <p class="verdict" id="verdict"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="pg-corner" role="tabpanel" aria-labelledby="tb-corner" hidden>
+          <div class="corner">
+            <div class="cstage">
+              <div class="ccard" id="ccard">
+                <div class="ccard__in">
+                  <p class="ccard__t"><span class="ko">좌석을 고르면 5분간 잡아 둡니다</span><span class="en">Seats are held for five minutes</span></p>
+                  <div class="cbtn" id="cbtn"><span class="ko">결제하기</span><span class="en">Pay</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="cctrl">
+              <div class="slider">
+                <div class="slider__row"><label for="c-outer"><span class="ko">바깥 모서리</span><span class="en">Outer radius</span></label><output id="o-outer">20px</output></div>
+                <input type="range" id="c-outer" min="0" max="40" step="1" value="20">
+              </div>
+              <div class="slider">
+                <div class="slider__row"><label for="c-pad"><span class="ko">여백</span><span class="en">Padding</span></label><output id="o-pad">10px</output></div>
+                <input type="range" id="c-pad" min="0" max="24" step="1" value="10">
+              </div>
+              <p class="formula" id="c-formula">—</p>
+              <p class="cverdict" id="c-verdict"></p>
+              <button class="btn btn--quiet creset" id="c-reset" type="button"><span class="ko">규칙으로 맞추기</span><span class="en">Snap to the rule</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · SCORE ============ -->
+  <section class="band" id="score" data-band data-folio-ko="채점" data-folio-en="score">
+    <div class="wrap">
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">채점표</span><span class="en">the scorecard</span>
+      </div>
+      <div class="split">
+        <div class="score">
+          <h2 class="score__h"><span class="ko">점수는 산수입니다.</span><span class="en">The score is arithmetic.</span></h2>
+          <p class="score__lead"><span class="ko">신호를 누르면 이 페이지의 점수가 다시 계산됩니다. 지금은 0입니다.</span><span class="en">Press a signal and this page is scored again. Right now it is 0.</span></p>
+          <div class="sfigure">
+            <span class="n" id="s-val">0.0</span><span class="p">%</span>
+            <span class="sverdict" id="s-verdict">pass</span>
+          </div>
+          <p class="sform">
+            <span class="ko">가중치 합 ÷ (3 × 밴드 <b id="s-bands">7</b>) × 100 · 합격선 5%</span>
+            <span class="en">Σ weights ÷ (3 × <b id="s-bands-en">7</b> bands) × 100 · pass under 5%</span>
+          </p>
+          <div class="meter" aria-hidden="true"><span class="meter__fill" id="meter-fill"></span><span class="meter__thr"></span></div>
+          <p class="meter__scale"><span class="s0">0</span><span class="t s5"><span class="ko">합격선 5</span><span class="en">pass 5</span></span><span class="s15">15</span></p>
+
+          <div class="signals" id="signals" role="group" aria-label="슬롭 신호">
+            <button class="sig" data-w="1" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">제목 위 작은 라벨</span><span class="en">eyebrow over a heading</span></span><span class="sig__w">+1</span></button>
+            <button class="sig" data-w="1" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">제목 속 기울인 단어</span><span class="en">italic word in a headline</span></span><span class="sig__w">+1</span></button>
+            <button class="sig" data-w="1" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">구역 번호 01·02·03</span><span class="en">decorative 01 · 02 · 03</span></span><span class="sig__w">+1</span></button>
+            <button class="sig" data-w="1" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">버튼 끝의 화살표</span><span class="en">arrow on a button</span></span><span class="sig__w">+1</span></button>
+            <button class="sig" data-w="1" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">뜻 없는 채우기 문장</span><span class="en">filler copy</span></span><span class="sig__w">+1</span></button>
+            <button class="sig" data-w="2" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">상투적 제목</span><span class="en">headline from the lexicon</span></span><span class="sig__w">+2</span></button>
+            <button class="sig" data-w="3" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">같은 카드 세 장 반복</span><span class="en">the same three cards again</span></span><span class="sig__w">+3</span></button>
+            <button class="sig" data-w="3" aria-pressed="false" type="button"><span class="sig__box" aria-hidden="true"></span><span class="sig__t"><span class="ko">그라디언트 덩어리</span><span class="en">gradient blob</span></span><span class="sig__w">+3</span></button>
+          </div>
+          <div class="sigacts">
+            <button class="btn btn--quiet" id="sig-default" type="button"><span class="ko">기본 출력 재현</span><span class="en">Reproduce the default pass</span></button>
+            <button class="btn btn--quiet" id="sig-clear" type="button"><span class="ko">비우기</span><span class="en">Clear</span></button>
+          </div>
+
+
+        </div>
+
+        <div class="gates">
+          <article class="gate">
+            <h3 class="gate__t"><span class="gate__k">A</span><span class="ko">숫자</span><span class="en">numbers</span></h3>
+            <p><span class="ko">세는 것 — 버릇 넷, 슬롭 점수, 대비, 24px 타깃, 가로 넘침, 팔레트, 모서리, 포커스.</span><span class="en">Counts the four tells, the slop score, contrast, 24px targets, overflow, palette, radii, focus.</span></p>
+            <p class="fail"><span class="ko">떨어지는 것 — 하나라도 하한을 넘으면. 예외는 없다.</span><span class="en">Fails on any one of them. No exceptions.</span></p>
+          </article>
+          <article class="gate">
+            <h3 class="gate__t"><span class="gate__k">B</span><span class="ko">지각</span><span class="en">perception</span></h3>
+            <p><span class="ko">세는 것 — 첫눈에 무엇이 보이는가, 기억나는 것 하나, 다른 제품과 같은 결인가.</span><span class="en">Counts what is seen first, the one thing remembered, whether it reads like another product.</span></p>
+            <p class="fail"><span class="ko">떨어지는 것 — 깨끗하기만 한 방향. 위험한 결정이 없는 페이지.</span><span class="en">Fails a merely clean direction, a page with no risky move.</span></p>
+            <p class="gate__new">
+              <span class="ko">다크 배경에 네온 강조, 오른쪽 반투명 수치 카드, 회색 스켈레톤 박스는 변형이지 예외가 아니다. 슬롭 점수가 0%여도 떨어뜨린다.</span>
+              <span class="en">A dark ground with a neon accent, a translucent figure card on the right, a grey skeleton box: these are variants, not exceptions. They fail even at a 0% slop score.</span>
+            </p>
+          </article>
+          <article class="gate">
+            <h3 class="gate__t"><span class="gate__k">C</span><span class="ko">실제 사용</span><span class="en">real use</span></h3>
+            <p><span class="ko">세는 것 — 탭 순서와 포커스, 360px 터치, 200% 확대, 키보드만으로 모든 상태, 동작 줄이기.</span><span class="en">Counts tab order and focus, touch at 360, 200% zoom, every state by keyboard, reduced motion.</span></p>
+            <p class="fail"><span class="ko">떨어지는 것 — 호버로만 닿는 컨트롤. 상태가 바뀐 뒤 잃어버린 포커스.</span><span class="en">Fails a control only a hover can reach, focus lost after a state change.</span></p>
+          </article>
+          <p class="gates__note">
+            <span class="ko">순서는 정해져 있습니다. 숫자, 실제 사용, 그리고 멈춘 화면에서의 지각. 셋 다 통과해야 통과이고, 어느 게이트도 다른 게이트의 하한을 낮출 수 없습니다.</span>
+            <span class="en">The order is fixed: numbers, real use, then perception on the settled page. All three must pass, and no gate may lower another’s floor.</span>
+          </p>
+          <table class="contrast">
+            <caption><span class="ko">이 페이지의 대비 · 지금 잰 값</span><span class="en">contrast on this page · measured now</span></caption>
+            <tbody>
+              <tr><td><span class="ko">본문 / 종이</span><span class="en">body / paper</span></td><td id="ct-1">—</td></tr>
+              <tr><td><span class="ko">보조 / 종이</span><span class="en">secondary / paper</span></td><td id="ct-2">—</td></tr>
+              <tr><td><span class="ko">종이 / 먹 밴드</span><span class="en">paper / ink band</span></td><td id="ct-3">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · INDEX ============ -->
+  <section class="band" id="index" data-band data-folio-ko="색인" data-folio-en="index">
+    <div class="wrap">
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">색인</span><span class="en">index</span>
+      </div>
+      <div class="split">
+        <div class="idx__h">
+          <h2><span class="ko">이 사이트의 나머지</span><span class="en">The rest of the site</span></h2>
+        </div>
+        <div class="idx__b">
+          <p class="lede">
+            <span class="ko">규칙 본문, 같은 브리프를 두 번 지은 비교, 프롬프트로 고칠 수 없는 세부 여섯 개.</span>
+            <span class="en">The rules themselves, one brief built twice, and six details a prompt cannot fix.</span>
+          </p>
+        </div>
+      </div>
+      <ul class="idx">
+        <li><a href="compare/">
+          <span class="idx__t"><span class="ko">같은 브리프, 두 번</span><span class="en">One brief, built twice</span></span>
+          <span class="idx__d"><span class="ko">정산 콘솔 하나를 스킬 없이와 스킬로. 경고 5 대 0, 대비 실패 22 대 0.</span><span class="en">A settlement console without and with the skill: 5 warnings to 0, 22 contrast failures to 0.</span></span>
+          <span class="idx__f">compare/</span>
+        </a></li>
+        <li><a href="recipes.html">
+          <span class="idx__t"><span class="ko">여섯 가지 레시피</span><span class="en">Six recipes</span></span>
+          <span class="idx__d"><span class="ko">광학 패딩, 겹친 모서리, 폴더 탭, 안전 다각형, 내비 타깃, 파괴적 닫기.</span><span class="en">Optical padding, nested corners, folder tabs, safe polygon, nav hit area, destructive close.</span></span>
+          <span class="idx__f">recipes.html</span>
+        </a></li>
+        <li><a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">
+          <span class="idx__t"><span class="ko">스킬 본문</span><span class="en">The skill itself</span></span>
+          <span class="idx__d"><span class="ko">버릇 넷, 레퍼런스 루프, 시각 검토 절차. 참조 문서 여섯 개.</span><span class="en">Four tells, the reference loop, the visual review. Six references.</span></span>
+          <span class="idx__f">SKILL.md</span>
+        </a></li>
+        <li><a href="https://github.com/hoonex/gestalt-design-skill">
+          <span class="idx__t"><span class="ko">저장소</span><span class="en">Repository</span></span>
+          <span class="idx__d"><span class="ko">hoonex/gestalt-design-skill · MIT · 영어 원본과 번역 여섯 개.</span><span class="en">hoonex/gestalt-design-skill · MIT · English and six translations.</span></span>
+          <span class="idx__f">GitHub</span>
+        </a></li>
       </ul>
-      <p class="note" style="margin-top:var(--s4)">
-        <span class="l-en">These three rows are this page's own result: 0 blockers, 0.0 %, worst pair 5.55:1, targets under 24 px: 0, no horizontal scroll at 360 or 1280. The full report, including what is still open, is in <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md" style="text-decoration:underline">design/QA_REPORT.md</a>.</span>
-        <span class="l-ko">이 세 줄은 이 페이지 자신의 결과입니다. 블로커 0, 0.0%, 가장 낮은 대비 5.55:1, 24px 미만 타깃 0, 360·1280에서 가로 스크롤 없음. 남은 항목까지 적은 전체 보고서는 <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md" style="text-decoration:underline">design/QA_REPORT.md</a>에 있습니다.</span>
-      </p>
     </div>
   </section>
 
-  <!-- 7 · install -->
-  <section class="band bench install" id="install" data-band-en="install" data-band-ko="설치">
+  <!-- ============ 7 · INSTALL ============ -->
+  <section class="band install" id="install" data-band data-folio-ko="설치" data-folio-en="install">
     <div class="wrap">
-      <h2 class="sec">
-        <span class="l-en">Two lines, and the prompt.</span>
-        <span class="l-ko">두 줄, 그리고 프롬프트 하나.</span>
-      </h2>
-      <p class="lead" style="margin-top:var(--s3)">
-        <span class="l-en">Clone the repository and copy one folder into the place your agent loads skills from. Nothing to build, no account, no keys.</span>
-        <span class="l-ko">리포를 받고, 폴더 하나를 에이전트가 스킬을 읽는 위치로 복사하면 끝입니다. 빌드도 계정도 키도 없습니다.</span>
+      <div class="runhead">
+        <span class="ko">게슈탈트 디자인 스킬</span><span class="en">Gestalt design skill</span>
+        <span class="ko">설치</span><span class="en">install</span>
+      </div>
+      <h2><span class="ko">두 줄이면 설치됩니다.</span><span class="en">Two lines and it is installed.</span></h2>
+      <p class="install__lead">
+        <span class="ko">의존성도, 빌드도 없습니다. 스킬 폴더를 에이전트가 읽는 자리에 복사하면 끝나고, 다음 페이지부터 네 단계와 세 게이트가 돕니다.</span>
+        <span class="en">No dependency, no build. Copy the skill folder where your agent reads skills, and from the next page on the four stages and three gates run.</span>
       </p>
-
-      <div class="tabs" role="tablist" aria-label="Install method">
-        <button class="tab" id="tab-term" role="tab" aria-selected="true" aria-controls="panel-term" type="button">terminal</button>
-        <button class="tab" id="tab-prompt" role="tab" aria-selected="false" aria-controls="panel-prompt" type="button">prompt</button>
-      </div>
-
-      <div class="panel" id="panel-term" role="tabpanel" aria-labelledby="tab-term">
-        <div class="cmdbox">
-          <pre id="cmd-term">git clone https://github.com/hoonex/gestalt-design-skill
-cp -R gestalt-design-skill/skills/gestalt-ui-review \
-     "&lt;your agent's skills folder&gt;"</pre>
+      <div class="termwrap">
+        <div class="tabbar" role="tablist" aria-label="설치 방법">
+          <button class="tab" role="tab" id="tb-term" aria-controls="pg-term" aria-selected="true"><span class="ko">터미널</span><span class="en">Terminal</span></button>
+          <button class="tab" role="tab" id="tb-prompt" aria-controls="pg-prompt" aria-selected="false" tabindex="-1"><span class="ko">에이전트 프롬프트</span><span class="en">Agent prompt</span></button>
         </div>
-        <div class="cmdrow">
-          <button class="btn btn--live rule-fill" id="copy-term" type="button" data-copy="cmd-term"><span class="l-en">Copy the two lines</span><span class="l-ko">두 줄 복사</span></button>
-          <span class="note"><span class="l-en">Keep SKILL.md and references together: the skill reads them as one folder.</span><span class="l-ko">SKILL.md와 references는 함께 두세요. 스킬은 이 둘을 한 폴더로 읽습니다.</span></span>
+        <div id="pg-term" role="tabpanel" aria-labelledby="tb-term">
+          <div class="term">
+            <pre id="cmd-term">git clone --depth 1 https://github.com/hoonex/gestalt-design-skill /tmp/gds
+cp -r /tmp/gds/skills/gestalt-ui-review .claude/skills/</pre>
+            <button class="copy" id="copy-term" type="button" data-copy="cmd-term"><span class="ko">복사</span><span class="en">Copy</span></button>
+          </div>
         </div>
-      </div>
-
-      <div class="panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
-        <div class="cmdbox cmdbox--prompt">
-          <pre id="cmd-prompt">Run a page build under the Gestalt orchestrator.
-Read skills/gestalt-ui-review/SKILL.md and references/orchestrator.md first.
-Do not start a stage before the previous artifact exists on disk.
-
-Target: &lt;page&gt;   Brief: &lt;what it must do, for whom, the one misread&gt;
-Widths: 360 and 1280. Slop Score target: under 5%.
-
-1  Reference scout — design/REFERENCE_SCOUT.md: the visual question, three to five
-   references you opened, what all of them share. No layout, no code.
-2  Art director — design/DESIGN_PLAN.md: three directions, the five-axis table, one
-   risky move each, the band map, tokens with floors, copy lexicon, slop audit.
-3  Spec owner and motion owner in parallel — design/CONTRACT.md, design/MOTION.md.
-4  Builders — pilot section audited first, then one section group each.
-A  Gate A numbers: audit.mjs at 360 and 1280, slop under 5 %, no blocker.
-C  Gate C real use: keyboard, touch, zoom, states, reduced motion.
-B  Gate B perception: first glance, signature, risky move, convergence.
-
-Report the references, the choice, the three gates, the score, what is open.</pre>
+        <div id="pg-prompt" role="tabpanel" aria-labelledby="tb-prompt" hidden>
+          <div class="term">
+            <pre id="cmd-prompt">Read skills/gestalt-ui-review/SKILL.md and build this page
+under the orchestrator: 1 scout opens 3–5 references and
+records numbers, 2 art director writes three directions and
+chooses one with its risk named, 3 contract and motion fix
+tokens, edges and breakpoints, 4 builders audit the pilot
+section first. Finish with gates A, B and C, and leave
+design/QA_REPORT.md behind.</pre>
+            <button class="copy" id="copy-prompt" type="button" data-copy="cmd-prompt"><span class="ko">복사</span><span class="en">Copy</span></button>
+          </div>
         </div>
-        <div class="cmdrow">
-          <button class="btn btn--live rule-fill" id="copy-prompt" type="button" data-copy="cmd-prompt"><span class="l-en">Copy the prompt</span><span class="l-ko">프롬프트 복사</span></button>
-          <span class="note"><span class="l-en">Paste it with your target page and brief filled in.</span><span class="l-ko">대상 페이지와 브리프를 채워 붙여 넣으세요.</span></span>
-        </div>
-      </div>
-
-      <div class="files">
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md"><span>SKILL.md</span><span><span class="l-en">the skill</span><span class="l-ko">본문</span></span></a>
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md"><span>references/orchestrator.md</span><span><span class="l-en">four stages, three gates</span><span class="l-ko">네 단계, 세 게이트</span></span></a>
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md"><span>references/reference-directory.md</span><span><span class="l-en">50 sources</span><span class="l-ko">레퍼런스 50곳</span></span></a>
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/visual-review.md"><span>references/visual-review.md</span><span><span class="l-en">the render loop</span><span class="l-ko">렌더 확인 루프</span></span></a>
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/scripts/audit.mjs"><span>scripts/audit.mjs</span><span><span class="l-en">the counter</span><span class="l-ko">숫자 세는 도구</span></span></a>
-        <a class="file" href="https://github.com/hoonex/gestalt-design-skill/blob/main/design/QA_REPORT.md"><span>design/QA_REPORT.md</span><span><span class="l-en">this page's gates</span><span class="l-ko">이 페이지의 게이트</span></span></a>
+        <p class="termfoot">
+          <span class="ko">.claude/skills 자리에 다른 에이전트의 경로를 넣어도 됩니다.</span>
+          <span class="en">Swap .claude/skills for your agent’s skill path.</span>
+          <a href="https://github.com/hoonex/gestalt-design-skill#install">README</a>
+        </p>
       </div>
     </div>
   </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div>
+          <p class="foot__t">게슈탈트 디자인 스킬</p>
+          <p><span class="ko">화면 하나를 네 단계로 나누고 세 게이트로 채점하는, 코딩 에이전트를 위한 디자인 스킬.</span><span class="en">A design skill for coding agents: one screen split into four stages, judged by three gates.</span></p>
+        </div>
+        <div>
+          <p class="foot__k"><span class="ko">지면</span><span class="en">Pages</span></p>
+          <ul>
+            <li><a href="#stages"><span class="ko">네 단계</span><span class="en">Four stages</span></a></li>
+            <li><a href="#bench"><span class="ko">검수대</span><span class="en">The bench</span></a></li>
+            <li><a href="#score"><span class="ko">채점표</span><span class="en">The scorecard</span></a></li>
+            <li><a href="compare/"><span class="ko">비교</span><span class="en">Compare</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="foot__k"><span class="ko">밖으로</span><span class="en">Elsewhere</span></p>
+          <ul>
+            <li><a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a></li>
+            <li><a href="https://github.com/hoonex/gestalt-design-skill/blob/main/LICENSE">MIT License</a></li>
+            <li><a href="https://github.com/hoonex/gestalt-design-skill/tree/main/i18n"><span class="ko">번역 여섯 개</span><span class="en">Six translations</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="foot__measure">
+        <span class="ko">이 페이지는 이 스킬로 지어졌습니다. 서체 Noto Serif KR · Pretendard. 1280 기준 판면 1152px · 12단 · 본문 17/29 · 표제 70. 수치는 이 브라우저가 방금 읽은 값.</span>
+        <span class="en">This page was built with the skill it describes. Type: Noto Serif KR and Pretendard. At 1280: 1152px measure, 12 columns, body 17/29, display 70. Every figure was read by this browser just now.</span>
+      </p>
+    </div>
+  </footer>
+</div>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div>
-      <p><b>Gestalt Design Skill.</b> <span class="l-en">Plain Markdown for coding agents. <span class="nowrap">MIT licensed.</span></span><span class="l-ko">코딩 에이전트를 위한 평범한 마크다운. <span class="nowrap">MIT 라이선스.</span></span></p>
-      <p style="margin-top:6px"><span class="l-en">One HTML file: no tracking, no external request, no webfont.</span><span class="l-ko">HTML 한 장. 추적도, 외부 요청도, 웹폰트도 없습니다.</span></p>
-    </div>
-    <nav aria-label="Footer">
-      <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
-      <a href="compare/"><span class="l-en">Comparisons</span><span class="l-ko">비교</span></a>
-      <a href="recipes.html"><span class="l-en">Recipes</span><span class="l-ko">레시피</span></a>
-      <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/LICENSE">MIT</a>
-    </nav>
-  </div>
-</footer>
+<aside class="folio" aria-hidden="true"><span id="folio-t">시작</span></aside>
 
 <script>
 (function(){
   "use strict";
-  var root=document.documentElement;
-  var $=function(s,r){return (r||document).querySelector(s);};
-  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-  var reduce=function(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;};
-  var lang=function(){return root.dataset.lang==="ko"?"ko":"en";};
-
-  var BANDS=function(){return $$("main > section").length||1;};
+  var lang = "ko";
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
   /* ---------- language ---------- */
-  var TITLE={
-    en:"Gestalt Design Skill — four stages decide, three gates count",
-    ko:"게슈탈트 디자인 스킬 — 네 단계가 정하고, 세 게이트가 셉니다"
-  };
-  var DESC={
-    en:"A design skill in plain Markdown for coding agents: four stages decide, three gates count, and the page is scored before it ships.",
-    ko:"코딩 에이전트를 위한 마크다운 디자인 스킬. 네 단계가 정하고 세 게이트가 세며, 페이지는 배포 전에 점수로 확인됩니다."
-  };
-
-  function applyLang(next){
-    root.dataset.lang=next;
-    root.lang=next;
-    document.title=TITLE[next];
-    var m=document.querySelector('meta[name="description"]');
-    if(m) m.setAttribute("content",DESC[next]);
-    var btn=$("#lang");
-    btn.setAttribute("aria-pressed",next==="ko"?"true":"false");
-    btn.setAttribute("aria-label",next==="ko"?"Switch to English":"한국어로 보기");
-    paintLedger(lastAudit,false);
-    paintPipeline(pipeIndex,"none");
-    paintGrouping();
-    paintSpecimen();
-    paintRailBand();
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    var b = $("#lang");
+    b.textContent = l === "ko" ? "EN" : "KO";
+    b.setAttribute("aria-label", l === "ko" ? "Switch to English" : "한국어로 보기");
+    renderScore(); renderBench(); renderCorner(); measure();
+    drawScore();
+    if (currentBand) {
+      folioT.textContent = currentBand.getAttribute(l === "ko" ? "data-folio-ko" : "data-folio-en");
+    } else { setFolio(); }
   }
+  $("#lang").addEventListener("click", function(){ setLang(lang === "ko" ? "en" : "ko"); });
 
-  /* ---------- the page's own audit ---------- */
-  var LEXICON=["empower","seamless","next-generation","revolutionize","supercharge","cutting-edge","game-changing","best-in-class","effortless","everything you need","built for modern teams","take it to the next level","the future of"];
-  var ARROWS=/[\u2192\u2197\u21aa\u27a1\u279c\u203a\u00bb]\s*$/;
-
-  function visible(el){
-    var s=getComputedStyle(el);
-    if(s.display==="none"||s.visibility==="hidden"||parseFloat(s.opacity)<=0.05) return false;
-    var r=el.getBoundingClientRect();
-    return r.width>0&&r.height>0;
-  }
-  function outsideSpecimen(el){return !el.closest("[data-specimen]");}
-  function parseColor(v){
-    var m=v&&v.match(/rgba?\(([^)]+)\)/);
-    if(!m) return null;
-    var p=m[1].split(/[,\s\/]+/).filter(Boolean).map(Number);
-    return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};
-  }
+  /* ---------- contrast math ---------- */
   function lum(c){
-    var f=function(x){x/=255;return x<=0.03928?x/12.92:Math.pow((x+0.055)/1.055,2.4);};
-    return 0.2126*f(c.r)+0.7152*f(c.g)+0.0722*f(c.b);
+    var m = c.match(/[\d.]+/g).map(Number).slice(0,3).map(function(v){
+      v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4);
+    });
+    return 0.2126*m[0] + 0.7152*m[1] + 0.0722*m[2];
   }
-  function blend(t,b){var a=t.a;return {r:Math.round(t.r*a+b.r*(1-a)),g:Math.round(t.g*a+b.g*(1-a)),b:Math.round(t.b*a+b.b*(1-a)),a:1};}
+  function ratio(a,b){
+    var l1 = lum(a), l2 = lum(b);
+    if (l2 > l1){ var t = l1; l1 = l2; l2 = t; }
+    return (l1 + 0.05) / (l2 + 0.05);
+  }
   function bgOf(el){
-    var node=el,acc=null;
-    while(node&&node!==root){
-      var c=parseColor(getComputedStyle(node).backgroundColor);
-      if(c&&c.a>0){acc=acc?blend(acc,c):c; if(acc.a>=0.99) return acc;}
-      node=node.parentElement;
+    var n = el;
+    while (n && n.nodeType === 1){
+      var c = getComputedStyle(n).backgroundColor;
+      if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") return c;
+      n = n.parentElement;
     }
-    var base=parseColor(getComputedStyle(document.body).backgroundColor)||{r:18,g:21,b:15,a:1};
-    return acc?blend(acc,base):base;
+    return "rgb(255,255,255)";
   }
-  function ratioOf(a,b){
-    var l1=lum(a),l2=lum(b);
-    return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+
+  /* ---------- bands & score ---------- */
+  var bands = $$("[data-band]").length;
+  var signals = $$(".sig");
+  function scoreNow(){
+    var pts = 0;
+    signals.forEach(function(s){ if (s.getAttribute("aria-pressed") === "true") pts += Number(s.dataset.w); });
+    return {pts:pts, pct: pts / (3 * bands) * 100};
   }
-  function textOf(el){return (el.innerText||el.textContent||"").replace(/\s+/g," ").trim();}
+  var target = 0;
+  function drawScore(){
+    var s = scoreNow();
+    target = s.pct;
+    var val = $("#s-val"), v = $("#s-verdict"), fill = $("#meter-fill");
+    val.textContent = s.pct.toFixed(1);
+    var pass = s.pct < 5;
+    v.textContent = pass
+      ? (lang === "ko" ? "통과" : "pass")
+      : (lang === "ko" ? "떨어짐" : "fails");
+    v.classList.toggle("fail", !pass);
+    fill.classList.toggle("fail", !pass);
+    fill.style.width = Math.min(s.pct / 15 * 100, 100) + "%";
+    $("#m-slop").textContent = s.pct.toFixed(1) + "%";
+    $("#m-slop").style.color = pass ? "" : "var(--mark)";
+  }
+  function renderScore(){
+    $("#s-bands").textContent = bands;
+    $("#s-bands-en").textContent = bands;
+    $$(".sig").forEach(function(b){});
+    drawScore();
+  }
+  signals.forEach(function(b){
+    b.addEventListener("click", function(){
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      drawScore();
+    });
+  });
+  $("#sig-clear").addEventListener("click", function(){
+    signals.forEach(function(s){ s.setAttribute("aria-pressed","false"); });
+    drawScore();
+  });
+  $("#sig-default").addEventListener("click", function(){
+    signals.forEach(function(s){ s.setAttribute("aria-pressed","true"); });
+    drawScore();
+  });
 
-  function auditPage(){
-    var heads=$$("h1,h2,h3,h4").filter(visible).filter(outsideSpecimen);
-    var controls=$$('a[href],button,[role="tab"],[role="button"]').filter(visible).filter(outsideSpecimen);
-    var tells=0, detail=[];
+  /* ---------- measure the page ---------- */
+  function measure(){
+    try {
+      var root = document.documentElement;
+      var overflow = Math.max(0, root.scrollWidth - root.clientWidth);
+      var targets = 0;
+      $$("a,button,input,[tabindex]").forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) return;
+        if (getComputedStyle(el).display === "none") return;
+        if (r.height < 24 || r.width < 24) targets++;
+      });
+      var pairs = [
+        [$(".lede"), $("#ct-1")],
+        [$(".marginnote"), $("#ct-2")],
+        [$(".install h2"), $("#ct-3")]
+      ];
+      var min = 99;
+      pairs.forEach(function(p){
+        if (!p[0] || !p[1]) return;
+        var r = ratio(getComputedStyle(p[0]).color, bgOf(p[0]));
+        p[1].textContent = r.toFixed(1) + " : 1";
+        if (r < min) min = r;
+      });
+      $("#m-targets").textContent = targets;
+      $("#m-overflow").textContent = overflow + "px";
+      $("#m-bands").textContent = bands;
+      $("#m-contrast").textContent = (min === 99 ? "—" : min.toFixed(1) + " : 1");
+      drawScore();
+    } catch (e) { /* a measurement must never break the page */ }
+  }
 
-    heads.forEach(function(h){
-      if(Array.prototype.some.call(h.querySelectorAll("em,i,span"),function(e){return visible(e)&&/italic|oblique/.test(getComputedStyle(e).fontStyle);})){tells++;detail.push("italic");}
-      var t=textOf(h);
-      if(/^(0?\d|1\d|2\d)[.)·:\-–—]\s/.test(t)||/^\d{2}$/.test(t)){tells++;detail.push("number");}
-      var prev=h.previousElementSibling;
-      if(prev&&visible(prev)){
-        var pt=textOf(prev), ps=getComputedStyle(prev), hs=getComputedStyle(h);
-        var spaced=parseFloat(ps.letterSpacing)>=parseFloat(ps.fontSize)*0.04;
-        var upper=ps.textTransform==="uppercase"||(/[A-Z]/.test(pt)&&pt===pt.toUpperCase());
-        var small=parseFloat(ps.fontSize)<=parseFloat(hs.fontSize)*0.85;
-        if(pt&&pt.length<=40&&spaced&&upper&&small){tells++;detail.push("eyebrow");}
+  /* ---------- stages tabs ---------- */
+  var tabs = $$(".sbtn");
+  function selectStage(i){
+    tabs.forEach(function(t, j){
+      var on = i === j;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectStage(i); });
+    t.addEventListener("keydown", function(e){
+      var n = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") n = 0;
+      if (e.key === "End") n = tabs.length - 1;
+      if (n !== null){ e.preventDefault(); tabs[n].focus(); selectStage(n); }
+    });
+  });
+
+  $$(".stage__btn").forEach(function(a){
+    if (a.dataset.stage === undefined) return;
+    a.addEventListener("click", function(){
+      var i = Number(a.dataset.stage);
+      if (i >= 0 && i < tabs.length) selectStage(i);
+    });
+  });
+
+  /* ---------- bench tabs ---------- */
+  var benchTabs = [$("#tb-group"), $("#tb-corner")];
+  function selectBench(i){
+    benchTabs.forEach(function(t, j){
+      var on = i === j;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  benchTabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ selectBench(i); });
+    t.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+        e.preventDefault();
+        var n = i === 0 ? 1 : 0;
+        benchTabs[n].focus(); selectBench(n);
       }
     });
-    controls.forEach(function(c){
-      if(ARROWS.test(textOf(c))){tells++;detail.push("arrow");}
+  });
+
+  /* ---------- grouping instrument ---------- */
+  var screen = $("#screen");
+  var cueState = {prox:"on", region:"on", sim:"on", squint:"off"};
+
+  function readBench(){
+    screen.classList.add("is-measuring");
+    var cs = getComputedStyle(screen);
+    var gap = parseFloat(cs.rowGap || cs.gap || "0");
+    var labels = $$(".sgrp__k", screen);
+    var sigs = {};
+    var counts = {};
+    labels.forEach(function(l){
+      var s = getComputedStyle(l);
+      var key = s.fontSize + "|" + s.fontWeight + "|" + s.letterSpacing + "|" + s.color;
+      sigs[key] = (sigs[key] || 0) + 1;
     });
-
-    var bodyText=document.body.innerText.toLowerCase();
-    var specText=$$("[data-specimen]").map(function(e){return e.innerText.toLowerCase();}).join(" ");
-    var lex=0;
-    LEXICON.forEach(function(w){
-      var inBody=bodyText.split(w).length-1;
-      var inSpec=specText.split(w).length-1;
-      lex+=Math.max(0,inBody-inSpec);
+    var best = 0;
+    Object.keys(sigs).forEach(function(k){ if (sigs[k] > best) best = sigs[k]; });
+    var borders = 0;
+    $$(".sgrp", screen).forEach(function(g){
+      if (parseFloat(getComputedStyle(g).borderTopWidth) > 0) borders++;
     });
-
-    var threeCol=0;
-    $$("main *").filter(visible).forEach(function(el){
-      var s=getComputedStyle(el);
-      if(s.display!=="grid") return;
-      var cols=s.gridTemplateColumns.split(" ").filter(Boolean);
-      if(cols.length===3&&cols[0]===cols[1]&&cols[1]===cols[2]) threeCol++;
-    });
-    var gridWeight=threeCol>1?(threeCol-1)*3:0;
-
-    var fancy=$$("*").filter(visible).filter(outsideSpecimen).filter(function(el){
-      var s=getComputedStyle(el);
-      return /gradient/.test(s.backgroundImage)&&el.getBoundingClientRect().width*el.getBoundingClientRect().height>20000;
-    }).length;
-
-    var filler=0;
-    ["learn more","get started","lorem ipsum"].forEach(function(w){
-      var inBody=bodyText.split(w).length-1;
-      var inSpec=specText.split(w).length-1;
-      filler+=Math.max(0,inBody-inSpec);
-    });
-
-    var loops=0;
-    if(document.getAnimations){loops=document.getAnimations().filter(function(a){
-      var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
-      return t&&t.iterations===Infinity;
-    }).length;}
-
-    var signs=[
-      {name:"tells",w:1,count:tells},
-      {name:"lexicon",w:2,count:lex},
-      {name:"grid",w:3,count:gridWeight},
-      {name:"gradient",w:3,count:fancy},
-      {name:"filler",w:1,count:filler},
-      {name:"loops",w:1,count:loops}
-    ];
-    var sum=0,fired=0;
-    signs.forEach(function(s){sum+=s.w*s.count; if(s.count>0) fired++;});
-    var bands=BANDS();
-    var score=sum/(3*bands)*100;
-
-    var worst={ratio:99,where:""},fails=0,checked=0;
-    $$("body *").filter(visible).filter(outsideSpecimen).forEach(function(el){
-      var own=Array.prototype.filter.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();}).map(function(n){return n.textContent.trim();}).join(" ");
-      if(!own) return;
-      var s=getComputedStyle(el);
-      if(s.backgroundImage&&s.backgroundImage!=="none") return;
-      var fg=parseColor(s.color);
-      if(!fg) return;
-      var bg=bgOf(el);
-      var r=ratioOf(blend(fg,bg),bg);
-      checked++;
-      if(r<4.5) fails++;
-      if(r<worst.ratio) worst={ratio:r,where:own.slice(0,20)};
-    });
-
-    var tiny=0;
-    controls.forEach(function(c){
-      var s=getComputedStyle(c);
-      var inline=s.display==="inline";
-      var prose=c.closest("p,li,td,dd,figcaption,blockquote");
-      if(inline&&prose&&textOf(prose).length>60) return;
-      var b=c.getBoundingClientRect();
-      if(b.width>0&&(b.width<24||b.height<24)) tiny++;
-    });
-
-    var overflow=Math.max(0,document.scrollingElement.scrollWidth-window.innerWidth);
-
-    return {score:score,sum:sum,bands:bands,tells:tells,detail:detail,fired:fired,
-      contrast:worst.ratio,contrastWhere:worst.where,contrastFails:fails,checked:checked,
-      tiny:tiny,overflow:overflow,width:window.innerWidth,height:window.innerHeight};
+    requestAnimationFrame(function(){ screen.classList.remove("is-measuring"); });
+    return {gap:Math.round(gap), same:best, total:labels.length, borders:borders};
   }
 
-  var lastAudit=null;
-
-  function paintLedger(data,animate){
-    if(!data) return;
-    var L=lang();
-    var rows=[
-      {k:L==="ko"?"AI 버릇 넷":"default tells", v:data.tells},
-      {k:L==="ko"?"대비, 가장 낮은 쌍":"contrast, worst pair", v:data.contrast.toFixed(2)+" : 1"},
-      {k:L==="ko"?"24px 미만 타깃":"targets under 24 px", v:data.tiny},
-      {k:L==="ko"?"가로 넘침 · "+data.width+"px":"overflow · "+data.width+" px", v:data.overflow+" px"},
-      {k:L==="ko"?"밴드 (= 점수 분모)":"bands (score denominator)", v:data.bands},
-      {k:L==="ko"?"걸린 신호 · 6종":"signals fired · 6 families", v:data.fired}
-    ];
-    var box=$("#ledger-rows");
-    box.innerHTML=rows.map(function(r,i){
-      return '<div class="ledger__row" style="--i:'+i+'"><dt>'+r.k+'</dt><dd>'+r.v+'</dd></div>';
-    }).join("");
-    var fig=$("#ledger-score");
-    var verdict=$("#ledger-verdict");
-    var pass=data.score<5&&data.tells===0&&data.tiny===0&&data.overflow===0&&data.contrastFails===0;
-    verdict.className="ledger__verdict"+(pass?"":" is-fail");
-    verdict.textContent=(pass?(L==="ko"?"슬롭 점수 · 통과":"slop score · pass"):(L==="ko"?"슬롭 점수 · 실패":"slop score · fail"));
-    var target=data.score;
-    if(!animate||reduce()){
-      fig.innerHTML=target.toFixed(1)+'<span class="unit">%</span>';
-      return;
+  function renderBench(){
+    var r = readBench();
+    $("#r-gap").textContent = r.gap;
+    $("#r-border").textContent = r.borders;
+    $("#r-label").textContent = r.same;
+    var dim = $("#r-dim");
+    dim.style.width = Math.min(r.gap * 2, 46) + "px";
+    var v = $("#verdict");
+    var ko, en;
+    if (r.borders >= 3){
+      ko = "테두리 셋이 간격 대신 묶음을 나눕니다. 테두리를 끄면 같은 정보가 한 덩어리로 흐릅니다.";
+      en = "Three borders are doing the grouping instead of the gap. Turn them off and the same rows run together.";
+    } else if (r.gap >= 16 && r.same === r.total){
+      ko = "테두리 없이 간격과 같은 라벨만으로 세 묶음이 섭니다.";
+      en = "With no borders, the gap and three identical labels alone hold three groups.";
+    } else if (r.same < r.total){
+      ko = "라벨 셋이 서로 다른 스타일이면 눈은 묶음을 놓칩니다. 간격이 남아도 마찬가지입니다.";
+      en = "When the three labels differ, the eye loses the grouping — even with the gap left in place.";
+    } else {
+      ko = "간격이 6px로 줄면 세 묶음이 한 덩어리로 읽힙니다.";
+      en = "At a 6px gap the three groups read as one block.";
     }
-    var t0=null, dur=420;
-    function step(ts){
-      if(t0===null) t0=ts;
-      var p=Math.min(1,(ts-t0)/dur);
-      var e=1-Math.pow(1-p,3);
-      fig.innerHTML=(target*e).toFixed(1)+'<span class="unit">%</span>';
-      if(p<1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+    v.innerHTML = '<span class="ko">' + ko + '</span><span class="en">' + en + '</span>';
+    $("#held").textContent = lang === "ko"
+      ? "지금 화면: 간격 " + r.gap + "px, 테두리 " + r.borders + ", 같은 라벨 " + r.same + "/" + r.total
+      : "Now: gap " + r.gap + "px, borders " + r.borders + ", same labels " + r.same + "/" + r.total;
   }
 
-  function runAudit(animate){
-    var led=$("#ledger");
-    lastAudit=auditPage();
-    if(animate&&!reduce()){
-      led.classList.remove("is-running");
-      void led.offsetWidth;
-      led.classList.add("is-running");
-      setTimeout(function(){led.classList.remove("is-running");},900);
-    }
-    paintLedger(lastAudit,animate);
-  }
-
-  /* ---------- pipeline ---------- */
-  var NODES=[
-    {n:"1",file:"design/REFERENCE_SCOUT.md",
-     name:{en:"Reference scout",ko:"레퍼런스 탐색"},
-     excerpt:{en:"“Visual question: how does a person see at a glance that this page is a design review that already ran?”",
-              ko:"“시각적 질문: 방문자가 한눈에 이 페이지가 이미 돌아간 디자인 리뷰임을 알 수 있는가?”"},
-     rule:{en:"Five sources opened at 1280×900 and measured: columns, rows visible at 900 px, type sizes, ground and ink values, one transition with its duration, three domain words. Two of them new to the log.",
-           ko:"다섯 곳을 1280×900에서 직접 열어 쟀습니다. 칼럼 수, 900px에서 보이는 행 수, 활자 크기, 바탕과 잉크 값, 본 전환 하나와 그 시간, 도메인 단어 셋. 그중 둘은 로그에 없던 곳입니다."},
-     not:{en:"propose a layout, name a direction, write code",ko:"레이아웃 제안, 방향 지정, 코드 작성"}},
-    {n:"2",file:"design/DESIGN_PLAN.md",
-     name:{en:"Art director",ko:"아트 디렉션"},
-     excerpt:{en:"“Band 2 is asymmetric 5/7, because the claim has to be read before the specimens that prove it.”",
-              ko:"“2번 밴드는 5대7 비대칭입니다. 주장을 먼저 읽고, 그것을 증명하는 견본을 보게 하려는 것입니다.”"},
-     rule:{en:"Three directions on five axes, one risky move each with its reason, the band map, tokens with floors, every state, one signature detail, a copy lexicon and five banned phrases.",
-           ko:"다섯 축 위의 방향 셋, 각각의 위험한 선택과 그 이유, 밴드 맵, 하한이 붙은 토큰, 모든 상태, 시그니처 하나, 문구 사전과 금지 문구 다섯."},
-     not:{en:"write implementation code, set timings, do CSS arithmetic",ko:"구현 코드, 타이밍, CSS 산수"}},
-    {n:"3",file:"design/CONTRACT.md · design/MOTION.md",
-     name:{en:"Spec owner · motion owner",ko:"규격 담당 · 모션 담당"},
-     excerpt:{en:"“inner = outer − padding − border: 22 − 8 − 1 = 13, set to the scale's 14.”",
-              ko:"“안쪽 = 바깥 − 패딩 − 테두리: 22 − 8 − 1 = 13, 스케일의 14로 맞춤.”"},
-     rule:{en:"Both run in parallel and hand over together: tokens as code, breakpoints, edge arithmetic, and every event with its duration, easing and reduced-motion end state.",
-           ko:"둘은 동시에 진행해 함께 넘깁니다. 코드가 된 토큰, 브레이크포인트, 모서리와 간격의 산수, 그리고 모든 이벤트의 시간·곡선·동작 줄이기 종착 상태."},
-     not:{en:"change composition, invent copy, add a colour",ko:"구도 변경, 문구 창작, 색 추가"}},
-    {n:"4",file:"section files · their CSS",
-     name:{en:"Builders",ko:"시공"},
-     excerpt:{en:"“No builder adds a colour, a radius, a size, a dependency, a keyframe or a copy line.”",
-              ko:"“시공 담당은 색도, 모서리도, 크기도, 의존성도, 키프레임도, 문구도 더하지 않습니다.”"},
-     rule:{en:"The riskiest band is built and audited alone first, then two to four builders take one section group each against the three closed documents, and the spec owner merges in page order.",
-           ko:"가장 위험한 밴드를 먼저 혼자 짓고 감사한 뒤, 둘에서 넷이 구역 묶음을 하나씩 맡아 닫힌 문서 셋만 보고 짓고, 규격 담당이 페이지 순서로 합칩니다."},
-     not:{en:"invent a token, a keyframe or a sentence",ko:"토큰·키프레임·문장 창작"}},
-    {n:"A",file:"design/QA_REPORT.md § A",
-     name:{en:"Gate A · numbers",ko:"게이트 A · 숫자"},
-     excerpt:{en:"“0 blockers; slop 0.0 %; worst pair 6.63:1; targets under 24 px: 0; overflow at 360: 0 px.”",
-              ko:"“블로커 0, 슬롭 0.0%, 가장 낮은 대비 6.63:1, 24px 미만 타깃 0, 360px 넘침 0px.”"},
-     rule:{en:"The static audit, then the render at 360×800 and 1280×900, three rounds on the same finding at most — and a threshold is never lowered to close one.",
-           ko:"정적 감사 뒤 360×800과 1280×900에서 렌더 감사. 같은 지적은 세 번까지만 고치고, 문턱을 낮춰 닫지 않습니다."},
-     not:{en:"judge taste, redesign, accept a blocker",ko:"취향 심사, 재설계, 블로커 수용"}},
-    {n:"C",file:"design/QA_REPORT.md § C",
-     name:{en:"Gate C · real use",ko:"게이트 C · 실제 사용"},
-     excerpt:{en:"“Tab order follows DOM order; focus is visible at every stop and never lost after a state change; 360 px targets are 44 px.”",
-              ko:"“탭 순서는 DOM 순서를 따르고, 모든 정지점에서 포커스가 보이며 상태가 바뀐 뒤에도 잃지 않습니다. 360px 타깃은 44px입니다.”"},
-     rule:{en:"Keyboard alone through every state, touch at 360, 200 % zoom, and the reduced-motion branch showing end states rather than removing them.",
-           ko:"모든 상태를 키보드만으로, 360px 터치, 200% 확대, 그리고 동작 줄이기에서 상태를 지우지 않고 종착 상태로 보여 주는지."},
-     not:{en:"judge visual craft, lower a floor",ko:"시각 완성도 심사, 하한 인하"}},
-    {n:"B",file:"design/QA_REPORT.md § B",
-     name:{en:"Gate B · perception",ko:"게이트 B · 지각"},
-     excerpt:{en:"“First glance lands on the ledger, not the headline: the number is the object of the task.”",
-              ko:"“첫눈은 제목이 아니라 원장에 닿습니다. 이 페이지의 과업이 그 숫자이기 때문입니다.”"},
-     rule:{en:"Squint, grayscale, count the competing accents, name the risky move and check it survived the build, then compare ground, type and skeleton with the last row of the reference log.",
-           ko:"눈을 가늘게, 흑백으로, 경쟁하는 강조를 세고, 위험한 선택이 시공에서 살아남았는지 확인한 뒤 레퍼런스 로그 마지막 행과 바탕·활자·첫 화면 골격을 비교합니다."},
-     not:{en:"ask for a colour tweak where the composition is the problem",ko:"구도가 문제인데 색만 만지라고 하기"}}
-  ];
-  var pipeIndex=0;
-
-  function buildPipe(){
-    var pipe=$("#pipe");
-    pipe.innerHTML=NODES.map(function(nd,i){
-      return '<button class="pipe__tab" role="tab" id="ptab-'+i+'" aria-selected="'+(i===0)+'" aria-controls="pipe-panel" tabindex="'+(i===0?0:-1)+'" data-i="'+i+'">'+
-        '<span class="pipe__n">'+nd.n+'</span><span class="pipe__name"><span class="l-en">'+nd.name.en+'</span><span class="l-ko">'+nd.name.ko+'</span></span></button>';
-    }).join("");
-    $$(".pipe__tab").forEach(function(b){
-      b.addEventListener("click",function(){selectPipe(Number(b.dataset.i));});
-      b.addEventListener("keydown",function(e){
-        var i=Number(b.dataset.i),next=null;
-        if(e.key==="ArrowRight") next=(i+1)%NODES.length;
-        else if(e.key==="ArrowLeft") next=(i-1+NODES.length)%NODES.length;
-        else if(e.key==="Home") next=0;
-        else if(e.key==="End") next=NODES.length-1;
-        if(next!==null){e.preventDefault();selectPipe(next);$("#ptab-"+next).focus();}
-      });
+  $$(".cue").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.dataset.cue;
+      var on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", on ? "false" : "true");
+      if (k === "squint"){
+        screen.classList.toggle("is-squint", !on);
+      } else {
+        screen.dataset[k] = on ? "off" : "on";
+      }
+      renderBench();
     });
-  }
+  });
 
-  function selectPipe(i){
-    var dir=i>pipeIndex?1:(i<pipeIndex?-1:0);
-    pipeIndex=i;
-    $$(".pipe__tab").forEach(function(b,j){
-      b.setAttribute("aria-selected",String(j===i));
-      b.tabIndex=j===i?0:-1;
-    });
-    paintPipeline(i,dir);
-  }
-
-  function paintPipeline(i,dir){
-    var nd=NODES[i],L=lang();
-    $("#p-file").textContent=nd.file;
-    $("#p-role").textContent=nd.name[L];
-    $("#p-excerpt").textContent=nd.excerpt[L];
-    $("#p-rule").textContent=nd.rule[L];
-    $("#p-not").textContent=nd.not[L];
-    $("#p-notlabel").textContent=L==="ko"?"하면 안 되는 것:":"Must not:";
-    if(dir!=="none"&&!reduce()){
-      var panel=$("#pipe-panel");
-      panel.dataset.dir=String(dir);
-      panel.classList.remove("is-swapping");
-      void panel.offsetWidth;
-      panel.classList.add("is-swapping");
+  /* ---------- corners instrument ---------- */
+  var card = $("#ccard"), outer = $("#c-outer"), pad = $("#c-pad");
+  function renderCorner(){
+    var o = Number(outer.value), p = Number(pad.value);
+    card.style.setProperty("--ro", o + "px");
+    card.style.setProperty("--pad", p + "px");
+    $("#o-outer").textContent = o + "px";
+    $("#o-pad").textContent = p + "px";
+    var inner = Math.max(0, o - p);
+    $("#c-formula").innerHTML = lang === "ko"
+      ? "안쪽 <b>" + inner + "px</b> = 바깥 " + o + "px − 여백 " + p + "px"
+      : "inner <b>" + inner + "px</b> = outer " + o + "px − padding " + p + "px";
+    var v = $("#c-verdict");
+    if (p > 0 && inner === 0){
+      v.textContent = lang === "ko" ? "여백이 모서리를 먹었습니다. 버튼이 카드의 곡선을 뚫고 나옵니다." : "The padding has eaten the corner; the button breaks through the card’s curve.";
+      v.classList.add("bad");
+    } else if (p > 0 && Math.abs(inner - (o - p)) < 0.5){
+      v.textContent = lang === "ko" ? "규칙에 맞습니다. 두 곡선이 같은 중심을 씁니다." : "On the rule. Both curves share one centre.";
+      v.classList.remove("bad");
+    } else {
+      v.textContent = lang === "ko" ? "여백이 없으면 안쪽도 바깥과 같은 반지름입니다." : "With no padding, the inner radius equals the outer.";
+      v.classList.remove("bad");
     }
   }
-
-  /* ---------- grouping ---------- */
-  var CUES=["proximity","region","similarity","isolation"];
-  var cueOn={proximity:true,region:true,similarity:true,isolation:true};
-  var squintOn=false;
-
-  function paintGrouping(){
-    var L=lang(),screen=$("#screen");
-    CUES.forEach(function(k){screen.setAttribute("data-"+k,cueOn[k]?"1":"0");});
-    $$(".switch[data-cue]").forEach(function(b){
-      var k=b.dataset.cue;
-      b.setAttribute("aria-pressed",String(!!cueOn[k]));
-      b.querySelector(".switch__state").textContent=cueOn[k]?(L==="ko"?"켜짐":"on"):(L==="ko"?"꺼짐":"off");
-    });
-    var groups=(cueOn.proximity||cueOn.region)?4:1;
-    var regions=cueOn.region?4:0;
-    var emph=cueOn.isolation?1:0;
-    $("#c-groups").textContent=groups;
-    $("#c-regions").textContent=regions;
-    $("#c-emph").textContent=emph;
-    var sq=$("#squint");
-    sq.setAttribute("aria-pressed",String(squintOn));
-    sq.querySelector(".switch__state").textContent=squintOn?(L==="ko"?"켜짐":"on"):(L==="ko"?"꺼짐":"off");
-    screen.classList.toggle("is-squint",squintOn);
-    var st=$("#cue-status");
-    st.textContent=L==="ko"
-      ? groups+"개 묶음, 테두리 "+regions+"개, 강조 "+emph+"개."
-      : groups+" groups, "+regions+" borders, "+emph+" emphasised.";
-  }
-
-  /* ---------- slop specimen ---------- */
-  var SIGS=[
-    {id:"eyebrow",w:1},{id:"italic",w:1},{id:"numbers",w:1},{id:"arrow",w:1},
-    {id:"filler",w:1},{id:"generic",w:2},{id:"cards",w:3},{id:"blob",w:3}
-  ];
-  var on={};
-
-  function paintSpecimen(){
-    var L=lang(),frame=$("#frame"),sum=0;
-    var names=[];
-    SIGS.forEach(function(s){
-      if(on[s.id]){sum+=s.w;names.push(s.id);}
-    });
-    frame.dataset.on=names.join(" ");
-    $$(".sig").forEach(function(b){
-      b.setAttribute("aria-pressed",String(!!on[b.dataset.sig]));
-    });
-    var bands=BANDS();
-    var score=sum/(3*bands)*100;
-    $("#spec-score").innerHTML=score.toFixed(1)+'<span class="unit">%</span>';
-    var v=$("#spec-verdict");
-    var pass=score<5;
-    v.className="spec__verdict"+(pass?"":" is-fail");
-    v.textContent=pass
-      ? (L==="ko"?"통과 · 한도 21점 중 "+sum+"점":"pass · "+sum+" of 21 points")
-      : (L==="ko"?"실패 · 한도 21점 중 "+sum+"점":"fail · "+sum+" of 21 points");
-    var fill=$("#meter-fill");
-    var pct=Math.min(score,20)/20;
-    fill.style.transform="scaleX("+pct.toFixed(4)+")";
-  }
+  outer.addEventListener("input", renderCorner);
+  pad.addEventListener("input", renderCorner);
+  $("#c-reset").addEventListener("click", function(){
+    outer.value = 20; pad.value = 10; renderCorner();
+  });
 
   /* ---------- copy ---------- */
-  function copyText(text,btn,doneLabel){
-    var restore=btn.querySelector(".l-en")||btn;
-    var prior=btn.getAttribute("data-prior");
-    function done(){
-      btn.classList.add("is-copied");
-      if(!prior){btn.setAttribute("data-prior",btn.innerHTML);}
-      btn.innerHTML='<span class="l-en">'+doneLabel.en+'</span><span class="l-ko">'+doneLabel.ko+'</span>';
-      setTimeout(function(){
-        if(prior) btn.innerHTML=prior;
-        btn.removeAttribute("data-prior");
-        btn.classList.remove("is-copied");
-      },2200);
+  $$(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = document.getElementById(btn.dataset.copy);
+      var text = el.textContent;
+      var done = function(){
+        var old = btn.innerHTML;
+        btn.innerHTML = lang === "ko" ? "복사됨" : "Copied";
+        btn.dataset.done = "1";
+        setTimeout(function(){ btn.innerHTML = old; delete btn.dataset.done; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){ btn.focus(); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- folio ---------- */
+  var folioT = $("#folio-t");
+  var currentBand = null;
+  var bandEls = $$("[data-band]");
+  function setFolio(){
+    if (!folioT) return;
+    var mid = window.innerHeight * 0.5, best = null;
+    for (var i = 0; i < bandEls.length; i++){
+      var r = bandEls[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) best = bandEls[i];
     }
-    function fail(){
-      var pre=document.querySelector("#"+btn.dataset.copy+"");
-      if(pre){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}
-      done();
+    if (!best) return;
+    if (best !== currentBand){
+      currentBand = best;
+      var f = best.getAttribute(lang === "ko" ? "data-folio-ko" : "data-folio-en");
+      if (f) folioT.textContent = f;
     }
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fail);}
-    else fail();
   }
+  window.addEventListener("scroll", setFolio, {passive:true});
 
-  var CMD="git clone https://github.com/hoonex/gestalt-design-skill\ncp -R gestalt-design-skill/skills/gestalt-ui-review \\\n     \"<your agent's skills folder>\"";
-
-  function wireCopy(){
-    var hc=$("#hero-copy");
-    hc.addEventListener("click",function(){copyText(CMD,hc,{en:"Copied — paste it in your shell",ko:"복사됨 — 셸에 붙여 넣으세요"});});
-    $$("[data-copy]").forEach(function(b){
-      b.addEventListener("click",function(){
-        var pre=document.getElementById(b.dataset.copy);
-        copyText(pre.innerText.replace(/\u00a0/g," "),b,{en:"Copied",ko:"복사됨"});
-      });
-    });
-  }
-
-  /* ---------- install tabs ---------- */
-  function wireTabs(){
-    var tabs=[$("#tab-term"),$("#tab-prompt")];
-    var panels=[$("#panel-term"),$("#panel-prompt")];
-    function select(i){
-      tabs.forEach(function(t,j){
-        t.setAttribute("aria-selected",String(i===j));
-        if(i===j){t.removeAttribute("tabindex");}else{t.setAttribute("tabindex","-1");}
-      });
-      panels.forEach(function(p,j){p.hidden=i!==j;});
-    }
-    tabs.forEach(function(t,i){
-      t.addEventListener("click",function(){select(i);});
-      t.addEventListener("keydown",function(e){
-        if(e.key==="ArrowRight"&&i===0){select(1);tabs[1].focus();}
-        else if(e.key==="ArrowLeft"&&i===1){select(0);tabs[0].focus();}
-      });
-    });
-  }
-
-  /* ---------- scroll marker ---------- */
-  var bandName=null;
-  function paintRailBand(){
-    if(!bandName) return;
-    var sec=bandName;
-    $("#rail-band").textContent=sec.getAttribute(lang()==="ko"?"data-band-ko":"data-band-en")||"";
-  }
-  function wireScroll(){
-    var sections=$$("main > section");
-    function prog(){
-      var doc=document.documentElement;
-      var max=doc.scrollHeight-window.innerHeight;
-      var p=max>0?Math.min(1,doc.scrollTop/max):0;
-      $("#progress").style.transform="scaleX("+p.toFixed(4)+")";
-    }
-    prog();
-    window.addEventListener("scroll",prog,{passive:true});
-    window.addEventListener("resize",prog);
-    if("IntersectionObserver" in window){
-      var io=new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if(en.isIntersecting){bandName=en.target;paintRailBand();}
-        });
-      },{rootMargin:"-45% 0px -50% 0px"});
-      sections.forEach(function(s){io.observe(s);});
-    }
-    $$("main a[href^='#']").forEach(function(a){});
-  }
-
-  /* ---------- boot ---------- */
-  function boot(){
-    buildPipe();
-    wireCopy();
-    wireTabs();
-    wireScroll();
-
-    $$(".switch[data-cue]").forEach(function(b){
-      b.addEventListener("click",function(){
-        var k=b.dataset.cue;
-        cueOn[k]=!cueOn[k];
-        paintGrouping();
-      });
-    });
-    $("#squint").addEventListener("click",function(){squintOn=!squintOn;paintGrouping();});
-    $$(".sig").forEach(function(b){
-      b.addEventListener("click",function(){
-        var id=b.dataset.sig;
-        on[id]=!on[id];
-        paintSpecimen();
-      });
-    });
-    $("#sig-default").addEventListener("click",function(){
-      ["eyebrow","italic","arrow","generic","cards"].forEach(function(k){on[k]=true;});
-      on.numbers=false;on.filler=false;on.blob=false;
-      paintSpecimen();
-    });
-    $("#sig-clear").addEventListener("click",function(){
-      SIGS.forEach(function(s){on[s.id]=false;});
-      paintSpecimen();
-    });
-    $("#remeasure").addEventListener("click",function(){runAudit(true);});
-
-    var saved=null;
-    try{saved=localStorage.getItem("gestalt-lang");}catch(e){}
-    var param=null;
-    try{param=new URLSearchParams(location.search).get("lang");}catch(e){}
-    var start=(param==="ko"||param==="en")?param:saved;
-    if(start!=="ko"&&start!=="en"){
-      start=((navigator.language||"en").toLowerCase().indexOf("ko")===0)?"ko":"en";
-    }
-    applyLang(start);
-
-    $("#lang").addEventListener("click",function(){
-      var next=lang()==="ko"?"en":"ko";
-      applyLang(next);
-      try{localStorage.setItem("gestalt-lang",next);}catch(e){}
-    });
-
-    runAudit(true);
-    paintSpecimen();
-  }
-
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
-  else boot();
+  /* ---------- init ---------- */
+  $("#remeasure").addEventListener("click", measure);
+  setFolio();
+  renderBench();
+  renderCorner();
+  renderScore();
+  measure();
+  window.addEventListener("resize", function(){ measure(); }, {passive:true});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();
 </script>
 </body>

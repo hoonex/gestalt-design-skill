@@ -326,8 +326,11 @@ Sin Playwright, o sin Node en el entorno: ejecuta `scripts/measure.js` como expr
 | Propósito del movimiento | cada transición nombra un evento del usuario o un descubrimiento; nada decorativo se repite por banda |
 | Convergencia | no se lee como la página del proyecto anterior: fondo, tipo y esqueleto difieren, o la frase está en el plan |
 | Distinción | preguntado «qué es este producto», alguien que lo ve por primera vez responde con este producto, no con su categoría |
+| Variantes de plantilla | un fondo oscuro con acento neón, una tarjeta translúcida de cifras a la derecha o una caja esqueleto gris en lugar de contenido falla a primera vista, diga lo que diga la puntuación de slop |
 
 La puerta B no baja una barandilla para hacer la página más interesante ni pide un retoque de color donde el problema es la composición. Su veredicto es pasa, falla o sin verificar, con una observación concreta por fila; «se ve bien» no es un veredicto.
+
+**Una variante no es una excepción.** El fondo oscuro con acento neón, la tarjeta translúcida de cifras a la derecha y la caja esqueleto gris (run 1 / run 2, dos barras grises idénticas donde debería haber contenido) son la misma plantilla con otra ropa. Una página que lleve cualquiera de ellas falla la puerta B aunque la puerta A informe de un 0 % de slop, y el veredicto nombra la variante. Ninguna puntuación la compensa.
 
 ### Puerta C — uso real, móvil y teclado
 

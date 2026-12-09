@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://hoonex.github.io/gestalt-design-skill/">Live demo</a> ·
   <a href="skills/gestalt-ui-review/SKILL.md">Read SKILL.md</a> ·
-  <a href="https://hoonex.github.io/gestalt-design-skill/compare/">Two runs, side by side</a> ·
+  <a href="https://hoonex.github.io/gestalt-design-skill/compare/">A settlement console, two builds</a> ·
   <a href="benchmark/README.md">Benchmarks</a>
 </p>
 
@@ -159,7 +159,18 @@ Reach for the weakest tool that fixes the misread — spacing first, then alignm
 
 ## Evidence
 
-Four of the saved comparisons, each small on purpose: one run per condition, no human preference study anywhere.
+Five saved comparisons, each small on purpose: no human preference study anywhere, and each one records what it could not verify.
+
+<details>
+<summary><b>A settlement console, built with and without the skill</b></summary>
+
+One brief for the closing console of a four-site restaurant group: four tills, 3,741 card payments, one deposit at 09:40, and one difference a person still has to decide. The page without the skill is the default first pass — centred hero, badge above the headline, an italic word in it, numbered steps, three pricing cards, an arrow on every button. The page with the skill opens on the working sheet and stays operable: pick a site to read its settlement advice, pick an open item to see both sides of the evidence.
+
+`node scripts/audit.mjs`, static pass: 5 warnings without the skill and 0 with it. With the measured pass, the first page also carries 2 blockers — 22 contrast failures and 12 targets under 24 px — against 0, 0 and 0. These are not two model runs: the same agent wrote both pages for this repository as a demonstration, so read the pair as a design comparison rather than a measured effect.
+
+[Try both](https://hoonex.github.io/gestalt-design-skill/compare/) · [Notes, references and checks](docs/compare/notes.md)
+
+</details>
 
 <details>
 <summary><b>A landing page written twice, with and without the skill</b></summary>
@@ -168,7 +179,7 @@ Same U.S.-English brief, same model, same reasoning setting. **Without the skill
 
 That convergence is why the skill now separates structure from craft: the five-axis divergence check, the three theses (editorial, instrument, tactile), the anti-convergence rule that lists the defaults a brief produces by itself, and the four tells above.
 
-[Try both designs live](https://hoonex.github.io/gestalt-design-skill/compare/) · [Notes and generation cost](benchmark/landing/README.md) · [Source of both pages](benchmark/landing)
+[Notes and generation cost](benchmark/landing/README.md) · [Source of both pages](benchmark/landing)
 
 </details>
 
@@ -231,7 +242,7 @@ assets/                      cover banner, badges and the before/after figure us
 
 ## Scope, and what this does not claim
 
-- **Independent project.** Inspired by perceptual grouping research and by the idea of exploring designs before implementing them. Not affiliated with Variant, not an implementation of its Gestalt model, and not a claim about its internals. [Reference directions and sources](skills/gestalt-ui-review/references/example.md).
+- **Independent project.** Inspired by perceptual grouping research and by the idea of exploring two designs before implementing one. [Reference directions and sources](skills/gestalt-ui-review/references/example.md).
 - **Markdown, not weights.** The skill is a document. It changes what an agent checks, not what it can draw.
 - **The evidence is deliberately small.** One run per condition, no independent reviewers, no screen-reader certification and no real-device testing in these comparisons, no user-preference study. Where the agent could not render or open a source, the skill asks it to say so instead of guessing.
 - **Not every motif is banned.** The playbook tests whether a familiar pattern serves *this* product. The four defaults above are the exception, because they have a measured prevalence gap and no evidence of carrying information.

@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://hoonex.github.io/gestalt-design-skill/">라이브 데모</a> ·
   <a href="SKILL.md">SKILL.md 읽기</a> ·
-  <a href="https://hoonex.github.io/gestalt-design-skill/compare/">두 결과 나란히 보기</a> ·
+  <a href="https://hoonex.github.io/gestalt-design-skill/compare/">정산 콘솔 두 결과 보기</a> ·
   <a href="../../benchmark/README.md">비교 실험</a>
 </p>
 
@@ -159,7 +159,18 @@ node scripts/audit.mjs page.html --render   # 계측 검사 (Playwright + Chromi
 
 ## 근거
 
-저장된 비교 중 네 가지입니다. 각각 작게 유지했습니다. 조건마다 한 번씩이고, 사람 선호 실험은 어디에도 없습니다.
+저장된 비교 다섯 가지입니다. 각각 작게 유지했습니다. 사람 선호 실험은 어디에도 없고, 각각 무엇을 확인하지 못했는지 적어 두었습니다.
+
+<details>
+<summary><b>매장 정산 콘솔, 스킬을 켜고 끈 두 판</b></summary>
+
+네 개 매장의 마감 콘솔 한 건입니다. 포스 네 대, 카드 결제 3,741건, 오전 9시 40분 입금 한 번, 그리고 사람이 판단해야 하는 차이 한 건. 스킬 없이 만든 쪽은 기본값 그대로입니다. 가운데 정렬 히어로, 제목 위 배지, 제목 속 이탤릭 한 단어, 번호 붙은 단계, 가격 카드 세 장, 모든 버튼 끝의 화살표. 스킬을 쓴 쪽은 마감 시트에서 시작하고 조작됩니다. 매장을 고르면 정산 명세가 바뀌고, 열린 항목을 고르면 증빙 양쪽이 나란히 보입니다.
+
+`node scripts/audit.mjs` 정적 검사에서 스킬 없이 경고 5건, 스킬을 쓰면 0건입니다. 계측 패스까지 합치면 첫 페이지에 블로커 2건(대비 실패 22건, 24 px 미만 조작부 12건)이 붙고, 두 번째는 0·0·0입니다. 두 페이지는 서로 다른 모델 실행이 아니라 같은 에이전트가 이 리포지터리를 위해 만든 시연이므로, 측정된 효과가 아니라 디자인 비교로 읽어 주세요.
+
+[두 페이지 직접 보기](https://hoonex.github.io/gestalt-design-skill/compare/) · [참고 자료와 검증 기록](../../docs/compare/notes.md)
+
+</details>
 
 <details>
 <summary><b>스킬을 켜고 끈 랜딩 페이지, 같은 요약으로 두 번</b></summary>
@@ -168,7 +179,7 @@ node scripts/audit.mjs page.html --render   # 계측 검사 (Playwright + Chromi
 
 그 수렴 때문에 스킬이 구조와 완성도를 나눴습니다. 5축 분화 점검, 세 가지 콘셉트(조판·계기·촉감), 요약만으로 나오는 기본값을 세는 수렴 방지 규칙, 그리고 위의 네 가지 버릇입니다.
 
-[두 결과 직접 보기](https://hoonex.github.io/gestalt-design-skill/compare/) · [기록과 생성 비용](../../benchmark/landing/README.md) · [두 페이지 원본](../../benchmark/landing)
+[기록과 생성 비용](../../benchmark/landing/README.md) · [두 페이지 원본](../../benchmark/landing)
 
 </details>
 
@@ -231,7 +242,7 @@ assets/                      표지 배너, 배지, 위에 쓴 적용 전후 그
 
 ## 범위와 하지 않는 주장
 
-- **독립 프로젝트.** 지각 묶음 연구와, 구현 전에 디자인을 탐색한다는 발상에서 출발했습니다. Variant와 제휴하지 않았고, 그 Gestalt 모델의 구현도, 내부에 대한 주장도 아닙니다. [참고 방향과 출처](../../skills/gestalt-ui-review/references/example.md).
+- **독립 프로젝트.** 지각 묶음 연구와, 구현 전에 디자인 두 가지를 탐색한다는 발상에서 출발했습니다. [참고 방향과 출처](../../skills/gestalt-ui-review/references/example.md).
 - **가중치가 아니라 마크다운.** 스킬은 문서입니다. 에이전트가 무엇을 그리는지가 아니라 무엇을 확인하는지를 바꿉니다.
 - **근거는 일부러 작습니다.** 조건마다 한 번, 독립 평가자 없음, 스크린리더 인증과 실기기 시험 없음, 사용자 선호 실험 없음. 렌더하거나 출처를 열 수 없었던 곳은 추측하지 말고 그렇다고 말하도록 스킬이 요구합니다.
 - **모든 모티프를 금지하지는 않습니다.** 검토 가이드는 익숙한 패턴이 *이* 제품에 값을 하는지 시험합니다. 위의 네 가지 버릇은 예외입니다. 실측 격차가 있고 정보를 담는다는 증거도 없기 때문입니다.

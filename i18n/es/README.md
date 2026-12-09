@@ -20,6 +20,8 @@ La propia página del repositorio se rehízo con el skill revisado. Un punto de 
 
 Es una demostración, no un hallazgo medido: el mismo agente dibujó las dos direcciones y eligió una. La página actual sustituye aquella demo de importación por un tablero de agrupación en vivo, así que las capturas muestran el estado posterior y la comparación conserva el primer pase.
 
+También se rehízo la comparación de un tema de trabajo real: una consola de liquidación para cuatro locales, escrita dos veces desde el mismo encargo. La versión sin el skill sigue siendo una landing de IA corriente; la que lo usa permite operar la hoja de cierre. [Ver las dos páginas](https://hoonex.github.io/gestalt-design-skill/compare/) · [Fuentes y comprobaciones](../../docs/compare/notes.md)
+
 ## Empezar
 
 - Si tu agente admite Agent Skills, copia el [SKILL.md](SKILL.md) traducido y su subcarpeta `references/` a una carpeta llamada `gestalt-ui-review` en el directorio de skills de tu agente.

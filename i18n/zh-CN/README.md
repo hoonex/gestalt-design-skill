@@ -20,6 +20,8 @@
 
 这是一次演示，不是测量结果：两个方向由同一个智能体画出，又由它选了一个。 当前页面把那个导入演示换成了可切换的知觉面板，所以截图是后来的状态，比较页保留第一次的方案。
 
+实用主题的对比也重做了一版：四家门店的结算控制台，同一份需求做了两次。不用技能的版本仍是常见的 AI 落地页；用了技能的版本可以直接操作关账表。[对比这两个页面](https://hoonex.github.io/gestalt-design-skill/compare/) · [参考来源与验证记录](../../docs/compare/notes.md)
+
 ## 使用方法
 
 智能体若支持技能，可使用英文[技能目录](../../skills/gestalt-ui-review)，或使用当前目录中的[简体中文 SKILL.md](SKILL.md)和[参考资料](references/example.md)。安装中文版时，把目录名设为 frontmatter 的 name 值 `gestalt-ui-review`。对于不支持技能的智能体，可以粘贴文档内容后这样提问：

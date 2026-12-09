@@ -1,26 +1,102 @@
 <!doctype html>
-<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare both designs | Gestalt Design Skill</title>
-<meta name="description" content="Try the two original landing pages in a live comparison.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2e9">
+<title>A settlement console, two builds | Gestalt Design Skill</title>
+<meta name="description" content="One brief for a settlement console for a four-site restaurant group, built twice: once as a plain first pass, once with the skill and its reference loop.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edede7;color:#262822;font:1rem/1.5 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:90rem;margin:auto;padding:clamp(1rem,4vw,3rem)}a{color:inherit;text-underline-offset:.22em}a:focus-visible,button:focus-visible,iframe:focus-visible{outline:.17rem solid #3845ad;outline-offset:.16rem}h1{margin:.35rem 0;font-size:clamp(2rem,5vw,3.65rem);letter-spacing:-.055em;line-height:1.05}p{margin:.45rem 0}header{max-width:68ch;margin-block-end:1.25rem}.back{font-weight:650}.note,.elapsed{color:#484b40;font-size:.9rem}.pair{display:grid;gap:1rem}.panel{min-inline-size:0;background:#fbfbf7;border:1px solid #a9aa9f}.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .8rem;padding:.75rem .9rem}.bar h2{font-size:1rem;margin:0}.open{display:inline-block;padding:.25rem 0;font-size:.9rem}.elapsed{font-variant-numeric:tabular-nums;margin:0;padding:0 .9rem .6rem}iframe{display:block;width:100%;height:45rem;height:clamp(28rem,80svh,55rem);border:0;border-top:1px solid #a9aa9f;background:#fff}.switch{display:none;margin:0 0 1rem;gap:.5rem}.switch button{flex:1;min-inline-size:0;min-block-size:2.75rem;font:inherit;font-weight:650;padding:.4rem .6rem;border:1px solid #56594d;background:#fbfbf7;color:#262822;overflow-wrap:anywhere}.switch button[aria-pressed=true]{background:#262822;color:#fff;text-decoration:underline;text-underline-offset:.22em}@media(min-width:56rem){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(width < 56rem){html[data-mode] .switch{display:flex}html[data-mode=baseline] [data-panel=skill],html[data-mode=skill] [data-panel=baseline]{display:none}}footer{margin-top:1rem}
-</style></head><body><main>
-<header><a href="../" class="back">Back to the skill</a><h1>Same brief. Two designs.</h1><p>Try the two original landing pages. Only one run received the skill.</p></header>
-<div class="switch" role="group" aria-label="Choose a preview">
-<button type="button" aria-controls="baseline-panel" aria-pressed="true" data-pick="baseline">Without the skill</button>
-<button type="button" aria-controls="skill-panel" aria-pressed="false" data-pick="skill">With the skill</button>
-</div><div class="pair">
-<section class="panel" id="baseline-panel" data-panel="baseline" aria-labelledby="baseline-heading">
-<div class="bar"><h2 id="baseline-heading">Without the skill</h2><a class="open" href="baseline.html" aria-label="Open the baseline on its own">Open on its own</a></div>
-<p class="elapsed">61.4 s elapsed</p><iframe title="Interactive baseline landing page" src="baseline.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-</section><section class="panel" id="skill-panel" data-panel="skill" aria-labelledby="skill-heading">
-<div class="bar"><h2 id="skill-heading">With the skill</h2><a class="open" href="with-skill.html" aria-label="Open the skill version on its own">Open on its own</a></div>
-<p class="elapsed">65.2 s elapsed</p><iframe title="Interactive landing page made with the skill" src="with-skill.html" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
-</section></div>
-<footer class="note"><p>Elapsed time covers each full cloud turn, not generation alone. Token counts were not recorded. One run per condition.</p><a href="site-revamp/">See how this site was rebuilt: one baseline, two skeletons</a> · <a href="rounded/">Try the rounded, reference-led comparison</a></footer></main>
+:root{--paper:#f5f2e9;--ink:#22251f;--muted:#565b50;--line:#b8bbad;--lime:#d6f878;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+main{width:min(96rem,calc(100% - 8vw));margin:auto;padding-block:clamp(1rem,3vw,2.5rem)}
+a{color:inherit;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,iframe:focus-visible{outline:.17rem solid #3845ad;outline-offset:.16rem}
+h1,h2,p,figure{margin:0}
+.back{display:inline-flex;align-items:center;min-block-size:2.75rem;font-weight:700;font-size:.9rem}
+header{max-width:72ch;margin-block-end:1.5rem}
+h1{margin:.2rem 0 .6rem;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,4.4vw,3.4rem);font-weight:400;line-height:1.03;letter-spacing:-.045em}
+.lede{font-size:1.02rem;color:var(--muted);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-block-start:1.1rem;font:500 .8rem/1.4 var(--mono);color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+.switch{--g:.5rem;display:none;margin:0 0 1rem;gap:var(--g)}
+.switch button{position:relative;flex:1;min-inline-size:0;min-block-size:2.75rem;font:inherit;font-weight:650;padding:.4rem .6rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.switch button+button::before{content:"";position:absolute;inset-block:0;left:calc(-1 * var(--g));width:var(--g)}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.pair{display:grid;gap:1rem}
+.panel{min-inline-size:0;background:#fbfbf6;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .9rem;padding:.8rem .95rem;border-bottom:1px solid var(--line)}
+.bar h2{font-size:.98rem;letter-spacing:-.01em}
+.bar p{font:500 .76rem/1.4 var(--mono);color:var(--muted)}
+.open{display:inline-flex;align-items:center;min-block-size:2.75rem;font-size:.86rem;font-weight:600}
+iframe{display:block;width:100%;height:47rem;height:clamp(30rem,84svh,58rem);border:0;background:#fff}
+.diff{margin-block-start:clamp(2rem,4vw,3.4rem);border-top:1px solid var(--ink);padding-block-start:1.4rem}
+.diff h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:400;line-height:1.1;letter-spacing:-.03em}
+.diff table{width:100%;border-collapse:collapse;margin-block-start:1.2rem;font-size:.9rem;table-layout:fixed}
+.diff th,.diff td{text-align:start;vertical-align:top;padding:.7rem .8rem .7rem 0;border-top:1px solid var(--line);overflow-wrap:normal}
+.diff thead th{font:600 .74rem/1.4 var(--mono);color:var(--muted);border-top:1px solid var(--ink)}
+.diff tbody th{font-weight:600;width:25%}
+.diff td{color:var(--muted);width:37.5%}
+.note{margin-block-start:1.2rem;font-size:.86rem;color:var(--muted);max-width:70ch}
+footer{margin-block-start:1.6rem;padding-block:1rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+@media(min-width:60rem){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(width < 60rem){html[data-mode] .switch{display:flex}html[data-mode=plain] [data-panel=skill],html[data-mode=skill] [data-panel=plain]{display:none}iframe{height:38rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <a class="back" href="../">Gestalt Design Skill</a>
+  <h1>A settlement console, built twice</h1>
+  <p class="lede">One brief for the closing console at a four-site restaurant group. Both pages were built for this repository as a demonstration, not a measured model run: the first is the layout a model reaches for by default, the second is built with <span class="mono">SKILL.md</span> and the reference loop it asks for — sources opened, three directions, one chosen.</p>
+  <p class="facts"><span>Brief: <b>settlement console, 7 December close</b></span><span>Static audit: <b>5 warnings vs 0</b></span><span>Measured: <b>22 contrast failures vs 0</b></span></p>
+</header>
+
+<div class="switch" role="group" aria-label="Choose a page">
+  <button type="button" aria-controls="plain-panel" aria-pressed="true" data-pick="plain">Without the skill</button>
+  <button type="button" aria-controls="skill-panel" aria-pressed="false" data-pick="skill">With the skill</button>
+</div>
+
+<div class="pair">
+  <section class="panel" id="plain-panel" data-panel="plain" aria-labelledby="plain-heading">
+    <div class="bar"><h2 id="plain-heading">Without the skill</h2><p>4 tells · 32 hex · 5 warnings</p><a class="open" href="baseline.html">Open on its own</a></div>
+    <iframe title="Settlement console built without the skill" src="baseline.html" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"></iframe>
+  </section>
+  <section class="panel" id="skill-panel" data-panel="skill" aria-labelledby="skill-heading">
+    <div class="bar"><h2 id="skill-heading">With the skill</h2><p>0 tells · 11 hex · 0 warnings</p><a class="open" href="with-skill.html">Open on its own</a></div>
+    <iframe title="Settlement console built with the skill" src="with-skill.html" sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy"></iframe>
+  </section>
+</div>
+
+<section class="diff">
+  <h2>Where the two skeletons diverge</h2>
+  <table>
+    <thead><tr><th scope="col">Axis</th><th scope="col">Without the skill</th><th scope="col">With the skill</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Columns in the first viewport</th><td>Centred hero: badge, headline, one paragraph, two buttons</td><td>Ledger rule and a two-column opening: claim left, figures right, then the sheet</td></tr>
+      <tr><th scope="row">Where the primary action lives</th><td>Two pill buttons under the paragraph, then again in the nav and the closing band</td><td>In the masthead only; the page's own action is selecting a site inside the sheet</td></tr>
+      <tr><th scope="row">Density above the fold</th><td>A mock dashboard, 4 nav links, 2 CTAs, a trust line</td><td>4 batches, 5 fee lines, one deposit time, one held amount</td></tr>
+      <tr><th scope="row">Interaction metaphor</th><td>Press a gradient button, open an accordion</td><td>Operate a closing sheet: pick a site, read its advice, switch the open item</td></tr>
+      <tr><th scope="row">Container model</th><td>Rounded cards on a white field, every section boxed</td><td>One sheet with hairline rows, tone and one ink strip; no cards</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Run <span class="mono">node scripts/audit.mjs docs/compare/baseline.html</span> and the same on <span class="mono">with-skill.html</span> to reproduce the counts above; the measured pass is <span class="mono">scripts/measure.js</span> in a browser at 1280 px. The audit is a first pass, not a verdict: the notes record what was looked at by eye.</p>
+</section>
+
+<footer>
+  <p><a href="notes.md">References opened, directions, and the checks run</a> · <a href="../">Back to the skill</a> · <a href="https://github.com/hoonex/gestalt-design-skill/tree/main/docs/compare">Source of both pages</a></p>
+</footer>
+</main>
+
 <script>
-const previews=[...document.querySelectorAll('[data-pick]')];
-function select(mode){document.documentElement.dataset.mode=mode;for(const button of previews)button.setAttribute('aria-pressed',String(button.dataset.pick===mode));}
-for(const button of previews)button.addEventListener('click',()=>select(button.dataset.pick));
-select('baseline');
-</script></body></html>
+const previews = [...document.querySelectorAll('[data-pick]')];
+function select(mode){
+  document.documentElement.dataset.mode = mode;
+  for (const button of previews) button.setAttribute('aria-pressed', String(button.dataset.pick === mode));
+}
+for (const button of previews) button.addEventListener('click', () => select(button.dataset.pick));
+select('plain');
+</script>
+</body>
+</html>

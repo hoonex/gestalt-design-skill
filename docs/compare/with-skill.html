@@ -1,109 +1,604 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#242321">
-<title>Gestalt Design Skill</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#E3E7E2">
+<title>Mise — settlement for multi-site kitchens</title>
+<meta name="description" content="Mise closes the card day for every site, matches the tills to the processor batches, and shows what will land — and what is still held — before the transfer leaves.">
 <style>
-:root{--ink:#242321;--paper:#f6f4ed;--line:#c8c6bc;--orange:#ff7645;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root{
+  --ground:#E3E7E2;
+  --surface:#F6F8F4;
+  --ink:#10191C;
+  --ink-soft:#2E3B3E;
+  --muted:#54615E;
+  --line:#B7C1BA;
+  --line-strong:#7E8C86;
+  --rust:#A8431F;
+  --ok:#1C6B4B;
+  --sel:#E7EDE6;
+  --on-dark:#C9D2CD;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --navgap:6px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-button,summary,a{touch-action:manipulation}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid #1769ce;outline-offset:4px}
-.wrap{width:min(1320px,91%);margin:auto}
-header{border-bottom:1px solid var(--line)}
-nav,.brand,.actions,.meta,.proofhead,.tabs,.foot{display:flex;align-items:center}
-nav{justify-content:space-between;min-height:72px;gap:20px}
-.brand{gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.04em;font-size:21px}
-.brand svg{width:31px;height:31px}
-nav>a:last-child,.foot a{font:13px var(--mono)}
-.hero{display:grid;grid-template-columns:.96fr 1.04fr;gap:clamp(32px,5vw,84px);align-items:center;padding:clamp(42px,6vw,94px) 0}
-h1,h2,h3,p,figure{margin:0}
-h1{font-size:clamp(64px,7.4vw,112px);line-height:.89;letter-spacing:-.083em;font-weight:650}
-h1 span{display:block}
-h1 i{font-family:Georgia,serif;font-weight:400;letter-spacing:-.085em}
-.lead{font-size:clamp(19px,1.7vw,25px);line-height:1.32;max-width:31ch;letter-spacing:-.035em;margin:25px 0}
-.actions{gap:22px;flex-wrap:wrap}
-.primary,.retry{background:var(--ink);color:white;border:0;text-decoration:none;font-weight:bold}
-.primary{padding:15px 19px;display:inline-flex;gap:20px;align-items:center}
-.actions>a:last-child{font:14px var(--mono)}
-.meta{gap:10px 18px;flex-wrap:wrap;font:12px/1.45 var(--mono);margin-top:24px;color:#56544e}
-.meta span:first-child:before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px}
-.proof{background:var(--ink);color:var(--paper);padding:clamp(16px,2.2vw,34px);position:relative}
-.proofhead{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
-.proofhead h2{font-size:19px;letter-spacing:-.045em}
-.tabs{padding:3px;border:1px solid #76736c;gap:2px}
-.tabs button{border:0;background:transparent;color:#eeece7;padding:7px 10px;font:12px var(--mono)}
-.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:bold}
-.canvas{padding:clamp(22px,3.3vw,50px) clamp(14px,2.3vw,36px);background-color:#e1ded4;background-image:radial-gradient(#a7a499 1px,transparent 1px);background-size:10px 10px;color:var(--ink)}
-.sample{background:#fffefa;border:1px solid var(--ink);box-shadow:5px 5px 0 #77756d;padding:clamp(15px,2vw,28px)}
-.sample h3{font-size:clamp(24px,2.7vw,39px);letter-spacing:-.06em}
-.progress{font:12px/1.5 var(--mono);margin:6px 0 15px}
-.files{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-bottom:22px}
-.files b{height:15px;background:#4c4b46}
-.files b:nth-last-child(-n+6){background:repeating-linear-gradient(135deg,transparent 0 2px,#a94321 2px 3px);border:1px solid #a94321}
-.recovery{border-left:4px solid var(--orange);background:#f7ede3;padding:15px}
-.recovery p{font-size:16px;font-weight:bold}
-.retry{margin-top:12px;padding:10px 14px;font-size:14px}
-details{margin-top:14px;font-size:14px}
-summary{cursor:pointer;width:fit-content;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
-details p,.feedback{font:12px/1.5 var(--mono);margin-top:8px}
-.sample.before .recovery{background:none;border:0;padding:0}
-.sample.before .recovery p{font-weight:400;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.sample.before .retry{display:block;margin:20px 0 0 auto;background:#fffefa;color:var(--ink);border:1px solid #777}
-figcaption{display:flex;gap:12px;align-items:baseline;margin-top:17px;font:12px/1.5 var(--mono);color:#e3e0d7}
-figcaption:before{content:"↳";color:var(--orange);font-size:20px}
-.workflow{border-top:1px solid var(--ink);padding:30px 0 38px}
-.workflow h2{font:normal clamp(25px,3.8vw,54px)/1.1 Georgia,serif;letter-spacing:-.055em}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:25px}
-.step{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:15px;border-top:1px solid var(--line);padding-top:16px;font-size:16px;line-height:1.4}
-.step svg{width:52px;height:42px}
-footer{background:var(--ink);color:var(--paper)}
-.foot{padding:21px 0;gap:16px;justify-content:space-between;flex-wrap:wrap;font-size:14px}
-a:hover,summary:hover{text-decoration:underline}
-.primary:hover,.retry:hover{background:#42403c}
-@media(max-width:840px){.hero{grid-template-columns:1fr;gap:32px}.hero h1 span{display:inline}.lead{max-width:36ch}.steps{gap:16px}.step{grid-template-columns:1fr}.proof{max-width:640px;width:100%}}
-@media(max-width:540px){nav{min-height:59px}.brand{font-size:17px;gap:7px}.brand svg{width:24px}.wrap{width:90%}nav>a:last-child{font-size:11px}.hero{padding:36px 0}.hero h1{font-size:clamp(52px,13vw,72px)}.hero h1 span{display:block}.actions{gap:15px}.primary{padding:13px}.proofhead{margin-bottom:16px}.steps{grid-template-columns:1fr}.step{grid-template-columns:52px 1fr}.canvas{padding:20px 10px}.files{gap:1px}.proofhead h2{font-size:17px}.tabs button{padding:7px}.meta{gap:7px 12px}.foot{align-items:flex-start}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-wrap:anywhere}
+.wrap{width:min(1440px,100%);margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:9;background:var(--ink);color:var(--surface);padding:10px 14px}
+
+/* top bar */
+.topbar{border-bottom:1px solid var(--line-strong)}
+.topbar .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,36px);min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:600;letter-spacing:-.02em;text-decoration:none;padding-block:10px}
+.brand svg{width:22px;height:22px;display:block;flex:none}
+.topnav{display:flex;align-items:center;gap:var(--navgap);margin-inline-start:auto}
+.topnav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;font-size:14px;color:var(--ink-soft);text-decoration:none}
+.topnav a+a::before{content:"";position:absolute;inset-block:0;left:calc(-1 * var(--navgap));width:var(--navgap)}
+.topnav a:hover{color:var(--ink);text-decoration:underline}
+.bar-actions{display:flex;align-items:center;gap:10px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;background:var(--ink);color:var(--surface);font:500 14px/1.2 var(--sans);text-decoration:none;border:1px solid var(--ink);border-radius:3px;cursor:pointer;transition:transform .12s cubic-bezier(.22,1,.36,1),background-color .16s}
+.cta:hover{background:var(--ink-soft)}
+.cta:active{transform:translateY(1px) scale(.99)}
+
+/* opening */
+.open{padding-block:clamp(22px,3.4vw,40px) clamp(18px,3vw,32px)}
+.open-rule{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.open-rule p{margin:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-inline-end:8px;vertical-align:1px}
+.open-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,4vw,64px);align-items:end;padding-top:clamp(18px,3vw,32px)}
+h1{font-size:clamp(41px,4.5vw,56px);line-height:1.03;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.lede{font-size:clamp(16px,.6vw + 14px,17px);line-height:1.55;color:var(--ink-soft);max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px);margin:22px 0 0}
+.facts div{margin:0}
+.facts dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+.facts dd{margin:0;font:500 15px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+
+/* closing sheet */
+.sheet-band{padding-bottom:clamp(34px,5vw,64px)}
+.sheet{background:var(--surface);border:1px solid var(--line-strong)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 24px;padding:14px clamp(14px,2.4vw,24px);background:var(--ink);color:var(--surface)}
+.sheet-head h2{margin:0;font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em}
+.sheet-sub{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--on-dark)}
+.sheet-state{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12.5px;color:var(--on-dark)}
+.sheet-state b{font-weight:500;color:var(--surface)}
+.sheet-body{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
+.batches{padding:clamp(12px,2vw,20px);border-inline-end:1px solid var(--line);min-width:0}
+.batches-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.batches-head h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.015em}
+.batches-head p{margin:0;font-size:12.5px;color:var(--muted)}
+.rows{display:grid;border-top:1px solid var(--line-strong)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"site amt" "meta state";gap:2px 12px;width:100%;min-height:56px;padding:9px 10px 9px 12px;background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .12s cubic-bezier(.22,1,.36,1),background-color .16s}
+.row:hover{background:var(--sel)}
+.row:active{transform:translateY(1px) scale(.995)}
+.row[aria-pressed="true"]{background:var(--sel);box-shadow:inset 3px 0 0 var(--rust)}
+.row-site{grid-area:site;font-weight:600;font-size:15px;line-height:1.25}
+.row-site small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.row-amt{grid-area:amt;font:500 14px/1.3 var(--mono);font-variant-numeric:tabular-nums;align-self:center}
+.row-meta{grid-area:meta;font-size:12px;color:var(--muted)}
+.row-state{grid-area:state;font-size:12px;font-weight:500;justify-self:end;align-self:center}
+.s-ok{color:var(--ok)}
+.s-rev{color:var(--rust)}
+.s-note{color:var(--muted)}
+.batches-total{display:flex;justify-content:space-between;gap:12px;padding:11px 10px 0 12px;font-size:13px}
+.batches-total span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+
+.advice{padding:clamp(12px,2vw,20px);min-width:0}
+.advice-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.advice-for{margin:0;font:500 12px/1.4 var(--mono);color:var(--muted)}
+.advice h3{margin:2px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.015em}
+.lines{border-top:1px solid var(--line-strong)}
+.lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lines dt{margin:0;color:var(--ink-soft)}
+.lines dt span{color:var(--muted);font-size:12.5px;margin-inline-start:6px}
+.lines dd{margin:0;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.line-hold[hidden]{display:none}
+.line-net{border-bottom:0;padding-top:12px}
+.line-net dt{font-weight:600;color:var(--ink);font-size:15px}
+.line-net dd{font-size:clamp(20px,2.2vw,26px);font-weight:500;letter-spacing:-.02em}
+.advice-note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.advice-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px}
+.doc-id{font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.bars{width:88px;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 4px,transparent 4px 7px)}
+.sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:11px clamp(14px,2.4vw,24px);border-top:1px solid var(--line-strong);font-size:13px;color:var(--muted)}
+.sheet-foot a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-weight:500}
+.sheet-foot b{color:var(--rust);font-weight:500;font-family:var(--mono)}
+
+/* week */
+.week{padding-block:clamp(30px,4.4vw,56px);border-top:1px solid var(--line-strong)}
+.week-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin-bottom:clamp(18px,2.6vw,30px)}
+h2{font-size:clamp(22px,2.4vw,31px);line-height:1.12;letter-spacing:-.03em;font-weight:600}
+.week-note{margin:0;font-size:13.5px;color:var(--muted);max-width:40ch}
+.week-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1.6vw,20px);align-items:stretch;border-bottom:1px solid var(--line-strong);height:clamp(150px,17vw,200px)}
+.week-list li{display:grid;grid-template-rows:auto 1fr auto;gap:6px;min-width:0}
+.wamt{font:500 12px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink-soft);text-align:start}
+.wbar{align-self:end;height:var(--h);min-height:6px;background:var(--ink)}
+.wbar-today{background:var(--rust)}
+.wday{padding-block:7px;font:500 12px/1.3 var(--mono);color:var(--ink-soft)}
+
+/* exceptions */
+.exc{padding-block:clamp(30px,4.4vw,56px);border-top:1px solid var(--line-strong)}
+.exc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 28px;margin-bottom:clamp(16px,2.4vw,26px)}
+.exc-head p{margin:0;font-size:13.5px;color:var(--muted);max-width:44ch}
+.exc-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(18px,3vw,44px);align-items:start}
+.exc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-strong)}
+.exc-list li{margin:0}
+.exc-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;min-height:62px;padding:11px 12px;background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .12s cubic-bezier(.22,1,.36,1),background-color .16s}
+.exc-list button:hover{background:var(--sel)}
+.exc-list button:active{transform:translateY(1px) scale(.995)}
+.exc-list button[aria-pressed="true"]{background:var(--sel);box-shadow:inset 3px 0 0 var(--rust)}
+.exc-site{font-weight:600;font-size:15px}
+.exc-amt{font:500 13.5px/1.3 var(--mono);color:var(--rust);justify-self:end}
+.exc-why{grid-column:1/-1;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.evidence{border:1px solid var(--line-strong);background:var(--surface);padding:clamp(14px,2.2vw,22px);min-width:0}
+.ev-site{margin:0;font:500 12px/1.4 var(--mono);color:var(--muted)}
+.evidence h3{margin:3px 0 8px;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.ev-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.ev-table caption{text-align:start;font-size:12.5px;color:var(--muted);padding-bottom:8px}
+.ev-table th,.ev-table td{text-align:start;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.ev-table th{font-weight:500;color:var(--muted);font-size:12px;width:38%}
+.ev-table td:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.act{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;background:var(--surface);border:1px solid var(--ink);border-radius:3px;font:500 13.5px/1.2 var(--sans);color:var(--ink);cursor:pointer;transition:transform .12s cubic-bezier(.22,1,.36,1),background-color .16s}
+.act:hover{background:var(--sel)}
+.act:active{transform:translateY(1px) scale(.99)}
+.act-solid{background:var(--ink);color:var(--surface)}
+.act-solid:hover{background:var(--ink-soft)}
+.ev-status{min-height:0;margin-top:12px;font-size:13px;color:var(--ok)}
+.ev-status:empty{display:none}
+
+/* clock */
+.clock{padding-block:clamp(30px,4.4vw,56px);border-top:1px solid var(--line-strong)}
+.clock>p{margin-top:8px;font-size:14px;color:var(--muted);max-width:52ch}
+.clock ol{list-style:none;margin:clamp(22px,3vw,34px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+.clock li{position:relative;padding-top:18px;border-top:1px solid var(--line-strong)}
+.clock li::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--ink)}
+.clock li.now::before{background:var(--rust)}
+.clock .t{font:500 12.5px/1.4 var(--mono);color:var(--muted)}
+.clock h3{margin:3px 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.clock li p{font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+/* integrations */
+.int{padding-block:clamp(30px,4.4vw,56px);border-top:1px solid var(--line-strong);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,52px);align-items:start}
+.int-copy p{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:38ch}
+.int-copy .fine{margin-top:14px;font-size:12.5px;color:var(--muted)}
+.int-table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.int-table caption{text-align:start;font-size:12.5px;color:var(--muted);padding-bottom:9px}
+.int-table th,.int-table td{text-align:start;padding:9px 10px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+.int-table th{font-size:12px;font-weight:500;color:var(--muted)}
+.int-table td:first-child{font-weight:500}
+.int-table td:nth-child(3){font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;width:5.5em}
+
+/* pricing */
+.price{padding-block:clamp(30px,4.4vw,56px);border-top:1px solid var(--line-strong);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,52px);align-items:start}
+.price-figure{margin-top:14px;font:500 clamp(38px,4.2vw,52px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.price-figure span{display:block;font-family:var(--sans);font-size:13px;letter-spacing:0;color:var(--muted);margin-top:8px}
+.price p{margin-top:14px;font-size:14px;line-height:1.55;color:var(--ink-soft);max-width:36ch}
+.price .cta{margin-top:20px}
+.price-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.price-table caption{text-align:start;font-size:12.5px;color:var(--muted);padding-bottom:9px}
+.price-table th,.price-table td{text-align:start;padding:10px 0;border-top:1px solid var(--line);vertical-align:top}
+.price-table th{font-weight:600;font-size:13px;width:46%;padding-inline-end:18px}
+.price-table td{color:var(--ink-soft);padding-inline-start:18px}
+.price-table .head th{border-top:1px solid var(--line-strong);font-size:12px;font-weight:500;color:var(--muted)}
+
+/* access */
+.access{padding-block:clamp(30px,4.6vw,60px);border-top:1px solid var(--line-strong)}
+.access p{margin-top:12px;max-width:64ch;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+.access p+p{margin-top:10px}
+
+/* footer */
+footer{background:var(--ink);color:var(--on-dark);margin-top:clamp(28px,4vw,48px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,.7fr)) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:clamp(26px,3.6vw,44px)}
+.foot-brand{display:flex;align-items:center;gap:9px;color:var(--surface);font-weight:600;font-size:16px}
+.foot-brand svg{width:20px;height:20px;fill:var(--surface)}
+footer p{font-size:12.5px;line-height:1.5}
+.foot-line{margin-top:10px;max-width:30ch}
+footer nav{display:grid;align-content:start;gap:2px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--on-dark);text-decoration:none}
+footer nav a:hover{color:var(--surface);text-decoration:underline}
+.foot-legal{font-size:12px;line-height:1.5}
+.foot-legal p+p{margin-top:6px}
+
+@media (max-width:960px){
+  .open-grid{grid-template-columns:1fr;align-items:start}
+  .sheet-body{grid-template-columns:1fr}
+  .batches{border-inline-end:0;border-bottom:1px solid var(--line)}
+  .int,.price{grid-template-columns:1fr}
+  .exc-grid{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .topnav{display:none}
+  .bar-actions{margin-inline-start:auto}
+}
+@media (max-width:680px){
+  .week-list{grid-template-columns:1fr;border-bottom:0;gap:0;height:auto}
+  .week-list li{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:baseline;gap:4px 12px;padding-block:11px;border-top:1px solid var(--line)}
+  .wday{grid-column:1;grid-row:1;padding-block:0}
+  .wamt{grid-column:2;grid-row:1;text-align:end;font-size:12.5px;color:var(--ink-soft)}
+  .wbar{grid-column:1/-1;grid-row:2;width:100%;height:7px;min-height:0;margin-top:4px;background:linear-gradient(90deg,var(--ink) var(--h),transparent 0)}
+  .wbar-today{background:linear-gradient(90deg,var(--rust) var(--h),transparent 0)}
+  .clock ol{grid-template-columns:1fr;gap:0}
+  .clock li{padding:14px 0 14px 18px;border-top:0;border-inline-start:1px solid var(--line-strong);margin-inline-start:3px}
+  .clock li::before{top:19px;left:-4px}
+  .clock li:first-child{padding-top:2px}
+  .clock li:first-child::before{top:5px}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .row{grid-template-columns:minmax(0,1fr) auto}
+  .row-meta{display:none}
+  .ev-table th{width:44%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="#242321" d="M0 0h14v14H0zm18 0h14v14H18zM0 18h14v14H0z"/><circle cx="25" cy="25" r="7" fill="#d4572b"/></svg>Gestalt Design Skill</a><a href="#workflow">Workflow ↓</a></nav></header>
-<main class="wrap" id="top">
-<section class="hero" aria-labelledby="title">
-<div><h1 id="title">Gestalt <span><i>Design</i> Skill</span></h1>
-<p class="lead">Compare distinct UI structures, choose intentionally, and verify in the browser.</p>
-<div class="actions"><a class="primary" href="https://github.com/hoonex/gestalt-design-skill">View on GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/SKILL.md">Read SKILL.md</a></div>
-<div class="meta"><span>MIT licensed</span><span>Available in seven languages</span></div></div>
-<figure class="proof"><div class="proofhead"><h2>Layout comparison</h2><div class="tabs" role="group" aria-label="Example layout"><button type="button" aria-pressed="false" data-layout="before">Before</button><button type="button" aria-pressed="true" data-layout="after">After</button></div></div>
-<div class="canvas"><div class="sample" id="sample"><h3>Import failed</h3><p class="progress">18 of 24 files imported</p><div class="files" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
-<div class="recovery"><p>6 files need attention</p><button class="retry" type="button">Retry 6 files</button></div><details><summary>View details</summary><p>The 6 files that need attention are the ones included in the retry.</p></details><p class="feedback" role="status" hidden></p></div></div>
-<figcaption id="caption" aria-live="polite">The retry action sits inside the status it resolves.</figcaption></figure>
-</section>
-<section class="workflow" id="workflow"><h2>Explore → Decide → Verify</h2><div class="steps">
-<div class="step"><svg aria-hidden="true" viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="2"><path fill="#ff7645" d="M3 8h19v26H3z"/><path d="M29 8h19v26H29zM3 17h19m15-9v26"/></svg><p>Try different structures with the same content.</p></div>
-<div class="step"><svg aria-hidden="true" viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h30v24H3z" fill="#f6f4ed"/><path d="M14 13h34v24H14z" fill="#ff7645"/><path d="m22 25 6 5 12-12"/></svg><p>Choose the layout that makes the next action clear.</p></div>
-<div class="step"><svg aria-hidden="true" viewBox="0 0 52 42" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h44v30H3zM3 14h44"/><path fill="#ff7645" d="m22 20 3 16 4-6 7-2z"/></svg><p>Check the interaction and its states in the browser.</p></div>
-</div></section></main>
-<footer><div class="wrap foot"><p>A plain-Markdown skill for AI coding agents. Not a model.</p><a href="https://github.com/hoonex/gestalt-design-skill">GitHub ↗</a></div></footer>
+<a class="skip" href="#sheet">Skip to the closing sheet</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mise, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="5" fill="currentColor"/><rect x="9" y="13" width="13" height="5" fill="currentColor"/></svg>
+      Mise
+    </a>
+    <nav class="topnav" aria-label="Product">
+      <a href="#sheet">Closing sheet</a>
+      <a href="#week">Deposits</a>
+      <a href="#exceptions">Exceptions</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="cta" href="mailto:hello@mise.co?subject=Walkthrough">Book a walkthrough</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="open">
+    <div class="wrap">
+      <div class="open-rule">
+        <p><span class="dot" aria-hidden="true"></span>Four tills reported at 23:15. One item is still open.</p>
+        <p class="mono">Tue 8 Dec 2026 · 07:12 GMT</p>
+      </div>
+      <div class="open-grid">
+        <h1>Close the night before the bank opens.</h1>
+        <div>
+          <p class="lede">Mise reads the tills, the processor batches and the refunds at close, matches them line by line, and shows what will land at 09:40 — including the one item a person still has to settle.</p>
+          <dl class="facts">
+            <div><dt>Sites</dt><dd>4</dd></div>
+            <div><dt>Card transactions</dt><dd>3,741</dd></div>
+            <div><dt>Deposit today</dt><dd>£52,652.84</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet-band" id="sheet" aria-labelledby="sheet-title">
+    <div class="wrap">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="sheet-title">Closing sheet, Monday 7 December</h2>
+            <p class="sheet-sub">Sample workspace · figures in GBP · card fees at the processor's rate</p>
+          </div>
+          <p class="sheet-state"><b>Approved 07:12</b> by R. Adeyemi <span>Deposit 09:40 · Barclays ••4417</span></p>
+        </div>
+        <div class="sheet-body">
+          <div class="batches">
+            <div class="batches-head">
+              <h3>Four tills, four batches</h3>
+              <p>Select a site to see its advice</p>
+            </div>
+            <div class="rows" role="group" aria-label="Sites in tonight's sheet">
+              <button class="row" type="button" data-site="borough" aria-pressed="true">
+                <span class="row-site">Borough Market<small>Till 2 · close 23:15</small></span>
+                <span class="row-amt">18,420.60</span>
+                <span class="row-meta">1,240 card payments</span>
+                <span class="row-state s-ok">Ready</span>
+              </button>
+              <button class="row" type="button" data-site="hoxton" aria-pressed="false">
+                <span class="row-site">Hoxton<small>Tills 1 and 3 · close 23:02</small></span>
+                <span class="row-amt">14,905.25</span>
+                <span class="row-meta">986 card payments</span>
+                <span class="row-state s-ok">Ready</span>
+              </button>
+              <button class="row" type="button" data-site="peckham" aria-pressed="false">
+                <span class="row-site">Peckham<small>Till 1 · close 22:48</small></span>
+                <span class="row-amt">9,318.40</span>
+                <span class="row-meta">704 card payments</span>
+                <span class="row-state s-note">One note</span>
+              </button>
+              <button class="row" type="button" data-site="bristol" aria-pressed="false">
+                <span class="row-site">Bristol<small>Tills 1 and 2 · close 23:11</small></span>
+                <span class="row-amt">11,240.15</span>
+                <span class="row-meta">811 card payments</span>
+                <span class="row-state s-rev">Review</span>
+              </button>
+            </div>
+            <div class="batches-total"><span>Gross card sales, four sites</span><span>£53,884.40</span></div>
+          </div>
+
+          <div class="advice" aria-live="polite">
+            <div class="advice-top">
+              <p class="advice-for" id="adv-site">Borough Market · Till 2</p>
+              <p class="advice-for">Advice 8DEC-BOR-02</p>
+            </div>
+            <h3>Settlement advice</h3>
+            <dl class="lines">
+              <div><dt>Gross card sales</dt><dd id="adv-gross">£18,420.60</dd></div>
+              <div><dt>Card fees <span>1.35%</span></dt><dd id="adv-fee">−£248.68</dd></div>
+              <div><dt>Platform fee <span>0.40%</span></dt><dd id="adv-platform">−£73.68</dd></div>
+              <div><dt>VAT on fees</dt><dd id="adv-vat">−£64.47</dd></div>
+              <div class="line-hold" id="adv-hold-row" hidden><dt>Held for review</dt><dd id="adv-hold">−£100.00</dd></div>
+              <div class="line-net"><dt id="adv-net-label">Lands at 09:40</dt><dd id="adv-net">£18,033.77</dd></div>
+            </dl>
+            <p class="advice-note" id="adv-note">The processor's fee passes through at cost. No Mise fee is taken from the deposit.</p>
+            <div class="advice-foot">
+              <p class="doc-id">MISE · ADVICE · 8 DEC 2026 · SITE BOR</p>
+              <div class="bars" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <p>Open across the four sites: <b>£100.00</b> held at Bristol until the match is signed off.</p>
+          <a href="#exceptions">Open the exception desk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" id="week" aria-labelledby="week-title">
+    <div class="wrap">
+      <div class="week-head">
+        <h2 id="week-title">Seven deposits, one account</h2>
+        <p class="week-note">Settled T+1. The 09:40 cut-off is the last transfer that leaves the same morning.</p>
+      </div>
+      <ol class="week-list">
+        <li><span class="wamt mono">£46,802.55</span><span class="wbar" style="--h:68%"></span><span class="wday">Wed 2 Dec</span></li>
+        <li><span class="wamt mono">£49,127.90</span><span class="wbar" style="--h:71%"></span><span class="wday">Thu 3 Dec</span></li>
+        <li><span class="wamt mono">£57,310.44</span><span class="wbar" style="--h:84%"></span><span class="wday">Fri 4 Dec</span></li>
+        <li><span class="wamt mono">£64,902.15</span><span class="wbar" style="--h:95%"></span><span class="wday">Sat 5 Dec</span></li>
+        <li><span class="wamt mono">£44,208.10</span><span class="wbar" style="--h:64%"></span><span class="wday">Sun 6 Dec</span></li>
+        <li><span class="wamt mono">£38,410.62</span><span class="wbar" style="--h:56%"></span><span class="wday">Mon 7 Dec</span></li>
+        <li><span class="wamt mono">£52,652.84</span><span class="wbar wbar-today" style="--h:77%"></span><span class="wday">Tue 8 Dec</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="exc" id="exceptions" aria-labelledby="exc-title">
+    <div class="wrap">
+      <div class="exc-head">
+        <h2 id="exc-title">The one thing a person decides</h2>
+        <p>Matching is arithmetic. Deciding what to do with a difference is not — so every open item arrives with both sides of the evidence.</p>
+      </div>
+      <div class="exc-grid">
+        <ul class="exc-list" aria-label="Open items">
+          <li>
+            <button type="button" data-exc="bristol" aria-pressed="true">
+              <span class="exc-site">Bristol · Tills 1 and 2</span>
+              <span class="exc-amt">£100.00</span>
+              <span class="exc-why">Three authorisations at 22:58–23:04 are on the till but not in the processor's batch.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-exc="peckham" aria-pressed="false">
+              <span class="exc-site">Peckham · Till 1</span>
+              <span class="exc-amt">£42.50</span>
+              <span class="exc-why">The same refund appears twice in the bank feed, eight minutes apart.</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-exc="hoxton" aria-pressed="false">
+              <span class="exc-site">Hoxton · Tills 1 and 3</span>
+              <span class="exc-amt">£312.80</span>
+              <span class="exc-why">Card tips were routed to the payroll export, not to the deposit.</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="evidence">
+          <p class="ev-site" id="ev-site">Bristol · Tills 1 and 2 · batch ELV-8842</p>
+          <h3 id="ev-title">Three authorisations never reached the batch</h3>
+          <table class="ev-table">
+            <caption>Both sides, as the sources report them</caption>
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col">What it shows</th><th scope="col">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Till Z-report</th><td id="ev-a">3 authorisations, 22:58–23:04, signed</td><td id="ev-a-amt">£100.00</td></tr>
+              <tr><th scope="row">Processor batch</th><td id="ev-b">batch closed at 22:57</td><td id="ev-b-amt">£0.00</td></tr>
+              <tr><th scope="row">Difference</th><td id="ev-c">held from today's transfer</td><td id="ev-c-amt">£100.00</td></tr>
+            </tbody>
+          </table>
+          <div class="ev-actions">
+            <button class="act act-solid" type="button" id="ev-resolve">Mark resolved</button>
+            <button class="act" type="button" id="ev-open">Open the till export</button>
+          </div>
+          <p class="ev-status" id="ev-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clock" aria-labelledby="clock-title">
+    <div class="wrap">
+      <h2 id="clock-title">From the last table to the first transfer</h2>
+      <p>The same five moments every night. Each one leaves something you can check in the morning.</p>
+      <ol>
+        <li>
+          <p class="t">23:15</p>
+          <h3>Tills close</h3>
+          <p>Every site closes its Z-report and Mise pulls it before the manager leaves.</p>
+        </li>
+        <li>
+          <p class="t">00:30</p>
+          <h3>Batches post</h3>
+          <p>Card batches land across the night; Mise watches each one arrive, not the morning total.</p>
+        </li>
+        <li>
+          <p class="t">06:00</p>
+          <h3>Lines are matched</h3>
+          <p>3,741 payments against 4 batches. One difference survived the match.</p>
+        </li>
+        <li class="now">
+          <p class="t">07:12</p>
+          <h3>The sheet is approved</h3>
+          <p>The duty manager approves from a phone, with the held amount in front of them.</p>
+        </li>
+        <li>
+          <p class="t">09:40</p>
+          <h3>The transfer leaves</h3>
+          <p>£52,652.84 to Barclays ••4417. The held £100.00 stays until it is settled.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="int wrap" id="integrations" aria-labelledby="int-title">
+    <div class="int-copy">
+      <h2 id="int-title">It reads what the sites already run</h2>
+      <p>No new till, no new terminal. Mise takes a read-only key to the systems in place and reads the closing reports those systems already produce.</p>
+      <p class="fine">If a site runs two systems, both are read and matched against each other.</p>
+    </div>
+    <table class="int-table">
+      <caption>Connected systems in this workspace</caption>
+      <thead>
+        <tr><th scope="col">System</th><th scope="col">What is read</th><th scope="col">Connected</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Lightspeed K</td><td>Z-reports, refunds, tips</td><td>4 sites</td></tr>
+        <tr><td>Square</td><td>Card batches, payouts</td><td>1 site</td></tr>
+        <tr><td>Elavon</td><td>Batch totals, fee lines</td><td>2 sites</td></tr>
+        <tr><td>Deliverect</td><td>Aggregator orders, commission</td><td>3 sites</td></tr>
+        <tr><td>Xero</td><td>Deposit journal, fee accounts</td><td>1 ledger</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="price wrap" id="pricing" aria-labelledby="price-title">
+    <div>
+      <h2 id="price-title">Priced per site, not per transaction</h2>
+      <p class="price-figure">£89<span>per site, per month · 14 days before you pay</span></p>
+      <p>Card fees stay with your processor and pass through at cost. Mise charges for the closing, not for the money.</p>
+      <a class="cta" href="mailto:hello@mise.co?subject=Walkthrough">Book a walkthrough</a>
+    </div>
+    <table class="price-table">
+      <caption>What the fee covers</caption>
+      <thead>
+        <tr class="head"><th scope="col">Included</th><th scope="col">Not included</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A closing sheet for every site</td><td>Card processing fees</td></tr>
+        <tr><td>T+1 deposits to your own account</td><td>Card issuing or hardware</td></tr>
+        <tr><td>The exception desk and its evidence</td><td>Currency conversion</td></tr>
+        <tr><td>Xero and QuickBooks journals</td><td>Financing</td></tr>
+        <tr><td>Read-only keys, unlimited users</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <h2 id="access-title">Read-only, by construction</h2>
+      <p>Mise is given a read-only key to each till and each processor account. It reads closing reports, batch totals and fee lines. It cannot open a drawer, void a sale, or start a transfer: the deposit is made by the processor under the mandate you already signed.</p>
+      <p>Card numbers never reach Mise. The processor sends totals, fee lines and the last four digits, which is enough to match a line and not enough to charge one.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="foot-brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="5"/><rect x="9" y="13" width="13" height="5"/></svg>
+        Mise
+      </p>
+      <p class="foot-line">Settlement for multi-site kitchens. Made for the hour between the last table and the first delivery.</p>
+    </div>
+    <nav aria-label="Product">
+      <a href="#sheet">Closing sheet</a>
+      <a href="#week">Deposits</a>
+      <a href="#exceptions">Exceptions</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <nav aria-label="Company">
+      <a href="#access">Access and security</a>
+      <a href="#integrations">Integrations</a>
+      <a href="mailto:hello@mise.co">Contact</a>
+    </nav>
+    <div class="foot-legal">
+      <p>Mise Systems Ltd · 14 Clink Street, London SE1 9DG</p>
+      <p>Prices in GBP, excluding VAT. Sample figures cover Monday 7 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
 <script>
-const sample=document.querySelector('#sample');
-const feedback=sample.querySelector('.feedback');
-const choices=document.querySelectorAll('[data-layout]');
-for(const choice of choices){
-  choice.addEventListener('click',()=>{
-    const before=choice.dataset.layout==='before';
-    sample.classList.toggle('before',before);
-    for(const button of choices) button.setAttribute('aria-pressed',String(button===choice));
-    document.querySelector('#caption').textContent=before?'The retry action stands apart from the files that need it.':'The retry action sits inside the status it resolves.';
-    feedback.hidden=true;
-  });
+const sites = {
+  borough: {name:"Borough Market", till:"Till 2", code:"BOR", doc:"8DEC-BOR-02", gross:"18,420.60", fee:"248.68", platform:"73.68", vat:"64.47", net:"18,033.77", held:null},
+  hoxton:  {name:"Hoxton", till:"Tills 1 and 3", code:"HOX", doc:"8DEC-HOX-01", gross:"14,905.25", fee:"201.22", platform:"59.62", vat:"52.17", net:"14,592.24", held:null},
+  peckham: {name:"Peckham", till:"Till 1", code:"PCK", doc:"8DEC-PCK-01", gross:"9,318.40", fee:"125.80", platform:"37.27", vat:"32.61", net:"9,122.72", held:null},
+  bristol: {name:"Bristol", till:"Tills 1 and 2", code:"BRS", doc:"8DEC-BRS-02", gross:"11,240.15", fee:"151.74", platform:"44.96", vat:"39.34", net:"11,004.11", held:"100.00", lands:"10,904.11"}
+};
+const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+const siteButtons = [...document.querySelectorAll('[data-site]')];
+function showSite(key){
+  const s = sites[key];
+  if (!s) return;
+  for (const b of siteButtons) b.setAttribute('aria-pressed', String(b.dataset.site === key));
+  set('adv-site', s.name + ' · ' + s.till);
+  document.querySelector('.advice-top .advice-for:last-child').textContent = 'Advice ' + s.doc;
+  set('adv-gross', '£' + s.gross);
+  set('adv-fee', '−£' + s.fee);
+  set('adv-platform', '−£' + s.platform);
+  set('adv-vat', '−£' + s.vat);
+  const holdRow = document.getElementById('adv-hold-row');
+  holdRow.hidden = !s.held;
+  if (s.held){ set('adv-hold', '−£' + s.held); set('adv-net', '£' + s.lands); }
+  else set('adv-net', '£' + s.net);
+  set('adv-net-label', s.held ? 'Lands at 09:40, held aside' : 'Lands at 09:40');
+  set('adv-note', s.held
+    ? '£' + s.held + ' stays behind until the Bristol match is signed off. The rest leaves at 09:40.'
+    : "The processor's fee passes through at cost. No Mise fee is taken from the deposit.");
 }
-sample.querySelector('.retry').addEventListener('click',()=>{
-  feedback.hidden=false;
-  feedback.textContent='Demo only. A retry would include the 6 files that need attention.';
+for (const b of siteButtons) b.addEventListener('click', () => showSite(b.dataset.site));
+
+const items = {
+  bristol: {site:"Bristol · Tills 1 and 2 · batch ELV-8842", title:"Three authorisations never reached the batch", a:["3 authorisations, 22:58–23:04, signed","£100.00"], b:["batch closed at 22:57","£0.00"], c:["held from today's transfer","£100.00"]},
+  peckham: {site:"Peckham · Till 1 · refund RF-2291", title:"One refund, posted twice in the bank feed", a:["refund RF-2291 posted 18:12","−£42.50"], b:["same reference posted 18:19","−£42.50"], c:["refunded once, matched to one line","£0.00"]},
+  hoxton:  {site:"Hoxton · Tills 1 and 3 · payroll export", title:"Card tips routed away from the deposit", a:["£312.80 in card tips, signed on the till","£312.80"], b:["routed to Friday's payroll run","£312.80"], c:["excluded from the card deposit","£0.00"]}
+};
+const excButtons = [...document.querySelectorAll('[data-exc]')];
+const evStatus = document.getElementById('ev-status');
+function showExc(key){
+  const it = items[key];
+  if (!it) return;
+  for (const b of excButtons) b.setAttribute('aria-pressed', String(b.dataset.exc === key));
+  set('ev-site', it.site); set('ev-title', it.title);
+  set('ev-a', it.a[0]); set('ev-a-amt', it.a[1]);
+  set('ev-b', it.b[0]); set('ev-b-amt', it.b[1]);
+  set('ev-c', it.c[0]); set('ev-c-amt', it.c[1]);
+  evStatus.textContent = '';
+}
+for (const b of excButtons) b.addEventListener('click', () => showExc(b.dataset.exc));
+document.getElementById('ev-resolve').addEventListener('click', () => {
+  evStatus.textContent = 'Marked resolved just now. The entry is logged against this advice and the amount joins the next transfer.';
+});
+document.getElementById('ev-open').addEventListener('click', () => {
+  evStatus.textContent = 'The till export for this site opens in a new tab in the live workspace.';
 });
 </script>
 </body>

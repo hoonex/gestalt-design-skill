@@ -20,6 +20,8 @@ Die Landingpage des Repositories wurde anschließend mit der überarbeiteten Ski
 
 Das ist eine Demonstration, kein gemessener Befund: Derselbe Agent hat beide Richtungen gezeichnet und eine gewählt. Die aktuelle Seite ersetzt diese Import-Demo durch ein umschaltbares Gruppierungsbrett; die Screenshots zeigen daher den späteren Stand, der Vergleich den ersten Durchlauf.
 
+Auch der Vergleich zu einem echten Arbeitsthema wurde neu gebaut: eine Abrechnungskonsole für vier Standorte, zweimal aus derselben Vorgabe geschrieben. Ohne die Skill bleibt es eine übliche KI-Landingpage; mit ihr lässt sich das Abschlussblatt tatsächlich bedienen. [Beide Seiten vergleichen](https://hoonex.github.io/gestalt-design-skill/compare/) · [Quellen und Prüfungen](../../docs/compare/notes.md)
+
 ## Einstieg
 
 - Wenn dein Agent Agent Skills unterstützt, kopiere die übersetzte [SKILL.md](SKILL.md) und den Unterordner `references/` in einen Ordner namens `gestalt-ui-review` im Skill-Verzeichnis deines Agenten.

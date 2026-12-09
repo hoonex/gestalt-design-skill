@@ -50,3 +50,36 @@ Er zählt die vier Muster oben und dazu Paletten ohne Konvergenz, einen einzigen
 Die Kantendetails haben ausführbaren Code: [optisches Padding und Pillenenden](../../recipes/optical-padding.css), [genestete Ecken in drei Schritten](../../recipes/nested-corners.css), [Trefferflächen über Lücken und runden Enden](../../recipes/nav-hit-area.css), [Ordner-Tabs in reinem CSS](../../recipes/folder-tabs.css), [destruktive Controls, die nie verschwinden](../../recipes/destructive-close.css) und [ein sicheres Polygon mit den 50 ms](../../recipes/safe-polygon.js). Quellen und Arithmetik in der [Referenz](references/ariakit-patterns.md).
 
 Keiner der beiden Läufe ersetzt den Blick auf das Rendering. Ein sauberer Lauf belegt nur die Prüfungen, die er ausgeführt hat.
+
+## Mehragenten-Orchestrator-Modus
+
+Ein Modell, das Design entscheidet, Kanten spezifiziert, animiert und sich selbst beurteilt, fällt auf den Mittelwert seines Trainings zurück. Für eine ganze Seite teile die Arbeit in vier Stufen und drei Gates, die Dateien übergeben statt Eindrücke.
+
+| Stufe | Rolle | Schreibt | Die Regel, die es trägt |
+| --- | --- | --- | --- |
+| 1 | Referenz-Scout | `REFERENCE_SCOUT.md` | Drei bis fünf wirklich geöffnete Referenzen, in Zahlen statt Adjektiven; zwei neu im Journal, zwei Verzeichnisse; kein Layout, keine Richtung |
+| 2 | Art Director | `DESIGN_PLAN.md` | Drei Richtungen, Fünf-Achsen-Tabelle, ein riskanter Zug je Richtung, Bandkarte, Tokens, Zustände, Textlexikon, Layout-Wiederholungsbudget; kein Code, keine Taktungen |
+| 3 | Spezifikations- · Motion-Verantwortlicher | `CONTRACT.md` · `MOTION.md` | Parallel: jeder Wert, der überall gleich sein muss, plus Kantenarithmetik; jedes Ereignis mit Choreografie und Endzustand bei reduzierter Bewegung |
+| 4 | Bauende, zwei bis vier | Abschnittsdateien | Pilotabschnitt auditiert, dann je eine Abschnittsgruppe; keine neuen Tokens, Keyframes oder Textzeilen |
+| A | Gate · Zahlen und Slop | `QA_REPORT.md` § A | `audit.mjs` bei 360 und 1280 und ein Slop-Score unter 5 % mit seinen Signalen |
+| C | Gate · echte Nutzung | `QA_REPORT.md` § C | Tastatur, Touch bei 360, 200 % Zoom, Zustände per Tastatur, reduzierte Bewegung |
+| B | Gate · Wahrnehmung | `QA_REPORT.md` § B | Erster Blick, Signatur, riskanter Zug, echte UI-Fläche, Text, Zweck der Bewegung, Konvergenz, Unterscheidbarkeit |
+
+**Der Boden ist keine Uniform.** Gate A hält eine kurze Liste harter Leitplanken, die nie gesenkt wird: die vier Tells, ein Slop-Score unter 5 %, 4.5:1 Kontrast, ein sichtbarer Fokusring, kein Querüberlauf, 24-px-Ziele, keine Layout-Übergänge, ein Endzustand bei reduzierter Bewegung. Alles andere — Struktur, Schriftsprünge, Grund und Material, Textur, Choreografie, Dichte, das Signaturgerät — ist Kreativfeld, das Gate B beurteilt und nie deckelt. Eine Leitplanke hält die Seite benutzbar; sie entscheidet nie, wie sie aussieht.
+
+**Slop-Score = Σ Signalgewichte ÷ (3 × Abschnitte) × 100, besteht unter 5 %.** Signale werden gezählt, nicht gefühlt: Label über der Überschrift, kursives Wort, dekorative Nummer oder Pfeil 1; eine Überschrift aus dem generischen Lexikon (empower, seamless, next-generation, revolutionize, „everything you need“, „built for modern teams“) 2; ein wiederholtes identisches Dreispalten-Kartenraster 3; ein Innenabstand und Radius auf jeder Fläche 2; ein Verlaufsklecks oder Violettblau-Hero als Hauptgerät 3; Fülltext, Stock-Icons, drei identische Bänder und dekorative Bewegung 1–2. Der Text wird auf das Vokabular des Gebiets gezwungen: Der Plan legt acht bis zwölf Wörter fest, die die Arbeit wirklich benutzt, und jede Überschrift führt auf diese Liste zurück.
+
+**Referenzen wiederholen sich nicht, Layouts auch nicht.** `design/REFERENCE_LOG.md` hält eine Zeile pro ausgelieferter Seite: Grund, Ink und Akzent, Schriftfamilie, Erstbildschirm-Skelett, geöffnete Referenzen. Mindestens zwei Referenzen eines neuen Projekts müssen neu sein, Palette und Skelett müssen sich von der vorigen Zeile in zwei von drei unterscheiden, und das Trio fast schwarz mit Violett, Linear/Vercel-Chrome und Creme mit Lehm kann nicht die erste Richtung sein. Höchstens ein gleichförmiges Kartenraster pro Seite, keine wiederholte Bandkomposition und mindestens eine echte UI-Fläche — Tabelle, Diagramm, Formular oder Board mit echten Daten — statt einer Illustration. Galerien sind voreingenommen und Karten sind Vorschaubilder: Öffne die Quellseite und nimm zwei Referenzen aus zwei verschiedenen Verzeichnissen.
+
+```text
+Führe einen Seitenbau unter dem Gestalt-Orchestrator aus (SKILL.md Abschnitt 9).
+Ziel: <Seite>. Briefing: <was sie tun muss, für wen, das eine Missverständnis>. Breiten: 360 und 1280. Slop-Score unter 5 %.
+1. Referenz-Scout: lies design/REFERENCE_LOG.md und schreibe REFERENCE_SCOUT.md aus drei bis fünf geöffneten Referenzen, zwei davon neu; kein Layout, kein Code.
+2. Art Director: DESIGN_PLAN.md mit drei Richtungen, Fünf-Achsen-Tabelle, je einem riskanten Zug, Bandkarte, Tokens, Zuständen, einem Signaturdetail, Textlexikon und Layout-Wiederholungsbudget; kein Implementierungscode.
+3. Spezifikations- und Motion-Verantwortlicher parallel: CONTRACT.md und die Hülle; MOTION.md mit jedem Ereignis und seinem Endzustand bei reduzierter Bewegung.
+4. Bauende: Pilotabschnitt auditiert, dann zwei bis vier Bauende je Abschnittsgruppe; keine neuen Tokens, keine neue Bewegung, Text aus dem Lexikon.
+5. Gates: A Zahlen und Slop bei 360 und 1280, C echte Nutzung mit Tastatur und Touch, B Wahrnehmung auf beiden Rendern. Alle drei bestehen oder die Seite geht zurück.
+Berichte die Referenzen, die Wahl und ihren Kompromiss, die drei Gate-Ergebnisse, den Slop-Score, was offen ist, was du nicht prüfen konntest.
+```
+
+Mit einem Modell fahre Stufen und Gates als getrennte Durchläufe mit frischem Kontext: Die Trennung ist der Mechanismus, nicht die Zahl der Agenten. Antikonvergenzregeln, Signaltabelle und Ausgangskriterien stehen in [`references/orchestrator.md`](references/orchestrator.md); die fünfzig Orte mit kostenloser Spanne und Rezepten je Situation in [`references/reference-directory.md`](references/reference-directory.md).

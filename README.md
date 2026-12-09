@@ -96,6 +96,39 @@ The edge details the audit can point at now have runnable code: [optical padding
 
 Neither pass replaces looking at the render. A clean run is evidence about the checks it ran, and nothing else.
 
+## Multi-agent orchestrator mode
+
+One model deciding the design, specifying its edges, animating it and judging it in one pass regresses to the average of its training. For a whole page, split the work into four stages and three gates that hand over files, not impressions.
+
+| Stage | Role | Writes | The rule that makes it work |
+| --- | --- | --- | --- |
+| 1 | Reference Scout | `REFERENCE_SCOUT.md` | Three to five references actually opened, two of them new to the log, from two directories, in numbers not adjectives; no layout, no direction |
+| 2 | Art Director | `DESIGN_PLAN.md` | Three directions, five-axis table, one risky move each, band map, tokens, states, a copy lexicon, a layout repetition budget; no implementation code, no timings |
+| 3 | Spec owner · Motion owner | `CONTRACT.md` · `MOTION.md` | In parallel: every value that must be identical everywhere plus the edge arithmetic; every transition, scroll effect, spring and hover intent mapped to an event with its reduced-motion end state |
+| 4 | Builders, two to four | the section files | Pilot section audited first, then one section group each; no new token, keyframe or copy line |
+| A | Gate · numbers and slop | `QA_REPORT.md` § A | `audit.mjs` at 360 and 1280, and a Slop Score under 5% with every signal listed |
+| C | Gate · real use | `QA_REPORT.md` § C | Keyboard, touch at 360, 200% zoom, states by keyboard, reduced motion |
+| B | Gate · perception | `QA_REPORT.md` § B | First glance, signature, the risky move, a real UI surface, copy, motion purpose, convergence, distinctiveness |
+
+**The floor is not a uniform.** Gate A holds a short list of hard guardrails that is never lowered: the four tells, a Slop Score under 5%, 4.5:1 contrast, a visible focus ring, no horizontal scroll, 24 px targets, no layout transitions, a reduced-motion end state. Everything else — structure, type jumps, ground and material, texture, motion choreography, density, the signature device — is creative territory that gate B judges and never caps. A guardrail keeps the page usable; it never decides what the page looks like.
+
+**Slop Score = Σ signal weights ÷ (3 × sections) × 100, passing under 5%.** The signals are counted, not felt: an eyebrow, an italic headline word, a decorative number or an arrow at 1; a headline from the generic lexicon ("empower", "seamless", "next-generation", "revolutionize", "everything you need", "built for modern teams") at 2; an identical three-column card grid repeated at 3; one padding and one radius on every surface at 2; a gradient blob or violet-blue hero as the main device at 3; filler copy, stock icon families, three identical consecutive bands and decorative motion at 1–2. Copy in this skill is forced into the domain's own vocabulary: the plan lists eight to twelve words the work actually uses, and every headline traces back to that list.
+
+**References do not repeat, and layouts do not either.** `design/REFERENCE_LOG.md` records one row per shipped page: ground, ink and accent, type family, first-viewport skeleton, references opened. At least two references in a new project must be new to the log, the palette and skeleton must differ from the previous row on two of three, and the near-black-violet, Linear/Vercel chrome and cream-clay trio cannot be the first direction. At most one uniform card grid per page, no two consecutive bands with the same composition, and at least one real UI surface — a table, chart, form or board with real data — instead of an illustration of one. Galleries are biased and cards are thumbnails: open the source site, and take two references from two different directories.
+
+```text
+Run a page build under the Gestalt orchestrator (SKILL.md section 9).
+Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360 and 1280. Slop Score under 5%.
+1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
+2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, band map, tokens, states, one signature detail, copy lexicon and layout repetition budget; no implementation code.
+3. Spec owner and motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
+4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
+5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.
+Report the references, the choice and its tradeoff, the three gate results, the Slop Score, what is open, what you could not verify.
+```
+
+With one model, run the stages and gates as separate passes with a context reset between them: the separation is the mechanism, not the number of agents. The anti-convergence rules, the Slop table, the artifact templates and each gate's exit criteria are in [`references/orchestrator.md`](skills/gestalt-ui-review/references/orchestrator.md); the fifty sites themselves, with free scope and per-situation recipes, are in [`references/reference-directory.md`](skills/gestalt-ui-review/references/reference-directory.md).
+
 ## The four tells it will not ship by default
 
 Four patterns show up far more often in model-made screens than in human ones. Each one needs a sentence naming the work it does on *this* screen, or it goes.
@@ -230,7 +263,7 @@ The skill and this README in seven languages. Each pack is a full copy of `SKILL
 <summary><b>Repository map</b></summary>
 
 ```
-skills/gestalt-ui-review/    SKILL.md and its references (example, playbook, review loop)
+skills/gestalt-ui-review/    SKILL.md and its references (example, playbook, review loop, orchestrator, reference directory)
 i18n/                        the same pack in six more languages
 benchmark/                   saved comparisons: landing A/B, optical link, rounded, visual loop, photo print
 docs/                        the GitHub Pages site and every live comparison it hosts

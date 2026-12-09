@@ -254,6 +254,14 @@ footer .wrap{padding-block:clamp(36px,4.6vw,54px)}
 .foot .fine{margin-top:16px;font-size:12px;line-height:1.6;color:#9c927e;max-width:46ch}
 footer :focus-visible{outline-color:#f2ece1}
 
+.tbl code{font:400 .92em/1.4 var(--mono);background:rgba(26,24,19,.06);padding:1px 5px;border-radius:4px}
+.pairs{margin-top:clamp(22px,2.8vw,32px);border-top:1px solid var(--rule-soft)}
+.pairs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 30px;padding:15px 0;border-bottom:1px solid var(--rule-soft);align-items:baseline}
+.pairs .k{font-size:15px;font-weight:500;letter-spacing:-.015em}
+.pairs .v{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.prompt{margin-top:clamp(22px,2.8vw,32px);background:#1b1815;border-radius:14px;padding:18px 20px;box-shadow:var(--raise)}
+.prompt pre{margin:0;font:400 12.6px/1.7 var(--mono);color:#efe6d5;white-space:pre-wrap;overflow-wrap:anywhere}
+
 @media(max-width:1080px){
   .hero-grid{grid-template-columns:1fr}
   .hero-side{display:none}
@@ -279,9 +287,14 @@ footer :focus-visible{outline-color:#f2ece1}
     letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
   }
   .tbl td:first-child::before{content:none!important}
+  .tbl.stack td{grid-column:1/-1}
+  .tbl.stack tr{padding:14px 0}
   html[data-lang="en"] .tbl td[data-en]::before{content:attr(data-en)}
   html[data-lang="ko"] .tbl td[data-ko]::before{content:attr(data-ko)}
   .pdesc{max-width:52ch}
+  .pairs li{grid-template-columns:1fr;gap:4px}
+  .prompt{padding:14px 13px}
+  .prompt pre{font-size:11.2px}
 }
 @media(max-width:620px){
   .wrap{width:calc(100% - 36px)}
@@ -335,6 +348,7 @@ footer :focus-visible{outline-color:#f2ece1}
     <div class="rail-right">
       <nav aria-label="Main">
         <a href="#how"><span class="l-en">How it works</span><span class="l-ko">작동 방식</span></a>
+        <a href="#orchestrator"><span class="l-en">Orchestrator</span><span class="l-ko">분업 모드</span></a>
         <a href="compare/"><span class="l-en">Comparisons</span><span class="l-ko">비교</span></a>
         <a href="recipes.html"><span class="l-en">Recipes</span><span class="l-ko">레시피</span></a>
         <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
@@ -676,6 +690,112 @@ cp -R <span class="nw">gestalt-design-skill/skills/</span><wbr><span class="nw">
 
       <p class="method l-en"><b>Then it renders both.</b> Colour and radius come off at 390 px and at desktop width, and the pair survives only if reading order, group boundaries and the location of the next action still differ. After choosing, it works the next action and the recovery path, then checks a narrow screen and keyboard focus — and reports what it saw rather than what it prefers.</p>
       <p class="method l-ko"><b>그다음 두 안을 렌더링합니다.</b> 390px과 데스크톱에서 색과 반경을 빼고, 읽는 순서와 묶음 경계, 다음 행동의 위치가 여전히 다를 때만 그 쌍을 남깁니다. 고른 뒤에는 다음 행동과 되돌리기 경로를 직접 써 보고, 좁은 화면과 키보드 포커스까지 확인합니다. 좋아하는지가 아니라 무엇을 보았는지 보고합니다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="orchestrator">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="l-en">Five roles, three gates, one number.</h2>
+        <h2 class="l-ko">역할 다섯, 게이트 셋, 숫자 하나.</h2>
+        <p class="l-en">One model deciding the design, specifying its edges, animating it and judging it in one pass returns the average of its training. Two or more builders can split it instead.</p>
+        <p class="l-ko">한 모델이 설계를 정하고, 끝단을 규격화하고, 움직임을 얹고, 스스로 심사하면 학습 데이터의 평균으로 돌아갑니다. 빌더가 둘 이상이라면 나눌 수 있습니다.</p>
+      </div>
+
+      <p class="intro l-en">The single-agent workflow is a sequence one agent can hold. A whole page is more than one grip: the decision, the edges, the movement and the judgement pull against each other, and the agent resolves the tension by reaching for what it has seen most. So the page is built by roles that hand over files, and checked by gates that cannot overrule each other.</p>
+      <p class="intro l-ko">단일 에이전트 흐름은 한 에이전트가 붙잡을 수 있는 순서입니다. 페이지 전체는 한 손으로 잡기에는 큽니다. 결정과 끝단과 움직임과 심사가 서로 당기고, 에이전트는 그 긴장을 가장 많이 본 것으로 풀어 버립니다. 그래서 페이지는 파일을 넘기는 역할들이 짓고, 서로를 덮어쓸 수 없는 게이트들이 확인합니다.</p>
+
+      <table class="tbl axes stack">
+        <thead>
+          <tr>
+            <th scope="col"><span class="l-en">Role</span><span class="l-ko">역할</span></th>
+            <th scope="col"><span class="l-en">Hands over</span><span class="l-ko">넘기는 것</span></th>
+            <th scope="col"><span class="l-en">The rule that makes it work</span><span class="l-ko">작동하게 만드는 규칙</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Reference Scout</span><span class="pattern l-ko">레퍼런스 스카우트</span></td>
+            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">REFERENCE_SCOUT.md</span></td>
+            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Three to five references actually opened, two new to the log and from two directories, in numbers not adjectives. No layout, no direction.</span><span class="fig-small l-ko">실제로 연 레퍼런스 3~5개. 둘은 로그에 없던 것, 둘은 서로 다른 디렉터리에서. 형용사가 아니라 수치로. 레이아웃도 방향도 없음.</span></td>
+          </tr>
+          <tr>
+            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Art Director</span><span class="pattern l-ko">아트 디렉터</span></td>
+            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">DESIGN_PLAN.md</span></td>
+            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Three directions on the five axes, one risky move each, the band map, tokens with floors, every state, a copy lexicon, a layout repetition budget. No code, no timings.</span><span class="fig-small l-ko">다섯 축 위의 세 방향, 방향마다 위험한 선택 하나, 밴드 맵, 하한이 붙은 토큰, 모든 상태, 어휘 목록, 배치 반복 예산. 코드도 시간도 없음.</span></td>
+          </tr>
+          <tr>
+            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Spec owner</span><span class="pattern l-ko">규격 담당</span></td>
+            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">CONTRACT.md · tokens · shell</span></td>
+            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Every value that must be identical everywhere, the edge arithmetic from the recipes, and the measured contrast of each token pair.</span><span class="fig-small l-ko">모든 구역에서 같아야 할 값, 레시피의 끝단 산수, 토큰 쌍마다 잰 대비. 구도는 바꾸지 않음.</span></td>
+          </tr>
+          <tr>
+            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Motion owner</span><span class="pattern l-ko">모션 담당</span></td>
+            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">MOTION.md · all motion code</span></td>
+            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">Every transition, scroll effect, spring and hover intent mapped to an event, with its reduced-motion end state. Motion split across builders is four fade-ins.</span><span class="fig-small l-ko">모든 트랜지션·스크롤 효과·스프링·호버 의도를 사건에 대응시키고, 모션 감소의 끝 상태까지. 모션을 빌더에게 나누면 페이드 네 개가 됨.</span></td>
+          </tr>
+          <tr>
+            <td data-en="Role" data-ko="역할"><span class="pattern l-en">Builders, two to four</span><span class="pattern l-ko">빌더 2~4명</span></td>
+            <td data-en="Hands over" data-ko="넘기는 것"><span class="fig-small">the section files</span></td>
+            <td data-en="The rule" data-ko="규칙"><span class="fig-small l-en">One pilot section built and audited first, then one section group each, against the three closed documents. No new token, keyframe or copy line.</span><span class="fig-small l-ko">파일럿 구역 하나를 짓고 감사한 뒤 구역 묶음별로 분업. 닫힌 문서 셋만 기준. 새 토큰도 키프레임도 문구도 없음.</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="method l-en"><b>The floor is not a uniform.</b> Gate A counts a short list of hard guardrails that is never lowered; everything else is creative territory that gate B judges and never caps. A guardrail keeps the page usable — it never decides what the page looks like, and passing the lint is not a design reason.</p>
+      <p class="method l-ko"><b>바닥은 교복이 아닙니다.</b> 게이트 A는 절대 낮추지 않는 짧은 가드레일 목록을 세고, 나머지는 게이트 B가 심사하되 상한을 두지 않는 창의 영역입니다. 가드레일은 페이지를 쓸 수 있게 지키는 선이고, 페이지가 어떻게 보일지는 정하지 않습니다. 린트를 통과한다는 것은 설계 이유가 아닙니다.</p>
+
+      <ul class="pairs">
+        <li>
+          <span class="k l-en">The four tells, unless the plan earns one</span><span class="k l-ko">AI 버릇 네 가지 (계획의 문장이 있을 때만)</span>
+          <span class="v l-en">Structure: column counts, asymmetry, band order, how many bands</span><span class="v l-ko">구조: 열 수, 비대칭, 띠 순서, 띠의 개수</span>
+        </li>
+        <li>
+          <span class="k l-en">Slop Score under 5%</span><span class="k l-ko">슬롭 점수 5% 미만</span>
+          <span class="v l-en">Type: the scale ratio, the size of a jump, tracking, a second family</span><span class="v l-ko">타이포: 단계 비율, 점프의 폭, 자간, 두 번째 서체</span>
+        </li>
+        <li>
+          <span class="k l-en">4.5:1, a visible focus ring, 24 px targets, no horizontal scroll</span><span class="k l-ko">4.5:1, 보이는 포커스, 24px 조작부, 가로 스크롤 없음</span>
+          <span class="v l-en">Ground, material and accent: dark or light, saturated or quiet, grain, glaze, paper</span><span class="v l-ko">바탕·재료·강조: 어둡게나 밝게, 채도, 결, 유약, 종이</span>
+        </li>
+        <li>
+          <span class="k l-en">No layout transitions, a reduced-motion end state</span><span class="k l-ko">레이아웃 트랜지션 없음, 모션 감소의 끝 상태</span>
+          <span class="v l-en">Motion: choreography, timing personality, spring or ease, scroll behaviour</span><span class="v l-ko">모션: 안무, 시간의 성격, 스프링이나 이징, 스크롤 연동</span>
+        </li>
+        <li>
+          <span class="k l-en">DOM order equals visual order</span><span class="k l-ko">DOM 순서 = 시각 순서</span>
+          <span class="v l-en">The signature device, the voice of the copy, a real UI surface with real data</span><span class="v l-ko">시그니처 장치, 문구의 목소리, 진짜 데이터가 든 실제 UI 표면</span>
+        </li>
+      </ul>
+
+      <p class="method l-en"><b>Slop Score, under 5%.</b> Signal weights divided by three times the section count, and the signals are counted, not felt. An eyebrow, an italic headline word, a decorative number or an arrow costs 1; a headline from the generic lexicon — empower, seamless, next-generation, revolutionize, everything you need, built for modern teams — costs 2; an identical three-column card grid repeated costs 3; one padding and one radius on every surface costs 2. Copy is forced into the domain's own words: the plan lists eight to twelve terms the work actually uses, and every headline traces back to that list.</p>
+      <p class="method l-ko"><b>슬롭 점수, 5% 미만.</b> 신호 가중치의 합을 구역 수의 세 배로 나누고, 신호는 느낌이 아니라 셈입니다. 제목 위 라벨, 이탤릭 단어, 장식 번호, 화살표가 1점, 상투어 목록(empower, seamless, next-generation, revolutionize, everything you need, built for modern teams)의 제목이 2점, 똑같은 3열 카드 격자의 반복이 3점, 모든 표면에 같은 패딩과 반경이 2점입니다. 문구는 이 영역의 어휘로 강제됩니다. 계획이 그 일이 실제로 쓰는 단어 8~12개를 정하고, 모든 제목이 그 목록에 닿아야 합니다.</p>
+
+      <p class="intro l-en">References are the input, so they are sourced rather than remembered: <a href="https://godly.website">godly.website</a>, <a href="https://land-book.com">land-book.com</a>, <a href="https://lapa.ninja">lapa.ninja</a> and <a href="https://minimal.gallery">minimal.gallery</a> for pages, <a href="https://fontsinuse.com">fontsinuse.com</a> for type in use, <a href="https://motionsites.ai">motionsites.ai</a>, <a href="https://tympanus.net/codrops">tympanus.net/codrops</a>, <a href="https://rauno.me/craft">rauno.me/craft</a> and <a href="https://emilkowal.ski">emilkowal.ski</a> for movement and craft, <a href="https://mobbin.com">mobbin.com</a>, <a href="https://component.gallery">component.gallery</a> and <a href="https://ui.land">ui.land</a> for real product flows, <a href="https://ariakit.com">ariakit.com</a> and <a href="https://vercel.com/design">vercel.com/design</a> for component spec. Open the source site, not the gallery card, and take two references from two different directories. The <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">fifty-site directory</a> lists each with its free scope and a per-situation recipe.</p>
+      <p class="intro l-ko">레퍼런스는 입력이므로 기억이 아니라 조달합니다. 페이지에는 <a href="https://godly.website">godly.website</a>·<a href="https://land-book.com">land-book.com</a>·<a href="https://lapa.ninja">lapa.ninja</a>·<a href="https://minimal.gallery">minimal.gallery</a>, 쓰이는 서체에는 <a href="https://fontsinuse.com">fontsinuse.com</a>, 움직임과 완성도에는 <a href="https://motionsites.ai">motionsites.ai</a>·<a href="https://tympanus.net/codrops">tympanus.net/codrops</a>·<a href="https://rauno.me/craft">rauno.me/craft</a>·<a href="https://emilkowal.ski">emilkowal.ski</a>, 실제 제품 흐름에는 <a href="https://mobbin.com">mobbin.com</a>·<a href="https://component.gallery">component.gallery</a>·<a href="https://ui.land">ui.land</a>, 컴포넌트 규격에는 <a href="https://ariakit.com">ariakit.com</a>·<a href="https://vercel.com/design">vercel.com/design</a>입니다. 갤러리 카드가 아니라 원본 사이트를 열고, 둘은 서로 다른 디렉터리에서 가져옵니다. <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">50곳 디렉터리</a>에 각 사이트의 무료 범위와 상황별 레시피가 있습니다.</p>
+
+      <p class="method l-en"><b>And references do not repeat.</b> design/REFERENCE_LOG.md keeps one row per shipped page — ground, ink and accent, type family, first-viewport skeleton, references opened. At least two references must be new to it, the palette and skeleton must differ from the previous row on two of three, and the near-black-violet, the Linear clone and the cream-and-clay trio cannot be the first direction.</p>
+      <p class="method l-ko"><b>그리고 레퍼런스는 반복하지 않습니다.</b> design/REFERENCE_LOG.md에는 출시한 페이지마다 바탕·잉크·강조, 서체, 첫 화면 골격, 연 레퍼런스를 한 줄씩 남깁니다. 둘 이상은 로그에 없던 레퍼런스여야 하고, 팔레트와 골격은 직전 줄과 셋 중 둘 이상 달라야 하며, 거의 검은 바탕에 보라·파랑, Linear 복제 크롬, 미색에 점토색 조합은 첫 방향이 될 수 없습니다.</p>
+
+      <div class="prompt">
+        <pre class="l-en">Run a page build under the Gestalt orchestrator (SKILL.md §9).
+Target: &lt;page&gt;. Brief: &lt;what it must do, for whom, the one misread&gt;. Widths: 360 and 1280. Slop Score under 5%.
+1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
+2. Art Director: DESIGN_PLAN.md with three directions, the five axes, one risky move each, band map, tokens, states, copy lexicon, layout repetition budget; no implementation code.
+3. Spec owner and Motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
+4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
+5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.</pre>
+        <pre class="l-ko">게슈탈트 오케스트레이터로 페이지 하나를 만든다 (SKILL.md 9장).
+대상: &lt;페이지&gt;. 요구: &lt;무엇을, 누구를 위해, 피해야 할 오독 한 가지&gt;. 폭: 360과 1280. 슬롭 점수 5% 미만.
+1. 레퍼런스 스카우트: design/REFERENCE_LOG.md를 읽고, 실제로 연 레퍼런스 3~5개(둘은 새것)로 REFERENCE_SCOUT.md를 쓴다. 레이아웃도 코드도 쓰지 않는다.
+2. 아트 디렉터: 세 방향과 다섯 축, 방향마다 위험한 선택 하나, 밴드 맵, 토큰, 상태, 어휘 목록, 배치 반복 예산을 담은 DESIGN_PLAN.md를 쓴다. 구현 코드는 쓰지 않는다.
+3. 규격 담당과 모션 담당 병렬: CONTRACT.md와 껍데기, 모든 사건과 모션 감소 끝 상태를 담은 MOTION.md.
+4. 빌더: 파일럿 구역을 감사한 뒤 2~4명이 구역 묶음별로 짓는다. 새 토큰도 새 모션도 없고, 문구는 어휘 목록에서만 온다.
+5. 게이트: A 수치와 슬롭(360·1280), C 실사용(키보드·터치), B 지각(두 렌더). 셋 다 통과하거나 페이지가 되돌아간다.</pre>
+      </div>
+
+      <p class="source l-en">The full procedure: <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md">references/orchestrator.md</a> — the anti-convergence rules, the Slop signal table, the artifact templates, the builder brief and the exit criteria of each gate — and <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">references/reference-directory.md</a> for the fifty sites.</p>
+      <p class="source l-ko">전체 절차: <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/orchestrator.md">references/orchestrator.md</a> — 수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 빌더 브리프, 게이트별 통과 기준 — 와 50곳 목록은 <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-ui-review/references/reference-directory.md">references/reference-directory.md</a>.</p>
     </div>
   </section>
 

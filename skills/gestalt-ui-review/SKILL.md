@@ -17,6 +17,8 @@ Set a lightweight design contract before exploring layouts. Follow the project's
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
+For where to look, the [reference directory](references/reference-directory.md) lists fifty sites checked site by site, by situation, with what each is free for.
+
 ### Assets are sourced, not bundled
 
 A fixed icon set, a stock illustration pack or a component library every build reaches for is how different products end up looking like one template. Treat every icon, image, font and motion reference as material for this one screen:
@@ -218,3 +220,34 @@ A screen can group correctly and still feel wrong at its edges, where a 1–2 px
 - **Shapes CSS can carry.** A folder tab's outward curve is one radius-sized radial gradient per bottom corner, with `:has()` squaring the panel where the first tab sits: no SVG, no extra element, no JavaScript.
 
 Run the audit before reporting. `node scripts/audit.mjs <page>` reads the file and its local stylesheets; `--render` measures the laid-out page; `--report` merges a report from `scripts/measure.js` produced in any browser (both files sit in this repository, two levels above this skill folder). A clean run is evidence about the checks it ran and nothing else: it does not replace the visual gate in section 7, and a rendering the auditor never saw stays unverified.
+
+## 9. Multi-agent orchestrator
+
+When the work is a whole page or app shell, when several sections have to hold one rhythm, and when more than one builder or model is available, split it into four stages and three gates that hand over files rather than impressions. Asking one model to decide the design, specify its edges, animate it and judge it in one pass is what produces the average the earlier sections fight: a split hero, three cards, one accent, every band at the same left edge, a fade on everything, and a headline that could belong to any product.
+
+**The floor is not a uniform.** Keep the two strengths apart, because mixing them is what makes a disciplined build look like every other one. Hard guardrails are counted in gate A and have no exception beyond one written sentence: the four default tells, a Slop Score under 5%, 4.5:1 body contrast, a visible focus ring, no horizontal scroll at 360, targets of 24 px at least, no transition on layout properties, a reduced-motion end state, DOM order equal to visual order. Everything else is creative territory judged in gate B and never capped: structure, type ratio and jumps, ground and material, texture, motion choreography, density, the signature device, the voice of the copy. A guardrail keeps the page usable; it never decides what the page looks like, and "it passes the lint" is not a design reason. A creative move never buys an exception from a guardrail. If two pages share ground, type family and first-viewport skeleton, that is convergence, not consistency.
+
+**Slop Score.** A number for how much of the page is generic, on the scale slop detectors publish: the page passes under 5%. Score = Σ signal weights ÷ (3 × sections) × 100, with each eyebrow, italic word, decorative number and arrow at 1, a generic-lexicon headline at 2, template copy such as "Everything you need" or "Built for modern teams" at 2, an identical three-column card grid repeated at 3, one padding and one radius on every surface at 2, a gradient blob or violet-blue hero as the main device at 3, filler copy, stock icon families, three identical consecutive bands and decorative motion at 1–2 each. Banned unless the domain uses the word literally: empower, seamless, next-generation, revolutionize, unlock, elevate, supercharge, cutting-edge, game-changing, effortless, "the future of X", "X, reimagined". A sentence that could sit on a competitor's page unchanged is a signal on its own.
+
+1. **Reference Scout** reads `design/REFERENCE_LOG.md` and writes `REFERENCE_SCOUT.md`: three to five references actually opened, at least two new to the log and from at least two directories (landing galleries, motion and interaction notes, real product flows, component specs), each with grid, density, type, material, interaction, motion, three domain words, one mechanic to adopt and one to reject, then what all of them share. No layout, no direction, no code. Never cite a site you did not open.
+2. **Art Director** writes `DESIGN_PLAN.md` and no implementation code: three directions with the §4 five-axis table and one risky move each, the tradeoff and the choice, the band map, tokens with floors, every state, one signature detail, a copy lexicon of eight to twelve domain words with five banned generics, the layout repetition budget — one uniform grid at most, no repeated band composition, at least one real UI surface — the forbidden moves, and the convergence and slop audit with a predicted score. It sets intent, not timings.
+3. **Spec owner and motion owner run in parallel** and hand over together: `CONTRACT.md` with the token block, shell, primitives, breakpoints and edge arithmetic, and `MOTION.md` with every event, its choreography, its named personality and its reduced-motion end state, owning all motion code. Neither changes composition or copy. The contract freezes when both have delivered.
+4. **Builders**, two to four, build one pilot section first, audit it, then fan out one section group each against the three documents. No builder adds a colour, radius, size, dependency, keyframe or copy line, and copy comes only from the lexicon.
+5. **Three gates**, in this order: **A** numbers and slop (`scripts/audit.mjs` at 360 and 1280, Slop Score under 5% with its signals listed), **C** real use (keyboard, touch, 200% zoom, states, reduced motion), **B** perception (first glance, squint, grayscale, signature, risky move, real surface, copy, motion purpose, convergence, distinctiveness). A build passes only when all three pass, and gate B sends back a page that is merely clean.
+
+Every role applies this document with less freedom, so the artifacts speak the same language: §4 for directions, §5 for craft, §6 for the tells and convergence, §7 for the render, §8 for the edge arithmetic. Put the artifacts in the project next to the page, not in the skill folder.
+
+Prompt to start it, for a multi-agent harness or for one agent running separate passes with a context reset:
+
+```text
+Run a page build under the Gestalt orchestrator (SKILL.md section 9, references/orchestrator.md).
+Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360 and 1280. Slop Score under 5%.
+1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
+2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, band map, tokens, states, one signature detail, copy lexicon and layout repetition budget; no implementation code.
+3. Spec owner and motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
+4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
+5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.
+Report the references, the choice and its tradeoff, the three gate results, the Slop Score, what is open, what you could not verify.
+```
+
+Read [references/orchestrator.md](references/orchestrator.md) for the anti-convergence rules, the Slop signal table, the artifact templates, the builder brief, the exit criteria of each gate and the failure modes. A stage that starts before the previous artifact exists is the single-pass problem with more steps and does not help; with one model, the separation still works when each stage starts from the artifact alone. The fifty sites themselves, with free scope and per-situation recipes, are in [references/reference-directory.md](references/reference-directory.md).

@@ -50,3 +50,36 @@ Il compte les quatre signaux ci-dessus, puis les palettes qui ne convergent pas,
 Les détails de bord ont du code exécutable : [padding optique et extrémités de pilule](../../recipes/optical-padding.css), [coins imbriqués en trois étapes](../../recipes/nested-corners.css), [zones de clic sur les vides et les extrémités rondes](../../recipes/nav-hit-area.css), [onglets dossier en CSS pur](../../recipes/folder-tabs.css), [contrôles destructifs jamais masqués](../../recipes/destructive-close.css) et [polygone de sécurité avec les 50 ms](../../recipes/safe-polygon.js). Sources et arithmétique dans [la référence](references/ariakit-patterns.md).
 
 Ni l'une ni l'autre ne remplace le fait de regarder le rendu. Un résultat propre ne prouve que les contrôles effectués.
+
+## Mode orchestrateur multi-agents
+
+Un modèle qui décide le design, en règle les bords, l'anime et se juge dans le même souffle retombe sur la moyenne de son entraînement. Pour une page entière, divisez le travail en quatre étapes et trois portes qui livrent des fichiers, pas des impressions.
+
+| Étape | Rôle | Écrit | La règle qui le fait marcher |
+| --- | --- | --- | --- |
+| 1 | Éclaireur de références | `REFERENCE_SCOUT.md` | Trois à cinq références réellement ouvertes, en nombres et non en adjectifs ; deux nouvelles pour le journal, deux annuaires ; sans mise en page ni direction |
+| 2 | Directeur artistique | `DESIGN_PLAN.md` | Trois directions, tableau des cinq axes, un geste risqué par direction, plan de bandes, jetons, états, lexique du texte, budget de répétition de mise en page ; sans code ni durées |
+| 3 | Responsable de spécification · du mouvement | `CONTRACT.md` · `MOTION.md` | En parallèle : toute valeur qui doit être identique et l'arithmétique des bords ; chaque événement avec sa chorégraphie et son état final en mouvement réduit |
+| 4 | Constructeurs, deux à quatre | fichiers de section | Section pilote auditée, puis un groupe de sections chacun ; sans jeton, animation ni texte nouveaux |
+| A | Porte · nombres et slop | `QA_REPORT.md` § A | `audit.mjs` à 360 et 1280 et un score de slop sous 5 % avec ses signaux |
+| C | Porte · usage réel | `QA_REPORT.md` § C | Clavier, tactile à 360, zoom à 200 %, états au clavier, mouvement réduit |
+| B | Porte · perception | `QA_REPORT.md` § B | Premier regard, signature, geste risqué, surface d'interface réelle, texte, but du mouvement, convergence, distinction |
+
+**Le plancher n'est pas un uniforme.** La porte A tient une courte liste de garde-fous durs qu'on ne baisse jamais : les quatre tics, un score de slop sous 5 %, le contraste 4.5:1, un anneau de focus visible, pas de défilement horizontal, des cibles de 24 px, aucune transition de mise en page, un état final en mouvement réduit. Tout le reste — structure, sauts de typographie, fond et matière, texture, chorégraphie, densité, le dispositif signature — est territoire créatif que la porte B juge sans jamais le plafonner. Un garde-fou garde la page utilisable ; il ne décide jamais de son apparence.
+
+**Score de slop = Σ poids ÷ (3 × sections) × 100, passe sous 5 %.** Les signaux se comptent, ne se sentent pas : étiquette au-dessus du titre, italique, numéro décoratif ou flèche, 1 ; un titre du lexique générique (« empower », « seamless », « next-generation », « revolutionize », « everything you need », « built for modern teams »), 2 ; une grille de trois cartes identique répétée, 3 ; le même remplissage et rayon sur chaque surface, 2 ; une tache de dégradé ou un héros violet comme dispositif principal, 3 ; texte de remplissage, icônes de stock, trois bandes identiques et mouvement décoratif, 1–2. Le texte est contraint au vocabulaire du domaine : le plan fixe huit à douze mots que le métier emploie vraiment et chaque titre remonte à cette liste.
+
+**Les références ne se répètent pas, la mise en page non plus.** `design/REFERENCE_LOG.md` garde une ligne par page livrée : fond, encre et accent, famille typographique, squelette du premier écran, références ouvertes. Au moins deux références d'un nouveau projet doivent être nouvelles, la palette et le squelette doivent différer de la ligne précédente sur deux des trois, et le trio presque noir violacé, chrome Linear/Vercel et crème-argile ne peut pas être la première direction. Au plus une grille de cartes uniforme par page, aucune composition de bande répétée et au moins une surface d'interface réelle — tableau, graphique, formulaire ou plateau avec de vraies données — au lieu d'une illustration. Les galeries sont biaisées et les cartes sont des vignettes : ouvrez le site source et prenez deux références dans deux annuaires différents.
+
+```text
+Lance une construction de page avec l'orchestrateur Gestalt (SKILL.md section 9).
+Cible : <page>. Brief : <ce qu'elle doit faire, pour qui, l'unique contresens>. Largeurs : 360 et 1280. Score de slop sous 5 %.
+1. Éclaireur de références : lis design/REFERENCE_LOG.md et écris REFERENCE_SCOUT.md depuis trois à cinq références ouvertes, deux nouvelles ; sans mise en page, sans code.
+2. Directeur artistique : DESIGN_PLAN.md avec trois directions, le tableau des cinq axes, un geste risqué par direction, plan de bandes, jetons, états, un détail signature, lexique et budget de répétition de mise en page ; sans code d'implémentation.
+3. Responsable de spécification et responsable du mouvement en parallèle : CONTRACT.md et la coque ; MOTION.md avec chaque événement et son état final en mouvement réduit.
+4. Constructeurs : section pilote auditée, puis deux à quatre constructeurs par groupe de sections ; sans jetons ni mouvement nouveaux, texte tiré du lexique.
+5. Portes : A nombres et slop à 360 et 1280, C usage réel au clavier et au tactile, B perception sur les deux rendus. Les trois passent ou la page revient.
+Rapporte les références, le choix et son compromis, les résultats des trois portes, le score de slop, ce qui est ouvert, ce que tu n'as pas pu vérifier.
+```
+
+Avec un seul modèle, faites tourner étapes et portes en passes séparées avec contexte propre : la séparation est le mécanisme, pas le nombre d'agents. Les règles d'anti-convergence, le tableau des signaux et les critères de chaque porte sont dans [`references/orchestrator.md`](references/orchestrator.md) ; les cinquante sites, avec leur portée gratuite et les recettes par situation, dans [`references/reference-directory.md`](references/reference-directory.md).

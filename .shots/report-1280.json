@@ -1,0 +1,92 @@
+{
+ "kind": "gestalt-measure",
+ "version": 1,
+ "url": "file:///workspace/repo-gestalt/docs/index.html",
+ "viewport": {
+  "w": 1280,
+  "h": 900
+ },
+ "deviceScaleFactor": 1,
+ "summary": {
+  "headings": 10,
+  "h1": 1,
+  "clickable": 50,
+  "firstViewportChoices": 14,
+  "regions": 20,
+  "distinctGrounds": 4,
+  "distinctInks": 10,
+  "distinctAccents": 1,
+  "distinctRadii": 7,
+  "distinctFontSizes": 15,
+  "fontFamilies": 2,
+  "bodySize": 17,
+  "maxSize": 58,
+  "displayRatio": 3.41,
+  "contrastChecked": 209,
+  "contrastFails": 0,
+  "targetsUnder44": 0,
+  "targetsUnder24": 0,
+  "nestedRadiusMismatch": 0,
+  "reducedMotion": true
+ },
+ "tells": [],
+ "contrastFails": [],
+ "targets": [],
+ "tinyTargets": [],
+ "nestedRadius": [],
+ "colors": {
+  "grounds": [
+   "#12150f",
+   "#1b1f17",
+   "#e9ede4",
+   "#f4f6ee"
+  ],
+  "inks": [
+   "rgb(18, 21, 15)",
+   "rgb(232, 235, 223)",
+   "rgb(173, 181, 166)",
+   "rgb(214, 238, 88)",
+   "rgb(23, 27, 21)",
+   "rgb(76, 84, 72)",
+   "rgb(255, 138, 102)",
+   "rgb(71, 88, 12)",
+   "rgb(168, 53, 28)",
+   "rgb(244, 246, 238)"
+  ],
+  "accents": [
+   "#d6ee58"
+  ]
+ },
+ "radii": [
+  "9px",
+  "22px",
+  "14px",
+  "2px",
+  "4px",
+  "6px",
+  "999px"
+ ],
+ "fontSizes": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  22,
+  26,
+  37,
+  40,
+  53,
+  58
+ ],
+ "motionBad": [],
+ "focusRemoved": [],
+ "hoverHidden": [],
+ "notes": [
+  "Heuristic on a rendered page; confirm each line by eye."
+ ]
+}

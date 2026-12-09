@@ -18,12 +18,12 @@ Owned here: every transition, scroll-linked effect and hover intent in `docs/ind
 
 ## Hover intent
 
-- Nav and node list: the gap between two items carries a `::before` band, so the pointer never falls into dead space (`recipes/nav-hit-area.css`), and a hover panel answers after a 50 ms settle — no panel here changes layout, so the settle is a `transition-delay:50ms` on the fill only.
-- No destructive or closing control is revealed on hover; the language switch is always visible.
+- Nav: the 2 px between two items is covered by the next link's `::before` band, so the pointer never falls into dead space (`recipes/nav-hit-area.css`). The stage strip has no gap at all — a hairline divider and `gap:0` — so there is nothing to fall into.
+- No hover panel exists on this page, so no 50 ms settle is needed. The one place hover reveals something (a switch or a signal row filling) is a 130 ms colour change with no content behind it, and no destructive or closing control appears on hover.
 
 ## Scroll
 
-One thing is linked to scroll: the rail's band marker. An `IntersectionObserver` with `rootMargin:"-45% 0px -50% 0px"` reports which band holds the viewport's middle; the marker writes the band's name and a `scaleX` progress. Nothing is invisible until it is scrolled to: every band's content paints at full opacity on first paint. The two workbenches that count numbers (ledger, specimen) run their count-up once, when first seen, which is the only scroll-triggered motion in the page and is a measurement, not an entrance.
+One thing is linked to scroll: the rail's band marker. An `IntersectionObserver` with `rootMargin:"-45% 0px -50% 0px"` reports which band holds the viewport's middle; the marker writes the band's name in mono, and a rAF-linked rule at the rail's edge writes how far the page has been read. Nothing is invisible until it is scrolled to: every band paints at full opacity on first paint. There is no entrance per band, because that gesture repeated seven times is one of the counted slop signals; the single entrance in the page is the ledger filling once on load, on the object the page is about. The specimen counts when a signal is pressed, not when it scrolls into view.
 
 ## `prefers-reduced-motion: reduce`
 

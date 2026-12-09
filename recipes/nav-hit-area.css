@@ -1,0 +1,85 @@
+/* Hit areas for rows and groups — the space between two controls should belong
+ * to a control, not to the list.
+ *
+ * The fault: with `gap`, the space between two links belongs to the list. Move
+ * the pointer from one link to the next and the hover switches off in the gap;
+ * a click there does nothing. On a pill-shaped segmented control the same
+ * happens outside the round ends, where the pointer hits the parent.
+ *
+ * Source: Diego Haz, "Mind the gap between your nav links" (2026-12-07), and
+ * the implementation in ariakit/ariakit PR #8693 (gap band) and PR #8720
+ * ("Remove dead hover zones at the round corners of nav rows and grouped
+ * controls", 2026-12-08).
+ *
+ * Markup:
+ *   <nav class="g-nav" aria-label="Feed">
+ *     <a class="g-nav-link" href="#for-you">For you</a>
+ *     <a class="g-nav-link" href="#following">Following</a>
+ *   </nav>
+ */
+
+.g-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px;
+}
+
+.g-nav-link {
+  /* The pseudo-element needs a positioned box to hold on to. */
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+/* Every link but the first takes the gap before it: the band reaches back by
+ * exactly the gap, so the two hit areas meet with no seam. In rows the band
+ * runs inline; add a second pair of rules for wrapped rows if the list has
+ * `flex-wrap` and `row-gap`. */
+.g-nav-link + .g-nav-link {
+  --hit-inline-start: 8px;
+}
+
+.g-nav-link::before {
+  content: "";
+  position: absolute;
+  inset:
+    calc(-1 * var(--hit-block-start, 0px))
+    calc(-1 * var(--hit-inline-end, 0px))
+    calc(-1 * var(--hit-block-end, 0px))
+    calc(-1 * var(--hit-inline-start, 0px));
+  border-radius: inherit;
+}
+
+/* A pill's round end leaves more dead space than the gap does. Cover it on
+ * every link, not only on the ones after the first: the ring sits outside the
+ * box and inside the link, so it still hovers and clicks the link it belongs
+ * to. Keep a visible hover surface on the box itself; the ring paints nothing. */
+.g-nav-link {
+  --hit-inline-end: 4px;
+  --hit-block-start: 2px;
+  --hit-block-end: 2px;
+}
+
+/* If the control holds a positioned child (an input inside a field group, a
+ * badge with its own hover), cut the box out of the ring so that child stays on
+ * top of it. The hole is a half pixel smaller than the box on each side, so the
+ * ring overlaps the edge and no seam shows while the control is pressed.
+ *
+ *   clip-path: polygon(evenodd,
+ *     0 0, 100% 0, 100% 100%, 0 100%,
+ *     var(--hole-l) var(--hole-t), var(--hole-l) var(--hole-b),
+ *     var(--hole-r) var(--hole-b), var(--hole-r) var(--hole-t));
+ *
+ * Right-to-left rows swap the two inline outsets. Firefox and Safari hit-test a
+ * clip-path edge less exactly than a box edge, so keep the polygon's outer edge
+ * a pixel outside the pseudo-element's box.
+ */
+
+/* Keyboard: the band is not a substitute for a focus ring. `:focus-visible`
+ * must still draw on the box, and it must not be clipped by an ancestor with
+ * `overflow: hidden`. */
+
+/* Check: at 1×, move the pointer from one link to the next along a row and
+ * across a wrapped row; the hover must not blink off and a click anywhere in
+ * the gap must activate one of the two links. */

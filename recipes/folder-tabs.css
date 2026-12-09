@@ -1,0 +1,105 @@
+/* Folder tabs — the selected tab flows into its panel with an outward curve at
+ * each bottom corner, in plain CSS, no SVG and no extra elements.
+ *
+ * Source: Diego Haz, "Explaining the outward curves of folder-style tabs"
+ * (2026-12-06) and the CodePen "Folder tabs in plain CSS"
+ * (codepen.io/diegohaz/pen/vEmPKzv).
+ *
+ * How it works: each curve is a box the size of the radius placed beside the
+ * tab. A single radial-gradient paints it — transparent inside a circle on the
+ * outer corner, the tab's surface outside — and the border is a second ring of
+ * colour right on that circle. Each colour stop is softened by a fifth of a
+ * pixel, or the curve shows a stair-step at 1×.
+ *
+ * Markup:
+ *   <div class="g-tabs">
+ *     <div role="tablist" aria-label="Post">
+ *       <button role="tab" aria-selected="true"  aria-controls="p1">Post</button>
+ *       <button role="tab" aria-selected="false" aria-controls="p2">Comments</button>
+ *     </div>
+ *     <div role="tabpanel" id="p1">…</div>
+ *     <div role="tabpanel" id="p2" hidden>…</div>
+ *   </div>
+ */
+
+.g-tabs {
+  --r: 12px;
+  --edge: oklch(36% 0.009 264);
+  --surface: oklch(25% 0.009 264);
+  --ink: oklch(97% 0 0);
+}
+
+.g-tabs [role="tablist"] {
+  display: flex;
+}
+
+.g-tabs [role="tab"] {
+  position: relative;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: color-mix(in oklab, var(--ink) 70%, transparent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.g-tabs [role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--edge);
+  background: var(--surface);
+  /* Reach one pixel into the panel, over its edge, so tab and panel read as one
+     shape instead of two boxes that nearly touch. */
+  padding-bottom: 9px;
+  margin-bottom: -1px;
+}
+
+.g-tabs [role="tabpanel"] {
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::before,
+.g-tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 1.2px),
+    var(--edge) calc(var(--r) - 0.8px) calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::before {
+  right: 100%;
+  --x: 0%;
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::after {
+  left: 100%;
+  --x: 100%;
+}
+
+/* The first tab has nothing to its left, so its outward curve would hang in
+ * space. Square off the panel's matching corner and drop that curve. `:has()`
+ * keeps the rule on the container, so the CSS needs no JavaScript and no extra
+ * class. Support: Chrome 105, Safari 15.4, Firefox 121; older engines simply
+ * keep the curve, which still looks finished. */
+.g-tabs:has([role="tab"]:first-child[aria-selected="true"]) [role="tabpanel"] {
+  border-top-left-radius: 0;
+}
+
+.g-tabs:has([role="tab"]:first-child[aria-selected="true"])
+  [role="tab"]:first-child::before {
+  content: none;
+}
+
+/* Check: at 1×, the curve's edge and the panel's border meet with no light
+ * line; at 2×, the curve is smooth, not stepped. Select the first tab and the
+ * panel's top-left corner must be square. */

@@ -1,0 +1,71 @@
+/* Destructive controls stay visible.
+ *
+ * The fault: closing a tab, removing a row or dismissing a card is hidden until
+ * the row is hovered. The button appears under the pointer that was already
+ * there, so a move that was meant as a click on the row closes it instead. On a
+ * touch screen the action is unreachable at all.
+ *
+ * Source: Diego Haz (2026-11-26): "Stop hiding close buttons behind hover. ❌ It
+ * shows under your pointer, and you close a tab by mistake. ✅ Show destructive
+ * actions always. ↔️ Give the label room with min-width. 📂 Hover is fine for a
+ * button that only opens a menu."
+ *
+ * Markup:
+ *   <li class="g-tab">
+ *     <a href="/orders/347">Order 347</a>
+ *     <button class="g-tab-close" aria-label="Close Order 347">…</button>
+ *   </li>
+ */
+
+.g-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Reserve the close control's width so the label does not jump when the
+     row's state changes. */
+  min-inline-size: 0;
+}
+
+.g-tab > a {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-tab-close {
+  /* Always visible: no opacity: 0, no visibility: hidden, no display: none on
+     an ancestor hover. Weak, not absent — the state is readable at rest. */
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  /* A 24px glyph still needs a 44px target on touch: pad the hit area with a
+     pseudo-element instead of growing the icon. */
+  position: relative;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: color-mix(in oklab, currentColor 55%, transparent);
+  cursor: pointer;
+}
+
+.g-tab-close::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.g-tab-close:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  color: currentColor;
+}
+
+/* A menu opener is different: hiding a chevron until hover only delays a
+ * discovery that does not act. Keep hover reveals for affordances that open
+ * something, never for a control that changes data. */
+
+/* Check: at rest, screenshot the row; the close control must be visible and
+ * nameable. Tab to it without hovering the row. On a 390px screen, tap it. */

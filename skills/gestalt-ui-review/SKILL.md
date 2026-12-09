@@ -205,3 +205,16 @@ Measure, do not assert. Run these cheap checks on the rendered screen and record
 If helpful, return: baseline issue → two directions and tradeoff → recommendation → checks and limits. See [reference directions and sources](references/example.md) for ten directions and the studies cited above.
 
 For source-based visual reference selection, action visibility and focus handoffs, use the [review playbook](references/review-playbook.md). Keep external research optional for narrow fixes and existing-system work with no open visual question.
+
+## 8. Edge control: measure the details
+
+A screen can group correctly and still feel wrong at its edges, where a 1–2 px error is read as sloppiness that nobody can name. The fixes below are arithmetic, not taste; [references/ariakit-patterns.md](references/ariakit-patterns.md) carries the sources, the derivations, and what not to copy from them.
+
+- **Even ink, not even padding.** A line box is `1lh`, its capitals are `1cap`, so equal padding leaves more room above the letters than beside them. Set `--px: calc(var(--py) + (1lh - 1cap) / 2)` and pad `var(--py) var(--px)`; an icon takes `margin-inline: calc(var(--py) - var(--px))` because it is ink to its own edge. Keep a plain padding declaration outside the `@supports` block.
+- **Round ends steal room.** Each end of a pill takes `r(1 − π/4) ≈ 0.21r`. Give the label that much more inline padding and take it back from the icon, or the label crowds the curve and the icon drifts off-centre; an icon-only pill then becomes a circle.
+- **Nest radii to a shared centre.** `inner = outer − border − padding` (12 − 1 − 4 = 7). Below `outer/2` stop subtracting and ease back to the child's own radius, fully back at `2 × outer`. One radius on every box is the mark of an unstyled system; a different radius per level is the mark of one that was measured.
+- **Hit areas over dead space.** With `gap`, the space between two controls belongs to the list: hover dies there and a click does nothing. Give every item but the first a `::before` band exactly the width of the gap, and cover the outside of a pill's round ends. A destructive control is never revealed only on hover — it appears under the pointer that was already there.
+- **Hover intent.** A submenu closes while the pointer travels to it. Draw the shape from the pointer to all four corners of the popup, redraw it on every move, and let the item under a resting pointer answer after 50 ms (noticed input delay starts around 55 ms; Deber et al., CHI 2015). A triangle fails where a wide trigger opens a popup below it.
+- **Shapes CSS can carry.** A folder tab's outward curve is one radius-sized radial gradient per bottom corner, with `:has()` squaring the panel where the first tab sits: no SVG, no extra element, no JavaScript.
+
+Run the audit before reporting. `node scripts/audit.mjs <page>` reads the file and its local stylesheets; `--render` measures the laid-out page; `--report` merges a report from `scripts/measure.js` produced in any browser (both files sit in this repository, two levels above this skill folder). A clean run is evidence about the checks it ran and nothing else: it does not replace the visual gate in section 7, and a rendering the auditor never saw stays unverified.

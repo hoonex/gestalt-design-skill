@@ -30,3 +30,18 @@
 - [评审指南](references/review-playbook.md) · [画面评审循环](references/visual-review.md)
 - [使用与不使用技能的对比：任务、画面与验证局限](../../benchmark/README.md)
 - [MIT 许可证](../../LICENSE)
+
+## 审计与配方
+
+提示词告诉代理该看什么。下面两件事告诉它文件已经在做什么、画面实际在做什么。
+
+```sh
+node scripts/audit.mjs page.html            # 静态检查（无依赖）
+node scripts/audit.mjs page.html --render   # 实测检查（Playwright + Chromium）
+```
+
+它统计上面四种习惯，并指出没有收敛的配色、全站唯一的圆角、差一级的字号、布局属性过渡、被移除的焦点环、只在悬停出现的关闭按钮、低于 4.5:1 的对比度，以及小于 24px 和 44px 的控件。在本仓库的基准页上，它复现了公开数字（7、1、3、5；使用技能后为 0、0、0、0），并补上基准没数的项目。[`scripts/README.md`](../../scripts/README.md) 列出全部检查与限制，[`scripts/measure.js`](../../scripts/measure.js) 是可在任何浏览器中使用的实测部分。
+
+边缘细节现在有可运行的代码：[光学内边距与胶囊两端](../../recipes/optical-padding.css)、[三步嵌套圆角](../../recipes/nested-corners.css)、[覆盖死区和圆端的命中区域](../../recipes/nav-hit-area.css)、[纯 CSS 文件夹标签](../../recipes/folder-tabs.css)、[永不隐藏的破坏性控件](../../recipes/destructive-close.css)、[带 50ms 停顿的安全多边形](../../recipes/safe-polygon.js)。出处与算式见[参考资料](references/ariakit-patterns.md)。
+
+两者都不能代替看渲染结果。干净的结果只是它所执行检查的证据。

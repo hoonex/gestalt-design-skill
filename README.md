@@ -81,6 +81,21 @@ Paste [`SKILL.md`](skills/gestalt-ui-review/SKILL.md) into the conversation with
 
 A model without file or browser access can make a design proposal. It cannot claim to have tested a UI. Compatibility and design quality are not guaranteed across models — the skill was developed with GPT-based agents in mind, and it is plain Markdown, not model weights.
 
+## Audit and recipes
+
+A prompt tells an agent what to look for. These tell it what the file already does, and what the screen actually does:
+
+```sh
+node scripts/audit.mjs page.html            # static pass, no dependencies
+node scripts/audit.mjs page.html --render   # measured pass (Playwright + Chromium)
+```
+
+It counts the four tells above, then palettes that did not converge, a single radius used everywhere, type scales two sizes short of a new level, transitions on layout properties, removed focus rings, close controls hidden until hover, contrast below 4.5:1, and targets under 24 px and 44 px. On this repository's own benchmark it reproduces the published counts — 7 eyebrows, 1 italic word, 3 section numbers, 5 arrows on the default page; 0, 0, 0, 0 on the one built with the skill — and adds what the benchmark never counted: 34 distinct hex values, a 3.19:1 badge, an `h2 → h4` skip. [`scripts/README.md`](scripts/README.md) lists every check and its limits; [`scripts/measure.js`](scripts/measure.js) is the measured half on its own, for any browser.
+
+The edge details the audit can point at now have runnable code: [optical padding and pill ends with `lh`/`cap` and π](recipes/optical-padding.css), [nested corners in three steps](recipes/nested-corners.css), [hit areas over dead gaps and round ends](recipes/nav-hit-area.css), [folder tabs in plain CSS with `:has()`](recipes/folder-tabs.css), [destructive controls that never hide](recipes/destructive-close.css), and [a safe polygon with the 50 ms settle](recipes/safe-polygon.js). They are collected from Diego Haz's published UI notes, with the arithmetic and the sources: [`references/ariakit-patterns.md`](skills/gestalt-ui-review/references/ariakit-patterns.md).
+
+Neither pass replaces looking at the render. A clean run is evidence about the checks it ran, and nothing else.
+
 ## The four tells it will not ship by default
 
 Four patterns show up far more often in model-made screens than in human ones. Each one needs a sentence naming the work it does on *this* screen, or it goes.

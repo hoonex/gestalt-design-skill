@@ -33,3 +33,18 @@ Es una demostración, no un hallazgo medido: el mismo agente dibujó las dos dir
 - [Guía de revisión](references/review-playbook.md) · [Ciclo de revisión visual](references/visual-review.md)
 - [Comparación con y sin skill](../../benchmark/README.md)
 - [Licencia MIT](../../LICENSE)
+
+## Auditoría y recetas
+
+Un prompt dice qué mirar. Estas dos cosas dicen qué hace ya el archivo y qué hace de verdad la pantalla.
+
+```sh
+node scripts/audit.mjs page.html            # pasada estática, sin dependencias
+node scripts/audit.mjs page.html --render   # pasada medida (Playwright + Chromium)
+```
+
+Cuenta las cuatro señales de arriba y además paletas que no convergen, un solo radio en todas las cajas, escalas tipográficas a un paso de ser un nivel nuevo, transiciones sobre propiedades de layout, anillos de foco eliminados, cierres que solo aparecen al pasar el puntero, contraste por debajo de 4.5:1 y objetivos menores de 24 y 44 px. En el benchmark de este repositorio reproduce los recuentos publicados (7, 1, 3, 5; 0, 0, 0, 0 con la skill) y añade lo que el benchmark nunca contó. [`scripts/README.md`](../../scripts/README.md) lista cada comprobación y sus límites; [`scripts/measure.js`](../../scripts/measure.js) es la mitad medida, para cualquier navegador.
+
+Los detalles de borde tienen código ejecutable: [relleno óptico y extremos de píldora](../../recipes/optical-padding.css), [esquinas anidadas en tres pasos](../../recipes/nested-corners.css), [áreas de impacto sobre huecos y extremos redondos](../../recipes/nav-hit-area.css), [pestañas de carpeta en CSS puro](../../recipes/folder-tabs.css), [controles destructivos que nunca se ocultan](../../recipes/destructive-close.css) y [polígono seguro con 50 ms de reposo](../../recipes/safe-polygon.js). Fuentes y aritmética en [la referencia](references/ariakit-patterns.md).
+
+Ninguna de las dos sustituye mirar el render. Un resultado limpio es evidencia sobre las comprobaciones que hizo, y nada más.

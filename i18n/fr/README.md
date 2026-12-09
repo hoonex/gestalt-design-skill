@@ -33,3 +33,18 @@ C’est une démonstration, pas un résultat mesuré : le même agent a dessiné
 - [Guide de revue](references/review-playbook.md) · [Boucle de revue visuelle](references/visual-review.md)
 - [Comparaison avec et sans le skill](../../benchmark/README.md)
 - [Licence MIT](../../LICENSE)
+
+## Audit et recettes
+
+Un prompt dit quoi regarder. Ces deux outils disent ce que le fichier fait déjà et ce que l'écran fait réellement.
+
+```sh
+node scripts/audit.mjs page.html            # passe statique, sans dépendance
+node scripts/audit.mjs page.html --render   # passe mesurée (Playwright + Chromium)
+```
+
+Il compte les quatre signaux ci-dessus, puis les palettes qui ne convergent pas, un rayon unique partout, une échelle typographique à un cran d'un nouveau niveau, les transitions sur des propriétés de mise en page, les anneaux de focus supprimés, les fermetures révélées au survol, les contrastes sous 4,5:1 et les cibles sous 24 et 44 px. Sur le benchmark du dépôt, il reproduit les chiffres publiés (7, 1, 3, 5 ; 0, 0, 0, 0 avec le skill) et ajoute ce que le benchmark n'a jamais compté. [`scripts/README.md`](../../scripts/README.md) liste chaque contrôle et ses limites ; [`scripts/measure.js`](../../scripts/measure.js) est la moitié mesurée, pour n'importe quel navigateur.
+
+Les détails de bord ont du code exécutable : [padding optique et extrémités de pilule](../../recipes/optical-padding.css), [coins imbriqués en trois étapes](../../recipes/nested-corners.css), [zones de clic sur les vides et les extrémités rondes](../../recipes/nav-hit-area.css), [onglets dossier en CSS pur](../../recipes/folder-tabs.css), [contrôles destructifs jamais masqués](../../recipes/destructive-close.css) et [polygone de sécurité avec les 50 ms](../../recipes/safe-polygon.js). Sources et arithmétique dans [la référence](references/ariakit-patterns.md).
+
+Ni l'une ni l'autre ne remplace le fait de regarder le rendu. Un résultat propre ne prouve que les contrôles effectués.

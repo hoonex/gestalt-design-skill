@@ -1,0 +1,79 @@
+/* Optical padding — make a button's ink sit at equal distance from every edge.
+ *
+ * A line box is 1lh tall but its capitals are only 1cap tall, so `padding: .5em`
+ * leaves .5em above the line box and more than .5em above the letters. Adding
+ * (1lh - 1cap)/2 to the inline padding measures both directions from the ink.
+ *
+ * Source: Diego Haz (Ariakit), "Fixing a button with CSS and Math" (2026-11-22)
+ * and "Stop centering icons with align-items: center" (2026-11-24);
+ * worked example and browser notes: funkie.dev/lab/optical-padding (2026-11).
+ *
+ * Markup:
+ *   <button class="g-button">Save changes</button>
+ *   <button class="g-button"><svg class="g-button-icon" …>Save</button>
+ *   <button class="g-button g-pill">Continue</button>
+ */
+
+.g-button {
+  --py: 0.5em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  /* Fallback for engines without lh/cap: plain balanced padding. */
+  padding: 0.5em 0.75em;
+  border-radius: 0.75em;
+  line-height: 1.5;
+}
+
+@supports (padding: 1lh) and (padding: 1cap) {
+  .g-button {
+    /* Text-side room = vertical room + the empty part of the line box. */
+    --px: calc(var(--py) + (1lh - 1cap) / 2);
+    padding: var(--py) var(--px);
+    gap: var(--px);
+  }
+
+  /* An icon is solid ink to its edges, so it needs no cap correction. The
+     negative inline margin is the correction it did not need: py - px. */
+  .g-button-icon {
+    inline-size: 1lh;
+    block-size: 1lh;
+    flex: none;
+    margin-inline: calc(var(--py) - var(--px));
+  }
+
+  /* Keep the icon optically centered in a round end. */
+  .g-pill .g-button-icon {
+    margin-inline: calc(var(--py) - var(--px) - var(--curve))
+                   calc(var(--py) - var(--px));
+  }
+  .g-pill .g-button-icon:only-child {
+    margin-inline: calc(var(--py) - var(--px) - var(--curve));
+  }
+}
+
+/* Pill: a round end is half a circle of radius r, a square end is 2r², so the
+ * curve takes back r(1 - π/4) ≈ 0.21r of the room at each end. Give the text
+ * that much more inline padding and the icon the same amount back as a negative
+ * margin; the label stops crowding the curve and the icon stays centered.
+ * Source: Diego Haz, "You (and Claude) have been styling pill buttons wrong all
+ * along" (2026-11-27), formulae worked at funkie.dev/lab/optical-padding.
+ */
+.g-pill {
+  border-radius: 999px;
+}
+
+@supports (padding: 1lh) and (padding: 1cap) {
+  .g-pill {
+    --curve: calc((1lh + 2 * var(--py)) / 2 * (1 - pi / 4));
+    padding-inline: calc(var(--px) + var(--curve));
+  }
+}
+
+/* Why the fallback sits inside @supports and not before the calc(): a custom
+ * property is substituted before the value is parsed, so an unsupported unit
+ * inside --px drops the whole padding declaration. A plain declaration in the
+ * same rule is the only reliable fallback. */
+
+/* Check: measure edge→ink on all four sides at 2×. They should agree within
+ * 1px, and an icon-only pill should be a circle (inline-size === block-size). */

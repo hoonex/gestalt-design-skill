@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipes — Gestalt Design Skill</title>
+<meta name="description" content="Runnable CSS for the UI details a prompt cannot enforce: optical padding, pill ends, nested corners, hit areas, folder tabs, destructive close controls.">
+<style>
+
+*{box-sizing:border-box}
+:root{--paper:#f4efe6;--ink:#1b1916;--rule:#d8cfbe;--clay:#a8492c;--white:#fffdf8}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:17px/1.6 ui-serif,Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%}
+main{max-width:1080px;margin:0 auto;padding:64px 24px 96px}
+header.top{border-bottom:1px solid var(--rule);padding-bottom:24px;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;margin:0;letter-spacing:-.02em;max-width:14ch}
+.lede{margin:8px 0 0;max-width:52ch;color:#4a443b;font-size:17px}
+.back{font:500 13px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:4px}
+section{border-top:1px solid var(--rule);padding:36px 0 48px;display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:24px 40px;align-items:start}
+section h2{font-size:15px;font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 6px;font-weight:600}
+section .note{font-size:14px;color:#5b5449;margin:0;max-width:32ch}
+section .note code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#eae2d3;padding:1px 4px;border-radius:4px}
+.stage{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:28px;background:var(--white);border:1px solid var(--rule);border-radius:18px}
+.stage.col{flex-direction:column;align-items:stretch;gap:26px}
+.stage.dark{background:#232019;border-color:#3a352b;color:#f3ece0}
+.g-button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:16px;color:var(--ink);background:var(--white);border:1px solid var(--rule);cursor:pointer}
+.g-button:hover{background:#fff}
+.g-card{background:var(--white);max-width:340px;font-family:ui-sans-serif,system-ui,sans-serif}
+.g-card h3{margin:0 0 4px;font-size:18px}
+.g-card p{margin:0 0 12px;color:#5b5449;font-size:14px}
+.g-card-action{background:var(--clay);color:#fff;border:0;padding:8px 14px;font:inherit;font-size:14px;border-radius:8px;cursor:pointer}
+.rowline{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.rowline .g-card{flex:1 1 260px;max-width:none}
+@media (max-width:860px){section{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+<style>
+/* optical-padding */
+/* Optical padding — make a button's ink sit at equal distance from every edge.
+ *
+ * A line box is 1lh tall but its capitals are only 1cap tall, so `padding: .5em`
+ * leaves .5em above the line box and more than .5em above the letters. Adding
+ * (1lh - 1cap)/2 to the inline padding measures both directions from the ink.
+ *
+ * Source: Diego Haz (Ariakit), "Fixing a button with CSS and Math" (2026-11-22)
+ * and "Stop centering icons with align-items: center" (2026-11-24);
+ * worked example and browser notes: funkie.dev/lab/optical-padding (2026-11).
+ *
+ * Markup:
+ *   <button class="g-button">Save changes</button>
+ *   <button class="g-button"><svg class="g-button-icon" …>Save</button>
+ *   <button class="g-button g-pill">Continue</button>
+ */
+
+.g-button {
+  --py: 0.5em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  /* Fallback for engines without lh/cap: plain balanced padding. */
+  padding: 0.5em 0.75em;
+  border-radius: 0.75em;
+  line-height: 1.5;
+}
+
+@supports (padding: 1lh) and (padding: 1cap) {
+  .g-button {
+    /* Text-side room = vertical room + the empty part of the line box. */
+    --px: calc(var(--py) + (1lh - 1cap) / 2);
+    padding: var(--py) var(--px);
+    gap: var(--px);
+  }
+
+  /* An icon is solid ink to its edges, so it needs no cap correction. The
+     negative inline margin is the correction it did not need: py - px. */
+  .g-button-icon {
+    inline-size: 1lh;
+    block-size: 1lh;
+    flex: none;
+    margin-inline: calc(var(--py) - var(--px));
+  }
+
+  /* Keep the icon optically centered in a round end. */
+  .g-pill .g-button-icon {
+    margin-inline: calc(var(--py) - var(--px) - var(--curve))
+                   calc(var(--py) - var(--px));
+  }
+  .g-pill .g-button-icon:only-child {
+    margin-inline: calc(var(--py) - var(--px) - var(--curve));
+  }
+}
+
+/* Pill: a round end is half a circle of radius r, a square end is 2r², so the
+ * curve takes back r(1 - π/4) ≈ 0.21r of the room at each end. Give the text
+ * that much more inline padding and the icon the same amount back as a negative
+ * margin; the label stops crowding the curve and the icon stays centered.
+ * Source: Diego Haz, "You (and Claude) have been styling pill buttons wrong all
+ * along" (2026-11-27), formulae worked at funkie.dev/lab/optical-padding.
+ */
+.g-pill {
+  border-radius: 999px;
+}
+
+@supports (padding: 1lh) and (padding: 1cap) {
+  .g-pill {
+    --curve: calc((1lh + 2 * var(--py)) / 2 * (1 - pi / 4));
+    padding-inline: calc(var(--px) + var(--curve));
+  }
+}
+
+/* Why the fallback sits inside @supports and not before the calc(): a custom
+ * property is substituted before the value is parsed, so an unsupported unit
+ * inside --px drops the whole padding declaration. A plain declaration in the
+ * same rule is the only reliable fallback. */
+
+/* Check: measure edge→ink on all four sides at 2×. They should agree within
+ * 1px, and an icon-only pill should be a circle (inline-size === block-size). */
+
+/* nested-corners */
+/* Nested corners — a child's curve should share the parent's centre.
+ *
+ * Three steps, from Diego Haz, "Your nested corners look off, and the fix isn't
+ * just padding subtraction" (2026-11-29, video transcript):
+ *
+ *   1. Concentric.  inner = outer − padding
+ *   2. Include the border. Everything between the two edges counts:
+ *      inner = outer − border − padding        (12 − 1 − 4 = 7)
+ *   3. Floor, then ease back. The subtraction only works while the two corners
+ *      still read as a pair. Never go below half the outer radius; as the edges
+ *      move apart, ease back to the button's own radius, fully back when
+ *      padding + border reaches twice the outer radius.
+ *
+ * Steps 1 and 2 are exact. In step 3 the video gives the anchors (floor at
+ * R/2, back at 2R) but not a curve between them; the smoothstep below is this
+ * repository's working interpolation, not a number from the source.
+ *
+ * Markup:
+ *   <article class="g-card">
+ *     <h2>Order #347</h2>
+ *     <button class="g-card-action">Track parcel</button>
+ *   </article>
+ */
+
+.g-card {
+  --radius: 12px;        /* outer radius */
+  --border: 1px;         /* 0 when the card has no border */
+  --pad: 4px;            /* the smaller of the four paddings, in px */
+  --child-radius: 8px;   /* the button's own radius token */
+
+  border: var(--border) solid color-mix(in oklab, currentColor 14%, transparent);
+  border-radius: var(--radius);
+  padding: var(--pad);
+}
+
+.g-card-action {
+  /* Step 1 + 2: the exact concentric radius. */
+  --t: calc(var(--radius) - var(--border) - var(--pad));
+  --floor: calc(var(--radius) / 2);
+
+  /* Step 3: progress from the floor to the child's own radius. */
+  --k: calc(var(--radius) - var(--floor));        /* padding+border where t = floor */
+  --span: calc(2 * var(--radius) - var(--k));     /* distance left to 2R */
+  --u: clamp(0, (var(--pad) + var(--border) - var(--k)) / var(--span), 1);
+  --ease: calc(var(--u) * var(--u) * (3 - 2 * var(--u)));  /* smoothstep */
+
+  border-radius: max(var(--t), calc(var(--floor) + (var(--child-radius) - var(--floor)) * var(--ease)));
+}
+
+/* One radius token per nesting level, not `8px` everywhere: the corpus of
+ * model-made screens is full of a single radius applied to every box, which
+ * reads as an unstyled system. */
+
+/* Check: at 2× zoom, the gap between the two curves stays the same along the
+ * edge and at the corner. A seam that widens at 45° is the un-nested case:
+ * same radius on both boxes. */
+
+/* nav-hit-area */
+/* Hit areas for rows and groups — the space between two controls should belong
+ * to a control, not to the list.
+ *
+ * The fault: with `gap`, the space between two links belongs to the list. Move
+ * the pointer from one link to the next and the hover switches off in the gap;
+ * a click there does nothing. On a pill-shaped segmented control the same
+ * happens outside the round ends, where the pointer hits the parent.
+ *
+ * Source: Diego Haz, "Mind the gap between your nav links" (2026-12-07), and
+ * the implementation in ariakit/ariakit PR #8693 (gap band) and PR #8720
+ * ("Remove dead hover zones at the round corners of nav rows and grouped
+ * controls", 2026-12-08).
+ *
+ * Markup:
+ *   <nav class="g-nav" aria-label="Feed">
+ *     <a class="g-nav-link" href="#for-you">For you</a>
+ *     <a class="g-nav-link" href="#following">Following</a>
+ *   </nav>
+ */
+
+.g-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px;
+}
+
+.g-nav-link {
+  /* The pseudo-element needs a positioned box to hold on to. */
+  position: relative;
+  padding: 10px 16px;
+  border-radius: 999px;
+}
+
+/* Every link but the first takes the gap before it: the band reaches back by
+ * exactly the gap, so the two hit areas meet with no seam. In rows the band
+ * runs inline; add a second pair of rules for wrapped rows if the list has
+ * `flex-wrap` and `row-gap`. */
+.g-nav-link + .g-nav-link {
+  --hit-inline-start: 8px;
+}
+
+.g-nav-link::before {
+  content: "";
+  position: absolute;
+  inset:
+    calc(-1 * var(--hit-block-start, 0px))
+    calc(-1 * var(--hit-inline-end, 0px))
+    calc(-1 * var(--hit-block-end, 0px))
+    calc(-1 * var(--hit-inline-start, 0px));
+  border-radius: inherit;
+}
+
+/* A pill's round end leaves more dead space than the gap does. Cover it on
+ * every link, not only on the ones after the first: the ring sits outside the
+ * box and inside the link, so it still hovers and clicks the link it belongs
+ * to. Keep a visible hover surface on the box itself; the ring paints nothing. */
+.g-nav-link {
+  --hit-inline-end: 4px;
+  --hit-block-start: 2px;
+  --hit-block-end: 2px;
+}
+
+/* If the control holds a positioned child (an input inside a field group, a
+ * badge with its own hover), cut the box out of the ring so that child stays on
+ * top of it. The hole is a half pixel smaller than the box on each side, so the
+ * ring overlaps the edge and no seam shows while the control is pressed.
+ *
+ *   clip-path: polygon(evenodd,
+ *     0 0, 100% 0, 100% 100%, 0 100%,
+ *     var(--hole-l) var(--hole-t), var(--hole-l) var(--hole-b),
+ *     var(--hole-r) var(--hole-b), var(--hole-r) var(--hole-t));
+ *
+ * Right-to-left rows swap the two inline outsets. Firefox and Safari hit-test a
+ * clip-path edge less exactly than a box edge, so keep the polygon's outer edge
+ * a pixel outside the pseudo-element's box.
+ */
+
+/* Keyboard: the band is not a substitute for a focus ring. `:focus-visible`
+ * must still draw on the box, and it must not be clipped by an ancestor with
+ * `overflow: hidden`. */
+
+/* Check: at 1×, move the pointer from one link to the next along a row and
+ * across a wrapped row; the hover must not blink off and a click anywhere in
+ * the gap must activate one of the two links. */
+
+/* folder-tabs */
+/* Folder tabs — the selected tab flows into its panel with an outward curve at
+ * each bottom corner, in plain CSS, no SVG and no extra elements.
+ *
+ * Source: Diego Haz, "Explaining the outward curves of folder-style tabs"
+ * (2026-12-06) and the CodePen "Folder tabs in plain CSS"
+ * (codepen.io/diegohaz/pen/vEmPKzv).
+ *
+ * How it works: each curve is a box the size of the radius placed beside the
+ * tab. A single radial-gradient paints it — transparent inside a circle on the
+ * outer corner, the tab's surface outside — and the border is a second ring of
+ * colour right on that circle. Each colour stop is softened by a fifth of a
+ * pixel, or the curve shows a stair-step at 1×.
+ *
+ * Markup:
+ *   <div class="g-tabs">
+ *     <div role="tablist" aria-label="Post">
+ *       <button role="tab" aria-selected="true"  aria-controls="p1">Post</button>
+ *       <button role="tab" aria-selected="false" aria-controls="p2">Comments</button>
+ *     </div>
+ *     <div role="tabpanel" id="p1">…</div>
+ *     <div role="tabpanel" id="p2" hidden>…</div>
+ *   </div>
+ */
+
+.g-tabs {
+  --r: 12px;
+  --edge: oklch(36% 0.009 264);
+  --surface: oklch(25% 0.009 264);
+  --ink: oklch(97% 0 0);
+}
+
+.g-tabs [role="tablist"] {
+  display: flex;
+}
+
+.g-tabs [role="tab"] {
+  position: relative;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--r) var(--r) 0 0;
+  background: none;
+  color: color-mix(in oklab, var(--ink) 70%, transparent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.g-tabs [role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--edge);
+  background: var(--surface);
+  /* Reach one pixel into the panel, over its edge, so tab and panel read as one
+     shape instead of two boxes that nearly touch. */
+  padding-bottom: 9px;
+  margin-bottom: -1px;
+}
+
+.g-tabs [role="tabpanel"] {
+  border: 1px solid var(--edge);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::before,
+.g-tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(
+    circle at var(--x) 0,
+    transparent calc(var(--r) - 1.2px),
+    var(--edge) calc(var(--r) - 0.8px) calc(var(--r) - 0.2px),
+    var(--surface) calc(var(--r) + 0.2px)
+  );
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::before {
+  right: 100%;
+  --x: 0%;
+}
+
+.g-tabs [role="tab"][aria-selected="true"]::after {
+  left: 100%;
+  --x: 100%;
+}
+
+/* The first tab has nothing to its left, so its outward curve would hang in
+ * space. Square off the panel's matching corner and drop that curve. `:has()`
+ * keeps the rule on the container, so the CSS needs no JavaScript and no extra
+ * class. Support: Chrome 105, Safari 15.4, Firefox 121; older engines simply
+ * keep the curve, which still looks finished. */
+.g-tabs:has([role="tab"]:first-child[aria-selected="true"]) [role="tabpanel"] {
+  border-top-left-radius: 0;
+}
+
+.g-tabs:has([role="tab"]:first-child[aria-selected="true"])
+  [role="tab"]:first-child::before {
+  content: none;
+}
+
+/* Check: at 1×, the curve's edge and the panel's border meet with no light
+ * line; at 2×, the curve is smooth, not stepped. Select the first tab and the
+ * panel's top-left corner must be square. */
+
+/* destructive-close */
+/* Destructive controls stay visible.
+ *
+ * The fault: closing a tab, removing a row or dismissing a card is hidden until
+ * the row is hovered. The button appears under the pointer that was already
+ * there, so a move that was meant as a click on the row closes it instead. On a
+ * touch screen the action is unreachable at all.
+ *
+ * Source: Diego Haz (2026-11-26): "Stop hiding close buttons behind hover. ❌ It
+ * shows under your pointer, and you close a tab by mistake. ✅ Show destructive
+ * actions always. ↔️ Give the label room with min-width. 📂 Hover is fine for a
+ * button that only opens a menu."
+ *
+ * Markup:
+ *   <li class="g-tab">
+ *     <a href="/orders/347">Order 347</a>
+ *     <button class="g-tab-close" aria-label="Close Order 347">…</button>
+ *   </li>
+ */
+
+.g-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Reserve the close control's width so the label does not jump when the
+     row's state changes. */
+  min-inline-size: 0;
+}
+
+.g-tab > a {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-tab-close {
+  /* Always visible: no opacity: 0, no visibility: hidden, no display: none on
+     an ancestor hover. Weak, not absent — the state is readable at rest. */
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  /* A 24px glyph still needs a 44px target on touch: pad the hit area with a
+     pseudo-element instead of growing the icon. */
+  position: relative;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: color-mix(in oklab, currentColor 55%, transparent);
+  cursor: pointer;
+}
+
+.g-tab-close::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.g-tab-close:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  color: currentColor;
+}
+
+/* A menu opener is different: hiding a chevron until hover only delays a
+ * discovery that does not act. Keep hover reveals for affordances that open
+ * something, never for a control that changes data. */
+
+/* Check: at rest, screenshot the row; the close control must be visible and
+ * nameable. Tab to it without hovering the row. On a 390px screen, tap it. */
+
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1>The edges are arithmetic</h1>
+    <p class="lede">Five details a review calls "off" and a prompt cannot fix. Each one is measured, dated, and attributed in <code>references/ariakit-patterns.md</code>. This page is generated from the files in <code>recipes/</code>.</p>
+  </div>
+  <a class="back" href="./">Back to the skill</a>
+</header>
+
+<section>
+  <div><h2>Optical padding</h2><p class="note">Equal padding is not equal margins. The label sits 1lh/1cap taller than its capitals; the fix measures from the ink. <code>optical-padding.css</code></p></div>
+  <div class="stage">
+    <button class="g-button">Save changes</button>
+    <button class="g-button g-pill">Continue</button>
+    <button class="g-button g-pill" aria-label="Next">
+      <svg class="g-button-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="g-button"><svg class="g-button-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+  </div>
+</section>
+
+<section>
+  <div><h2>Nested corners</h2><p class="note">Same radius on card and button leaves 4px at the edge and 6px at the corner. Inner = outer − border − padding, floored at half and eased back. <code>nested-corners.css</code></p></div>
+  <div class="rowline">
+    <article class="g-card" style="--pad:4px">
+      <h3>Tight</h3><p>4px padding, 12px card, 1px border.</p>
+      <button class="g-card-action">Track parcel</button>
+    </article>
+    <article class="g-card" style="--pad:10px">
+      <h3>Roomy</h3><p>10px padding: subtraction would go under the floor.</p>
+      <button class="g-card-action">Track parcel</button>
+    </article>
+    <article class="g-card" style="--pad:22px;--radius:16px">
+      <h3>Wide</h3><p>22px padding, 16px radius: fully back at 2× radius.</p>
+      <button class="g-card-action">Track parcel</button>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div><h2>Nav hit areas</h2><p class="note">The gap belongs to the list, so hover dies in it. A ::before band of exactly the gap keeps the pointer on a link. <code>nav-hit-area.css</code></p></div>
+  <div class="stage dark">
+    <nav class="g-nav" aria-label="Feed">
+      <a class="g-nav-link" href="#for-you">For you</a>
+      <a class="g-nav-link" href="#following">Following</a>
+      <a class="g-nav-link" href="#lists">Lists</a>
+    </nav>
+  </div>
+</section>
+
+<section>
+  <div><h2>Folder tabs</h2><p class="note">One radial gradient per bottom corner, softened by 0.2px. <code>:has()</code> squares the panel where the first tab sits — no SVG, no extra element. <code>folder-tabs.css</code></p></div>
+  <div class="stage dark">
+    <div class="g-tabs" id="tabs">
+      <div role="tablist" aria-label="Post">
+        <button role="tab" aria-selected="false" aria-controls="p1" id="t1" tabindex="-1">Post</button>
+        <button role="tab" aria-selected="true" aria-controls="p2" id="t2">Comments</button>
+        <button role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Share</button>
+      </div>
+      <div role="tabpanel" id="p1" aria-labelledby="t1" hidden><p style="margin:0;padding:16px">The first tab squares the panel corner and drops its left curve.</p></div>
+      <div role="tabpanel" id="p2" aria-labelledby="t2"><p style="margin:0;padding:16px">The selected tab flows into the panel with a curve on each side.</p></div>
+      <div role="tabpanel" id="p3" aria-labelledby="t3" hidden><p style="margin:0;padding:16px">Each curve is one radial gradient on a box the size of the radius.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div><h2>Destructive close</h2><p class="note">A close button revealed by hover appears under the pointer that was already there. Keep it visible; pad the hit area instead of growing the icon. <code>destructive-close.css</code></p></div>
+  <div class="stage col" style="gap:8px;font-family:ui-sans-serif,system-ui,sans-serif">
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px">
+      <li class="g-tab" style="border:1px solid var(--rule);border-radius:10px;padding:6px 6px 6px 12px">
+        <a href="#347" style="color:inherit;font-size:14px">Order 347 — photo roll, 36 prints</a>
+        <button class="g-tab-close" aria-label="Close Order 347">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </li>
+      <li class="g-tab" style="border:1px solid var(--rule);border-radius:10px;padding:6px 6px 6px 12px">
+        <a href="#348" style="color:inherit;font-size:14px">Order 348 — matte paper, 20 prints</a>
+        <button class="g-tab-close" aria-label="Close Order 348">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer style="border-top:1px solid var(--rule);padding-top:24px;font-size:14px;color:#5b5449">
+  Sources: Diego Haz (Ariakit) — optical padding and pill ends (2026-11-22, 2026-11-27), nested corners (2026-11-29), safe polygon (2026-12-03), nav gap (2026-12-07), folder tabs (2026-12-06), close buttons (2026-11-26). Worked formulae: funkie.dev/lab/optical-padding; PRs #8658 and #8720.
+</footer>
+</main>
+<script>
+// Tab switching only: the curves are CSS. Arrow keys move, as a tablist should.
+const list = document.querySelector('[role="tablist"]');
+const tabs = [...list.querySelectorAll('[role="tab"]')];
+function select(tab) {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+  });
+}
+list.addEventListener("click", (e) => {
+  const tab = e.target.closest('[role="tab"]');
+  if (tab) select(tab);
+});
+list.addEventListener("keydown", (e) => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  let next = i;
+  if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
+  else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = tabs.length - 1;
+  else return;
+  e.preventDefault();
+  tabs[next].focus();
+  select(tabs[next]);
+});
+</script>
+</body>
+</html>

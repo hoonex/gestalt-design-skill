@@ -81,6 +81,21 @@ cp -r /tmp/gds/skills/gestalt-ui-review .claude/skills/
 
 파일과 브라우저가 없는 모델은 디자인 제안까지는 할 수 있습니다. UI를 시험했다고 말할 수는 없습니다. 이 스킬은 GPT 계열 에이전트를 염두에 두고 만들었고, 모델 가중치가 아니라 마크다운 문서이므로 모델 간 호환성과 결과 품질은 보장하지 않습니다.
 
+## 감사 도구와 레시피
+
+프롬프트는 에이전트에게 무엇을 볼지 알려 줍니다. 아래 두 가지는 파일이 이미 무엇을 하고 있는지, 화면이 실제로 무엇을 하는지 알려 줍니다.
+
+```sh
+node scripts/audit.mjs page.html            # 정적 검사, 의존성 없음
+node scripts/audit.mjs page.html --render   # 계측 검사 (Playwright + Chromium)
+```
+
+위의 네 가지 버릇을 세고, 이어서 수렴하지 않은 팔레트, 모든 상자에 하나뿐인 반경, 새 단계에 못 미치는 글자 크기, 레이아웃 속성 트랜지션, 지워진 포커스 링, 호버에서만 나타나는 닫기 버튼, 4.5:1 미만 대비, 24px·44px 미만 조작부를 짚습니다. 이 리포지터리의 자체 벤치마크에서 공개된 숫자를 그대로 재현합니다. 기본 페이지에서 제목 위 라벨 7개, 이탤릭 1개, 섹션 번호 3개, 화살표 5개, 스킬로 만든 페이지에서 0·0·0·0입니다. 벤치마크가 세지 않던 것도 더합니다. 서로 다른 hex 34개, 대비 3.19:1 배지, `h2 → h4` 건너뜀입니다. 검사 항목과 한계는 [`scripts/README.md`](../../scripts/README.md)에, 아무 브라우저에서 쓸 수 있는 계측 부분은 [`scripts/measure.js`](../../scripts/measure.js)에 있습니다.
+
+감사가 가리키는 끝단 디테일에는 이제 실행되는 코드가 있습니다. [`lh`/`cap`과 π를 쓴 광학 패딩과 알약 끝](../../recipes/optical-padding.css), [3단계 모서리 중첩](../../recipes/nested-corners.css), [죽은 간격과 둥근 끝을 덮는 히트 영역](../../recipes/nav-hit-area.css), [`:has()`를 쓴 순수 CSS 폴더형 탭](../../recipes/folder-tabs.css), [절대 숨지 않는 파괴적 조작부](../../recipes/destructive-close.css), [50ms 정지를 넣은 세이프 폴리곤](../../recipes/safe-polygon.js)입니다. Diego Haz가 공개한 UI 노트에서 산수와 출처와 함께 모았고, 정리본은 [`references/ariakit-patterns.md`](../../skills/gestalt-ui-review/references/ariakit-patterns.md)에 있습니다.
+
+어느 쪽도 렌더를 보는 일을 대신하지 않습니다. 깨끗한 결과는 그것이 검사한 항목에 대한 근거일 뿐입니다.
+
 ## 기본값으로 내보내지 않는 네 가지 버릇
 
 사람이 만든 화면보다 모델이 만든 화면에 훨씬 자주 나타나는 패턴 네 가지입니다. 이 화면에서 하는 일을 한 문장으로 대지 못하면 빼야 합니다.

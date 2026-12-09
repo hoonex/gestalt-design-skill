@@ -30,3 +30,18 @@
 - [レビューガイド](references/review-playbook.md) · [画面レビューループ](references/visual-review.md)
 - [スキルあり／なしの比較：課題・画面・検証の限界](../../benchmark/README.md)
 - [MIT ライセンス](../../LICENSE)
+
+## 監査とレシピ
+
+プロンプトは何を見るかを伝えます。次の二つは、ファイルがすでに何をしているか、画面が実際に何をしているかを伝えます。
+
+```sh
+node scripts/audit.mjs page.html            # 静的検査（依存なし）
+node scripts/audit.mjs page.html --render   # 計測検査（Playwright + Chromium）
+```
+
+上の四つの癖を数え、さらに収束しないパレット、全要素で一つだけの半径、一段に見えない文字サイズ差、レイアウト特性のトランジション、消されたフォーカスリング、ホバーでしか出ない閉じるボタン、4.5:1 未満のコントラスト、24px・44px 未満の操作部を指摘します。このリポジトリのベンチマークでは公開済みの数字をそのまま再現し（7・1・3・5、スキルありは 0・0・0・0）、ベンチマークが数えていなかったものも加えます。[`scripts/README.md`](../../scripts/README.md) に検査項目と限界、[`scripts/measure.js`](../../scripts/measure.js) に任意のブラウザで使える計測部分があります。
+
+端の細部には実行できるコードがあります。[光学パディングとピルの端](../../recipes/optical-padding.css)、[三段階の角の入れ子](../../recipes/nested-corners.css)、[死んだ隙間と丸い端を覆うヒット領域](../../recipes/nav-hit-area.css)、[`:has()` のフォルダ型タブ](../../recipes/folder-tabs.css)、[決して隠れない破壊的コントロール](../../recipes/destructive-close.css)、[50ms の停止を入れたセーフポリゴン](../../recipes/safe-polygon.js)。出典と算数は[参考資料](references/ariakit-patterns.md)にまとめました。
+
+どちらも描画を見る代わりにはなりません。きれいな結果は、それが検査した項目についての根拠にすぎません。

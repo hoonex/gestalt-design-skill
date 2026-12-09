@@ -33,3 +33,18 @@ Das ist eine Demonstration, kein gemessener Befund: Derselbe Agent hat beide Ric
 - [Review-Leitfaden](references/review-playbook.md) · [Visuelle Prüfschleife](references/visual-review.md)
 - [Vergleich mit und ohne Skill](../../benchmark/README.md)
 - [MIT-Lizenz](../../LICENSE)
+
+## Audit und Rezepte
+
+Ein Prompt sagt, worauf man achten soll. Diese beiden sagen, was die Datei schon tut und was der Screen tatsächlich tut.
+
+```sh
+node scripts/audit.mjs page.html            # statischer Lauf, ohne Abhängigkeiten
+node scripts/audit.mjs page.html --render   # gemessener Lauf (Playwright + Chromium)
+```
+
+Er zählt die vier Muster oben und dazu Paletten ohne Konvergenz, einen einzigen Radius überall, Typo-Skalen einen Schritt vor einer neuen Ebene, Transitions auf Layout-Eigenschaften, entfernte Fokusringe, erst bei Hover sichtbare Schließen-Buttons, Kontrast unter 4,5:1 und Ziele unter 24 und 44 px. Auf dem Benchmark dieses Repos reproduziert er die veröffentlichten Zahlen (7, 1, 3, 5; 0, 0, 0, 0 mit der Skill) und ergänzt, was der Benchmark nie gezählt hat. [`scripts/README.md`](../../scripts/README.md) listet jede Prüfung und ihre Grenzen; [`scripts/measure.js`](../../scripts/measure.js) ist die gemessene Hälfte für jeden Browser.
+
+Die Kantendetails haben ausführbaren Code: [optisches Padding und Pillenenden](../../recipes/optical-padding.css), [genestete Ecken in drei Schritten](../../recipes/nested-corners.css), [Trefferflächen über Lücken und runden Enden](../../recipes/nav-hit-area.css), [Ordner-Tabs in reinem CSS](../../recipes/folder-tabs.css), [destruktive Controls, die nie verschwinden](../../recipes/destructive-close.css) und [ein sicheres Polygon mit den 50 ms](../../recipes/safe-polygon.js). Quellen und Arithmetik in der [Referenz](references/ariakit-patterns.md).
+
+Keiner der beiden Läufe ersetzt den Blick auf das Rendering. Ein sauberer Lauf belegt nur die Prüfungen, die er ausgeführt hat.

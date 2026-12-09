@@ -1,0 +1,56 @@
+/* Nested corners — a child's curve should share the parent's centre.
+ *
+ * Three steps, from Diego Haz, "Your nested corners look off, and the fix isn't
+ * just padding subtraction" (2026-11-29, video transcript):
+ *
+ *   1. Concentric.  inner = outer − padding
+ *   2. Include the border. Everything between the two edges counts:
+ *      inner = outer − border − padding        (12 − 1 − 4 = 7)
+ *   3. Floor, then ease back. The subtraction only works while the two corners
+ *      still read as a pair. Never go below half the outer radius; as the edges
+ *      move apart, ease back to the button's own radius, fully back when
+ *      padding + border reaches twice the outer radius.
+ *
+ * Steps 1 and 2 are exact. In step 3 the video gives the anchors (floor at
+ * R/2, back at 2R) but not a curve between them; the smoothstep below is this
+ * repository's working interpolation, not a number from the source.
+ *
+ * Markup:
+ *   <article class="g-card">
+ *     <h2>Order #347</h2>
+ *     <button class="g-card-action">Track parcel</button>
+ *   </article>
+ */
+
+.g-card {
+  --radius: 12px;        /* outer radius */
+  --border: 1px;         /* 0 when the card has no border */
+  --pad: 4px;            /* the smaller of the four paddings, in px */
+  --child-radius: 8px;   /* the button's own radius token */
+
+  border: var(--border) solid color-mix(in oklab, currentColor 14%, transparent);
+  border-radius: var(--radius);
+  padding: var(--pad);
+}
+
+.g-card-action {
+  /* Step 1 + 2: the exact concentric radius. */
+  --t: calc(var(--radius) - var(--border) - var(--pad));
+  --floor: calc(var(--radius) / 2);
+
+  /* Step 3: progress from the floor to the child's own radius. */
+  --k: calc(var(--radius) - var(--floor));        /* padding+border where t = floor */
+  --span: calc(2 * var(--radius) - var(--k));     /* distance left to 2R */
+  --u: clamp(0, (var(--pad) + var(--border) - var(--k)) / var(--span), 1);
+  --ease: calc(var(--u) * var(--u) * (3 - 2 * var(--u)));  /* smoothstep */
+
+  border-radius: max(var(--t), calc(var(--floor) + (var(--child-radius) - var(--floor)) * var(--ease)));
+}
+
+/* One radius token per nesting level, not `8px` everywhere: the corpus of
+ * model-made screens is full of a single radius applied to every box, which
+ * reads as an unstyled system. */
+
+/* Check: at 2× zoom, the gap between the two curves stays the same along the
+ * edge and at the corner. A seam that widens at 45° is the un-nested case:
+ * same radius on both boxes. */

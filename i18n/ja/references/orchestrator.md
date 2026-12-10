@@ -102,7 +102,7 @@ SKILL.md の規律は強さの異なる一つのリストで、それを混ぜ�
 | システム・コンポーネント仕様 | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | 端の算数、キーボードの振る舞い、トークンの構造 |
 | ツール・ダッシュボード・データ画面 | observablehq.com · この製品の実際の競合二〜三 | 密度、表とチャートの文法、フィルターの位置 |
 
-2026年12月9日に一つずつ開いて確かめた50の場所、無料範囲、状況別の組み合わせレシピ、コピーしても AI っぽくならない八つの規則は [reference-directory.md](reference-directory.md) にある。30秒の選択表から始める。
+2026年12月9日と10日に一つずつ開いて確かめた60の場所、無料範囲、状況別の組み合わせレシピ、コピーしても AI っぽくならない八つの規則は [reference-directory.md](reference-directory.md) にある。30秒の選択表から始める。
 
 ディレクトリは設計上偏っているので、警告を三つ添えます。
 

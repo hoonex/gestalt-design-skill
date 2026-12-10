@@ -82,4 +82,4 @@ Cible : <page>. Brief : <ce qu'elle doit faire, pour qui, l'unique contresens>. 
 Rapporte les références, le choix et son compromis, les résultats des trois portes, le score de slop, ce qui est ouvert, ce que tu n'as pas pu vérifier.
 ```
 
-Avec un seul modèle, faites tourner étapes et portes en passes séparées avec contexte propre : la séparation est le mécanisme, pas le nombre d'agents. Les règles d'anti-convergence, le tableau des signaux et les critères de chaque porte sont dans [`references/orchestrator.md`](references/orchestrator.md) ; les cinquante sites, avec leur portée gratuite et les recettes par situation, dans [`references/reference-directory.md`](references/reference-directory.md).
+Avec un seul modèle, faites tourner étapes et portes en passes séparées avec contexte propre : la séparation est le mécanisme, pas le nombre d'agents. Les règles d'anti-convergence, le tableau des signaux et les critères de chaque porte sont dans [`references/orchestrator.md`](references/orchestrator.md) ; les soixante sites, avec leur portée gratuite et les recettes par situation, dans [`references/reference-directory.md`](references/reference-directory.md).

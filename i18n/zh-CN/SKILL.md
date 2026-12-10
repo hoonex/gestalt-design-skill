@@ -17,7 +17,7 @@ description: 设计、审查或改进网站与应用界面，适用于用户可�
 
 视觉分量大的工作，在定方向之前自己去发现参考：先立一个视觉问题，找一个相邻的先例和一个对照的先例，打开原文看。用指南里的探索记录，并在实现前形成你自己的设计主张。若无法浏览网页，说明这一点并标记方向未经验证；别人给的或随技能附带的链接不算自己发现的证据。
 
-去哪里看，[参考目录](references/reference-directory.md)按情境列了五十处，并注明免费范围。
+去哪里看，[参考目录](references/reference-directory.md)按情境列了六十处，并注明免费范围。
 
 ### 素材是找来的，不是带着走的
 
@@ -250,4 +250,4 @@ Ma（2025, Applied Sciences, N=57）改变重叠、相切、分离三种图形�
 报告：参考、选择与取舍、三道闸门的结果、Slop 分数、未决项、未能核实的东西。
 ```
 
-反收敛规则、Slop 信号表、产物模板、构建者简报、每道闸门的通过标准以及跑不起来时的处理，见 [references/orchestrator.md](references/orchestrator.md)。上一份产物还没出现就开始下一阶段，只是把同一次性的问题分成更多步骤；只有一个模型时，只要每个阶段只看产物起步，分离依然有效。 五十处的清单与免费范围、按情境的配方见 [references/reference-directory.md](references/reference-directory.md)。
+反收敛规则、Slop 信号表、产物模板、构建者简报、每道闸门的通过标准以及跑不起来时的处理，见 [references/orchestrator.md](references/orchestrator.md)。上一份产物还没出现就开始下一阶段，只是把同一次性的问题分成更多步骤；只有一个模型时，只要每个阶段只看产物起步，分离依然有效。 六十处的清单与免费范围、按情境的配方见 [references/reference-directory.md](references/reference-directory.md)。

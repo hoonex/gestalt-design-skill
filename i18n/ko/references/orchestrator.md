@@ -102,7 +102,7 @@ SKILL.md의 규율은 강도가 다른 한 목록이고, 그것을 섞는 순간
 | 시스템·컴포넌트 규격 | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | 끝단 산수, 키보드 동작, 토큰 구조 |
 | 도구·대시보드·데이터 화면 | observablehq.com · 이 제품의 실제 경쟁 제품 두세 개 | 밀도, 표와 차트 문법, 필터 위치 |
 
-2026년 12월 9일에 하나씩 열어 확인한 50곳, 무료 범위, 상황별 조합 레시피, 복붙해도 AI 티가 나지 않게 쓰는 여덟 규칙은 [reference-directory.md](reference-directory.md)에 있다. 30초 선택표에서 시작한다.
+2026년 12월 9~10일에 하나씩 열어 확인한 60곳, 무료 범위, 상황별 조합 레시피, 복붙해도 AI 티가 나지 않게 쓰는 여덟 규칙은 [reference-directory.md](reference-directory.md)에 있다. 30초 선택표에서 시작한다.
 
 디렉터리는 설계상 편향돼 있으므로 경고 셋을 붙인다.
 

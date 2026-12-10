@@ -127,7 +127,7 @@ node scripts/audit.mjs page.html --render   # 계측 검사 (Playwright + Chromi
 보고: 레퍼런스, 선택과 그 대가, 세 게이트 결과, 슬롭 점수, 남은 것, 확인하지 못한 것.
 ```
 
-모델이 하나뿐이면 컨텍스트를 비우고 분리된 패스로 나눠 돌립니다. 일을 하는 것은 단계의 분리이고, 에이전트의 수가 아닙니다. 수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 게이트별 통과 기준은 [`references/orchestrator.md`](references/orchestrator.md)에, 50곳의 목록과 무료 범위·상황별 레시피는 [`references/reference-directory.md`](references/reference-directory.md)에 있습니다.
+모델이 하나뿐이면 컨텍스트를 비우고 분리된 패스로 나눠 돌립니다. 일을 하는 것은 단계의 분리이고, 에이전트의 수가 아닙니다. 수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 게이트별 통과 기준은 [`references/orchestrator.md`](references/orchestrator.md)에, 60곳의 목록과 무료 범위·상황별 레시피는 [`references/reference-directory.md`](references/reference-directory.md)에 있습니다.
 
 ## 기본값으로 내보내지 않는 네 가지 버릇
 

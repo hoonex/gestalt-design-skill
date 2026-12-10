@@ -17,7 +17,7 @@ description: 무엇이 한 묶음인지, 무엇이 먼저 눈에 띄어야 하�
 
 시각 디자인의 비중이 큰 작업은 방향을 정하기 전에 레퍼런스를 직접 찾는다. 해결할 시각적 질문을 정하고, 비슷한 문제를 푼 사례와 대조되는 사례를 검색해 원본을 열어 본다. 가이드에 탐색 근거를 기록하고 제품만의 콘셉트를 정한 뒤 구현한다. 웹을 볼 수 없다면 그 사실과 미확인인 부분을 적고 진행한다. 이미 주어진 링크나 스킬에 딸린 링크는 직접 발굴한 근거가 아니다.
 
-어디를 볼지는 [레퍼런스 디렉터리](references/reference-directory.md)에 50곳을 상황별로, 무료 범위와 함께 정리했다.
+어디를 볼지는 [레퍼런스 디렉터리](references/reference-directory.md)에 60곳을 상황별로, 무료 범위와 함께 정리했다.
 
 ### 에셋은 골라 오는 것이지, 들고 다니는 것이 아니다
 
@@ -250,4 +250,4 @@ Ma(2025, Applied Sciences, N=57)는 겹친 도형, 맞닿은 도형, 떨어진 �
 보고: 레퍼런스, 선택과 그 대가, 세 게이트 결과, 슬롭 점수, 남은 것, 확인하지 못한 것.
 ```
 
-수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 빌더 브리프, 게이트별 통과 기준, 실행할 수 없을 때의 처리는 [references/orchestrator.md](references/orchestrator.md)에 있다. 이전 산출물이 생기기 전에 다음 단계를 시작하면 같은 한 번의 문제에 단계만 늘어나고, 모델이 하나뿐이어도 각 단계가 산출물만 보고 시작하면 분리는 여전히 작동한다. 50곳의 목록과 무료 범위, 상황별 레시피는 [references/reference-directory.md](references/reference-directory.md)에 있다.
+수렴 방지 규칙, 슬롭 신호 표, 산출물 서식, 빌더 브리프, 게이트별 통과 기준, 실행할 수 없을 때의 처리는 [references/orchestrator.md](references/orchestrator.md)에 있다. 이전 산출물이 생기기 전에 다음 단계를 시작하면 같은 한 번의 문제에 단계만 늘어나고, 모델이 하나뿐이어도 각 단계가 산출물만 보고 시작하면 분리는 여전히 작동한다. 60곳의 목록과 무료 범위, 상황별 레시피는 [references/reference-directory.md](references/reference-directory.md)에 있다.

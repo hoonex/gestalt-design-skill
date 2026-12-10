@@ -82,4 +82,4 @@ Ziel: <Seite>. Briefing: <was sie tun muss, für wen, das eine Missverständnis>
 Berichte die Referenzen, die Wahl und ihren Kompromiss, die drei Gate-Ergebnisse, den Slop-Score, was offen ist, was du nicht prüfen konntest.
 ```
 
-Mit einem Modell fahre Stufen und Gates als getrennte Durchläufe mit frischem Kontext: Die Trennung ist der Mechanismus, nicht die Zahl der Agenten. Antikonvergenzregeln, Signaltabelle und Ausgangskriterien stehen in [`references/orchestrator.md`](references/orchestrator.md); die fünfzig Orte mit kostenloser Spanne und Rezepten je Situation in [`references/reference-directory.md`](references/reference-directory.md).
+Mit einem Modell fahre Stufen und Gates als getrennte Durchläufe mit frischem Kontext: Die Trennung ist der Mechanismus, nicht die Zahl der Agenten. Antikonvergenzregeln, Signaltabelle und Ausgangskriterien stehen in [`references/orchestrator.md`](references/orchestrator.md); die sechzig Orte mit kostenloser Spanne und Rezepten je Situation in [`references/reference-directory.md`](references/reference-directory.md).

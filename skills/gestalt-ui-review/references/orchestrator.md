@@ -102,7 +102,7 @@ Open the source site, not the gallery card. A card is a thumbnail with no hover,
 | Systems and component specs | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | edge arithmetic, keyboard behaviour, token structure |
 | Tools, dashboards, data-heavy screens | observablehq.com · two or three live competitors of this product | density, table and chart grammar, where filters sit |
 
-The full directory — fifty places opened and checked on 9 December 2026, with free scope, per-situation recipes and eight rules against shipping a copy that reads as AI — is [reference-directory.md](reference-directory.md). Start at its thirty-second selection table.
+The full directory — sixty places opened and checked on 9 and 10 December 2026, with free scope, per-situation recipes and eight rules against shipping a copy that reads as AI — is [reference-directory.md](reference-directory.md). Start at its thirty-second selection table.
 
 Three cautions, because a directory is biased by design:
 

@@ -102,7 +102,7 @@ SKILL.md 的纪律是一份清单上的两种强度，把它们混在一起，�
 | 系统与组件规格 | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | 边缘算术、键盘行为、令牌结构 |
 | 工具、仪表盘、数据密集屏 | observablehq.com · 本产品的两三个真实竞品 | 密度、表格与图表语法、筛选器位置 |
 
-2026 年 12 月 9 日逐个打开核对过的五十处、免费范围、按情境的组合配方，以及复制了也不显 AI 的八条规则，都在 [reference-directory.md](reference-directory.md)。从三十秒选择表开始。
+2026 年 12 月 9 日和 10 日逐个打开核对过的六十处、免费范围、按情境的组合配方，以及复制了也不显 AI 的八条规则，都在 [reference-directory.md](reference-directory.md)。从三十秒选择表开始。
 
 目录天生有偏，所以要加三条警告：
 

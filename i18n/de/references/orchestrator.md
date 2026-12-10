@@ -102,7 +102,7 @@ Nur lesend, mit Browser. Seine Arbeit ist Extraktion, nicht Geschmack.
 | Systeme und Komponentenspezifikationen | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | Kantenarithmetik, Tastaturverhalten, Tokenstruktur |
 | Werkzeuge, Dashboards, datenreiche Bildschirme | observablehq.com · zwei oder drei echte Wettbewerber dieses Produkts | Dichte, Grammatik von Tabellen und Diagrammen, Ort der Filter |
 
-Das vollständige Verzeichnis — fünfzig am 9. Dezember 2026 geöffnete und geprüfte Orte, mit kostenloser Spanne, Rezepten je Situation und acht Regeln, damit eine Kopie nicht nach KI riecht — steht in [reference-directory.md](reference-directory.md). Beginne bei seiner Dreißig-Sekunden-Tabelle.
+Das vollständige Verzeichnis — sechzig am 9. und 10. Dezember 2026 geöffnete und geprüfte Orte, mit kostenloser Spanne, Rezepten je Situation und acht Regeln, damit eine Kopie nicht nach KI riecht — steht in [reference-directory.md](reference-directory.md). Beginne bei seiner Dreißig-Sekunden-Tabelle.
 
 Drei Warnungen, weil ein Verzeichnis von Natur aus voreingenommen ist:
 

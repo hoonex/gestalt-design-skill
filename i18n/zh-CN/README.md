@@ -79,4 +79,4 @@ node scripts/audit.mjs page.html --render   # 实测检查（Playwright + Chromi
 报告：参考、选择与取舍、三道闸门的结果、Slop 分数、未决项、未能核实的东西。
 ```
 
-只有一个模型时，清空上下文分轮跑。起作用的是阶段的分离，不是智能体的数量。反收敛规则、Slop 信号表、产物模板与每道闸门的通过标准见 [`references/orchestrator.md`](references/orchestrator.md)；五十处的清单与免费范围、按情境的配方见 [`references/reference-directory.md`](references/reference-directory.md)。
+只有一个模型时，清空上下文分轮跑。起作用的是阶段的分离，不是智能体的数量。反收敛规则、Slop 信号表、产物模板与每道闸门的通过标准见 [`references/orchestrator.md`](references/orchestrator.md)；六十处的清单与免费范围、按情境的配方见 [`references/reference-directory.md`](references/reference-directory.md)。

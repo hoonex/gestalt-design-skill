@@ -102,7 +102,7 @@ Ouvrez le site source, pas la carte de la galerie. La carte est une vignette san
 | Systèmes et spécifications de composants | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | arithmétique des bords, comportement clavier, structure des jetons |
 | Outils, tableaux de bord, écrans riches en données | observablehq.com · deux ou trois concurrents réels de ce produit | densité, grammaire des tableaux et graphiques, place des filtres |
 
-L'annuaire complet — cinquante lieux ouverts et vérifiés le 9 décembre 2026, avec leur portée gratuite, des recettes par situation et huit règles pour qu'une copie ne sente pas l'IA — est dans [reference-directory.md](reference-directory.md). Commencez par son tableau de trente secondes.
+L'annuaire complet — soixante lieux ouverts et vérifiés les 9 et 10 décembre 2026, avec leur portée gratuite, des recettes par situation et huit règles pour qu'une copie ne sente pas l'IA — est dans [reference-directory.md](reference-directory.md). Commencez par son tableau de trente secondes.
 
 Trois mises en garde, car un annuaire est biaisé par construction :
 

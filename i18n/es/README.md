@@ -82,4 +82,4 @@ Objetivo: <página>. Encargo: <qué debe hacer, para quién, el único malentend
 Informa las referencias, la elección y su intercambio, los resultados de las tres puertas, el Slop Score, lo abierto y lo que no pudiste verificar.
 ```
 
-Con un solo modelo, corre las etapas y las puertas como pasadas separadas con el contexto limpio: la separación es el mecanismo, no el número de agentes. Las reglas de anticonvergencia, la tabla de señales y los criterios de cada puerta están en [`references/orchestrator.md`](references/orchestrator.md); los cincuenta sitios, con alcance gratuito y recetas por situación, en [`references/reference-directory.md`](references/reference-directory.md).
+Con un solo modelo, corre las etapas y las puertas como pasadas separadas con el contexto limpio: la separación es el mecanismo, no el número de agentes. Las reglas de anticonvergencia, la tabla de señales y los criterios de cada puerta están en [`references/orchestrator.md`](references/orchestrator.md); los sesenta sitios, con alcance gratuito y recetas por situación, en [`references/reference-directory.md`](references/reference-directory.md).

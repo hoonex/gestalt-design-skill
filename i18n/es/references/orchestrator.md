@@ -102,7 +102,7 @@ Abre el sitio fuente, no la tarjeta de la galería. La tarjeta es una miniatura 
 | Sistemas y especificaciones de componentes | ariakit.com · vercel.com/design · polaris.shopify.com · atlassian.design | aritmética de bordes, comportamiento de teclado, estructura de tokens |
 | Herramientas, paneles, pantallas con muchos datos | observablehq.com · dos o tres competidores reales de este producto | densidad, gramática de tablas y gráficos, dónde van los filtros |
 
-El directorio completo — cincuenta lugares abiertos y comprobados el 9 de diciembre de 2026, con alcance gratuito, recetas por situación y ocho reglas para que una copia no suene a IA — está en [reference-directory.md](reference-directory.md). Empieza por su tabla de treinta segundos.
+El directorio completo — sesenta lugares abiertos y comprobados el 9 y el 10 de diciembre de 2026, con alcance gratuito, recetas por situación y ocho reglas para que una copia no suene a IA — está en [reference-directory.md](reference-directory.md). Empieza por su tabla de treinta segundos.
 
 Tres advertencias, porque un directorio está sesgado por diseño:
 

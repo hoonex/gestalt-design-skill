@@ -17,7 +17,7 @@ Set a lightweight design contract before exploring layouts. Follow the project's
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
-For where to look, the [reference directory](references/reference-directory.md) lists fifty sites checked site by site, by situation, with what each is free for.
+For where to look, the [reference directory](references/reference-directory.md) lists sixty sites checked site by site, by situation, with what each is free for.
 
 ### Assets are sourced, not bundled
 
@@ -250,4 +250,4 @@ Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360
 Report the references, the choice and its tradeoff, the three gate results, the Slop Score, what is open, what you could not verify.
 ```
 
-Read [references/orchestrator.md](references/orchestrator.md) for the anti-convergence rules, the Slop signal table, the artifact templates, the builder brief, the exit criteria of each gate and the failure modes. A stage that starts before the previous artifact exists is the single-pass problem with more steps and does not help; with one model, the separation still works when each stage starts from the artifact alone. The fifty sites themselves, with free scope and per-situation recipes, are in [references/reference-directory.md](references/reference-directory.md).
+Read [references/orchestrator.md](references/orchestrator.md) for the anti-convergence rules, the Slop signal table, the artifact templates, the builder brief, the exit criteria of each gate and the failure modes. A stage that starts before the previous artifact exists is the single-pass problem with more steps and does not help; with one model, the separation still works when each stage starts from the artifact alone. The sixty sites themselves, with free scope and per-situation recipes, are in [references/reference-directory.md](references/reference-directory.md).

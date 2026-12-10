@@ -79,4 +79,4 @@ Gestalt オーケストレーターでページを一つ作る（SKILL.md 9章�
 報告: リファレンス、選択とその代償、三つのゲートの結果、スロップ・スコア、残っているもの、確認できなかったもの。
 ```
 
-モデルが一つなら、コンテキストを消して分けたパスで回します。仕事をするのは段階の分離で、エージェントの数ではありません。収束防止の規則、スロップのシグナル表、成果物の書式、ゲートごとの通過基準は [`references/orchestrator.md`](references/orchestrator.md) に、50の場所と無料範囲・状況別のレシピは [`references/reference-directory.md`](references/reference-directory.md) にあります。
+モデルが一つなら、コンテキストを消して分けたパスで回します。仕事をするのは段階の分離で、エージェントの数ではありません。収束防止の規則、スロップのシグナル表、成果物の書式、ゲートごとの通過基準は [`references/orchestrator.md`](references/orchestrator.md) に、60の場所と無料範囲・状況別のレシピは [`references/reference-directory.md`](references/reference-directory.md) にあります。

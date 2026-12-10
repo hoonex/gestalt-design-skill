@@ -127,7 +127,7 @@ Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360
 Report the references, the choice and its tradeoff, the three gate results, the Slop Score, what is open, what you could not verify.
 ```
 
-With one model, run the stages and gates as separate passes with a context reset between them: the separation is the mechanism, not the number of agents. The anti-convergence rules, the Slop table, the artifact templates and each gate's exit criteria are in [`references/orchestrator.md`](skills/gestalt-ui-review/references/orchestrator.md); the fifty sites themselves, with free scope and per-situation recipes, are in [`references/reference-directory.md`](skills/gestalt-ui-review/references/reference-directory.md).
+With one model, run the stages and gates as separate passes with a context reset between them: the separation is the mechanism, not the number of agents. The anti-convergence rules, the Slop table, the artifact templates and each gate's exit criteria are in [`references/orchestrator.md`](skills/gestalt-ui-review/references/orchestrator.md); the sixty sites themselves, with free scope and per-situation recipes, are in [`references/reference-directory.md`](skills/gestalt-ui-review/references/reference-directory.md).
 
 ## The four tells it will not ship by default
 

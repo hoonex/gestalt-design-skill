@@ -17,7 +17,7 @@ Antes de explorar maquetas, fija un contrato de diseño ligero. Si el proyecto t
 
 En un diseño visual sustancial, busca referencias tú mismo antes de fijar una dirección: define una pregunta visual, busca un precedente cercano y otro que contraste, y abre las fuentes reales. Usa el registro de exploración del manual y forma tu propia tesis de diseño antes de implementar. Si no puedes navegar, dilo y continúa con una dirección marcada como no verificada; los enlaces que te dan o que vienen con la habilidad no demuestran descubrimiento propio.
 
-Para saber dónde mirar, el [directorio de referencias](references/reference-directory.md) reúne cincuenta sitios comprobados y ordenados por situación, con su alcance gratuito.
+Para saber dónde mirar, el [directorio de referencias](references/reference-directory.md) reúne sesenta sitios comprobados y ordenados por situación, con su alcance gratuito.
 
 ### Los recursos se buscan, no se arrastran
 
@@ -250,4 +250,4 @@ Objetivo: <página>. Encargo: <qué debe hacer, para quién, el único malentend
 Informa las referencias, la elección y su intercambio, los resultados de las tres puertas, el Slop Score, lo abierto y lo que no pudiste verificar.
 ```
 
-Lee [references/orchestrator.md](references/orchestrator.md) para las reglas de anticonvergencia, la tabla de señales de slop, las plantillas de artefactos, el encargo del constructor, los criterios de salida de cada puerta y los modos de fallo. Una etapa que empieza antes de que exista el artefacto anterior es el problema de una sola pasada con más pasos y no ayuda; con un solo modelo, la separación sigue funcionando cuando cada etapa arranca solo del artefacto. Los cincuenta sitios, con su alcance gratuito y recetas por situación, están en [references/reference-directory.md](references/reference-directory.md).
+Lee [references/orchestrator.md](references/orchestrator.md) para las reglas de anticonvergencia, la tabla de señales de slop, las plantillas de artefactos, el encargo del constructor, los criterios de salida de cada puerta y los modos de fallo. Una etapa que empieza antes de que exista el artefacto anterior es el problema de una sola pasada con más pasos y no ayuda; con un solo modelo, la separación sigue funcionando cuando cada etapa arranca solo del artefacto. Los sesenta sitios, con su alcance gratuito y recetas por situación, están en [references/reference-directory.md](references/reference-directory.md).

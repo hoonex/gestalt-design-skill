@@ -17,7 +17,7 @@ Lege vor dem Erkunden der Layouts einen leichten Gestaltungsvertrag fest. Gibt e
 
 Bei substanzieller visueller Gestaltung suchst du vor der Richtungsentscheidung selbst Referenzen: eine visuelle Frage formulieren, einen nahen und einen kontrastierenden Präzedenzfall suchen und die echten Quellen öffnen. Führe das Explorationsprotokoll des Leitfadens und bilde deine eigene Design-These vor der Umsetzung. Ist Browsen nicht möglich, sag es und arbeite mit einer ausdrücklich ungeprüften Richtung weiter; gelieferte oder mitgelieferte Links belegen keine eigene Recherche.
 
-Wo nachzusehen ist, steht im [Referenzverzeichnis](references/reference-directory.md): fünfzig Orte, nach Situation geordnet, mit ihrer kostenlosen Spanne.
+Wo nachzusehen ist, steht im [Referenzverzeichnis](references/reference-directory.md): sechzig Orte, nach Situation geordnet, mit ihrer kostenlosen Spanne.
 
 ### Material wird gesucht, nicht mitgeschleppt
 
@@ -250,4 +250,4 @@ Ziel: <Seite>. Briefing: <was sie tun muss, für wen, das eine Missverständnis>
 Berichte die Referenzen, die Wahl und ihren Kompromiss, die drei Gate-Ergebnisse, den Slop-Score, was offen ist, was du nicht prüfen konntest.
 ```
 
-Lies [references/orchestrator.md](references/orchestrator.md) für die Antikonvergenzregeln, die Slop-Signaltabelle, die Artefaktvorlagen, das Bauenden-Briefing, die Ausgangskriterien jedes Gates und die Fehlerfälle. Eine Stufe, die beginnt, bevor das vorige Artefakt existiert, ist das Einzeldurchlauf-Problem mit mehr Schritten und hilft nicht; mit einem Modell funktioniert die Trennung weiter, wenn jede Stufe nur vom Artefakt ausgeht. Die fünfzig Orte, mit kostenloser Spanne und Rezepten je Situation, stehen in [references/reference-directory.md](references/reference-directory.md).
+Lies [references/orchestrator.md](references/orchestrator.md) für die Antikonvergenzregeln, die Slop-Signaltabelle, die Artefaktvorlagen, das Bauenden-Briefing, die Ausgangskriterien jedes Gates und die Fehlerfälle. Eine Stufe, die beginnt, bevor das vorige Artefakt existiert, ist das Einzeldurchlauf-Problem mit mehr Schritten und hilft nicht; mit einem Modell funktioniert die Trennung weiter, wenn jede Stufe nur vom Artefakt ausgeht. Die sechzig Orte, mit kostenloser Spanne und Rezepten je Situation, stehen in [references/reference-directory.md](references/reference-directory.md).

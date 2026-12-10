@@ -17,7 +17,7 @@ Fixez un contrat de design léger avant d'explorer les maquettes. Suivez le syst
 
 Pour un design visuel substantiel, cherchez vous-même des références avant d'arrêter une direction : posez une question visuelle, cherchez un précédent proche et un autre qui contraste, et ouvrez les sources réelles. Tenez le registre d'exploration du guide et formez votre propre thèse de design avant d'implémenter. Si vous ne pouvez pas naviguer, dites-le et poursuivez avec une direction explicitement non vérifiée ; des liens fournis ou livrés avec la compétence ne prouvent pas une découverte personnelle.
 
-Pour savoir où regarder, l'[annuaire de références](references/reference-directory.md) réunit cinquante sites vérifiés, classés par situation, avec leur portée gratuite.
+Pour savoir où regarder, l'[annuaire de références](references/reference-directory.md) réunit soixante sites vérifiés, classés par situation, avec leur portée gratuite.
 
 ### Les ressources se cherchent, elles ne se transportent pas
 
@@ -250,4 +250,4 @@ Cible : <page>. Brief : <ce qu'elle doit faire, pour qui, l'unique contresens>. 
 Rapporte les références, le choix et son compromis, les résultats des trois portes, le score de slop, ce qui est ouvert, ce que tu n'as pas pu vérifier.
 ```
 
-Lisez [references/orchestrator.md](references/orchestrator.md) pour les règles d'anti-convergence, le tableau des signaux de slop, les modèles d'artefacts, le brief du constructeur, les critères de sortie de chaque porte et les modes d'échec. Une étape qui commence avant l'artefact précédent est le problème d'une seule passe avec plus d'étapes, et n'aide pas ; avec un seul modèle, la séparation fonctionne encore quand chaque étape part de l'artefact seul. Les cinquante sites, avec leur portée gratuite et les recettes par situation, sont dans [references/reference-directory.md](references/reference-directory.md).
+Lisez [references/orchestrator.md](references/orchestrator.md) pour les règles d'anti-convergence, le tableau des signaux de slop, les modèles d'artefacts, le brief du constructeur, les critères de sortie de chaque porte et les modes d'échec. Une étape qui commence avant l'artefact précédent est le problème d'une seule passe avec plus d'étapes, et n'aide pas ; avec un seul modèle, la séparation fonctionne encore quand chaque étape part de l'artefact seul. Les soixante sites, avec leur portée gratuite et les recettes par situation, sont dans [references/reference-directory.md](references/reference-directory.md).

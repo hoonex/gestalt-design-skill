@@ -133,6 +133,21 @@ A pair can pass that table and still ship one fault shared by both: every sectio
 
 Then read the sketch for monotony: if three consecutive bands share heading position, column count and density, at least one of them is doing a job its composition denies. Alternation for its own sake is the other failure — center, left, center, left with no reason is a pattern, not a rhythm; every switch has to answer what the section does. A direction may hold one column on purpose, an editorial read does, but then the variation has to move into measure, density and the rule between bands, and it still has to be visible. Check the band map again at 900 and 430 px, where a split collapses and a grid drops a column: the rhythm has to survive the reflow, not only the desktop.
 
+Air is a proportion, not what is left over. A band that fills its height edge to edge reads as crowded however well it is grouped, and a page that pads every band by the same amount reads as uniformly upholstered. Set the split before the pixels: a band that states one thing sits near 8:2 or 7:3 of content to air, a work surface earns 9:1, and a band that is a resting note is nearly all air. The split that fails is the even one — 6:4 in every band is the density of a page nobody decided. Read the share off the render band by band, and check that the air is where the composition needs it: under a heading, not above it.
+
+### Reading gravity: Z, F and the fallow corners
+
+The eye enters where reading begins and leaves where it stops — top-left in, bottom-right out — and the diagonal between them carries the first pass. The Gutenberg diagram names those two corners the primary optical area and the terminal area, and the two the diagonal skips, top-right and bottom-left, the fallow corners. It comes from newspaper layout and is a typographic convention, not a measurement: eye tracking on real pages shows people jumping, backtracking and going straight to what they came for. Read it as the path a screen's structure sets when nothing else pulls, and as the reason anything placed off it has to earn its position. What it does predict is checkable on the render.
+
+Two patterns, chosen by how much there is to read:
+
+- **Z** for a screen with one message and one action: the brand or first claim top-left, the second thing worth knowing top-right, the diagonal passing through the middle, and the action the reading ends on at the bottom-right. Each corner holds one element; the middle of the diagonal is the one place not to put a competing block. A sign-up, a launch, a single result, an empty state and a confirmation are Z screens.
+- **F** for a screen that is mostly text, a list or a feed: two horizontal passes at the top — the headline, then the first line of substance — and then a vertical scan down the left edge that follows only the beginnings of lines. The left column therefore carries the headings, the labels and whatever tells one row from the next, and a row has to be legible from its first 40 characters. A table whose row labels sit on the right, a card list with centred titles, or a price column that pulls the eye away from the name it belongs to spends the strongest scanning path on nothing.
+
+Both are about the first screen; past the fold the band rhythm above is the stronger structure. Mirror either one for right-to-left scripts, and re-check it where a breakpoint collapses two columns into one: a Z screen at 1280 becomes a single column at 390, where order is the only distinction left, so the element that was bottom-right stays last in the DOM and in the tab order.
+
+Check: squint at the first screen and follow the diagonal — does it cross the element that must be found first, and end on the action? Then hide the body copy of an F screen and read only its left edge: do the headings alone say what the page is? An element in a fallow corner is not a mistake when it is meant not to compete — a language switch, a legal note, a status badge, a second way out. It is a mistake when it carries the only call to action, or the price.
+
 ## 5. Visual craft and tactile direction
 
 Grouping decides where things go; craft decides whether the result is worth looking at. Pick one thesis for each direction and carry it through all five parameters — mixing two produces the safe middle that reads as generic.
@@ -151,6 +166,31 @@ Whichever thesis you pick, hold these floors. Each one is a perceptual mechanism
 - **Color as material.** One ground that is not `#fff` and not neutral gray, one ink that is not `#000`, one accent drawn from a material (clay, glaze, mineral, ink) rather than a default UI orange. A semantic pair for attention and success, no third accent. One accent is also the isolation effect at the color level: accent everything and nothing stands out.
 - **Pressable means pressable.** Anything a finger can hit looks raised and depresses on press: `scale(.97)` with 1 px down and a tighter shadow, 120–160 ms — fast enough to acknowledge the press inside the 400 ms threshold. Hover lifts 1–2 px over 180 ms. Motion uses a spring or `cubic-bezier(.22,1,.36,1)` between 180 and 260 ms; respect `prefers-reduced-motion` and never animate something that moves focus.
 - **Spacing rhythm.** One scale of five to seven steps (4, 8, 12, 20, 32, 52). Proximity only reads when the gap between groups exceeds the gap inside them, so hold that ratio at 2:1 or more; a spacing scale is the instrument that makes the ratio visible.
+
+### Colour proportion: 60–30–10, and the accent under a tenth
+
+Colour is read as area before it is read as hue, so how much of each is on the screen matters more than which ones pair. The rule, taken from print and interior design, is 60–30–10: about 60 % one dominant neutral or ground, 30 % a supporting tone, 10 % the accent. A quieter 70–25–5 is the same rule for a screen meant to feel restrained rather than vivid. Both are conventions. What is not a convention is the mechanism behind them — the accent's strength is its scarcity, the isolation effect from section 3 — and a page loses it without anything looking broken.
+
+In UI the bands are read against painted area, not against the number of elements:
+
+| Band | Share | What sits there | What goes wrong when it drifts |
+| --- | --- | --- | --- |
+| Ground | 60–70 % | the page ground, the largest surfaces, body copy | below about 55 % there is no rest left and every block competes |
+| Support | 25–30 % | cards, rails, headers, secondary text, tinted fills | four or five support tones is a palette nobody chose |
+| Accent | 2–10 % of the page's colour, under 1 % of it as a surface | the one thing to act on, plus the few places the hue legitimately repeats: the active state, a chart series, an illustration, the rule that marks a section | past about 12 % the accent is a second ground and stops pointing at anything |
+
+Surface share and colour share are different numbers, and the gap is where the rule gets misapplied. A 120×40 primary button on a 1440×900 viewport is 0.4 % of the screen; the accent in a UI is mostly type, a rule, an icon and one control, and together they are a few percent of what the eye reads as colour. So the ceiling is the useful half — an accent covering a tenth of the page is not an accent — and the floor applies only where colour is the composition: a data screen, a chart, a brand surface, an illustration. A page whose only accent is one primary button is following the rule, not breaking it. `scripts/measure.js` reports the surface share of the whole document; do not estimate it from the stylesheet, where a button is 100 % accent.
+
+Pick the scheme by the job, not by taste:
+
+| Scheme | What it does | Use for | What to watch |
+| --- | --- | --- | --- |
+| Complementary | opposite hues, maximum separation at equal lightness | one loud accent on a quiet ground, an alert that must not be missed | only at accent scale: two large complements vibrate and tire the eye, and small text in either hue fails contrast first |
+| Monochromatic | one hue varied in lightness and chroma | data-dense screens, charts, long reading, a system that must scale to many components | hierarchy then rests on lightness alone — check it in grayscale, and keep 4.5:1 for body text |
+| Analogous | neighbouring hues | calm, warm, cohesive product surfaces | figure and ground drift together; separate them by lightness, not by hue |
+| Triadic | three hues spaced evenly around the wheel | playful, childlike, editorial-loud | one of the three is the accent and the other two live inside the 30 %; three at accent strength is a carnival |
+
+Hue never carries meaning alone (section 2.3), and no ratio in this section outranks contrast: a 5 % accent that holds text still needs 4.5:1 against what is behind it. In a dark theme the bands hold, but the accent needs more chroma and slightly more area to read at the same weight, and a ground tinted a few degrees toward the accent's hue is what keeps a dark pair coherent.
 
 ### Motion is state, not decoration
 

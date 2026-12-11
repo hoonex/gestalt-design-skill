@@ -133,6 +133,21 @@ Un couple peut passer ce tableau et sortir avec un défaut partagé : chaque sec
 
 Lisez ensuite le croquis pour la monotonie : si trois bandes consécutives partagent position du titre, nombre de colonnes et densité, au moins une fait un travail que sa composition nie. L'alternance pour elle-même est l'autre échec : centre, gauche, centre, gauche sans raison est un motif, pas un rythme ; chaque bascule doit répondre à ce que fait la section. Une direction peut tenir une colonne exprès, une lecture éditoriale le fait, mais la variation passe alors dans la mesure, la densité et le filet entre les bandes, et elle doit rester visible. Revoyez la carte des bandes à 900 et 430 px, là où une division s'effondre et où une grille perd une colonne : le rythme doit survivre au reflow, pas seulement au bureau.
 
+L'air fait partie de la proportion, ce n'est pas le reste. Une bande qui remplit sa hauteur d'un bord à l'autre se lit serrée, si bien groupée soit-elle, et une page qui remplit toutes ses bandes du même écartement se lit uniformément capitonnée. Fixez le partage avant les pixels : une bande qui dit une seule chose tient autour de 8:2 ou 7:3 de contenu pour l'air, une surface de travail gagne 9:1, et une bande qui n'est qu'une note de respiration est presque tout air. Le partage qui échoue est l'égal : 6:4 dans toutes les bandes, c'est la densité d'une page que personne n'a décidée. Lisez la part sur le rendu, bande par bande, et vérifiez que l'air est là où la composition le demande : sous un titre, pas au-dessus.
+
+### Gravité de lecture : Z, F et les coins en friche
+
+L'œil entre là où commence la lecture et sort là où elle s'arrête — en haut à gauche on entre, en bas à droite on sort — et la diagonale entre les deux porte la première passe. Le diagramme de Gutenberg nomme ces deux coins zone optique primaire et zone terminale, et les deux que la diagonale saute, en haut à droite et en bas à gauche, coins en friche. Il vient de la mise en page de presse et c'est une convention typographique, pas une mesure : l'oculométrie sur de vraies pages montre des sauts, des retours et des gens qui vont droit à ce qu'ils viennent chercher. Lisez-le comme le chemin que fixe la structure d'un écran quand rien d'autre n'attire, et comme la raison pour laquelle ce qui est posé hors de ce chemin doit gagner sa place. Ce qu'il prédit vraiment se vérifie sur le rendu.
+
+Deux motifs, selon la quantité à lire :
+
+- **Z** pour un écran à un message et une action : la marque ou la première affirmation en haut à gauche, la deuxième chose à savoir en haut à droite, la diagonale traversant le milieu, et l'action sur laquelle finit la lecture en bas à droite. Chaque coin tient un élément ; le milieu de la diagonale est le seul endroit où ne pas poser un bloc concurrent. Une inscription, un lancement, un résultat unique, un état vide et une confirmation sont des écrans Z.
+- **F** pour un écran surtout fait de texte, de liste ou de fil : deux passes horizontales en haut — le titre, puis la première ligne de substance — et ensuite un balayage vertical le long du bord gauche qui ne suit que les débuts de ligne. La colonne de gauche porte donc les titres, les libellés et ce qui distingue une ligne de la suivante, et une ligne doit être lisible dès ses 40 premiers caractères. Un tableau dont les libellés de ligne sont à droite, une liste de cartes aux titres centrés ou une colonne de prix qui arrache le regard au nom auquel il appartient dépensent le trajet de balayage le plus fort pour rien.
+
+Les deux concernent le premier écran ; une fois qu'on fait défiler, le rythme des bandes ci-dessus est la structure la plus forte. Mirez l'un ou l'autre pour les écritures de droite à gauche, et revérifiez là où un point de rupture replie deux colonnes en une : un écran Z en 1280 devient une colonne en 390, où l'ordre est la seule distinction qui reste, donc l'élément qui était en bas à droite reste le dernier dans le DOM et dans l'ordre de tabulation.
+
+Contrôle : plissez les yeux sur le premier écran et suivez la diagonale — traverse-t-elle l'élément qu'il faut trouver d'abord, et finit-elle sur l'action ? Puis masquez le corps de texte d'un écran F et ne lisez que son bord gauche : les titres seuls disent-ils ce qu'est la page ? Un élément dans un coin en friche n'est pas une faute quand il est fait pour ne pas concourir — un sélecteur de langue, une mention légale, un badge d'état, une seconde sortie ; c'en est une quand il porte le seul appel à l'action, ou le prix.
+
 ## 5. Métier visuel et direction tactile
 
 Le groupement décide où vont les choses ; le métier décide si le résultat mérite le regard. Choisissez une thèse par direction et portez-la sur les cinq paramètres — en mélanger deux produit le juste milieu prudent qui se lit comme générique.
@@ -151,6 +166,31 @@ Quelle que soit la thèse, tenez ces planchers. Chacun est un mécanisme percept
 - **La couleur comme matériau.** Un fond qui n'est ni `#fff` ni gris neutre, une encre qui n'est pas `#000`, un accent tiré d'un matériau (argile, glaçure, minéral, encre) et non de l'orange par défaut des interfaces. Une paire sémantique pour l'attention et la réussite, pas de troisième accent. Un seul accent, c'est aussi l'effet d'isolement au niveau de la couleur : accentuez tout et rien ne ressort.
 - **Appuyable veut dire appuyable.** Ce qu'un doigt peut toucher paraît surélevé et s'enfonce à l'appui : `scale(.97)` avec 1 px vers le bas et une ombre resserrée, 120–160 ms — assez rapide pour accuser l'appui dans le seuil de 400 ms. Le survol se lève de 1–2 px en 180 ms. Le mouvement utilise un ressort ou `cubic-bezier(.22,1,.36,1)` entre 180 et 260 ms ; respectez `prefers-reduced-motion` et n'animez jamais ce qui déplace le focus.
 - **Rythme d'espacement.** Une échelle de cinq à sept pas (4, 8, 12, 20, 32, 52). La proximité ne se lit que si l'écart entre groupes dépasse l'écart interne : tenez ce rapport à 2:1 ou plus ; l'échelle est l'instrument qui rend le rapport visible.
+
+### Proportion de couleur : 60–30–10, et l'accent sous le dixième
+
+La couleur se lit comme surface avant de se lire comme teinte, donc la place que chacune occupe compte plus que l'accord entre elles. La règle, venue de l'imprimé et de la décoration, est 60–30–10 : environ 60 % un neutre dominant ou un fond, 30 % une teinte de soutien, 10 % l'accent. Un 70–25–5 plus discret est la même règle pour un écran qui doit se sentir retenu plutôt que vif. Les deux sont des conventions. Ce qui n'en est pas une, c'est le mécanisme derrière — la force de l'accent est sa rareté, l'effet d'isolement de la section 3 — et une page le perd sans que rien ne paraisse cassé.
+
+En UI, les bandes se lisent contre la surface peinte, pas contre le nombre d'éléments.
+
+| Bande | Part | Ce qui s'y trouve | Ce qui casse quand elle dérive |
+| --- | --- | --- | --- |
+| Fond | 60–70 % | le fond de page, les plus grandes surfaces, le texte courant | sous environ 55 %, il ne reste aucun repos et tous les blocs concourent |
+| Soutien | 25–30 % | cartes, rails, en-têtes, texte secondaire, remplissages teintés | quatre ou cinq teintes de soutien, c'est une palette que personne n'a choisie |
+| Accent | 2–10 % de la couleur de la page, moins de 1 % en surface | la seule chose à faire, plus les quelques endroits où la teinte se répète à bon droit : l'état actif, une série de graphique, une illustration, le filet qui marque une section | au-delà d'environ 12 %, l'accent est un second fond et ne désigne plus rien |
+
+La part de surface et la part de couleur sont deux nombres différents, et c'est dans cet écart que la règle est mal appliquée. Un bouton primaire de 120×40 dans une fenêtre de 1440×900 fait 0,4 % de l'écran ; l'accent d'une UI est surtout de la typographie, un filet, une icône et un contrôle, et ensemble ils font quelques pour cent de ce que l'œil lit comme couleur. La moitié utile est donc le plafond — un accent qui couvre un dixième de la page n'est pas un accent — et le plancher ne s'applique que là où la couleur est la composition : un écran de données, un graphique, une surface de marque, une illustration. Une page dont le seul accent est un bouton primaire suit la règle, elle ne la brise pas. `scripts/measure.js` rapporte la part de surface du document entier ; ne l'estimez pas depuis la feuille de style, où un bouton est à 100 % accent.
+
+Choisissez le schéma par le travail, pas par le goût.
+
+| Schéma | Ce qu'il fait | Pour quoi | Ce qu'il faut surveiller |
+| --- | --- | --- | --- |
+| Complémentaire | teintes opposées, séparation maximale à luminosité égale | un accent fort sur un fond calme, une alerte à ne pas manquer | seulement à l'échelle de l'accent : deux complémentaires larges vibrent et fatiguent, et le petit texte échoue au contraste d'abord dans l'une ou l'autre |
+| Monochrome | une teinte variée en luminosité et en chroma | écrans denses en données, graphiques, longue lecture, un système qui doit s'étendre à beaucoup de composants | la hiérarchie ne tient plus qu'à la luminosité : vérifiez en niveaux de gris et gardez 4,5:1 pour le corps |
+| Analogue | teintes voisines | surfaces de produit calmes, chaudes, cohérentes | figure et fond dérivent ensemble ; séparez-les par la luminosité, pas par la teinte |
+| Triade | trois teintes équidistantes | écrans ludiques, enfantins, éditorialement bruyants | l'une des trois est l'accent et les deux autres vivent dans les 30 % ; trois à la force de l'accent, c'est un carnaval |
+
+La teinte ne porte jamais le sens seule (section 2.3), et aucune proportion de cette section ne passe avant le contraste : un accent de 5 % qui porte du texte a toujours besoin de 4,5:1 contre ce qu'il a derrière. En thème sombre les bandes tiennent, mais l'accent demande plus de chroma et un peu plus de surface pour se lire au même poids, et un fond teinté de quelques degrés vers la teinte de l'accent est ce qui garde un couple sombre cohérent.
 
 ### Le mouvement est un état, pas une décoration
 

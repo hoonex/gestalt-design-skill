@@ -27,6 +27,7 @@ The static pass reads the file, every inline `<style>`, and every same-directory
 | hover-hidden | a close/remove/delete control revealed by `:hover` — blocker |
 | gap band | a flex row with `gap` and no `::before` hit band |
 | contrast | literal `color` on `background` pairs below 4.5:1 |
+| colour share | share of the document each colour paints as a surface, from `measure.js`; an accent above ~12% becomes a second ground |
 | housekeeping | `!important` count, images without `alt`, heading order, `h1` count |
 
 On this repository's own benchmark it reproduces the published counts — `benchmark/photo-print/plain-ai.html` gives 7 eyebrows, 1 italic word, 3 section numbers, 5 arrows; `gestalt.html` gives 0, 0, 0, 0 — and adds findings the benchmark never counted (34 hex values, a 3.19:1 badge, an `h2 → h4` skip).
@@ -43,7 +44,7 @@ const report = await page.evaluate(fs.readFileSync("scripts/measure.js", "utf8")
 // DevTools console: paste the file, read the returned object
 ```
 
-It returns computed-style and layout measurements: the four tells, text contrast against the real background (walking ancestors and blending alpha), targets under 44 px and 24 px with inline links in sentences exempt (WCAG 2.5.8), nested radii that do not share a centre (`outer − padding − border`), distinct grounds, inks, accents, radii, font sizes, region count, transitions on layout properties, `:focus` rules that remove the ring, and controls hidden until hover. Write it to a file and pass it to `audit.mjs --report` to merge it with the static findings.
+It returns computed-style and layout measurements: the four tells, text contrast against the real background (walking ancestors and blending alpha), targets under 44 px and 24 px with inline links in sentences exempt (WCAG 2.5.8), nested radii that do not share a centre (`outer − padding − border`), distinct grounds, inks, accents, radii, font sizes, region count, transitions on layout properties, `:focus` rules that remove the ring, controls hidden until hover, and the colour share — how much of the document each colour paints as a surface, which is the number the 60–30–10 band in `SKILL.md` §5 is read against. Text ink, hairlines and pseudo-elements are not surfaces, so a page whose accent is only type reads near zero there; the share is a measure of fills, not of ink. Write it to a file and pass it to `audit.mjs --report` to merge it with the static findings.
 
 It has been run against a real rendered page (the repository's own `/compare/baseline.html`, the settlement console), where it reported exactly what the page carries: 13 eyebrows, 1 italic word, 6 section numbers, 6 arrows, 22 contrast failures and 12 targets under 24 px. The same run on `/compare/with-skill.html` returns none of those, and two controls under the 44 px convention (the skip link and one text link in the sheet). Heuristic thresholds are conventions, not measurements; each finding is a question to confirm by eye.
 

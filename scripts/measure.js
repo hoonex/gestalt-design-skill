@@ -4,7 +4,8 @@
  * page.evaluate / a CDP Runtime.evaluate) and it returns one JSON report of what
  * a viewer actually gets: how many tells the page carries, which text fails
  * contrast, which targets are too small, where nested radii do not share a
- * centre, and how the palette and type scale spread.
+ * centre, how the palette and type scale spread, and how much of the document
+ * each colour paints as a surface.
  *
  * It is an expression, so the result of the evaluation is the report.
  * Everything here is measured from the rendered page: computed styles and
@@ -245,6 +246,68 @@
     accents.add(hex(bg));
   }
 
+  // ---- colour share ----------------------------------------------------------
+  // How much of the document each colour paints as a *surface*. Every element with
+  // an opaque background claims its box, and its children's boxes are taken back
+  // out of it, so a card on a page ground counts as the card's tone rather than
+  // both. Text ink, hairlines and pseudo-elements are not surfaces and are not
+  // counted: a page whose accent is only type reads near zero here, which is a
+  // limit of the measure to state, not a verdict on the page.
+  const styleCache = new Map();
+  const cachedStyle = (el) => {
+    if (!styleCache.has(el)) styleCache.set(el, style(el));
+    return styleCache.get(el);
+  };
+  const opaqueBg = (el) => {
+    const c = parseColor(cachedStyle(el).backgroundColor);
+    return c && c.a >= 0.99 ? c : null;
+  };
+  const docW = Math.max(document.documentElement.scrollWidth, vw);
+  const docH = Math.max(document.documentElement.scrollHeight, vh);
+  const canvas = docW * docH;
+  const layers = new Map();
+  layers.set(document.documentElement, {
+    c: opaqueBg(document.documentElement) || { r: 255, g: 255, b: 255, a: 1 },
+    area: canvas,
+    taken: 0,
+  });
+  for (const el of [...document.body.children, ...visible]) {
+    if (layers.has(el)) continue;
+    const c = opaqueBg(el);
+    if (!c) continue;
+    const r = el.getBoundingClientRect();
+    const area = Math.min(Math.max(r.width, 0) * Math.max(r.height, 0), canvas);
+    if (area < 1) continue;
+    let anc = el.parentElement;
+    while (anc && !layers.has(anc)) anc = anc.parentElement;
+    layers.set(el, { c, area, taken: 0 });
+    if (anc) layers.get(anc).taken += area;
+  }
+  const areaByColour = new Map();
+  for (const { c, area, taken } of layers.values()) {
+    const net = Math.max(0, area - taken);
+    if (!net) continue;
+    const key = [c.r, c.g, c.b].map((v) => Math.min(255, Math.round(v / 8) * 8)).join(",");
+    const prev = areaByColour.get(key);
+    if (prev) prev.area += net;
+    else areaByColour.set(key, { c, area: net });
+  }
+  const shareOf = (area) => Math.round((area / canvas) * 1000) / 10;
+  const chromaOf = (c) => Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b);
+  const byArea = [...areaByColour.values()].sort((a, b) => b.area - a.area);
+  const chromaticPaint = byArea.filter((b) => chromaOf(b.c) >= 40);
+  const accentPaint = chromaticPaint[0] || null;
+  const colourShare = {
+    documentArea: canvas,
+    ground: byArea.length ? shareOf(byArea[0].area) : 0,
+    groundColor: byArea.length ? hex(byArea[0].c) : null,
+    accent: accentPaint ? shareOf(accentPaint.area) : 0,
+    accentColor: accentPaint ? hex(accentPaint.c) : null,
+    chromatic: shareOf(chromaticPaint.reduce((a, b) => a + b.area, 0)),
+    top: byArea.slice(0, 6).map((b) => ({ color: hex(b.c), share: shareOf(b.area) })),
+    note: "Share of the whole document painted as opaque surfaces; text ink, hairlines and pseudo-elements are not counted, and overlapping siblings can push the total above 100.",
+  };
+
   // ---- stylesheet rules ------------------------------------------------------
   const motionBad = [];
   let reducedMotion = false;
@@ -298,6 +361,9 @@
     targetsUnder44: small.length,
     targetsUnder24: tiny.length,
     nestedRadiusMismatch: radiusMismatch.length,
+    groundShare: colourShare.ground,
+    accentShare: colourShare.accent,
+    accentColor: colourShare.accentColor,
     reducedMotion,
   };
 
@@ -314,6 +380,7 @@
     tinyTargets: tiny.slice(0, 6),
     nestedRadius: radiusMismatch.slice(0, 8),
     colors: { grounds: [...groundColors], inks: [...inkColors].slice(0, 12), accents: [...accents].slice(0, 8) },
+    colourShare,
     radii: [...radii].slice(0, 12),
     fontSizes: sizes,
     motionBad: motionBad.slice(0, 8),

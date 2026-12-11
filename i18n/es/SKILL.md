@@ -133,6 +133,21 @@ Un par puede pasar esa tabla y aun así salir con un defecto que ambos comparten
 
 Después lee el boceto en busca de monotonía: si tres bandas seguidas comparten posición del titular, número de columnas y densidad, al menos una hace un trabajo que su composición niega. La alternancia por sí misma es el otro fallo: centro, izquierda, centro, izquierda sin razón es un patrón, no un ritmo; cada cambio tiene que responder a lo que hace la sección. Una dirección puede mantener una columna a propósito, una lectura editorial lo hace, pero entonces la variación tiene que pasar a la medida, la densidad y el filete entre bandas, y aun así tiene que verse. Revisa el mapa de bandas a 900 y 430 px, donde una división colapsa y una retícula pierde una columna: el ritmo tiene que sobrevivir al reflujo, no solo al escritorio.
 
+El aire es una proporción, no lo que sobra. Una banda que llena su altura de borde a borde se lee apretada por bien agrupada que esté, y una página que rellena todas sus bandas con el mismo margen se lee uniformemente acolchada. Fija el reparto antes de los píxeles: una banda que dice una sola cosa se queda cerca de 8:2 o 7:3 de contenido frente a aire, una superficie de trabajo gana 9:1, y una banda que es una nota de descanso es casi todo aire. El reparto que falla es el par: 6:4 en todas las bandas es la densidad de una página que nadie decidió. Lee la proporción en el render banda por banda y comprueba que el aire esté donde la composición lo necesita: bajo un titular, no encima.
+
+### Gravedad de lectura: Z, F y las esquinas en barbecho
+
+El ojo entra donde empieza la lectura y sale donde termina —arriba a la izquierda dentro, abajo a la derecha fuera— y la diagonal entre ambos lleva la primera pasada. El diagrama de Gutenberg llama a esas dos esquinas área óptica primaria y área terminal, y a las dos que la diagonal se salta, arriba a la derecha y abajo a la izquierda, esquinas en barbecho. Viene de la maquetación de periódicos y es una convención tipográfica, no una medición: el seguimiento ocular en páginas reales muestra saltos, retrocesos y gente que va directa a lo que vino. Léela como el camino que fija la estructura de una pantalla cuando nada más tira, y como la razón por la que lo que se coloca fuera de él tiene que ganarse su sitio. Lo que sí predice se puede comprobar en el render.
+
+Dos patrones, según cuánto hay que leer:
+
+- **Z** para una pantalla con un mensaje y una acción: la marca o la primera afirmación arriba a la izquierda, lo segundo que merece saberse arriba a la derecha, la diagonal cruzando el centro y la acción con la que termina la lectura abajo a la derecha. Cada esquina sostiene un elemento; el centro de la diagonal es el único sitio donde no poner un bloque que compita. Un registro, un lanzamiento, un resultado único, un estado vacío y una confirmación son pantallas Z.
+- **F** para una pantalla de texto, lista o feed: dos pasadas horizontales arriba —el titular y luego la primera línea de sustancia— y después un barrido vertical por el borde izquierdo que solo sigue los comienzos de línea. Por eso la columna izquierda lleva los titulares, las etiquetas y lo que distingue una fila de la siguiente, y una fila tiene que ser legible desde sus primeros 40 caracteres. Una tabla con las etiquetas de fila a la derecha, una lista de tarjetas con títulos centrados o una columna de precios que arranca la vista del nombre al que pertenece gastan el camino de barrido más fuerte en nada.
+
+Los dos hablan de la primera pantalla; pasada ella, el ritmo de bandas de arriba es la estructura más fuerte. Refleja cualquiera de los dos en escrituras de derecha a izquierda, y revísalo donde un breakpoint colapsa dos columnas en una: una pantalla Z a 1280 se vuelve una columna a 390, donde el orden es la única distinción que queda, así que el elemento que estaba abajo a la derecha sigue el último en el DOM y en el orden de tabulación.
+
+Comprobación: entrecierra los ojos ante la primera pantalla y sigue la diagonal. ¿Cruza el elemento que hay que encontrar primero y termina en la acción? Luego tapa el cuerpo de texto de una pantalla F y lee solo su borde izquierdo: ¿dicen los titulares por sí solos qué es la página? Un elemento en una esquina en barbecho no es un error cuando está pensado para no competir —un cambio de idioma, una nota legal, una insignia de estado, una segunda salida—; lo es cuando sostiene la única llamada a la acción, o el precio.
+
 ## 5. Oficio visual y dirección táctil
 
 La agrupación decide dónde va cada cosa; el oficio decide si el resultado merece mirarse. Elige una tesis por dirección y llévala por los cinco parámetros: mezclar dos produce el punto medio seguro que se lee como genérico.
@@ -151,6 +166,31 @@ Sea cual sea la tesis, respeta estos suelos. Cada uno es un mecanismo perceptivo
 - **Color como material.** Un fondo que no sea `#fff` ni gris neutro, una tinta que no sea `#000`, un acento tomado de un material (arcilla, esmalte, mineral, tinta) y no del naranja por defecto de las interfaces. Un par semántico para atención y éxito, sin un tercer acento. Un solo acento es también el efecto de aislamiento en el plano del color: acentúa todo y nada destaca.
 - **Pulsable significa pulsable.** Lo que un dedo puede tocar parece elevado y se hunde al pulsar: `scale(.97)` con 1 px abajo y sombra más cerrada, 120–160 ms, lo bastante rápido para acusar la pulsación dentro del umbral de 400 ms. El hover sube 1–2 px en 180 ms. El movimiento usa un muelle o `cubic-bezier(.22,1,.36,1)` entre 180 y 260 ms; respeta `prefers-reduced-motion` y nunca animes algo que mueve el foco.
 - **Ritmo de espaciado.** Una escala de cinco a siete pasos (4, 8, 12, 20, 32, 52). La proximidad solo se lee cuando el hueco entre grupos supera el interno, así que mantén esa proporción en 2:1 o más; la escala es el instrumento que hace visible la proporción.
+
+### Proporción de color: 60–30–10, y el acento por debajo de un décimo
+
+El color se lee como área antes que como tono, así que cuánto ocupa cada uno importa más que con cuál combina. La regla, tomada de la impresión y la decoración de interiores, es 60–30–10: alrededor del 60 % un neutro dominante o fondo, 30 % un tono de apoyo, 10 % el acento. Un 70–25–5 más quieto es la misma regla para una pantalla que debe sentirse contenida y no viva. Ambas son convenciones. Lo que no es convención es el mecanismo detrás —la fuerza del acento es su escasez, el efecto de aislamiento de la sección 3— y una página lo pierde sin que nada parezca roto.
+
+En UI las bandas se leen contra el área pintada, no contra el número de elementos.
+
+| Banda | Proporción | Qué va ahí | Qué falla cuando se desplaza |
+| --- | --- | --- | --- |
+| Fondo | 60–70 % | el fondo de la página, las superficies mayores, el texto corrido | por debajo de ~55 % no queda descanso y todos los bloques compiten |
+| Apoyo | 25–30 % | tarjetas, raíles, cabeceras, texto secundario, rellenos teñidos | cuatro o cinco tonos de apoyo es una paleta que nadie eligió |
+| Acento | 2–10 % del color de la página, menos del 1 % como superficie | lo único que hay que hacer, más los pocos sitios donde el tono se repite con razón: el estado activo, una serie de un gráfico, una ilustración, la regla que marca una sección | por encima de ~12 % el acento es un segundo fondo y deja de señalar |
+
+La proporción de superficie y la de color son números distintos, y en esa grieta se aplica mal la regla. Un botón primario de 120×40 en una ventana de 1440×900 es el 0,4 % de la pantalla; el acento de una UI es sobre todo tipografía, una regla, un icono y un control, y juntos son unos pocos por ciento de lo que el ojo lee como color. Así que la mitad útil es el techo —un acento que cubre un décimo de la página no es un acento— y el suelo solo se aplica donde el color es la composición: una pantalla de datos, un gráfico, una superficie de marca, una ilustración. Una página cuyo único acento es un botón primario cumple la regla, no la rompe. `scripts/measure.js` informa la proporción de superficie del documento entero; no la estimes desde la hoja de estilos, donde un botón es 100 % acento.
+
+Elige el esquema por el trabajo, no por el gusto.
+
+| Esquema | Qué hace | Para qué | Qué vigilar |
+| --- | --- | --- | --- |
+| Complementario | tonos opuestos, máxima separación a igual luminosidad | un acento fuerte sobre un fondo quieto, una alerta que no se puede perder | solo a escala de acento: dos complementarios grandes vibran y cansan la vista, y el texto pequeño falla el contraste antes en cualquiera de los dos |
+| Monocromático | un tono variado en luminosidad y croma | pantallas densas en datos, gráficos, lectura larga, un sistema que debe crecer a muchos componentes | la jerarquía descansa solo en la luminosidad: revísala en gris y mantén 4,5:1 en el cuerpo |
+| Análogo | tonos vecinos | superficies de producto tranquilas, cálidas, coherentes | figura y fondo derivan juntos; sepáralos por luminosidad, no por tono |
+| Tríada | tres tonos equidistantes | pantallas juguetonas, infantiles, editorialmente ruidosas | uno de los tres es el acento y los otros dos viven dentro del 30 %; tres a la fuerza del acento es un carnaval |
+
+El tono nunca lleva el significado solo (sección 2.3), y ninguna proporción de esta sección pesa más que el contraste: un acento del 5 % que sostiene texto sigue necesitando 4,5:1 contra lo que tiene detrás. En un tema oscuro las bandas se mantienen, pero el acento necesita más croma y algo más de área para leerse con el mismo peso, y un fondo teñido unos grados hacia el tono del acento es lo que mantiene coherente una pareja oscura.
 
 ### El movimiento es estado, no decoración
 

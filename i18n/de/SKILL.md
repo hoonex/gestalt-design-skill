@@ -133,6 +133,21 @@ Ein Paar kann diese Tabelle bestehen und trotzdem mit einem gemeinsamen Defekt h
 
 Lies die Skizze dann auf Monotonie: Teilen drei aufeinanderfolgende Bänder Position der Überschrift, Spaltenzahl und Dichte, tut mindestens eines eine Aufgabe, die seine Komposition verneint. Abwechslung um ihrer selbst willen ist der andere Fehler — Mitte, links, Mitte, links ohne Grund ist ein Muster, kein Rhythmus; jeder Wechsel muss beantworten, was die Sektion tut. Eine Richtung darf eine Spalte bewusst halten, eine editoriale Lesart tut das, aber dann muss die Variation in Maß, Dichte und Linie zwischen den Bändern wandern, und sie muss sichtbar bleiben. Prüf die Bandkarte noch einmal bei 900 und 430 px, wo eine Teilung zusammenfällt und ein Raster eine Spalte verliert: Der Rhythmus muss den Reflow überleben, nicht nur den Desktop.
 
+Luft ist ein Anteil, kein Rest. Ein Band, das seine Höhe von Kante zu Kante füllt, liest sich gedrängt, so gut es auch gruppiert ist, und eine Seite, die jedes Band um denselben Betrag polstert, liest sich gleichmäßig gepolstert. Leg das Verhältnis vor den Pixeln fest: ein Band, das eine Sache sagt, liegt bei etwa 8:2 oder 7:3 von Inhalt zu Luft, eine Arbeitsoberfläche gewinnt 9:1, und ein Band, das nur ein Atemzug ist, ist fast ganz Luft. Was scheitert, ist das gleiche Verhältnis überall: 6:4 in jedem Band ist die Dichte einer Seite, die niemand entschieden hat. Lies den Anteil Band für Band am Render ab und prüf, ob die Luft dort liegt, wo die Komposition sie braucht: unter einer Überschrift, nicht darüber.
+
+### Leseschwerkraft: Z, F und die Brachencken
+
+Das Auge tritt dort ein, wo das Lesen beginnt, und verlässt die Fläche dort, wo es aufhört — oben links hinein, unten rechts hinaus — und die Diagonale dazwischen trägt den ersten Durchgang. Das Gutenberg-Diagramm nennt diese beiden Ecken den primären optischen Bereich und den Terminalbereich und die beiden, die die Diagonale überspringt, oben rechts und unten links, die Brachencken. Es stammt aus dem Zeitungssatz und ist eine typografische Konvention, keine Messung: Blickverfolgung auf echten Seiten zeigt Sprünge, Rücksprünge und Menschen, die direkt zu dem gehen, wofür sie gekommen sind. Lies es als den Weg, den die Struktur einer Seite vorgibt, wenn nichts anderes zieht, und als den Grund, warum etwas abseits dieses Wegs seinen Platz verdienen muss. Was es tatsächlich vorhersagt, ist am Render prüfbar.
+
+Zwei Muster, je nachdem, wie viel zu lesen ist:
+
+- **Z** für eine Seite mit einer Botschaft und einer Aktion: Marke oder erste Aussage oben links, das zweite Wissenswerte oben rechts, die Diagonale durch die Mitte, und die Aktion, mit der das Lesen endet, unten rechts. Jede Ecke trägt ein Element; die Mitte der Diagonale ist der eine Ort, an den kein konkurrierender Block gehört. Registrierung, Launch, ein einzelnes Ergebnis, ein leerer Zustand und eine Bestätigung sind Z-Seiten.
+- **F** für eine Seite, die überwiegend Text, Liste oder Feed ist: zwei waagerechte Durchgänge oben — die Überschrift, dann die erste Zeile Substanz — und danach ein senkrechter Durchlauf an der linken Kante entlang, der nur den Zeilenanfängen folgt. Die linke Spalte trägt deshalb Überschriften, Beschriftungen und das, was eine Zeile von der nächsten unterscheidet, und eine Zeile muss aus ihren ersten 40 Zeichen lesbar sein. Eine Tabelle mit Zeilenbeschriftungen rechts, eine Kartenliste mit zentrierten Titeln oder eine Preisspalte, die den Blick vom zugehörigen Namen wegzieht, geben den stärksten Scanweg für nichts aus.
+
+Beide betreffen den ersten Bildschirm; sobald gescrollt wird, ist der Bandrhythmus oben die stärkere Struktur. Spiegle beide für Schriften von rechts nach links und prüf es an jedem Umbruchpunkt, der zwei Spalten in eine faltet: eine Z-Seite bei 1280 wird bei 390 eine Spalte, wo die Reihenfolge die einzige Unterscheidung ist, also bleibt das Element, das unten rechts stand, im DOM und in der Tabfolge zuletzt.
+
+Prüfung: Kneife die Augen am ersten Bildschirm zusammen und folge der Diagonalen — kreuzt sie das Element, das zuerst gefunden werden muss, und endet sie auf der Aktion? Verdecke dann den Lauftext einer F-Seite und lies nur ihre linke Kante: Sagen die Überschriften allein, was die Seite ist? Ein Element in einer Brachecke ist kein Fehler, wenn es nicht konkurrieren soll — ein Sprachumschalter, ein rechtlicher Hinweis, ein Statusabzeichen, ein zweiter Ausweg; es ist einer, wenn es den einzigen Handlungsaufruf trägt oder den Preis.
+
 ## 5. Visuelle Handwerklichkeit und taktile Richtung
 
 Gruppierung entscheidet, wohin Dinge kommen; Handwerklichkeit entscheidet, ob das Ergebnis es wert ist, angesehen zu werden. Wähle eine These pro Richtung und trage sie durch alle fünf Parameter — zwei zu mischen erzeugt die sichere Mitte, die generisch wirkt.
@@ -151,6 +166,31 @@ Welche These auch immer, halte diese Untergrenzen. Jede ist ein Wahrnehmungsmech
 - **Farbe als Material.** Ein Grund, der weder `#fff` noch neutrales Grau ist, eine Tinte, die nicht `#000` ist, ein Akzent aus einem Material (Ton, Glasur, Mineral, Tinte) statt des Standard-UI-Orange. Ein semantisches Paar für Aufmerksamkeit und Erfolg, kein dritter Akzent. Ein Akzent ist auch der Isolationseffekt auf der Farbskala: alles betonen heißt nichts betonen.
 - **Drückbar heißt drückbar.** Was ein Finger trifft, wirkt erhaben und sinkt beim Drücken ein: `scale(.97)` mit 1 px nach unten und engerem Schatten, 120–160 ms — schnell genug, um den Druck innerhalb der 400-ms-Schwelle zu quittieren. Hover hebt 1–2 px in 180 ms. Bewegung nutzt eine Feder oder `cubic-bezier(.22,1,.36,1)` zwischen 180 und 260 ms; `prefers-reduced-motion` respektieren und nie animieren, was den Fokus bewegt.
 - **Abstandsrhythmus.** Eine Skala mit fünf bis sieben Stufen (4, 8, 12, 20, 32, 52). Nähe liest sich nur, wenn der Abstand zwischen Gruppen den inneren übersteigt, halte das Verhältnis also bei 2:1 oder mehr; die Skala ist das Instrument, das das Verhältnis sichtbar macht.
+
+### Farbanteil: 60–30–10, und der Akzent unter einem Zehntel
+
+Farbe wird als Fläche gelesen, bevor sie als Farbton gelesen wird, also zählt mehr, wie viel jede einnimmt, als welche zusammenpassen. Die Regel aus Druck und Innenarchitektur ist 60–30–10: rund 60 % ein dominantes Neutral oder ein Grund, 30 % ein tragender Ton, 10 % der Akzent. Ein ruhigeres 70–25–5 ist dieselbe Regel für eine Seite, die zurückhaltend statt lebhaft wirken soll. Beides sind Konventionen. Keine Konvention ist der Mechanismus dahinter — die Kraft des Akzents ist seine Seltenheit, der Isolierungseffekt aus Abschnitt 3 — und eine Seite verliert sie, ohne dass etwas kaputt aussieht.
+
+In der UI liest man die Bänder gegen die gemalte Fläche, nicht gegen die Zahl der Elemente.
+
+| Band | Anteil | Was dort liegt | Was kaputtgeht, wenn es abdriftet |
+| --- | --- | --- | --- |
+| Grund | 60–70 % | der Seitengrund, die größten Flächen, der Lauftext | unter etwa 55 % bleibt keine Ruhe und jeder Block konkurriert |
+| Träger | 25–30 % | Karten, Leisten, Kopfzeilen, Sekundärtext, getönte Füllungen | vier oder fünf Trägertöne sind eine Palette, die niemand gewählt hat |
+| Akzent | 2–10 % der Farbe der Seite, als Fläche unter 1 % | das eine, worauf zu handeln ist, dazu die wenigen Stellen, an denen der Ton zu Recht wiederkehrt: der aktive Zustand, eine Diagrammreihe, eine Illustration, die Linie, die einen Abschnitt markiert | über etwa 12 % ist der Akzent ein zweiter Grund und zeigt auf nichts mehr |
+
+Flächenanteil und Farbanteil sind zwei verschiedene Zahlen, und in dieser Lücke wird die Regel falsch angewandt. Ein Primärbutton von 120×40 in einem 1440×900-Fenster ist 0,4 % des Bildschirms; der Akzent einer UI ist überwiegend Typografie, eine Linie, ein Symbol und ein Bedienelement, und zusammen sind sie ein paar Prozent dessen, was das Auge als Farbe liest. Die nützliche Hälfte ist also die Obergrenze — ein Akzent, der ein Zehntel der Seite deckt, ist kein Akzent — und die Untergrenze gilt nur dort, wo Farbe die Komposition ist: ein Datenbildschirm, ein Diagramm, eine Markenfläche, eine Illustration. Eine Seite, deren einziger Akzent ein Primärbutton ist, befolgt die Regel, sie bricht sie nicht. `scripts/measure.js` berichtet den Flächenanteil des ganzen Dokuments; schätz ihn nicht aus dem Stylesheet, wo ein Button zu 100 % Akzent ist.
+
+Wähle das Schema nach der Aufgabe, nicht nach dem Geschmack.
+
+| Schema | Was es tut | Wofür | Worauf achten |
+| --- | --- | --- | --- |
+| Komplementär | gegenüberliegende Töne, maximale Trennung bei gleicher Helligkeit | ein lauter Akzent auf ruhigem Grund, eine Warnung, die nicht übersehen werden darf | nur im Akzentmaßstab: zwei große Komplementärflächen vibrieren und ermüden, und kleiner Text scheitert zuerst am Kontrast, in welchem der beiden Töne auch immer |
+| Monochrom | ein Ton, in Helligkeit und Chroma variiert | datendichte Bildschirme, Diagramme, langes Lesen, ein System, das auf viele Komponenten wachsen muss | die Hierarchie ruht dann allein auf der Helligkeit — prüf sie in Graustufen und halte 4,5:1 für den Lauftext |
+| Analog | benachbarte Töne | ruhige, warme, zusammenhängende Produktoberflächen | Figur und Grund driften gemeinsam; trenn sie über die Helligkeit, nicht über den Ton |
+| Triade | drei gleichmäßig verteilte Töne | verspielte, kindliche, redaktionell laute Bildschirme | einer der drei ist der Akzent und die anderen zwei leben in den 30 %; drei in Akzentstärke sind ein Karneval |
+
+Der Ton trägt nie allein Bedeutung (Abschnitt 2.3), und kein Anteil in diesem Abschnitt geht vor Kontrast: ein 5-%-Akzent, der Text trägt, braucht weiterhin 4,5:1 gegen das, was dahinter liegt. Im dunklen Thema halten die Bänder, aber der Akzent braucht mehr Chroma und etwas mehr Fläche, um mit demselben Gewicht zu lesen, und ein Grund, der einige Grad zum Farbton des Akzents getönt ist, hält ein dunkles Paar zusammen.
 
 ### Bewegung ist Zustand, nicht Dekoration
 

@@ -304,6 +304,15 @@ function renderFindings(report) {
   if (report.nestedRadius?.length) add("render-radius", "warn", "Nested radii do not share a centre", `${report.nestedRadius.length} child/parent pair(s) with the same radius instead of outer − padding`, report.nestedRadius.slice(0, 4).map((r) => `${r.where}: child ${r.child} vs expected ${r.expected} (parent ${r.parent}, padding ${r.padding})`));
   if (s.distinctGrounds > 3) add("render-grounds", "info", "More than three ground colours", `${s.distinctGrounds} large surfaces carry a colour: ${(report.colors?.grounds || []).join(", ")}`, []);
   if (s.distinctAccents > 2) add("render-accents", "warn", "More than two accents", `${s.distinctAccents} saturated surfaces compete: ${(report.colors?.accents || []).join(", ")}`, []);
+  const cs = report.colourShare;
+  if (cs && cs.top && cs.top.length) {
+    const top = cs.top.map((c) => `${c.color} ${c.share}%`).join(" · ");
+    if (cs.accent > 12) {
+      add("render-accent-share", "warn", "The accent paints more than a tenth of the page", `${cs.accentColor} covers ${cs.accent}% of the document as a surface; past ~12% an accent becomes a second ground and stops pointing at anything. Evidence: ${top}`, []);
+    } else {
+      add("render-colour-share", "info", "Colour share", `ground ${cs.ground}% (${cs.groundColor}) · accent surface ${cs.accent}%${cs.accentColor ? ` (${cs.accentColor})` : ""} · ${top}`, []);
+    }
+  }
   if (s.displayRatio && s.displayRatio < 2.5) add("render-type", "warn", "Display type is not a new level", `largest ${s.maxSize}px vs body ${s.bodySize}px = ${s.displayRatio}×`, []);
   if (report.motionBad?.length) add("render-motion", "warn", "Layout property in a transition", `${report.motionBad.length} rule(s)`, report.motionBad.map((m) => `${m.selector} → ${m.property}`));
   if (report.focusRemoved?.length) add("render-focus", "blocker", "Focus ring removed", `${report.focusRemoved.length} :focus rule(s) with no replacement`, report.focusRemoved.map((f) => f.selector));

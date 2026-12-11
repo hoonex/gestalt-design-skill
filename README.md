@@ -103,12 +103,12 @@ One model deciding the design, specifying its edges, animating it and judging it
 | Stage | Role | Writes | The rule that makes it work |
 | --- | --- | --- | --- |
 | 1 | Reference Scout | `REFERENCE_SCOUT.md` | Three to five references actually opened, two of them new to the log, from two directories, in numbers not adjectives; no layout, no direction |
-| 2 | Art Director | `DESIGN_PLAN.md` | Three directions, five-axis table, one risky move each, band map, tokens, states, a copy lexicon, a layout repetition budget; no implementation code, no timings |
+| 2 | Art Director | `DESIGN_PLAN.md` | Three directions, five-axis table, one risky move each, the three extractions from §1, band map, tokens, states, one signature detail and its mechanism, a copy lexicon, a layout repetition budget; no implementation code, no timings |
 | 3 | Spec owner · Motion owner | `CONTRACT.md` · `MOTION.md` | In parallel: every value that must be identical everywhere plus the edge arithmetic; every transition, scroll effect, spring and hover intent mapped to an event with its reduced-motion end state |
 | 4 | Builders, two to four | the section files | Pilot section audited first, then one section group each; no new token, keyframe or copy line |
 | A | Gate · numbers and slop | `QA_REPORT.md` § A | `audit.mjs` at 360 and 1280, and a Slop Score under 5% with every signal listed |
 | C | Gate · real use | `QA_REPORT.md` § C | Keyboard, touch at 360, 200% zoom, states by keyboard, reduced motion |
-| B | Gate · perception | `QA_REPORT.md` § B | First glance, signature, the risky move, a real UI surface, copy, motion purpose, convergence, distinctiveness |
+| B | Gate · perception | `QA_REPORT.md` § B | First glance, tension, signature, the risky move, a real UI surface, copy, motion purpose, convergence, distinctiveness |
 
 **The floor is not a uniform.** Gate A holds a short list of hard guardrails that is never lowered: the four tells, a Slop Score under 5%, 4.5:1 contrast, a visible focus ring, no horizontal scroll, 24 px targets, no layout transitions, a reduced-motion end state. Everything else — structure, type jumps, ground and material, texture, motion choreography, density, the signature device — is creative territory that gate B judges and never caps. A guardrail keeps the page usable; it never decides what the page looks like.
 
@@ -120,7 +120,7 @@ One model deciding the design, specifying its edges, animating it and judging it
 Run a page build under the Gestalt orchestrator (SKILL.md section 9).
 Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360 and 1280. Slop Score under 5%.
 1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
-2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, band map, tokens, states, one signature detail, copy lexicon and layout repetition budget; no implementation code.
+2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, the three extractions (type ratio, skeleton, living technique), band map, tokens, states, one signature detail and its mechanism, copy lexicon and layout repetition budget; no implementation code.
 3. Spec owner and motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
 4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
 5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.

@@ -58,12 +58,12 @@ Un modèle qui décide le design, en règle les bords, l'anime et se juge dans l
 | Étape | Rôle | Écrit | La règle qui le fait marcher |
 | --- | --- | --- | --- |
 | 1 | Éclaireur de références | `REFERENCE_SCOUT.md` | Trois à cinq références réellement ouvertes, en nombres et non en adjectifs ; deux nouvelles pour le journal, deux annuaires ; sans mise en page ni direction |
-| 2 | Directeur artistique | `DESIGN_PLAN.md` | Trois directions, tableau des cinq axes, un geste risqué par direction, plan de bandes, jetons, états, lexique du texte, budget de répétition de mise en page ; sans code ni durées |
+| 2 | Directeur artistique | `DESIGN_PLAN.md` | Trois directions, tableau des cinq axes, un geste risqué par direction, les trois extractions de §1, plan de bandes, jetons, états, un détail signature et son mécanisme, lexique du texte, budget de répétition de mise en page ; sans code ni durées |
 | 3 | Responsable de spécification · du mouvement | `CONTRACT.md` · `MOTION.md` | En parallèle : toute valeur qui doit être identique et l'arithmétique des bords ; chaque événement avec sa chorégraphie et son état final en mouvement réduit |
 | 4 | Constructeurs, deux à quatre | fichiers de section | Section pilote auditée, puis un groupe de sections chacun ; sans jeton, animation ni texte nouveaux |
 | A | Porte · nombres et slop | `QA_REPORT.md` § A | `audit.mjs` à 360 et 1280 et un score de slop sous 5 % avec ses signaux |
 | C | Porte · usage réel | `QA_REPORT.md` § C | Clavier, tactile à 360, zoom à 200 %, états au clavier, mouvement réduit |
-| B | Porte · perception | `QA_REPORT.md` § B | Premier regard, signature, geste risqué, surface d'interface réelle, texte, but du mouvement, convergence, distinction |
+| B | Porte · perception | `QA_REPORT.md` § B | Premier regard, tension, signature, geste risqué, surface d'interface réelle, texte, but du mouvement, convergence, distinction |
 
 **Le plancher n'est pas un uniforme.** La porte A tient une courte liste de garde-fous durs qu'on ne baisse jamais : les quatre tics, un score de slop sous 5 %, le contraste 4.5:1, un anneau de focus visible, pas de défilement horizontal, des cibles de 24 px, aucune transition de mise en page, un état final en mouvement réduit. Tout le reste — structure, sauts de typographie, fond et matière, texture, chorégraphie, densité, le dispositif signature — est territoire créatif que la porte B juge sans jamais le plafonner. Un garde-fou garde la page utilisable ; il ne décide jamais de son apparence.
 
@@ -75,7 +75,7 @@ Un modèle qui décide le design, en règle les bords, l'anime et se juge dans l
 Lance une construction de page avec l'orchestrateur Gestalt (SKILL.md section 9).
 Cible : <page>. Brief : <ce qu'elle doit faire, pour qui, l'unique contresens>. Largeurs : 360 et 1280. Score de slop sous 5 %.
 1. Éclaireur de références : lis design/REFERENCE_LOG.md et écris REFERENCE_SCOUT.md depuis trois à cinq références ouvertes, deux nouvelles ; sans mise en page, sans code.
-2. Directeur artistique : DESIGN_PLAN.md avec trois directions, le tableau des cinq axes, un geste risqué par direction, plan de bandes, jetons, états, un détail signature, lexique et budget de répétition de mise en page ; sans code d'implémentation.
+2. Directeur artistique : DESIGN_PLAN.md avec trois directions, le tableau des cinq axes, un geste risqué par direction, les trois extractions (rapport typographique, squelette, technique vivante), plan de bandes, jetons, états, un détail signature et son mécanisme, lexique et budget de répétition de mise en page ; sans code d'implémentation.
 3. Responsable de spécification et responsable du mouvement en parallèle : CONTRACT.md et la coque ; MOTION.md avec chaque événement et son état final en mouvement réduit.
 4. Constructeurs : section pilote auditée, puis deux à quatre constructeurs par groupe de sections ; sans jetons ni mouvement nouveaux, texte tiré du lexique.
 5. Portes : A nombres et slop à 360 et 1280, C usage réel au clavier et au tactile, B perception sur les deux rendus. Les trois passent ou la page revient.

@@ -58,12 +58,12 @@ Un modelo que decide el diseño, especifica sus bordes, le pone movimiento y se 
 | Etapa | Rol | Escribe | La regla que lo hace funcionar |
 | --- | --- | --- | --- |
 | 1 | Explorador de referencias | `REFERENCE_SCOUT.md` | Tres a cinco referencias abiertas de verdad, en números y no adjetivos; dos nuevas para el registro, dos directorios distintos; sin maqueta ni dirección |
-| 2 | Director de arte | `DESIGN_PLAN.md` | Tres direcciones, tabla de cinco ejes, un movimiento arriesgado por dirección, mapa de bandas, tokens, estados, léxico del texto, presupuesto de repetición de maqueta; sin código ni tiempos |
+| 2 | Director de arte | `DESIGN_PLAN.md` | Tres direcciones, tabla de cinco ejes, un movimiento arriesgado por dirección, las tres extracciones de §1, mapa de bandas, tokens, estados, un detalle firma y su mecanismo, léxico del texto, presupuesto de repetición de maqueta; sin código ni tiempos |
 | 3 | Responsable de especificación · de movimiento | `CONTRACT.md` · `MOTION.md` | En paralelo: todo valor que debe ser idéntico y la aritmética de bordes; cada evento con su coreografía y su estado final de movimiento reducido |
 | 4 | Constructores, dos a cuatro | archivos de sección | Sección piloto auditada y luego un grupo de secciones cada uno; sin tokens, keyframes ni texto nuevos |
 | A | Puerta · números y slop | `QA_REPORT.md` § A | `audit.mjs` a 360 y 1280 y un Slop Score por debajo del 5 % con sus señales |
 | C | Puerta · uso real | `QA_REPORT.md` § C | Teclado, tacto a 360, zoom al 200 %, estados con teclado, movimiento reducido |
-| B | Puerta · percepción | `QA_REPORT.md` § B | Primera mirada, firma, movimiento arriesgado, superficie de interfaz real, texto, propósito del movimiento, convergencia, distinción |
+| B | Puerta · percepción | `QA_REPORT.md` § B | Primera mirada, tensión, firma, movimiento arriesgado, superficie de interfaz real, texto, propósito del movimiento, convergencia, distinción |
 
 **El suelo no es un uniforme.** La puerta A sostiene una lista corta de barandillas duras que nunca se baja: las cuatro marcas, un Slop Score por debajo del 5 %, contraste 4.5:1, un anillo de foco visible, sin desplazamiento horizontal, objetivos de 24 px, sin transiciones de maqueta, estado final con movimiento reducido. Todo lo demás —estructura, saltos de tipografía, fondo y material, textura, coreografía, densidad, el dispositivo firma— es territorio creativo que la puerta B juzga y nunca limita. Una barandilla mantiene la página usable; nunca decide cómo se ve.
 
@@ -75,7 +75,7 @@ Un modelo que decide el diseño, especifica sus bordes, le pone movimiento y se 
 Ejecuta una construcción de página con el orquestador Gestalt (SKILL.md sección 9).
 Objetivo: <página>. Encargo: <qué debe hacer, para quién, el único malentendido>. Anchos: 360 y 1280. Slop Score por debajo del 5 %.
 1. Explorador de referencias: lee design/REFERENCE_LOG.md y escribe REFERENCE_SCOUT.md con tres a cinco referencias abiertas, dos nuevas; sin maqueta, sin código.
-2. Director de arte: DESIGN_PLAN.md con tres direcciones, la tabla de cinco ejes, un movimiento arriesgado por dirección, mapa de bandas, tokens, estados, un detalle firma, léxico y presupuesto de repetición de maqueta; sin código de implementación.
+2. Director de arte: DESIGN_PLAN.md con tres direcciones, la tabla de cinco ejes, un movimiento arriesgado por dirección, las tres extracciones (proporción tipográfica, esqueleto, técnica viva), mapa de bandas, tokens, estados, un detalle firma y su mecanismo, léxico y presupuesto de repetición de maqueta; sin código de implementación.
 3. Responsable de especificación y responsable de movimiento en paralelo: CONTRACT.md y el armazón; MOTION.md con cada evento y su estado final de movimiento reducido.
 4. Constructores: sección piloto auditada y luego dos a cuatro constructores por grupo de secciones; sin tokens ni movimiento nuevos, texto solo del léxico.
 5. Puertas: A números y slop a 360 y 1280, C uso real con teclado y tacto, B percepción sobre los dos renders. Las tres pasan o la página vuelve.

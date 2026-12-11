@@ -159,7 +159,7 @@ Read `REFERENCE_SCOUT.md`, the brief, and the project's existing design system. 
 ### What the plan must contain
 
 1. **The misread and the one action.** One sentence each. Later decisions answer them or are cut.
-2. **Reference synthesis.** What the references share, and the one thing this direction will not share with any of them.
+2. **Reference synthesis.** What the references share, and the one thing this direction will not share with any of them — plus the three extractions from SKILL.md §1, type ratio, skeleton and living technique, each with the reference it came from and the artifact it lands in (the token table, the band map, `MOTION.md`).
 3. **Three directions, one thesis each** — editorial, instrument, tactile-liquid, or a metaphor from this product — and the five-axis table from SKILL.md §4 filled for all three:
 
    | Axis | A | B | C |
@@ -193,7 +193,7 @@ Read `REFERENCE_SCOUT.md`, the brief, and the project's existing design system. 
    | elevation (at most two) | | raised, recessed |
    | motion personality (words, not milliseconds) | | named, not "smooth" |
 9. **States**: every state the screen has — empty, loading, error, blocked submit, success, pressed, focus-visible, disabled, reduced motion. What changes visually, in what order. Timings belong to the motion owner.
-10. **The signature detail**: exactly one, drawn from this product's object, material or data, with the sentence on what makes it operable or informative.
+10. **The signature detail, and its mechanism**: exactly one, drawn from this product's object, material or data, with the sentence on what makes it operable or informative. Where the page earns the mechanism in SKILL.md §5, that mechanism is the signature and the sentence says what it changes for the user; a surface sign is the fallback, not the default.
 11. **The copy.** Three parts, and no section ships without them:
     - A **lexicon of eight to twelve words** this domain actually uses, taken from the scout's vocabulary list, the product's own documents, competitor pages, regulation or the people who do the job. "Invoice run", "breach log", "sweep-out", "cover rotation".
     - **Five generic phrases banned on this page**, beyond the lexicon above: the ones this brief would reach for by itself.
@@ -320,6 +320,7 @@ No Playwright, or no Node in the environment: run `scripts/measure.js` as an exp
 | Grayscale | the intended boundaries remain without colour |
 | Count | regions, emphases, competing accents, first-viewport choices named and within the plan |
 | Signature | one device, present, operable or informative, not decoration |
+| Tension | the three in SKILL.md §5 are measurable on the render: a display at 4× body where the screen carries one message, one 8:2 band against one 9:1 surface still unequal after reflow, one living medium with its driver named |
 | Risky move | the move chosen in stage 2 is visible in the built page, not softened away |
 | Real surface | the UI surface in the plan carries real data and is operable, not an illustration |
 | Copy | reads as this domain: a sentence that could sit on a competitor's page unchanged is a signal |
@@ -409,7 +410,7 @@ Stage 4 — Builders. Build the pilot section and audit it, then fan out to at m
 
 Gate A — numbers and slop: the static audit, then --render at 360x800 and 1280x900, until zero blockers, Slop Score under 5%, zero generic-lexicon hits, zero sentenceless tells, zero contrast failures, zero targets under 24 px, no horizontal scroll, no layout-property transition.
 Gate C — real use: keyboard tab order and focus, touch at 360, 200% zoom, states by keyboard, reduced motion, input parity.
-Gate B — perception: first glance, squint, grayscale, count, signature, risky move, real surface, copy, motion purpose, convergence against the log, distinctiveness. Look at both renders.
+Gate B — perception: first glance, squint, grayscale, count, tension, signature, risky move, real surface, copy, motion purpose, convergence against the log, distinctiveness. Look at both renders.
 
 Write QA_REPORT.md with the three sections and the Slop Score signals, append the shipped row to design/REFERENCE_LOG.md, and report: the references and what they changed, the three directions and why one won, the gate results, the Slop Score, what is open, what you could not verify. Never write "verified" for anything you did not render.
 ```

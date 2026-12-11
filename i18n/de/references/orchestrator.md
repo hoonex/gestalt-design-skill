@@ -159,7 +159,7 @@ Lies `REFERENCE_SCOUT.md`, das Briefing und das vorhandene Designsystem des Proj
 ### Was der Plan enthalten muss
 
 1. **Das Missverständnis und die eine Handlung.** Je ein Satz. Spätere Entscheidungen beantworten sie oder werden gestrichen.
-2. **Referenzsynthese.** Was die Referenzen teilen, und das eine, was diese Richtung mit keiner von ihnen teilt.
+2. **Referenzsynthese.** Was die Referenzen teilen, und das eine, was diese Richtung mit keiner von ihnen teilt — dazu die drei Extraktionen aus SKILL.md §1, Typoverhältnis, Skelett und lebende Technik, jede mit ihrer Quelle und dem Artefakt, in dem sie landet (Tokentabelle, Bandkarte, `MOTION.md`).
 3. **Drei Richtungen, je eine These** — redaktionell, Instrument, taktil-flüssig oder eine Metapher aus diesem Produkt — und die Fünf-Achsen-Tabelle aus SKILL.md §4 für alle drei:
 
    | Achse | A | B | C |
@@ -193,7 +193,7 @@ Lies `REFERENCE_SCOUT.md`, das Briefing und das vorhandene Designsystem des Proj
    | Erhebung (höchstens zwei) | | gehoben, gesenkt |
    | Bewegungspersönlichkeit (Wörter, nicht Millisekunden) | | benannt, nicht „weich“ |
 9. **Zustände**: jeder Zustand des Bildschirms — leer, Ladend, Fehler, blockierter Absenden, Erfolg, gedrückt, Fokus sichtbar, deaktiviert, reduzierte Bewegung. Was sich visuell ändert und in welcher Reihenfolge. Taktungen gehören dem Motion-Verantwortlichen.
-10. **Das Signaturdetail**: genau eines, aus dem Objekt, Material oder den Daten dieses Produkts, mit dem Satz, warum es bedienbar oder informativ ist.
+10. **Das Signaturdetail und sein Mechanismus**: genau eines, aus dem Objekt, Material oder den Daten dieses Produkts, mit dem Satz, warum es bedienbar oder informativ ist. Wo die Seite den Mechanismus aus SKILL.md §5 verdient, ist dieser Mechanismus die Signatur und der Satz sagt, was er für den Nutzer ändert; ein Flächenzeichen ist der Rückfall, nicht der Standard.
 11. **Der Text.** Drei Teile, und kein Abschnitt geht ohne sie hinaus:
     - Ein **Lexikon aus acht bis zwölf Wörtern**, die dieses Gebiet wirklich benutzt, aus dem Vokabular des Scouts, den Produktdokumenten, Wettbewerberseiten, Vorschriften oder von den Menschen, die die Arbeit tun. „Kassenabschluss“, „Bruchprotokoll“, „Auskehrrunde“, „Deckelwechsel“.
     - **Fünf generische Wendungen, auf dieser Seite verboten**, über die Liste oben hinaus: die, die dieses Briefing von selbst greifen würde.
@@ -320,6 +320,7 @@ Ohne Playwright oder ohne Node in der Umgebung: führe `scripts/measure.js` als 
 | Graustufen | die beabsichtigten Grenzen bleiben ohne Farbe |
 | Zählung | Regionen, Betonungen, konkurrierende Akzente, Erstbildschirm-Wahlen benannt und im Plan |
 | Signatur | ein Gerät, vorhanden, bedienbar oder informativ, keine Dekoration |
+| Spannung | die drei aus SKILL.md §5 sind am Render messbar: Display bei 4× Fließtext, wo der Bildschirm eine Botschaft trägt, ein 8:2-Band gegen eine 9:1-Fläche, nach dem Umbruch noch ungleich, ein lebendes Medium mit benanntem Antrieb |
 | Riskanter Zug | der in Stufe 2 gewählte Zug ist in der gebauten Seite sichtbar, nicht weggeglättet |
 | Echte Fläche | die UI-Fläche des Plans trägt echte Daten und ist bedienbar, keine Illustration |
 | Text | liest sich wie dieses Gebiet; ein Satz, der unverändert auf einer Wettbewerberseite stehen könnte, ist ein Signal |
@@ -409,7 +410,7 @@ Stufe 4 — Bauende. Baue den Pilotabschnitt und auditiere ihn, dann verteile au
 
 Gate A — Zahlen und Slop: statischer Audit, dann --render bei 360x800 und 1280x900, bis null Blocker, Slop-Score unter 5 %, null Lexikontreffer, null Tells ohne Satz, null Kontrastfehler, null Ziele unter 24 px, kein Querüberlauf, kein Übergang auf Layout-Eigenschaften.
 Gate C — echte Nutzung: Tab-Reihenfolge und Fokus, Touch bei 360, 200 % Zoom, Zustände per Tastatur, reduzierte Bewegung, Eingabeparität.
-Gate B — Wahrnehmung: erster Blick, Zusammenkneifen, Graustufen, Zählung, Signatur, riskanter Zug, echte Fläche, Text, Zweck der Bewegung, Konvergenz gegen das Journal, Unterscheidbarkeit. Sieh dir beide Render an.
+Gate B — Wahrnehmung: erster Blick, Zusammenkneifen, Graustufen, Zählung, Spannung, Signatur, riskanter Zug, echte Fläche, Text, Zweck der Bewegung, Konvergenz gegen das Journal, Unterscheidbarkeit. Sieh dir beide Render an.
 
 Schreibe QA_REPORT.md mit den drei Abschnitten und den Slop-Signalen, hänge die ausgelieferte Zeile an design/REFERENCE_LOG.md an und berichte: die Referenzen und was sie änderten, die drei Richtungen und warum eine gewann, die Gate-Ergebnisse, den Slop-Score, was offen ist, was du nicht prüfen konntest. Schreibe nie „geprüft“ für etwas, das du nicht gerendert hast.
 ```

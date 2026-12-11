@@ -17,6 +17,18 @@ Antes de explorar maquetas, fija un contrato de diseño ligero. Si el proyecto t
 
 En un diseño visual sustancial, busca referencias tú mismo antes de fijar una dirección: define una pregunta visual, busca un precedente cercano y otro que contraste, y abre las fuentes reales. Usa el registro de exploración del manual y forma tu propia tesis de diseño antes de implementar. Si no puedes navegar, dilo y continúa con una dirección marcada como no verificada; los enlaces que te dan o que vienen con la habilidad no demuestran descubrimiento propio.
 
+### Extraer tres cosas, no un nombre
+
+Una dirección que cita una referencia y luego entrega la misma pantalla que todas las demás no ha usado la referencia: ha vestido su propio valor por defecto. Extrae exactamente tres cosas de la fuente que abriste, porque tres son las que sobreviven al viaje hasta el código:
+
+| Extracción | Qué anotar | Cómo suena en números |
+| --- | --- | --- |
+| Proporción tipográfica | el tamaño de display frente al del cuerpo, y dónde ocurre el salto | «84 px sobre 17 px, 4,9×, el salto colocado entre la afirmación y su única línea de prueba» |
+| Esqueleto | cómo se parte la primera pantalla, qué lado lleva el peso, hasta dónde llega el trabajo | «división 7:5 en 1120 px de 1280, la columna izquierda se detiene al 62 % de altura, la superficie de trabajo llega al borde derecho» |
+| Una técnica viva | el movimiento, la luz o el material que hace que la pantalla parezca hecha de algo, y la propiedad que lo produce | «la placa va 40 ms por detrás de su propia sombra al hacer scroll, así que se lee levantada del suelo» |
+
+Escribe las tres filas en `DESIGN.md` junto a la página, con la URL, la fecha en que la abriste y el viewport, y lleva cada fila a una línea de código: la proporción como un par de `clamp()`, la división como `grid-template-columns`, la técnica como la propiedad que de verdad mueve o ilumina. Una fila que nunca llega a la hoja de estilos es una nota sobre el sitio de otro; la extracción ocurrió cuando el código le debe su forma. Bajo el orquestador de la sección 9, esas mismas tres filas van en `DESIGN_PLAN.md`. Si las filas no se pueden rellenar con fuentes que abriste, tienes un moodboard y la dirección aún no está especificada.
+
 Para saber dónde mirar, el [directorio de referencias](references/reference-directory.md) reúne sesenta sitios comprobados y ordenados por situación, con su alcance gratuito.
 
 ### Los recursos se buscan, no se arrastran
@@ -167,6 +179,20 @@ Sea cual sea la tesis, respeta estos suelos. Cada uno es un mecanismo perceptivo
 - **Pulsable significa pulsable.** Lo que un dedo puede tocar parece elevado y se hunde al pulsar: `scale(.97)` con 1 px abajo y sombra más cerrada, 120–160 ms, lo bastante rápido para acusar la pulsación dentro del umbral de 400 ms. El hover sube 1–2 px en 180 ms. El movimiento usa un muelle o `cubic-bezier(.22,1,.36,1)` entre 180 y 260 ms; respeta `prefers-reduced-motion` y nunca animes algo que mueve el foco.
 - **Ritmo de espaciado.** Una escala de cinco a siete pasos (4, 8, 12, 20, 32, 52). La proximidad solo se lee cuando el hueco entre grupos supera el interno, así que mantén esa proporción en 2:1 o más; la escala es el instrumento que hace visible la proporción.
 
+### La contención no es la insipidez
+
+Quitar el slop no hace la pantalla; solo evita que sea una plantilla. Una página que retira el ornamento sin poner tensión en su lugar se lee como un primer borrador — fondo casi negro, tres líneas finas, una columna alineada a la izquierda, ningún objeto — y falla por la misma razón que una rejilla de tres tarjetas: nadie decidió nada. La contención es la ausencia de ruido, no la ausencia de contraste. Deja fuera el ruido y pon la tensión donde el ojo aterriza primero.
+
+Tres tensiones, todas medidas en la primera pantalla, ninguna una opción de estilo:
+
+| Tensión | Qué construir | Cómo leerla en el render |
+| --- | --- | --- |
+| Escala tipográfica extrema | donde la primera pantalla lleva un solo mensaje, un display a 4× el cuerpo o más, con el salto componiendo en vez de descansar un título sobre un párrafo | tamaño mayor ÷ tamaño del cuerpo (`audit.mjs --render` lo informa como displayRatio); por debajo de 2,5× es un tamaño con dos pesos |
+| Asimetría y densidad | una banda cerca de 8:2 contenido-aire, una superficie de trabajo cerca de 9:1, una división de 1:2 o 2:1 que sigue siendo desigual a 390 px, una región densa junto a una silenciosa | los dos anchos de columna como proporción, elementos por banda, si la proporción sobrevive al breakpoint |
+| Un medio vivo | una superficie que responde: luz desde una dirección real, grano que se desplaza con el scroll, una sombra que se alarga cuando el objeto se levanta, un muelle que sobrepasa dos o tres píxeles | nombra la propiedad que cambia y su motor: puntero, scroll, tiempo o datos |
+
+Un formulario, un recibo o un documento también se ganan la tercera — grano de papel, tinta que se acumula en un borde presionado, un campo que se asienta en vez de saltar. «Nada se mueve porque el tema es serio» solo se permite como una frase escrita en `DESIGN.md` que diga qué hace la quietud por este tema, y entonces las otras dos tensiones sostienen solas la primera pantalla. Ninguna de las tres compra una excepción de contraste, foco o tamaño de objetivo: la tensión es composición, y una barandilla no se dobla por composición.
+
 ### Proporción de color: 60–30–10, y el acento por debajo de un décimo
 
 El color se lee como área antes que como tono, así que cuánto ocupa cada uno importa más que con cuál combina. La regla, tomada de la impresión y la decoración de interiores, es 60–30–10: alrededor del 60 % un neutro dominante o fondo, 30 % un tono de apoyo, 10 % el acento. Un 70–25–5 más quieto es la misma regla para una pantalla que debe sentirse contenida y no viva. Ambas son convenciones. Lo que no es convención es el mecanismo detrás —la fuerza del acento es su escasez, el efecto de aislamiento de la sección 3— y una página lo pierde sin que nada parezca roto.
@@ -191,6 +217,20 @@ Elige el esquema por el trabajo, no por el gusto.
 | Tríada | tres tonos equidistantes | pantallas juguetonas, infantiles, editorialmente ruidosas | uno de los tres es el acento y los otros dos viven dentro del 30 %; tres a la fuerza del acento es un carnaval |
 
 El tono nunca lleva el significado solo (sección 2.3), y ninguna proporción de esta sección pesa más que el contraste: un acento del 5 % que sostiene texto sigue necesitando 4,5:1 contra lo que tiene detrás. En un tema oscuro las bandas se mantienen, pero el acento necesita más croma y algo más de área para leerse con el mismo peso, y un fondo teñido unos grados hacia el tono del acento es lo que mantiene coherente una pareja oscura.
+
+### Un mecanismo por el que se recuerda la página
+
+Una lista de información con un `<input>` corriente bajo cada fila es un esquema vestido de hoja de estilos: nada en ella enseña al lector algo que el texto no dijera ya. Antes de la maqueta, nombra la única cosa que esta página hace y ninguna plantilla podría, construida con el material del propio tema:
+
+| La página trata de | Un mecanismo de su material |
+| --- | --- |
+| sonido | la entrada se oye antes de confirmarse: el valor suena como un tono y el campo muestra su propia forma de onda |
+| profundidad, geología, archivo | el scroll es la excavación: cada banda se mueve a su ritmo y la costura de la capa de arriba queda visible en el borde superior |
+| luz, óptica, pantallas | el puntero es la fuente de luz: las superficies se iluminan desde donde descansa, y un control presionado conserva su sombra en esa dirección |
+| peso, carga, dinero | el total es el objeto: arrastrarlo lo reparte en filas, y las filas se deforman bajo lo que cargan |
+| texto, expedientes, ley | el margen es el mecanismo: una cláusula abierta en su sitio estrecha la medida en vez de tapar la página |
+
+Tres condiciones lo sujetan. Es **operable o informativo** — el rasgo único de una búsqueda de rasgo, no un adorno pintado encima; **sobrevive sin puntero**, con teclado y tacto alcanzando el mismo estado y el movimiento reducido mostrando ese estado en lugar de quitarlo; y **corre sobre el contenido real**, no sobre un array de demo que se derrumba en el primer estado vacío. Uno por página: un segundo mecanismo compite con el primero y el lector no se queda con ninguno. Se escribe en `DESIGN.md` antes del código, con una frase sobre qué cambia para el usuario: «quien liquida ve moverse el total mientras reparte, así que una fila mal tecleada aparece antes de enviar». Si el brief de verdad no tiene nada de donde hacer un mecanismo, esa frase tiene que decirlo; una página sobre mapas, dinero, tiempo, sonido, luz, texto o cuerpos casi siempre tiene uno.
 
 ### El movimiento es estado, no decoración
 
@@ -231,7 +271,7 @@ Fuente: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-
 
 Una composición ordenada puede seguir siendo intercambiable. En un brief de gusto, revisa cuatro dimensiones por separado: **composición** (si cada sección se vuelve tarjeta, pregunta qué límite es pertenencia real), **especificidad** (reescribe cualquier texto que serviría a otro producto; un motivo de este dominio vale más que varios florituras), **oficio** (ritmo tipográfico, alineación, espaciado y contraste entre estados; pasa las cuatro marcas anteriores sobre la misma pantalla) y **acabado** (estados vacío, ocupado, error y recuperación). Registra una edición concreta y una conservación deliberada, incluido el adorno que gana a la alternativa simple.
 
-Deja exactamente un dispositivo visual distintivo por pantalla, derivado de un objeto, material o dato del propio producto. Debe ser operable o informativo: el rasgo único de una búsqueda de rasgo, no decoración encima. Luego juzga oficio y usabilidad por separado: ritmo tipográfico, alineación, contención y consistencia entre estados para el oficio; jerarquía, claridad de la acción, accesibilidad y flujo de tarea para la usabilidad. Un candidato visualmente emocionante que rompe una tarea crítica no gana: guarda su única idea fuerte para una revisión en vez de publicar el borrador entero.
+Deja exactamente un dispositivo visual distintivo por pantalla, derivado de un objeto, material o dato del propio producto: el mecanismo de la sección 5 cuando la página se gana uno, y una señal de superficie — una línea, una textura, una banda de color — solo cuando no. En cualquier caso debe ser operable o informativo: el rasgo único de una búsqueda de rasgo, no decoración encima. Luego juzga oficio y usabilidad por separado: ritmo tipográfico, alineación, contención y consistencia entre estados para el oficio; jerarquía, claridad de la acción, accesibilidad y flujo de tarea para la usabilidad. Un candidato visualmente emocionante que rompe una tarea crítica no gana: guarda su única idea fuerte para una revisión en vez de publicar el borrador entero.
 
 ## 7. Verificar la dirección elegida
 
@@ -270,10 +310,10 @@ Cuando el trabajo es una página entera o el armazón de una app, cuando varias 
 **Slop Score.** Un número para cuánto de la página es genérico, en la escala que publican los detectores de slop: pasa por debajo del 5 %. Puntuación = Σ pesos ÷ (3 × secciones) × 100. Etiqueta sobre el titular, cursiva, número decorativo y flecha pesan 1; un titular del léxico genérico, 2; texto de plantilla como «Everything you need» o «Built for modern teams», 2; una rejilla de tres columnas idéntica repetida, 3; el mismo relleno y radio en cada superficie, 2; una mancha de degradado o un héroe violeta como dispositivo principal, 3; texto de relleno, familias de iconos de stock, tres bandas idénticas seguidas y movimiento decorativo, 1–2. Prohibido salvo uso literal del dominio: empower, seamless, next-generation, revolutionize, unlock, elevate, supercharge, cutting-edge, game-changing, effortless, «the future of X», «X, reimagined». Una frase que pudiera estar en la página de un competidor es una señal por sí sola.
 
 1. **El explorador de referencias** lee `design/REFERENCE_LOG.md` y escribe `REFERENCE_SCOUT.md`: tres a cinco referencias abiertas de verdad, al menos dos nuevas para el registro y de dos directorios distintos (galerías de aterrizaje, notas de movimiento e interacción, flujos de producto reales, especificaciones de componentes), cada una con rejilla, densidad, tipografía, material, interacción, movimiento, tres palabras del dominio, un mecanismo a adoptar y uno a rechazar, y lo que todas comparten. Sin maqueta, sin dirección, sin código. Nunca cites un sitio que no abriste.
-2. **El director de arte** escribe `DESIGN_PLAN.md` y no escribe código: tres direcciones con la tabla de cinco ejes de §4 y un movimiento arriesgado cada una, el intercambio y la elección, el mapa de bandas, tokens con suelos, cada estado, un detalle firma, un léxico de ocho a doce palabras del dominio con cinco frases genéricas prohibidas, el presupuesto de repetición de maqueta —una rejilla uniforme como mucho, ninguna composición de banda repetida, al menos una superficie de interfaz real—, las jugadas prohibidas y la auditoría de convergencia y slop con su puntuación prevista. Declara intención, no tiempos.
+2. **El director de arte** escribe `DESIGN_PLAN.md` y no escribe código: tres direcciones con la tabla de cinco ejes de §4 y un movimiento arriesgado cada una, el intercambio y la elección, las tres extracciones de §1, el mapa de bandas, tokens con suelos, cada estado, un detalle firma y su mecanismo, un léxico de ocho a doce palabras del dominio con cinco frases genéricas prohibidas, el presupuesto de repetición de maqueta —una rejilla uniforme como mucho, ninguna composición de banda repetida, al menos una superficie de interfaz real—, las jugadas prohibidas y la auditoría de convergencia y slop con su puntuación prevista. Declara intención, no tiempos.
 3. **El responsable de especificación y el de movimiento corren en paralelo** y entregan juntos: `CONTRACT.md` con el bloque de tokens, armazón, primitivas, puntos de ruptura y aritmética de bordes; `MOTION.md` con cada evento, su coreografía, su personalidad nombrada y su estado final de movimiento reducido, dueño de todo el código de movimiento. Ninguno cambia composición ni texto. El contrato se congela cuando ambos han entregado.
 4. **Constructores**, dos a cuatro, construyen primero una sección piloto, la auditan y luego se reparten un grupo de secciones cada uno contra los tres documentos. Ninguno añade color, radio, tamaño, dependencia, keyframe ni línea de texto, y el texto sale solo del léxico.
-5. **Tres puertas**, en este orden: **A** números y slop (`scripts/audit.mjs` a 360 y 1280, Slop Score bajo 5 % con sus señales), **C** uso real (teclado, tacto, zoom al 200 %, estados, movimiento reducido), **B** percepción (primera mirada, entrecerrar los ojos, grises, firma, movimiento arriesgado, superficie real, texto, propósito del movimiento, convergencia, distinción). Solo pasa si pasan las tres, y la puerta B devuelve una página que solo está limpia.
+5. **Tres puertas**, en este orden: **A** números y slop (`scripts/audit.mjs` a 360 y 1280, Slop Score bajo 5 % con sus señales), **C** uso real (teclado, tacto, zoom al 200 %, estados, movimiento reducido), **B** percepción (primera mirada, entrecerrar los ojos, grises, tensión, firma, movimiento arriesgado, superficie real, texto, propósito del movimiento, convergencia, distinción). Solo pasa si pasan las tres, y la puerta B devuelve una página que solo está limpia.
 
 Cada rol aplica este documento con menos libertad, así que los artefactos hablan el mismo idioma: §4 para las direcciones, §5 para el oficio, §6 para las marcas y la convergencia, §7 para el render, §8 para la aritmética de bordes. Pon los artefactos en el proyecto junto a la página, no en la carpeta de la skill.
 
@@ -283,7 +323,7 @@ Prompt para arrancar, para un arnés multiagente o para un solo agente en pasada
 Ejecuta una construcción de página con el orquestador Gestalt (SKILL.md sección 9, references/orchestrator.md).
 Objetivo: <página>. Encargo: <qué debe hacer, para quién, el único malentendido>. Anchos: 360 y 1280. Slop Score por debajo del 5 %.
 1. Explorador de referencias: lee design/REFERENCE_LOG.md y escribe REFERENCE_SCOUT.md con tres a cinco referencias abiertas, dos nuevas; sin maqueta, sin código.
-2. Director de arte: DESIGN_PLAN.md con tres direcciones, la tabla de cinco ejes, un movimiento arriesgado por dirección, mapa de bandas, tokens, estados, un detalle firma, léxico y presupuesto de repetición de maqueta; sin código de implementación.
+2. Director de arte: DESIGN_PLAN.md con tres direcciones, la tabla de cinco ejes, un movimiento arriesgado por dirección, las tres extracciones, mapa de bandas, tokens, estados, un detalle firma y su mecanismo, léxico y presupuesto de repetición de maqueta; sin código de implementación.
 3. Responsable de especificación y responsable de movimiento en paralelo: CONTRACT.md y el armazón; MOTION.md con cada evento y su estado final de movimiento reducido.
 4. Constructores: sección piloto auditada y luego dos a cuatro constructores por grupo de secciones; sin tokens ni movimiento nuevos, texto solo del léxico.
 5. Puertas: A números y slop a 360 y 1280, C uso real con teclado y tacto, B percepción sobre los dos renders. Las tres pasan o la página vuelve.

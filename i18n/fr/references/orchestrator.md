@@ -159,7 +159,7 @@ Lisez `REFERENCE_SCOUT.md`, le brief et le système de design existant du projet
 ### Ce que le plan doit contenir
 
 1. **Le contresens et l'action unique.** Une phrase chacun. Les décisions suivantes y répondent ou sont coupées.
-2. **Synthèse des références.** Ce qu'elles partagent, et la seule chose que cette direction ne partagera avec aucune.
+2. **Synthèse des références.** Ce qu'elles partagent, et la seule chose que cette direction ne partagera avec aucune — plus les trois extractions de SKILL.md §1, rapport typographique, squelette et technique vivante, chacune avec sa référence d'origine et l'artefact où elle atterrit (le tableau de jetons, le plan de bandes, `MOTION.md`).
 3. **Trois directions, une thèse chacune** — éditoriale, instrument, tactile-liquide, ou une métaphore de ce produit — et le tableau des cinq axes de SKILL.md §4 rempli pour les trois :
 
    | Axe | A | B | C |
@@ -193,7 +193,7 @@ Lisez `REFERENCE_SCOUT.md`, le brief et le système de design existant du projet
    | élévation (deux au plus) | | levée, creusée |
    | personnalité du mouvement (des mots, pas des millisecondes) | | nommée, pas « fluide » |
 9. **États** : tous ceux de l'écran — vide, chargement, erreur, envoi bloqué, succès, pressé, focus visible, désactivé, mouvement réduit. Ce qui change visuellement et dans quel ordre. Les durées appartiennent au responsable du mouvement.
-10. **Le détail signature** : exactement un, tiré de l'objet, de la matière ou des données de ce produit, avec la phrase qui dit en quoi il est opérable ou informatif.
+10. **Le détail signature, et son mécanisme** : exactement un, tiré de l'objet, de la matière ou des données de ce produit, avec la phrase qui dit en quoi il est opérable ou informatif. Là où la page gagne le mécanisme de SKILL.md §5, ce mécanisme est la signature et la phrase dit ce qu'il change pour l'utilisateur ; un signe de surface est le recours, pas le défaut.
 11. **Le texte.** Trois parties, et aucune section ne sort sans elles :
     - Un **lexique de huit à douze mots** que ce domaine emploie vraiment, tiré du vocabulaire de l'éclaireur, des documents du produit, des pages concurrentes, de la réglementation ou des gens qui font le métier. « Clôture de caisse », « journal de brèches », « ronde de dégagement », « rotation de couvertures ».
     - **Cinq formules génériques interdites** sur cette page, au-delà de la liste ci-dessus : celles que ce brief irait chercher de lui-même.
@@ -320,6 +320,7 @@ Sans Playwright, ou sans Node dans l'environnement : exécutez `scripts/measure.
 | Niveaux de gris | les frontières prévues tiennent sans couleur |
 | Compte | régions, accentuations, accents concurrents, choix du premier écran nommés et dans le plan |
 | Signature | un dispositif, présent, opérable ou informatif, pas une décoration |
+| Tension | les trois de SKILL.md §5 sont mesurables sur le rendu : un affichage à 4× le corps là où l'écran porte un seul message, une bande 8:2 contre une surface 9:1 encore inégale après reflow, un milieu vivant dont le moteur est nommé |
 | Geste risqué | celui choisi à l'étape 2 se voit dans la page construite, non amorti |
 | Surface réelle | la surface d'interface du plan porte de vraies données et s'opère, ce n'est pas une illustration |
 | Texte | se lit comme ce domaine ; une phrase qui pourrait tenir sur la page d'un concurrent est un signal |
@@ -409,7 +410,7 @@ Largeurs : 360 et 1280. Objectif de score de slop : sous 5 %.
 
 Porte A — nombres et slop : audit statique, puis --render à 360x800 et 1280x900, jusqu'à zéro blocage, score de slop sous 5 %, zéro occurrence de lexique générique, zéro tic sans phrase, zéro échec de contraste, zéro cible sous 24 px, aucun défilement horizontal, aucune transition de propriété de mise en page.
 Porte C — usage réel : ordre de tabulation et focus, tactile à 360, zoom à 200 %, états au clavier, mouvement réduit, parité d'entrée.
-Porte B — perception : premier regard, plisser les yeux, niveaux de gris, compte, signature, geste risqué, surface réelle, texte, but du mouvement, convergence contre le journal, distinction. Regarde les deux rendus.
+Porte B — perception : premier regard, plisser les yeux, niveaux de gris, compte, tension, signature, geste risqué, surface réelle, texte, but du mouvement, convergence contre le journal, distinction. Regarde les deux rendus.
 
 Écris QA_REPORT.md avec les trois sections et les signaux du score de slop, ajoute la ligne livrée à design/REFERENCE_LOG.md, et rapporte : les références et ce qu'elles ont changé, les trois directions et pourquoi une a gagné, les résultats des portes, le score de slop, ce qui est ouvert, ce que tu n'as pas pu vérifier. N'écris jamais « vérifié » pour ce que tu n'as pas rendu.
 ```

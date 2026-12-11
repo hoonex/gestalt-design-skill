@@ -1,6 +1,6 @@
 # Visuelle Prüfschleife
 
-1. **Die Quelle ansehen.** Rendere die echte Referenzseite oder öffne einen veröffentlichten Screenshot oder ein Aufnahmebild. Prüfe das Visuelle selbst, nicht seine Existenz. Notiere URL, Artefakt oder Zeitstempel, Viewport und Zustand, wenn bekannt, eine sichtbare Beobachtung und was zu übernehmen oder zu verwerfen ist. Suchergebnisse, Text, DOM und ein gespeicherter, aber nie betrachteter Screenshot zählen nicht. Ist die Live-Seite blockiert, nutze einen zuordenbaren Screenshot, ein erlaubtes Fixture oder eine andere glaubwürdige Quelle. Ist kein Visuelles prüfbar, markiere diese Grenze; erfinde keine visuelle Beobachtung.
+1. **Die Quelle ansehen.** Rendere die echte Referenzseite oder öffne einen veröffentlichten Screenshot oder ein Aufnahmebild. Prüfe das Visuelle selbst, nicht seine Existenz. Notiere URL, Artefakt oder Zeitstempel, Viewport und Zustand, wenn bekannt, eine sichtbare Beobachtung, was zu übernehmen oder zu verwerfen ist — und die drei Extraktionen aus SKILL.md §1, Typoverhältnis, Skelett und lebende Technik, als Zahlen. Suchergebnisse, Text, DOM und ein gespeicherter, aber nie betrachteter Screenshot zählen nicht. Ist die Live-Seite blockiert, nutze einen zuordenbaren Screenshot, ein erlaubtes Fixture oder eine andere glaubwürdige Quelle. Ist kein Visuelles prüfbar, markiere diese Grenze; erfinde keine visuelle Beobachtung.
 
    Wenn du eine Referenz als Wahrnehmungsbeleg zitierst, halte fest, was sie tatsächlich zeigt: eine kontrollierte Messung (Brumby & Zhuangs Suchzeiten, Zhengs Eye-Tracking, Cockburns Peak–End), eine kleine richtungsweisende Studie oder eine Konvention. Verbrauche einen Laborbefund nicht als Beweis, dass dieser Bildschirm besser wurde.
 
@@ -21,6 +21,20 @@
 Bei einem offenen visuellen Briefing versuche, im ersten Viewport nur Produktname und Überschrift gegen ein unverwandtes Produkt zu tauschen. Funktionieren Komposition, Begleittext und visuelles Gerät danach im Wesentlichen unverändert, markiere das Handwerk nicht als verbessert, nur weil die Funktion besteht oder zwei Konzepte verschieden aussahen. Zeige eine Alternative, die um ein echtes Objekt, eine Aktion oder einen Zustand des Produkts herum organisiert ist. Vergleiche Renderings im gleichen Zustand, benenne die eine Entscheidung, die nicht unverändert übertragbar war, und halte die Abwägung fest. Ein ruhiges Layout, ein Serif-Titel, runde Ecken oder ein dekoratives Detail dürfen bleiben, wenn sie diesem Briefing dienen. Löse das nicht, indem du Motive verbietest.
 
 Nutze Referenzen mit gegensätzlicher visueller Grammatik, nicht nur zwei Komponentenseiten desselben Systems. Sie können dasselbe Funktionsprinzip stützen; die zweite muss infrage stellen, wie es präsentiert werden könnte. Notiere, welche Referenzidee du verworfen hast und warum.
+
+## Die Anfängerentwurf-Prüfung
+
+Ein Render kann jede Untergrenze bestehen und trotzdem ein erster Entwurf sein: kein Slop, nichts entschieden. Führe das auf dem ersten Bildschirm vor dem Abschluss-Gate aus und schicke die Seite bei jedem Fehlschlag zurück zu SKILL.md §1 und §5.
+
+| Prüfung | Ein Fehlschlag sieht so aus | Ein Bestehen |
+| --- | --- | --- |
+| Die Referenz ist sichtbar | der Bildschirm könnten die letzten drei Projekte mit neuen Wörtern sein, und nichts daran zeigt auf eine Quelle, die du geöffnet hast | binnen drei Sekunden nach dem Hinsehen kannst du benennen, aus welcher Quelle jede der drei Extraktionen kam — Typoverhältnis, Skelett, lebende Technik —, und zeigen, wo jede im Render gelandet ist |
+| Typomaß | eine Größe in zwei Gewichten, oder eine Überschrift 1,3× ihr Absatz | 4× Fließtext oder mehr, wo der Bildschirm eine Botschaft trägt, mindestens 2,5×, wo er Arbeitsfläche ist |
+| Dichte | jedes Band mit demselben Außenabstand, derselben Spaltenbreite und derselben Luft | ein 8:2-Band gegen eine 9:1-Fläche, oder eine ungleiche Teilung, die nach dem Umbruch ungleich bleibt |
+| Lebendes Medium | das Einzige, was sich bewegt, ist eine Hover-Farbe | eine benannte Eigenschaft ändert sich unter einem benannten Antrieb |
+| Mechanismus | Liste plus Eingabefeld, Karten plus Winkel: die Struktur, mit der das Gebiet schon ankam | eine Interaktion aus dem Material des Themas, per Tastatur und Touch erreichbar, und im leeren Zustand lebendig |
+
+„Es ist sauber, also geht es raus“ ist der Fehlschlag, für den diese Prüfung existiert: ein Slop-Score von 0 % ohne Spannung heißt, jede Entscheidung ging ins Nicht-falsch-Sein. Melde die fünf Zeilen als Bestehen, Fehlschlag oder ungeprüft, und behandle einen Fehlschlag als Rückkehr zum Briefing und zur Richtung, nicht als Politur.
 
 ## Das Abschluss-Gate
 

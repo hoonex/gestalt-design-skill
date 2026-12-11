@@ -1,6 +1,6 @@
 # Bucle de revisión visual
 
-1. **Mira la fuente.** Renderiza la página de referencia real o abre una captura o un fotograma de grabación publicados. Inspecciona el visual en sí, no su existencia. Registra URL, artefacto o marca de tiempo, viewport y estado cuando se conozcan, una observación visible, y qué adoptar o rechazar. Resultados de búsqueda, texto, DOM y una captura guardada sin haber sido vista no cuentan. Si la página viva está bloqueada, usa una captura atribuible, un fixture permitido u otra fuente creíble. Si no hay ningún visual inspeccionable, marca esa limitación; no inventes una observación visual.
+1. **Mira la fuente.** Renderiza la página de referencia real o abre una captura o un fotograma de grabación publicados. Inspecciona el visual en sí, no su existencia. Registra URL, artefacto o marca de tiempo, viewport y estado cuando se conozcan, una observación visible, qué adoptar o rechazar — y las tres extracciones de SKILL.md §1, proporción tipográfica, esqueleto y técnica viva, escritas como números. Resultados de búsqueda, texto, DOM y una captura guardada sin haber sido vista no cuentan. Si la página viva está bloqueada, usa una captura atribuible, un fixture permitido u otra fuente creíble. Si no hay ningún visual inspeccionable, marca esa limitación; no inventes una observación visual.
 
    Cuando cites una referencia como evidencia perceptiva, anota qué muestra realmente: una medición controlada (los tiempos de búsqueda de Brumby & Zhuang, la oculometría de Zheng, el pico–final de Cockburn), un estudio pequeño y direccional, o una convención. No gastes un hallazgo de laboratorio como prueba de que esta pantalla mejoró.
 
@@ -21,6 +21,20 @@
 En un brief visual abierto, prueba a cambiar solo el nombre del producto y el titular del primer viewport por los de un producto sin relación. Si la composición, el texto de apoyo y el dispositivo visual siguen funcionando casi igual, no marques el oficio como mejorado solo porque la funcionalidad pasó o dos conceptos se veían distintos. Muestra una alternativa organizada en torno a un objeto, acción o estado real del producto. Compara renders en el mismo estado, identifica la única decisión que no se pudo trasladar sin cambios y registra el equilibrio. Un diseño tranquilo, un título serif, esquinas redondeadas o un detalle decorativo pueden quedarse si sirven a este brief. No resuelvas esto prohibiendo motivos.
 
 Usa referencias con gramáticas visuales contrastantes, no solo dos páginas de componentes del mismo sistema. Pueden sostener el mismo principio funcional; la segunda debe desafiar cómo podría presentarse. Anota qué idea de referencia rechazaste y por qué.
+
+## La comprobación del borrador de principiante
+
+Un render puede pasar todos los suelos y seguir siendo un primer borrador: sin slop, sin nada decidido. Pásala sobre la primera pantalla antes de la puerta de cierre, y devuelve la página a SKILL.md §1 y §5 ante cualquier fallo.
+
+| Comprobación | Un fallo se ve así | Un pase |
+| --- | --- | --- |
+| La referencia se ve | la pantalla podrían ser los últimos tres proyectos con palabras nuevas, y nada en ella apunta a una fuente que abriste | a los tres segundos de mirar sabes de qué fuente vino cada una de las tres extracciones — proporción tipográfica, esqueleto, técnica viva — y señalas dónde aterrizó cada una en el render |
+| Escala tipográfica | un tamaño en dos pesos, o un título a 1,3× su párrafo | 4× el cuerpo o más donde la pantalla lleva un solo mensaje, 2,5× al menos donde es superficie de trabajo |
+| Densidad | cada banda con el mismo relleno, el mismo ancho de columna y el mismo aire | una banda 8:2 contra una superficie 9:1, o una división desigual que sigue desigual tras el reflujo |
+| Medio vivo | lo único que se mueve es un color de hover | una propiedad nombrada cambiando bajo un motor nombrado |
+| Mecanismo | lista más campo, tarjetas más chevrones: la estructura con la que llegó el dominio | una interacción hecha del material del tema, alcanzable con teclado y tacto, y viva en el estado vacío |
+
+«Está limpio, así que sale» es el fallo para el que existe esta comprobación: un 0 % de slop sin tensión significa que cada decisión se fue en no equivocarse. Informa las cinco filas como pase, fallo o sin verificar, y trata un fallo como vuelta al brief y a la dirección, no como un pulido.
 
 ## La puerta de cierre
 

@@ -1,6 +1,6 @@
 # Boucle de revue visuelle
 
-1. **Regarder la source.** Rends la page de référence réelle ou ouvre une capture ou une image d'enregistrement publiée. Inspecte le visuel lui-même, pas son existence. Note l'URL, l'artefact ou l'horodatage, le viewport et l'état quand ils sont connus, une observation visible, et ce qu'il faut adopter ou rejeter. Les résultats de recherche, le texte, le DOM et une capture enregistrée sans avoir été regardée ne comptent pas. Si la page vive est bloquée, utilise une capture attribuable, un fixture autorisé ou une autre source crédible. Si aucun visuel n'est inspectable, marque cette limite ; n'invente pas une observation visuelle.
+1. **Regarder la source.** Rends la page de référence réelle ou ouvre une capture ou une image d'enregistrement publiée. Inspecte le visuel lui-même, pas son existence. Note l'URL, l'artefact ou l'horodatage, le viewport et l'état quand ils sont connus, une observation visible, ce qu'il faut adopter ou rejeter — et les trois extractions de SKILL.md §1, rapport typographique, squelette et technique vivante, écrites en nombres. Les résultats de recherche, le texte, le DOM et une capture enregistrée sans avoir été regardée ne comptent pas. Si la page vive est bloquée, utilise une capture attribuable, un fixture autorisé ou une autre source crédible. Si aucun visuel n'est inspectable, marque cette limite ; n'invente pas une observation visuelle.
 
    Quand tu cites une référence comme preuve perceptive, note ce qu'elle montre vraiment : une mesure contrôlée (les temps de recherche de Brumby & Zhuang, l'oculométrie de Zheng, le pic–fin de Cockburn), une petite étude directionnelle, ou une convention. Ne dépense pas un résultat de laboratoire comme preuve que cet écran s'est amélioré.
 
@@ -21,6 +21,20 @@
 Pour un brief visuel ouvert, essaie de ne changer que le nom du produit et le titre du premier viewport par ceux d'un produit sans rapport. Si la composition, le texte d'accompagnement et le dispositif visuel fonctionnent encore à peu près à l'identique, ne marque pas le métier comme amélioré parce que la fonctionnalité passe ou que deux concepts semblaient différents. Montre une alternative organisée autour d'un objet, d'une action ou d'un état réel du produit. Compare des rendus au même état, identifie la seule décision qui n'a pas pu être transférée telle quelle et note le compromis. Une mise en page calme, un titre serif, des coins arrondis ou un détail décoratif peuvent rester s'ils servent ce brief. Ne résous pas cela en bannissant des motifs.
 
 Utilise des références aux grammaires visuelles contrastées, pas seulement deux pages de composants du même système. Elles peuvent soutenir le même principe fonctionnel ; la seconde doit contester la façon dont ce principe pourrait être présenté. Note quelle idée de référence tu as rejetée et pourquoi.
+
+## Le contrôle du brouillon de débutant
+
+Un rendu peut passer tous les planchers et rester un premier jet : sans slop, sans rien de décidé. Passez-le sur le premier écran avant la porte de finition, et renvoyez la page à SKILL.md §1 et §5 au moindre échec.
+
+| Contrôle | Un échec ressemble à | Une réussite |
+| --- | --- | --- |
+| La référence se voit | l'écran pourrait être les trois derniers projets avec de nouveaux mots, et rien n'y renvoie à une source que vous avez ouverte | en trois secondes de regard, vous nommez de quelle source vient chacune des trois extractions — rapport typographique, squelette, technique vivante — et vous montrez où chacune a atterri dans le rendu |
+| Échelle typographique | une taille en deux graisses, ou un titre à 1,3× son paragraphe | 4× le corps ou plus là où l'écran porte un seul message, 2,5× au moins là où c'est une surface de travail |
+| Densité | chaque bande au même remplissage, à la même largeur de colonne et au même air | une bande 8:2 contre une surface 9:1, ou un partage inégal qui reste inégal après reflow |
+| Milieu vivant | la seule chose qui bouge est une couleur au survol | une propriété nommée qui change sous un moteur nommé |
+| Mécanisme | liste plus champ, cartes plus chevrons : la structure avec laquelle le domaine est arrivé | une interaction faite de la matière du sujet, atteignable au clavier et au tactile, et vivante dans l'état vide |
+
+« C'est propre, donc ça part » est l'échec pour lequel ce contrôle existe : un slop à 0 % sans tension veut dire que chaque décision est allée à ne pas se tromper. Rapportez les cinq lignes en réussite, échec ou non vérifié, et traitez un échec comme un retour au brief et à la direction, pas comme un polissage.
 
 ## La porte de finition
 

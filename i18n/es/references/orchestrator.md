@@ -159,7 +159,7 @@ Lee `REFERENCE_SCOUT.md`, el encargo y el sistema de diseño existente del proye
 ### Qué debe contener el plan
 
 1. **El malentendido y la única acción.** Una frase cada uno. Las decisiones posteriores lo responden o se cortan.
-2. **Síntesis de referencias.** Lo que comparten, y lo único que esta dirección no compartirá con ninguna de ellas.
+2. **Síntesis de referencias.** Lo que comparten, y lo único que esta dirección no compartirá con ninguna de ellas — más las tres extracciones de SKILL.md §1, proporción tipográfica, esqueleto y técnica viva, cada una con la referencia de la que vino y el artefacto donde aterriza (la tabla de tokens, el mapa de bandas, `MOTION.md`).
 3. **Tres direcciones, una tesis cada una** —editorial, instrumento, táctil-líquido, o una metáfora de este producto— y la tabla de cinco ejes de SKILL.md §4 rellenada para las tres:
 
    | Eje | A | B | C |
@@ -193,7 +193,7 @@ Lee `REFERENCE_SCOUT.md`, el encargo y el sistema de diseño existente del proye
    | elevación (como mucho dos) | | elevada, hundida |
    | personalidad del movimiento (palabras, no milisegundos) | | nombrada, no «suave» |
 9. **Estados**: todos los de la pantalla —vacío, cargando, error, envío bloqueado, éxito, pulsado, foco visible, deshabilitado, movimiento reducido—. Qué cambia visualmente y en qué orden. Los tiempos son del responsable de movimiento.
-10. **El detalle firma**: exactamente uno, tomado del objeto, material o dato de este producto, con la frase de por qué es operable o informativo.
+10. **El detalle firma, y su mecanismo**: exactamente uno, tomado del objeto, material o dato de este producto, con la frase de por qué es operable o informativo. Donde la página se gana el mecanismo de SKILL.md §5, ese mecanismo es la firma y la frase dice qué cambia para el usuario; una señal de superficie es el recurso, no el valor por defecto.
 11. **El texto.** Tres partes, y ninguna sección sale sin ellas:
     - Un **léxico de ocho a doce palabras** que este dominio usa de verdad, tomadas del vocabulario del explorador, los documentos del producto, páginas de competidores, regulación o la gente que hace el trabajo. «Cierre de caja», «registro de brechas», «ronda de despeje», «rotación de portadas».
     - **Cinco frases genéricas prohibidas** en esta página, más allá de la lista anterior: las que este encargo cogería solo.
@@ -320,6 +320,7 @@ Sin Playwright, o sin Node en el entorno: ejecuta `scripts/measure.js` como expr
 | Escala de grises | los límites previstos permanecen sin color |
 | Recuento | regiones, énfasis, acentos en competencia y opciones del primer viewport nombrados y dentro del plan |
 | Firma | un dispositivo, presente, operable o informativo, no decoración |
+| Tensión | las tres de SKILL.md §5 son medibles en el render: display a 4× el cuerpo donde la pantalla lleva un solo mensaje, una banda 8:2 contra una superficie 9:1 que sigue desigual tras el reflujo, un medio vivo con su motor nombrado |
 | Movimiento arriesgado | el elegido en la etapa 2 se ve en la página construida, no se ha amortiguado |
 | Superficie real | la superficie de interfaz del plan lleva datos reales y es operable, no una ilustración |
 | Texto | se lee como este dominio; una frase que pudiera estar en la página de un competidor es una señal |
@@ -409,7 +410,7 @@ Etapa 4 — Constructores. Construye la sección piloto y audítala, luego repar
 
 Puerta A — números y slop: auditoría estática y luego --render a 360x800 y 1280x900, hasta cero bloqueos, Slop Score por debajo del 5 %, cero aciertos de léxico genérico, cero marcas sin frase, cero fallos de contraste, cero objetivos menores de 24 px, sin desplazamiento horizontal, sin transición de propiedades de maqueta.
 Puerta C — uso real: orden de tabulación y foco, tacto a 360, zoom al 200 %, estados con teclado, movimiento reducido, paridad de entrada.
-Puerta B — percepción: primera mirada, entrecerrar los ojos, grises, recuento, firma, movimiento arriesgado, superficie real, texto, propósito del movimiento, convergencia contra el registro, distinción. Mira los dos renders.
+Puerta B — percepción: primera mirada, entrecerrar los ojos, grises, recuento, tensión, firma, movimiento arriesgado, superficie real, texto, propósito del movimiento, convergencia contra el registro, distinción. Mira los dos renders.
 
 Escribe QA_REPORT.md con las tres secciones y las señales del Slop Score, añade la fila publicada a design/REFERENCE_LOG.md e informa: las referencias y qué cambiaron, las tres direcciones y por qué ganó una, los resultados de las puertas, el Slop Score, lo abierto, lo que no pudiste verificar. Nunca escribas «verificado» sobre algo que no renderizaste.
 ```

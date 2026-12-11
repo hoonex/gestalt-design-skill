@@ -17,6 +17,18 @@ Lege vor dem Erkunden der Layouts einen leichten Gestaltungsvertrag fest. Gibt e
 
 Bei substanzieller visueller Gestaltung suchst du vor der Richtungsentscheidung selbst Referenzen: eine visuelle Frage formulieren, einen nahen und einen kontrastierenden Präzedenzfall suchen und die echten Quellen öffnen. Führe das Explorationsprotokoll des Leitfadens und bilde deine eigene Design-These vor der Umsetzung. Ist Browsen nicht möglich, sag es und arbeite mit einer ausdrücklich ungeprüften Richtung weiter; gelieferte oder mitgelieferte Links belegen keine eigene Recherche.
 
+### Drei Dinge herausziehen, nicht einen Namen nennen
+
+Eine Richtung, die eine Referenz zitiert und dann denselben Bildschirm ausliefert wie jede andere, hat die Referenz nicht benutzt; sie hat ihren eigenen Standard angezogen. Zieh genau drei Dinge aus der Quelle, die du geöffnet hast, denn drei sind es, die den Weg in den Code überleben:
+
+| Was du ziehst | Was du notierst | Wie es als Zahl klingt |
+| --- | --- | --- |
+| Typoverhältnis | die Display-Größe gegen die Fließtext-Größe, und wo der Sprung sitzt | „84 px über 17 px, 4,9×, der Sprung zwischen der Aussage und ihrer einen Zeile Beweis“ |
+| Skelett | wie der erste Bildschirm geteilt ist, welche Seite Gewicht trägt, wie weit die Arbeit reicht | „7:5 geteilt bei 1120 px von 1280, die linke Spalte endet auf 62 % Höhe, die Arbeitsfläche läuft bis zur rechten Kante“ |
+| Eine lebende Technik | die Bewegung, das Licht oder das Material, das den Bildschirm nach etwas aussehen lässt, das gemacht ist, und die Eigenschaft, die es erzeugt | „die Platte läuft beim Scrollen 40 ms hinter ihrem eigenen Schatten her, deshalb liest sie sich als vom Boden abgehoben“ |
+
+Schreib die drei Zeilen mit URL, Öffnungsdatum und Viewport in `DESIGN.md` neben die Seite und bring jede Zeile in eine Codezeile: das Verhältnis als `clamp()`-Paar, die Teilung als `grid-template-columns`, die Technik als die Eigenschaft, die tatsächlich bewegt oder beleuchtet. Eine Zeile, die nie im Stylesheet ankommt, ist eine Notiz über eine fremde Seite; extrahiert ist sie, wenn der Code ihr seine Form schuldet. Unter dem Orchestrator in Abschnitt 9 gehören dieselben drei Zeilen in `DESIGN_PLAN.md`. Lassen sich die Zeilen nicht aus Quellen füllen, die du geöffnet hast, hast du ein Moodboard, und die Richtung ist noch nicht spezifiziert.
+
 Wo nachzusehen ist, steht im [Referenzverzeichnis](references/reference-directory.md): sechzig Orte, nach Situation geordnet, mit ihrer kostenlosen Spanne.
 
 ### Material wird gesucht, nicht mitgeschleppt
@@ -167,6 +179,20 @@ Welche These auch immer, halte diese Untergrenzen. Jede ist ein Wahrnehmungsmech
 - **Drückbar heißt drückbar.** Was ein Finger trifft, wirkt erhaben und sinkt beim Drücken ein: `scale(.97)` mit 1 px nach unten und engerem Schatten, 120–160 ms — schnell genug, um den Druck innerhalb der 400-ms-Schwelle zu quittieren. Hover hebt 1–2 px in 180 ms. Bewegung nutzt eine Feder oder `cubic-bezier(.22,1,.36,1)` zwischen 180 und 260 ms; `prefers-reduced-motion` respektieren und nie animieren, was den Fokus bewegt.
 - **Abstandsrhythmus.** Eine Skala mit fünf bis sieben Stufen (4, 8, 12, 20, 32, 52). Nähe liest sich nur, wenn der Abstand zwischen Gruppen den inneren übersteigt, halte das Verhältnis also bei 2:1 oder mehr; die Skala ist das Instrument, das das Verhältnis sichtbar macht.
 
+### Zurückhaltung ist nicht Belanglosigkeit
+
+Den Slop zu entfernen macht den Bildschirm nicht; es hört nur auf, dass er eine Vorlage ist. Eine Seite, die das Dekor weglässt, ohne Spannung an seine Stelle zu setzen, liest sich als erster Entwurf — fast schwarzer Grund, drei Haarlinien, eine linksbündige Spalte, kein Objekt —, und sie scheitert aus demselben Grund wie ein Drei-Karten-Raster: niemand hat etwas entschieden. Zurückhaltung heißt Abwesenheit von Lärm, nicht Abwesenheit von Kontrast. Halte den Lärm draußen und setze die Spannung dorthin, wo das Auge zuerst landet.
+
+Drei Spannungen, jede auf dem ersten Bildschirm gemessen, keine davon eine Stiloption:
+
+| Spannung | Was du baust | Wie du sie am Render abliest |
+| --- | --- | --- |
+| Extremes Typomaß | wo der erste Bildschirm eine Botschaft trägt, Display bei 4× Fließtext oder mehr, und der Sprung komponiert, statt dass eine Überschrift über einem Absatz ruht | größte Größe ÷ Fließtextgröße (`audit.mjs --render` meldet sie als displayRatio); unter 2,5× trägt eine Größe zwei Gewichte |
+| Asymmetrie und Dichte | ein Band nahe 8:2 Inhalt zu Luft, eine Arbeitsfläche nahe 9:1, eine Teilung von 1:2 oder 2:1, die bei 390 px noch ungleich ist, eine dichte Region neben einer stillen | die beiden Spaltenbreiten als Verhältnis, Zeilen pro Band, ob das Verhältnis den Breakpoint überlebt |
+| Ein lebendes Medium | eine Fläche, die antwortet: Licht aus einer echten Richtung, Korn, das sich mit dem Scrollen verschiebt, ein Schatten, der länger wird, während das Objekt sich hebt, eine Feder, die um zwei oder drei Pixel überschwingt | nenne die Eigenschaft, die sich ändert, und ihren Antrieb — Zeiger, Scrollen, Zeit oder Daten |
+
+Ein Formular, eine Quittung oder ein Dokument verdient das dritte ebenfalls — Papierkorn, Tinte, die an einer gedrückten Kante zusammenläuft, ein Feld, das sich setzt statt zu schnappen. „Nichts bewegt sich, weil das Thema ernst ist“ ist nur als geschriebener Satz in `DESIGN.md` erlaubt, der benennt, was die Stille für dieses Thema tut, und dann tragen die anderen beiden Spannungen den ersten Bildschirm allein. Keine der drei kauft eine Ausnahme von Kontrast, Fokus oder Zielgröße: die Spannung ist Komposition, und eine Leitplanke biegt sich nicht für Komposition.
+
 ### Farbanteil: 60–30–10, und der Akzent unter einem Zehntel
 
 Farbe wird als Fläche gelesen, bevor sie als Farbton gelesen wird, also zählt mehr, wie viel jede einnimmt, als welche zusammenpassen. Die Regel aus Druck und Innenarchitektur ist 60–30–10: rund 60 % ein dominantes Neutral oder ein Grund, 30 % ein tragender Ton, 10 % der Akzent. Ein ruhigeres 70–25–5 ist dieselbe Regel für eine Seite, die zurückhaltend statt lebhaft wirken soll. Beides sind Konventionen. Keine Konvention ist der Mechanismus dahinter — die Kraft des Akzents ist seine Seltenheit, der Isolierungseffekt aus Abschnitt 3 — und eine Seite verliert sie, ohne dass etwas kaputt aussieht.
@@ -191,6 +217,20 @@ Wähle das Schema nach der Aufgabe, nicht nach dem Geschmack.
 | Triade | drei gleichmäßig verteilte Töne | verspielte, kindliche, redaktionell laute Bildschirme | einer der drei ist der Akzent und die anderen zwei leben in den 30 %; drei in Akzentstärke sind ein Karneval |
 
 Der Ton trägt nie allein Bedeutung (Abschnitt 2.3), und kein Anteil in diesem Abschnitt geht vor Kontrast: ein 5-%-Akzent, der Text trägt, braucht weiterhin 4,5:1 gegen das, was dahinter liegt. Im dunklen Thema halten die Bänder, aber der Akzent braucht mehr Chroma und etwas mehr Fläche, um mit demselben Gewicht zu lesen, und ein Grund, der einige Grad zum Farbton des Akzents getönt ist, hält ein dunkles Paar zusammen.
+
+### Ein Mechanismus, an den man sich erinnert
+
+Eine Informationsliste mit einem schlichten `<input>` unter jeder Zeile ist ein Schema im Stylesheet: nichts daran lehrt den Leser etwas, das der Text nicht schon gesagt hätte. Benenne vor dem Layout die eine Sache, die diese Seite tut und keine Vorlage könnte, gebaut aus dem Material des Themas:
+
+| Die Seite handelt von | Ein Mechanismus aus ihrem Material |
+| --- | --- |
+| Klang | die Eingabe wird gehört, bevor sie bestätigt wird: der Wert klingt als Ton zurück, und das Feld zeigt seine eigene Wellenform |
+| Tiefe, Geologie, Archiv | Scrollen ist der Aushub: jedes Band bewegt sich in eigenem Tempo, und die Naht der Schicht darüber bleibt an der Oberkante sichtbar |
+| Licht, Optik, Bildschirme | der Zeiger ist die Lichtquelle: Flächen werden von dort beleuchtet, wo er ruht, und ein gedrücktes Bedienelement behält seinen Schatten in dieser Richtung |
+| Gewicht, Fracht, Geld | die Summe ist das Objekt: sie zu ziehen verteilt sie auf Zeilen, und die Zeilen verformen sich unter dem, was sie tragen |
+| Text, Akten, Recht | der Rand ist der Mechanismus: eine an Ort und Stelle geöffnete Klausel verengt die Zeilenlänge, statt die Seite zu verdecken |
+
+Drei Bedingungen halten ihn: er ist **bedienbar oder informativ** — das einzige Merkmal einer Merkmalssuche, kein Ornament, das darüber gemalt ist; er **funktioniert ohne Zeiger**, Tastatur und Touch erreichen denselben Zustand, und reduzierte Bewegung zeigt diesen Zustand, statt ihn zu entfernen; und er **läuft auf dem echten Inhalt**, nicht auf einem Demo-Array, das beim ersten leeren Zustand zusammenfällt. Einer pro Seite: ein zweiter Mechanismus konkurriert mit dem ersten, und der Leser behält keinen. Er steht vor dem Code in `DESIGN.md`, mit einem Satz dazu, was er für den Nutzer ändert — „die Sachbearbeitung sieht die Summe wandern, während sie verteilt, deshalb zeigt sich eine vertippte Zeile vor dem Absenden“. Hat das Briefing wirklich nichts, woraus ein Mechanismus entstehen kann, muss dieser Satz es sagen; eine Seite über Karten, Geld, Zeit, Klang, Licht, Text oder Körper hat fast immer eines.
 
 ### Bewegung ist Zustand, nicht Dekoration
 
@@ -231,7 +271,7 @@ Quelle: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-
 
 Eine ordentliche Komposition kann austauschbar bleiben. In einem geschmacksgeführten Briefing prüfe vier Dimensionen getrennt: **Komposition** (wird jeder Abschnitt eine Karte, frag welche Grenze echte Zugehörigkeit ist), **Spezifik** (schreib jeden Text um, der auch zu einem anderen Produkt passen würde; ein Motiv aus dieser Domäne schlägt mehrere Floskeln), **Handwerk** (Typorythmus, Ausrichtung, Abstand und Kontrast über Zustände; die vier Tells oben auf demselben Bildschirm erneut anwenden) und **Abschluss** (leer, beschäftigt, Fehler, Wiederherstellung). Halte eine konkrete Änderung und ein bewusstes Behalten fest, einschließlich des Ornaments, das die einfachere Alternative schlägt.
 
-Behalte genau ein unverwechselbares visuelles Gerät pro Bildschirm, abgeleitet aus einem Objekt, Material oder Datum des Produkts. Es muss bedienbar oder informativ sein — das einzigartige Merkmal einer Merkmalssuche, nicht Dekoration darüber. Dann bewerte Handwerk und Nutzbarkeit getrennt: Typorythmus, Ausrichtung, Zurückhaltung und Konsistenz über Zustände für das Handwerk; Hierarchie, Klarheit der Aktion, Barrierefreiheit und Aufgabenfluss für die Nutzbarkeit. Ein visuell aufregender Kandidat, der eine kritische Aufgabe bricht, gewinnt nicht — behalte seine eine starke Idee für eine Überarbeitung, statt den ganzen Entwurf auszuliefern.
+Behalte genau ein unverwechselbares visuelles Gerät pro Bildschirm, abgeleitet aus einem Objekt, Material oder Daten des Produkts: den Mechanismus aus Abschnitt 5, wo die Seite einen verdient, und ein Flächenzeichen — eine Linie, eine Textur, ein Farbband — nur dort, wo sie keinen verdient. So oder so muss es bedienbar oder informativ sein — das einzigartige Merkmal einer Merkmalssuche, nicht Dekoration darüber. Dann bewerte Handwerk und Nutzbarkeit getrennt: Typorythmus, Ausrichtung, Zurückhaltung und Konsistenz über Zustände für das Handwerk; Hierarchie, Klarheit der Aktion, Barrierefreiheit und Aufgabenfluss für die Nutzbarkeit. Ein visuell aufregender Kandidat, der eine kritische Aufgabe bricht, gewinnt nicht — behalte seine eine starke Idee für eine Überarbeitung, statt den ganzen Entwurf auszuliefern.
 
 ## 7. Die gewählte Richtung prüfen
 
@@ -270,10 +310,10 @@ Wenn die Arbeit eine ganze Seite oder eine App-Hülle ist, wenn mehrere Abschnit
 **Slop-Score.** Eine Zahl dafür, wie viel der Seite generisch ist, auf der Skala der Slop-Detektoren: unter 5 % besteht die Seite. Score = Σ Signalgewichte ÷ (3 × Abschnitte) × 100. Label über der Überschrift, kursives Wort, dekorative Nummer und Pfeil wiegen 1, eine Überschrift aus dem generischen Lexikon 2, Vorlagentext wie „Everything you need“ oder „Built for modern teams“ 2, ein wiederholtes identisches Dreispalten-Kartenraster 3, ein Innenabstand und Radius auf jeder Fläche 2, ein Verlaufsklecks oder Violettblau-Hero als Hauptgerät 3, Fülltext, Stock-Iconfamilien, drei identische aufeinanderfolgende Bänder und dekorative Bewegung 1–2. Verboten, außer das Gebiet benutzt das Wort wörtlich: empower, seamless, next-generation, revolutionize, unlock, elevate, supercharge, cutting-edge, game-changing, effortless, „the future of X“, „X, reimagined“. Ein Satz, der unverändert auf einer Wettbewerberseite stehen könnte, ist für sich ein Signal.
 
 1. **Der Referenz-Scout** liest `design/REFERENCE_LOG.md` und schreibt `REFERENCE_SCOUT.md`: drei bis fünf wirklich geöffnete Referenzen, mindestens zwei neu im Journal und aus mindestens zwei Verzeichnissen (Landing-Galerien, Bewegungs- und Interaktionsnotizen, echte Produktabläufe, Komponentenspezifikationen), je mit Raster, Dichte, Typografie, Material, Interaktion, Bewegung, drei Gebietswörtern, einem Mechanismus zum Übernehmen und einem zum Verwerfen, und was alle teilen. Kein Layout, keine Richtung, kein Code. Zitiere keine Seite, die du nicht geöffnet hast.
-2. **Der Art Director** schreibt `DESIGN_PLAN.md` und keinen Implementierungscode: drei Richtungen mit der Fünf-Achsen-Tabelle aus §4 und je einem riskanten Zug, den Kompromiss und die Wahl, die Bandkarte, Tokens mit Untergrenzen, jeden Zustand, ein Signaturdetail, ein Lexikon aus acht bis zwölf Gebietswörtern mit fünf verbotenen Wendungen, das Layout-Wiederholungsbudget — höchstens ein gleichförmiges Raster, keine wiederholte Bandkomposition, mindestens eine echte UI-Fläche —, die verbotenen Züge und die Konvergenz- und Slop-Prüfung mit geschätztem Score. Er erklärt Absicht, nicht Taktungen.
+2. **Der Art Director** schreibt `DESIGN_PLAN.md` und keinen Implementierungscode: drei Richtungen mit der Fünf-Achsen-Tabelle aus §4 und je einem riskanten Zug, die drei Extraktionen aus §1, den Kompromiss und die Wahl, die Bandkarte, Tokens mit Untergrenzen, jeden Zustand, ein Signaturdetail und seinen Mechanismus, ein Lexikon aus acht bis zwölf Gebietswörtern mit fünf verbotenen Wendungen, das Layout-Wiederholungsbudget — höchstens ein gleichförmiges Raster, keine wiederholte Bandkomposition, mindestens eine echte UI-Fläche —, die verbotenen Züge und die Konvergenz- und Slop-Prüfung mit geschätztem Score. Er erklärt Absicht, nicht Taktungen.
 3. **Spezifikations- und Motion-Verantwortlicher laufen parallel** und übergeben gemeinsam: `CONTRACT.md` mit Tokenblock, Hülle, Primitiven, Breakpoints und Kantenarithmetik; `MOTION.md` mit jedem Ereignis, seiner Choreografie, seiner benannten Persönlichkeit und seinem Endzustand bei reduzierter Bewegung, im Besitz allen Bewegungscodes. Keiner ändert Komposition oder Text. Der Vertrag friert ein, wenn beide geliefert haben.
 4. **Bauende**, zwei bis vier, bauen zuerst einen Pilotabschnitt, auditieren ihn und verteilen sich dann je eine Abschnittsgruppe gegen die drei Dokumente. Keiner fügt Farbe, Radius, Größe, Abhängigkeit, Keyframe oder Textzeile hinzu, und Text kommt nur aus dem Lexikon.
-5. **Drei Gates**, in dieser Reihenfolge: **A** Zahlen und Slop (`scripts/audit.mjs` bei 360 und 1280, Slop-Score unter 5 % mit Signalliste), **C** echte Nutzung (Tastatur, Touch, 200 % Zoom, Zustände, reduzierte Bewegung), **B** Wahrnehmung (erster Blick, Zusammenkneifen, Graustufen, Signatur, riskanter Zug, echte Fläche, Text, Zweck der Bewegung, Konvergenz, Unterscheidbarkeit). Die Seite besteht nur, wenn alle drei bestehen, und Gate B schickt eine bloß saubere Seite zurück.
+5. **Drei Gates**, in dieser Reihenfolge: **A** Zahlen und Slop (`scripts/audit.mjs` bei 360 und 1280, Slop-Score unter 5 % mit Signalliste), **C** echte Nutzung (Tastatur, Touch, 200 % Zoom, Zustände, reduzierte Bewegung), **B** Wahrnehmung (erster Blick, Zusammenkneifen, Graustufen, Spannung, Signatur, riskanter Zug, echte Fläche, Text, Zweck der Bewegung, Konvergenz, Unterscheidbarkeit). Die Seite besteht nur, wenn alle drei bestehen, und Gate B schickt eine bloß saubere Seite zurück.
 
 Jede Rolle wendet dieses Dokument mit weniger Freiheit an, deshalb sprechen die Artefakte dieselbe Sprache: §4 für Richtungen, §5 für Handwerk, §6 für Tells und Konvergenz, §7 für den Render, §8 für die Kantenarithmetik. Lege die Artefakte im Projekt neben der Seite ab, nicht im Skill-Ordner.
 
@@ -283,7 +323,7 @@ Startprompt, für eine Mehragenten-Umgebung oder einen Agenten in getrennten Dur
 Führe einen Seitenbau unter dem Gestalt-Orchestrator aus (SKILL.md Abschnitt 9, references/orchestrator.md).
 Ziel: <Seite>. Briefing: <was sie tun muss, für wen, das eine Missverständnis>. Breiten: 360 und 1280. Slop-Score unter 5 %.
 1. Referenz-Scout: lies design/REFERENCE_LOG.md und schreibe REFERENCE_SCOUT.md aus drei bis fünf geöffneten Referenzen, zwei davon neu; kein Layout, kein Code.
-2. Art Director: DESIGN_PLAN.md mit drei Richtungen, Fünf-Achsen-Tabelle, je einem riskanten Zug, Bandkarte, Tokens, Zuständen, einem Signaturdetail, Textlexikon und Layout-Wiederholungsbudget; kein Implementierungscode.
+2. Art Director: DESIGN_PLAN.md mit drei Richtungen, Fünf-Achsen-Tabelle, je einem riskanten Zug, den drei Extraktionen, Bandkarte, Tokens, Zuständen, einem Signaturdetail und seinem Mechanismus, Textlexikon und Layout-Wiederholungsbudget; kein Implementierungscode.
 3. Spezifikations- und Motion-Verantwortlicher parallel: CONTRACT.md und die Hülle; MOTION.md mit jedem Ereignis und seinem Endzustand bei reduzierter Bewegung.
 4. Bauende: Pilotabschnitt auditiert, dann zwei bis vier Bauende je Abschnittsgruppe; keine neuen Tokens, keine neue Bewegung, Text aus dem Lexikon.
 5. Gates: A Zahlen und Slop bei 360 und 1280, C echte Nutzung mit Tastatur und Touch, B Wahrnehmung auf beiden Rendern. Alle drei bestehen oder die Seite geht zurück.

@@ -17,6 +17,18 @@ Set a lightweight design contract before exploring layouts. Follow the project's
 
 For a substantial visual design, discover references yourself before settling on a direction: define a visual question, search for an adjacent precedent and a contrasting one, and open the actual sources. Use the playbook's discovery record and make your own design thesis before implementation. If browsing is unavailable, say so and continue with an explicitly unverified direction; supplied or bundled links do not demonstrate independent discovery.
 
+### Extract three things, not a name
+
+A direction that cites a reference and then ships the same screen as every other direction has not used the reference; it has dressed its own default. Take exactly three things out of the source you opened, because three is what survives the trip into code:
+
+| Extraction | What to write down | What it reads like as a number |
+| --- | --- | --- |
+| Type ratio | the display size against the body size, and where the jump happens | "84 px over 17 px, 4.9×, the jump set between the claim and its one line of proof" |
+| Skeleton | how the first screen is split, which side carries weight, how far the work reaches | "7:5 split at 1120 px of 1280, left column stopping at 62 % height, work surface running to the right edge" |
+| One living technique | the motion, light or material that makes the screen feel made of something, and the property that produces it | "the plate trails its own shadow by 40 ms on scroll, so it reads as lifted off the ground" |
+
+Write the three rows into `DESIGN.md` beside the page, with the URL, the date you opened it and the viewport, then carry each row into a line of code: the ratio as a `clamp()` pair, the split as `grid-template-columns`, the technique as the property that actually moves or lights it. A row that never reaches the stylesheet is a note about someone else's site; the extraction happened when the code owes its shape to it. Under the orchestrator in section 9 the same three rows belong in `DESIGN_PLAN.md`. If the rows cannot be filled from sources you opened, you have a mood board and the direction is not specified yet.
+
 For where to look, the [reference directory](references/reference-directory.md) lists sixty sites checked site by site, by situation, with what each is free for.
 
 ### Assets are sourced, not bundled
@@ -167,6 +179,20 @@ Whichever thesis you pick, hold these floors. Each one is a perceptual mechanism
 - **Pressable means pressable.** Anything a finger can hit looks raised and depresses on press: `scale(.97)` with 1 px down and a tighter shadow, 120–160 ms — fast enough to acknowledge the press inside the 400 ms threshold. Hover lifts 1–2 px over 180 ms. Motion uses a spring or `cubic-bezier(.22,1,.36,1)` between 180 and 260 ms; respect `prefers-reduced-motion` and never animate something that moves focus.
 - **Spacing rhythm.** One scale of five to seven steps (4, 8, 12, 20, 32, 52). Proximity only reads when the gap between groups exceeds the gap inside them, so hold that ratio at 2:1 or more; a spacing scale is the instrument that makes the ratio visible.
 
+### Restraint is not blandness
+
+Removing the slop does not make the screen; it only stops the screen from being a template. A page that drops the decoration without putting tension in its place reads as a first draft — a near-black ground, three hairlines, one left-aligned column, no object — and it fails for the same reason a three-card grid does: nobody decided anything. Restraint is the absence of noise, not the absence of contrast. Keep the noise out and put the tension where the eye lands first.
+
+Three tensions, each measured on the first screen, none of them a style option:
+
+| Tension | What to build | Read it off the render |
+| --- | --- | --- |
+| Extreme type scale | where the first screen carries one message, a display at 4× body or more, with the jump doing the composing instead of a heading resting above a paragraph | largest size ÷ body size (`audit.mjs --render` reports it as displayRatio); below 2.5× is one size wearing two weights |
+| Asymmetry and density | one band near 8:2 content to air, one work surface near 9:1, a split of 1:2 or 2:1 that is still unequal at 390 px, a dense region beside a quiet one | the two column widths as a ratio, items per band, whether the ratio survives the breakpoint |
+| A living medium | one surface that answers: light from a real direction, grain that shifts with scroll, a shadow that lengthens as the object lifts, a spring that overshoots by two or three pixels | name the property that changes and its driver — pointer, scroll, time or data |
+
+A form, a receipt or a document earns the third one too — paper grain, ink pooling at a pressed edge, a field that settles rather than snaps. "Nothing moves because the subject is serious" is allowed only as a written sentence in `DESIGN.md` naming what the stillness does for this subject, and then the other two tensions carry the first screen alone. None of the three buys an exception from contrast, focus or target size: the tension is composition, and a guardrail does not bend for composition.
+
 ### Colour proportion: 60–30–10, and the accent under a tenth
 
 Colour is read as area before it is read as hue, so how much of each is on the screen matters more than which ones pair. The rule, taken from print and interior design, is 60–30–10: about 60 % one dominant neutral or ground, 30 % a supporting tone, 10 % the accent. A quieter 70–25–5 is the same rule for a screen meant to feel restrained rather than vivid. Both are conventions. What is not a convention is the mechanism behind them — the accent's strength is its scarcity, the isolation effect from section 3 — and a page loses it without anything looking broken.
@@ -191,6 +217,20 @@ Pick the scheme by the job, not by taste:
 | Triadic | three hues spaced evenly around the wheel | playful, childlike, editorial-loud | one of the three is the accent and the other two live inside the 30 %; three at accent strength is a carnival |
 
 Hue never carries meaning alone (section 2.3), and no ratio in this section outranks contrast: a 5 % accent that holds text still needs 4.5:1 against what is behind it. In a dark theme the bands hold, but the accent needs more chroma and slightly more area to read at the same weight, and a ground tinted a few degrees toward the accent's hue is what keeps a dark pair coherent.
+
+### One mechanism the page is remembered by
+
+An information list with a plain `<input>` under each row is a schema wearing a stylesheet: nothing on it teaches the reader anything the copy did not already say. Before the layout, name the one thing this page does that no template could, built out of the subject's own material:
+
+| The page is about | A mechanism from its material |
+| --- | --- |
+| sound | the input is heard before it is committed: the value plays back as a tone and the field shows its own waveform |
+| depth, geology, archive | scroll is the dig: each band moves at its own rate and the seam of the layer above stays visible at the top edge |
+| light, optics, screens | the pointer is the light source: surfaces are lit from where it rests, and a pressed control keeps its shadow in that direction |
+| weight, freight, money | the total is the object: dragging it allocates it into rows, and the rows deform under what they carry |
+| text, records, law | the margin is the mechanism: a clause opened in place narrows the measure instead of covering the page |
+
+Three constraints hold it down. It is **operable or informative** — the unique item in a feature search, not an ornament painted over one; it **survives without a pointer**, with keyboard and touch reaching the same state and reduced motion showing that state rather than removing it; and it **runs on the real content**, not on a demo array that collapses at the first empty state. One per page: a second mechanism competes with the first and the reader keeps neither. It is written into `DESIGN.md` before the code, with one sentence on what it changes for the user — "the operator watches the total move as they allocate it, so a mistyped row shows before submit". If the brief genuinely has nothing to make a mechanism from, that sentence has to say so; a page about maps, money, time, sound, light, text or bodies almost always has one.
 
 ### Motion is state, not decoration
 
@@ -231,7 +271,7 @@ Source: [Contra Labs, Frontier Design](https://contralabs.com/research/frontier-
 
 A tidy composition can still feel interchangeable. In a taste-led brief, check four dimensions separately: **composition** (if every section becomes a card, ask which boundary is a real membership), **specificity** (rewrite any copy that could fit another product; one motif from this domain beats several flourishes), **craft** (type rhythm, alignment, spacing and contrast across states; run the four tells above against the same screen), and **finish** (empty, busy, failure and recovery states). Record one concrete edit and one deliberate keep — including the ornament that beats the simpler alternative.
 
-Keep exactly one distinctive visual device per screen, derived from the product's own object, material or data. It must be operable or informative — the unique feature in a feature search, not decoration on top. Then judge craft and usability separately: type rhythm, alignment, restraint and consistency across states for craft; hierarchy, action clarity, accessibility and task flow for usability. A visually exciting candidate that breaks a critical task does not win — keep its one strong idea for a revision rather than shipping the whole draft.
+Keep exactly one distinctive visual device per screen, derived from the product's own object, material or data: the mechanism from section 5 where the page earns one, and a surface sign — a rule, a texture, a colour band — only where it does not. Either way it must be operable or informative — the unique feature in a feature search, not decoration on top. Then judge craft and usability separately: type rhythm, alignment, restraint and consistency across states for craft; hierarchy, action clarity, accessibility and task flow for usability. A visually exciting candidate that breaks a critical task does not win — keep its one strong idea for a revision rather than shipping the whole draft.
 
 ## 7. Verify the chosen direction
 
@@ -270,10 +310,10 @@ When the work is a whole page or app shell, when several sections have to hold o
 **Slop Score.** A number for how much of the page is generic, on the scale slop detectors publish: the page passes under 5%. Score = Σ signal weights ÷ (3 × sections) × 100, with each eyebrow, italic word, decorative number and arrow at 1, a generic-lexicon headline at 2, template copy such as "Everything you need" or "Built for modern teams" at 2, an identical three-column card grid repeated at 3, one padding and one radius on every surface at 2, a gradient blob or violet-blue hero as the main device at 3, filler copy, stock icon families, three identical consecutive bands and decorative motion at 1–2 each. Banned unless the domain uses the word literally: empower, seamless, next-generation, revolutionize, unlock, elevate, supercharge, cutting-edge, game-changing, effortless, "the future of X", "X, reimagined". A sentence that could sit on a competitor's page unchanged is a signal on its own.
 
 1. **Reference Scout** reads `design/REFERENCE_LOG.md` and writes `REFERENCE_SCOUT.md`: three to five references actually opened, at least two new to the log and from at least two directories (landing galleries, motion and interaction notes, real product flows, component specs), each with grid, density, type, material, interaction, motion, three domain words, one mechanic to adopt and one to reject, then what all of them share. No layout, no direction, no code. Never cite a site you did not open.
-2. **Art Director** writes `DESIGN_PLAN.md` and no implementation code: three directions with the §4 five-axis table and one risky move each, the tradeoff and the choice, the band map, tokens with floors, every state, one signature detail, a copy lexicon of eight to twelve domain words with five banned generics, the layout repetition budget — one uniform grid at most, no repeated band composition, at least one real UI surface — the forbidden moves, and the convergence and slop audit with a predicted score. It sets intent, not timings.
+2. **Art Director** writes `DESIGN_PLAN.md` and no implementation code: three directions with the §4 five-axis table and one risky move each, the three extractions from §1, the tradeoff and the choice, the band map, tokens with floors, every state, one signature detail and its mechanism, a copy lexicon of eight to twelve domain words with five banned generics, the layout repetition budget — one uniform grid at most, no repeated band composition, at least one real UI surface — the forbidden moves, and the convergence and slop audit with a predicted score. It sets intent, not timings.
 3. **Spec owner and motion owner run in parallel** and hand over together: `CONTRACT.md` with the token block, shell, primitives, breakpoints and edge arithmetic, and `MOTION.md` with every event, its choreography, its named personality and its reduced-motion end state, owning all motion code. Neither changes composition or copy. The contract freezes when both have delivered.
 4. **Builders**, two to four, build one pilot section first, audit it, then fan out one section group each against the three documents. No builder adds a colour, radius, size, dependency, keyframe or copy line, and copy comes only from the lexicon.
-5. **Three gates**, in this order: **A** numbers and slop (`scripts/audit.mjs` at 360 and 1280, Slop Score under 5% with its signals listed), **C** real use (keyboard, touch, 200% zoom, states, reduced motion), **B** perception (first glance, squint, grayscale, signature, risky move, real surface, copy, motion purpose, convergence, distinctiveness). A build passes only when all three pass, and gate B sends back a page that is merely clean.
+5. **Three gates**, in this order: **A** numbers and slop (`scripts/audit.mjs` at 360 and 1280, Slop Score under 5% with its signals listed), **C** real use (keyboard, touch, 200% zoom, states, reduced motion), **B** perception (first glance, squint, grayscale, tension, signature, risky move, real surface, copy, motion purpose, convergence, distinctiveness). A build passes only when all three pass, and gate B sends back a page that is merely clean.
 
 Every role applies this document with less freedom, so the artifacts speak the same language: §4 for directions, §5 for craft, §6 for the tells and convergence, §7 for the render, §8 for the edge arithmetic. Put the artifacts in the project next to the page, not in the skill folder.
 
@@ -283,7 +323,7 @@ Prompt to start it, for a multi-agent harness or for one agent running separate 
 Run a page build under the Gestalt orchestrator (SKILL.md section 9, references/orchestrator.md).
 Target: <page>. Brief: <what it must do, for whom, the one misread>. Widths: 360 and 1280. Slop Score under 5%.
 1. Reference Scout: read design/REFERENCE_LOG.md, then REFERENCE_SCOUT.md from three to five references you opened, two of them new; no layout, no code.
-2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, band map, tokens, states, one signature detail, copy lexicon and layout repetition budget; no implementation code.
+2. Art Director: DESIGN_PLAN.md with three directions, the five-axis table, one risky move each, the three extractions, band map, tokens, states, one signature detail and its mechanism, copy lexicon and layout repetition budget; no implementation code.
 3. Spec owner and motion owner in parallel: CONTRACT.md and the shell; MOTION.md with every event and its reduced-motion end state.
 4. Builders: pilot section audited, then two to four builders by section group; no new tokens, no new motion, copy from the lexicon.
 5. Gates: A numbers and slop at 360 and 1280, C real use by keyboard and touch, B perception on both renders. All three pass or the page goes back.

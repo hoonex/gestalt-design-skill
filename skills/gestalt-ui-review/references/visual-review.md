@@ -1,6 +1,6 @@
 # Visual review loop
 
-1. **Look at the source.** Render the actual reference page or open a published screenshot or recording frame. Inspect the visual itself, not just its existence. Log URL, artifact or timestamp, viewport/state when known, one visible observation, and what to adopt or reject. Search results, text, DOM and a screenshot saved but never viewed do not qualify. If the live page is blocked, use an attributable screenshot, a permitted fixture, or another credible source. If no visual is inspectable, mark that limitation; do not invent a visual observation.
+1. **Look at the source.** Render the actual reference page or open a published screenshot or recording frame. Inspect the visual itself, not just its existence. Log URL, artifact or timestamp, viewport/state when known, one visible observation, and what to adopt or reject — and the three extractions from SKILL.md §1, type ratio, skeleton and living technique, written as numbers. Search results, text, DOM and a screenshot saved but never viewed do not qualify. If the live page is blocked, use an attributable screenshot, a permitted fixture, or another credible source. If no visual is inspectable, mark that limitation; do not invent a visual observation.
 
    When a reference is cited as perceptual evidence, note what it actually shows: a controlled measurement (Brumby & Zhuang's search times, Zheng's eye tracking, Cockburn's peak–end), a small directional study, or a convention. Do not spend a lab finding as proof that this screen got better.
 
@@ -21,6 +21,20 @@
 For an open-ended visual brief, try changing only the product name and headline in the first viewport to an unrelated product. If the composition, supporting copy and visual device still work essentially unchanged, do not mark craft as improved just because functionality passed or two concepts looked different. Show one alternative organized around a real product object, action, or state. Compare equal-state renders, identify the one design decision that could not be carried over unchanged, and record the tradeoff. A quiet layout, serif title, round corners or decorative detail can stay if it serves this brief. Do not solve this by banning motifs.
 
 Use references with contrasting visual grammars, not two component pages from the same system only. They can support the same functional principle; the second needs to challenge how that principle might be presented. Note which reference idea you rejected and why.
+
+## The beginner-draft check
+
+A render can pass every floor and still be a beginner's draft: no slop, nothing decided. Run this on the first screen before the finish gate, and send the page back to SKILL.md §1 and §5 on any fail.
+
+| Check | A fail looks like | A pass |
+| --- | --- | --- |
+| The reference is visible | the screen could be the last three projects with new words, and nothing on it points back to a source you opened | within three seconds of looking, you can name which source each of the three extractions came from — type ratio, skeleton, living technique — and point to where each one landed in the render |
+| Type scale | one size in two weights, or a heading 1.3× its paragraph | 4× body or more where the screen carries one message, 2.5× at least where it is a work surface |
+| Density | every band at the same padding, the same column width and the same air | one 8:2 band against one 9:1 surface, or an unequal split that is still unequal after reflow |
+| Living medium | the only thing that moves is a hover colour | one named property changing under one named driver |
+| Mechanism | list plus input, cards plus chevrons: the structure the domain arrived with | one interaction made of the subject's material, reachable by keyboard and touch, and alive in the empty state |
+
+"It is clean, so it ships" is the failure this check exists for: a 0 % slop score with no tension means every decision went into not being wrong. Report the five rows as pass, fail or unverified, and treat a fail as a return to the brief and the direction, not as a polish pass.
 
 ## The finish gate
 

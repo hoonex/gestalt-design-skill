@@ -17,6 +17,18 @@ Fixez un contrat de design léger avant d'explorer les maquettes. Suivez le syst
 
 Pour un design visuel substantiel, cherchez vous-même des références avant d'arrêter une direction : posez une question visuelle, cherchez un précédent proche et un autre qui contraste, et ouvrez les sources réelles. Tenez le registre d'exploration du guide et formez votre propre thèse de design avant d'implémenter. Si vous ne pouvez pas naviguer, dites-le et poursuivez avec une direction explicitement non vérifiée ; des liens fournis ou livrés avec la compétence ne prouvent pas une découverte personnelle.
 
+### Extraire trois choses, pas un nom
+
+Une direction qui cite une référence puis livre le même écran que toutes les autres n'a pas utilisé la référence : elle a habillé son propre par défaut. Retirez exactement trois choses de la source que vous avez ouverte, car trois sont ce qui survit au trajet jusqu'au code :
+
+| Extraction | Ce qu'il faut noter | Ce que cela donne en nombres |
+| --- | --- | --- |
+| Rapport typographique | la taille d'affichage face à celle du corps, et l'endroit où le saut se fait | « 84 px contre 17 px, 4,9×, le saut posé entre l'affirmation et sa seule ligne de preuve » |
+| Squelette | comment le premier écran se partage, quel côté porte le poids, jusqu'où va le travail | « partage 7:5 sur 1120 px de 1280, la colonne gauche s'arrête à 62 % de hauteur, la surface de travail va jusqu'au bord droit » |
+| Une technique vivante | le mouvement, la lumière ou la matière qui donne à l'écran l'impression d'être fait de quelque chose, et la propriété qui le produit | « la plaque suit son ombre avec 40 ms de retard au défilement, elle se lit donc décollée du sol » |
+
+Écrivez les trois lignes dans `DESIGN.md` à côté de la page, avec l'URL, la date d'ouverture et le viewport, puis portez chaque ligne dans une ligne de code : le rapport en paire de `clamp()`, le partage en `grid-template-columns`, la technique en la propriété qui déplace ou éclaire réellement. Une ligne qui n'atteint jamais la feuille de style est une note sur le site d'un autre ; l'extraction a eu lieu quand le code lui doit sa forme. Sous l'orchestrateur de la section 9, les mêmes trois lignes vont dans `DESIGN_PLAN.md`. Si les lignes ne se remplissent pas avec des sources que vous avez ouvertes, vous avez un moodboard et la direction n'est pas encore spécifiée.
+
 Pour savoir où regarder, l'[annuaire de références](references/reference-directory.md) réunit soixante sites vérifiés, classés par situation, avec leur portée gratuite.
 
 ### Les ressources se cherchent, elles ne se transportent pas
@@ -167,6 +179,20 @@ Quelle que soit la thèse, tenez ces planchers. Chacun est un mécanisme percept
 - **Appuyable veut dire appuyable.** Ce qu'un doigt peut toucher paraît surélevé et s'enfonce à l'appui : `scale(.97)` avec 1 px vers le bas et une ombre resserrée, 120–160 ms — assez rapide pour accuser l'appui dans le seuil de 400 ms. Le survol se lève de 1–2 px en 180 ms. Le mouvement utilise un ressort ou `cubic-bezier(.22,1,.36,1)` entre 180 et 260 ms ; respectez `prefers-reduced-motion` et n'animez jamais ce qui déplace le focus.
 - **Rythme d'espacement.** Une échelle de cinq à sept pas (4, 8, 12, 20, 32, 52). La proximité ne se lit que si l'écart entre groupes dépasse l'écart interne : tenez ce rapport à 2:1 ou plus ; l'échelle est l'instrument qui rend le rapport visible.
 
+### La retenue n'est pas la fadeur
+
+Enlever le slop ne fait pas l'écran ; cela empêche seulement qu'il soit un gabarit. Une page qui retire l'ornement sans mettre de tension à sa place se lit comme un premier jet — fond presque noir, trois filets, une colonne alignée à gauche, aucun objet — et elle échoue pour la même raison qu'une grille de trois cartes : personne n'a rien décidé. La retenue, c'est l'absence de bruit, pas l'absence de contraste. Gardez le bruit dehors et mettez la tension là où l'œil atterrit d'abord.
+
+Trois tensions, toutes mesurées sur le premier écran, aucune n'étant une option de style :
+
+| Tension | Ce qu'il faut construire | Comment la lire sur le rendu |
+| --- | --- | --- |
+| Échelle typographique extrême | là où le premier écran porte un seul message, un affichage à 4× le corps ou plus, le saut composant au lieu d'un titre posé au-dessus d'un paragraphe | plus grande taille ÷ taille du corps (`audit.mjs --render` le rapporte en displayRatio) ; sous 2,5×, une seule taille porte deux graisses |
+| Asymétrie et densité | une bande proche de 8:2 contenu-air, une surface de travail proche de 9:1, un partage de 1:2 ou 2:1 qui reste inégal à 390 px, une région dense à côté d'une silencieuse | les deux largeurs de colonne en rapport, les éléments par bande, si le rapport survit au point de rupture |
+| Un milieu vivant | une surface qui répond : lumière venue d'une direction réelle, grain qui glisse au défilement, ombre qui s'allonge quand l'objet se soulève, ressort qui dépasse de deux ou trois pixels | nommez la propriété qui change et son moteur — pointeur, défilement, temps ou données |
+
+Un formulaire, un reçu ou un document gagne aussi la troisième — grain de papier, encre qui s'accumule sur un bord pressé, un champ qui se pose au lieu de claquer. « Rien ne bouge parce que le sujet est sérieux » n'est permis que comme phrase écrite dans `DESIGN.md` nommant ce que l'immobilité fait pour ce sujet, et alors les deux autres tensions portent seules le premier écran. Aucune des trois n'achète d'exception au contraste, au focus ou à la taille de cible : la tension est composition, et un garde-fou ne plie pas pour la composition.
+
 ### Proportion de couleur : 60–30–10, et l'accent sous le dixième
 
 La couleur se lit comme surface avant de se lire comme teinte, donc la place que chacune occupe compte plus que l'accord entre elles. La règle, venue de l'imprimé et de la décoration, est 60–30–10 : environ 60 % un neutre dominant ou un fond, 30 % une teinte de soutien, 10 % l'accent. Un 70–25–5 plus discret est la même règle pour un écran qui doit se sentir retenu plutôt que vif. Les deux sont des conventions. Ce qui n'en est pas une, c'est le mécanisme derrière — la force de l'accent est sa rareté, l'effet d'isolement de la section 3 — et une page le perd sans que rien ne paraisse cassé.
@@ -191,6 +217,20 @@ Choisissez le schéma par le travail, pas par le goût.
 | Triade | trois teintes équidistantes | écrans ludiques, enfantins, éditorialement bruyants | l'une des trois est l'accent et les deux autres vivent dans les 30 % ; trois à la force de l'accent, c'est un carnaval |
 
 La teinte ne porte jamais le sens seule (section 2.3), et aucune proportion de cette section ne passe avant le contraste : un accent de 5 % qui porte du texte a toujours besoin de 4,5:1 contre ce qu'il a derrière. En thème sombre les bandes tiennent, mais l'accent demande plus de chroma et un peu plus de surface pour se lire au même poids, et un fond teinté de quelques degrés vers la teinte de l'accent est ce qui garde un couple sombre cohérent.
+
+### Un mécanisme dont on se souvient
+
+Une liste d'informations avec un `<input>` ordinaire sous chaque ligne est un schéma vêtu d'une feuille de style : rien n'y apprend au lecteur ce que le texte ne disait pas déjà. Avant la mise en page, nommez la seule chose que cette page fait et qu'aucun gabarit ne pourrait, bâtie avec la matière du sujet :
+
+| La page parle de | Un mécanisme tiré de sa matière |
+| --- | --- |
+| son | l'entrée s'entend avant d'être validée : la valeur revient en son et le champ montre sa propre forme d'onde |
+| profondeur, géologie, archive | le défilement est la fouille : chaque bande avance à son rythme et la couture de la couche du dessus reste visible sur le bord haut |
+| lumière, optique, écrans | le pointeur est la source : les surfaces s'éclairent depuis l'endroit où il repose, et un contrôle pressé garde son ombre dans cette direction |
+| poids, fret, argent | le total est l'objet : le tirer le répartit en lignes, et les lignes se déforment sous ce qu'elles portent |
+| texte, dossiers, droit | la marge est le mécanisme : une clause ouverte sur place rétrécit la mesure au lieu de couvrir la page |
+
+Trois contraintes le tiennent. Il est **opérable ou informatif** — le trait unique d'une recherche de trait, pas un ornement peint par-dessus ; il **tient sans pointeur**, clavier et tactile atteignant le même état, et le mouvement réduit montrant cet état au lieu de le supprimer ; et il **tourne sur le contenu réel**, pas sur un tableau de démo qui s'effondre au premier état vide. Un par page : un second mécanisme concurrence le premier et le lecteur n'en garde aucun. Il s'écrit dans `DESIGN.md` avant le code, avec une phrase sur ce qu'il change pour l'utilisateur — « la personne qui répartit voit le total bouger pendant qu'elle répartit, donc une ligne mal saisie se voit avant l'envoi ». Si le brief n'a vraiment rien dont faire un mécanisme, cette phrase doit le dire ; une page sur des cartes, de l'argent, du temps, du son, de la lumière, du texte ou des corps en a presque toujours un.
 
 ### Le mouvement est un état, pas une décoration
 
@@ -231,7 +271,7 @@ Source : [Contra Labs, Frontier Design](https://contralabs.com/research/frontier
 
 Une composition soignée peut rester interchangeable. Dans un brief guidé par le goût, examinez quatre dimensions séparément : **composition** (si chaque section devient une carte, demandez quelle frontière est une vraie appartenance), **spécificité** (réécrivez tout texte qui pourrait servir à un autre produit ; un motif venu de ce domaine vaut mieux que plusieurs fioritures), **métier** (rythme typographique, alignement, espacement et contraste entre états ; repassez les quatre tics sur le même écran) et **finition** (états vide, occupé, erreur, reprise). Consignez une modification concrète et une conservation délibérée, y compris l'ornement qui bat l'alternative simple.
 
-Gardez exactement un dispositif visuel distinctif par écran, tiré d'un objet, d'un matériau ou d'une donnée du produit. Il doit être opérable ou informatif : le trait unique d'une recherche de trait, pas une décoration posée dessus. Puis jugez métier et utilisabilité séparément : rythme typographique, alignement, retenue et cohérence entre états pour le métier ; hiérarchie, clarté de l'action, accessibilité et déroulé de la tâche pour l'utilisabilité. Un candidat visuellement excitant qui casse une tâche critique ne gagne pas : gardez sa seule idée forte pour une révision plutôt que de livrer tout le brouillon.
+Gardez exactement un dispositif visuel distinctif par écran, tiré d'un objet, d'un matériau ou d'une donnée du produit : le mécanisme de la section 5 quand la page en gagne un, et un signe de surface — un filet, une texture, une bande de couleur — seulement quand elle n'en gagne pas. Dans les deux cas il doit être opérable ou informatif : le trait unique d'une recherche de trait, pas une décoration posée dessus. Puis jugez métier et utilisabilité séparément : rythme typographique, alignement, retenue et cohérence entre états pour le métier ; hiérarchie, clarté de l'action, accessibilité et déroulé de la tâche pour l'utilisabilité. Un candidat visuellement excitant qui casse une tâche critique ne gagne pas : gardez sa seule idée forte pour une révision plutôt que de livrer tout le brouillon.
 
 ## 7. Vérifier la direction retenue
 
@@ -270,10 +310,10 @@ Quand le travail est une page entière ou la coque d'une application, quand plus
 **Score de slop.** Un chiffre pour la part générique de la page, sur l'échelle des détecteurs de slop : elle passe sous 5 %. Score = Σ poids ÷ (3 × sections) × 100. Étiquette au-dessus du titre, italique, numéro décoratif et flèche pèsent 1 ; un titre du lexique générique, 2 ; un texte de gabarit comme « Everything you need » ou « Built for modern teams », 2 ; une grille de trois cartes identique répétée, 3 ; le même remplissage et rayon sur chaque surface, 2 ; une tache de dégradé ou un héros violet comme dispositif principal, 3 ; texte de remplissage, familles d'icônes de stock, trois bandes identiques consécutives et mouvement décoratif, 1–2. Interdit sauf usage littéral du domaine : empower, seamless, next-generation, revolutionize, unlock, elevate, supercharge, cutting-edge, game-changing, effortless, « the future of X », « X, reimagined ». Une phrase qui pourrait tenir sur la page d'un concurrent est un signal à elle seule.
 
 1. **L'éclaireur de références** lit `design/REFERENCE_LOG.md` et écrit `REFERENCE_SCOUT.md` : trois à cinq références réellement ouvertes, au moins deux nouvelles pour le journal et de deux annuaires différents (galeries d'atterrissage, notes de mouvement et d'interaction, parcours produits réels, spécifications de composants), chacune avec grille, densité, typographie, matière, interaction, mouvement, trois mots du domaine, un mécanisme à adopter et un à rejeter, puis ce qu'elles partagent. Sans mise en page, sans direction, sans code. Ne citez jamais un site non ouvert.
-2. **Le directeur artistique** écrit `DESIGN_PLAN.md` et aucun code d'implémentation : trois directions avec le tableau des cinq axes de §4 et un geste risqué chacune, le compromis et le choix, le plan de bandes, des jetons avec planchers, chaque état, un détail signature, un lexique de huit à douze mots du domaine avec cinq formules génériques interdites, le budget de répétition de mise en page — une grille uniforme au plus, aucune composition de bande répétée, au moins une surface d'interface réelle —, les coups interdits et l'audit de convergence et de slop avec son score prévu. Il déclare l'intention, pas les durées.
+2. **Le directeur artistique** écrit `DESIGN_PLAN.md` et aucun code d'implémentation : trois directions avec le tableau des cinq axes de §4 et un geste risqué chacune, les trois extractions de §1, le compromis et le choix, le plan de bandes, des jetons avec planchers, chaque état, un détail signature et son mécanisme, un lexique de huit à douze mots du domaine avec cinq formules génériques interdites, le budget de répétition de mise en page — une grille uniforme au plus, aucune composition de bande répétée, au moins une surface d'interface réelle —, les coups interdits et l'audit de convergence et de slop avec son score prévu. Il déclare l'intention, pas les durées.
 3. **Le responsable de spécification et le responsable du mouvement courent en parallèle** et livrent ensemble : `CONTRACT.md` avec le bloc de jetons, la coque, les primitives, les points de rupture et l'arithmétique des bords ; `MOTION.md` avec chaque événement, sa chorégraphie, sa personnalité nommée et son état final en mouvement réduit, propriétaire de tout le code de mouvement. Ni l'un ni l'autre ne change composition ou texte. Le contrat gèle quand les deux ont livré.
 4. **Constructeurs**, deux à quatre, construisent d'abord une section pilote, l'auditent, puis se répartissent un groupe de sections chacun contre les trois documents. Aucun n'ajoute couleur, rayon, taille, dépendance, animation ni ligne de texte, et le texte vient seulement du lexique.
-5. **Trois portes**, dans cet ordre : **A** nombres et slop (`scripts/audit.mjs` à 360 et 1280, score sous 5 % avec ses signaux), **C** usage réel (clavier, tactile, zoom à 200 %, états, mouvement réduit), **B** perception (premier regard, plisser les yeux, niveaux de gris, signature, geste risqué, surface réelle, texte, but du mouvement, convergence, distinction). La page ne passe que si les trois passent, et la porte B renvoie une page simplement propre.
+5. **Trois portes**, dans cet ordre : **A** nombres et slop (`scripts/audit.mjs` à 360 et 1280, score sous 5 % avec ses signaux), **C** usage réel (clavier, tactile, zoom à 200 %, états, mouvement réduit), **B** perception (premier regard, plisser les yeux, niveaux de gris, tension, signature, geste risqué, surface réelle, texte, but du mouvement, convergence, distinction). La page ne passe que si les trois passent, et la porte B renvoie une page simplement propre.
 
 Chaque rôle applique ce document avec moins de liberté, donc les artefacts parlent la même langue : §4 pour les directions, §5 pour le métier, §6 pour les tics et la convergence, §7 pour le rendu, §8 pour l'arithmétique des bords. Placez les artefacts dans le projet à côté de la page, pas dans le dossier de la compétence.
 
@@ -283,7 +323,7 @@ Prompt de départ, pour un harnais multi-agents ou pour un seul agent en passes 
 Lance une construction de page avec l'orchestrateur Gestalt (SKILL.md section 9, references/orchestrator.md).
 Cible : <page>. Brief : <ce qu'elle doit faire, pour qui, l'unique contresens>. Largeurs : 360 et 1280. Score de slop sous 5 %.
 1. Éclaireur de références : lis design/REFERENCE_LOG.md et écris REFERENCE_SCOUT.md depuis trois à cinq références ouvertes, deux nouvelles ; sans mise en page, sans code.
-2. Directeur artistique : DESIGN_PLAN.md avec trois directions, le tableau des cinq axes, un geste risqué par direction, plan de bandes, jetons, états, un détail signature, lexique et budget de répétition de mise en page ; sans code d'implémentation.
+2. Directeur artistique : DESIGN_PLAN.md avec trois directions, le tableau des cinq axes, un geste risqué par direction, les trois extractions, plan de bandes, jetons, états, un détail signature et son mécanisme, lexique et budget de répétition de mise en page ; sans code d'implémentation.
 3. Responsable de spécification et responsable du mouvement en parallèle : CONTRACT.md et la coque ; MOTION.md avec chaque événement et son état final en mouvement réduit.
 4. Constructeurs : section pilote auditée, puis deux à quatre constructeurs par groupe de sections ; sans jetons ni mouvement nouveaux, texte tiré du lexique.
 5. Portes : A nombres et slop à 360 et 1280, C usage réel au clavier et au tactile, B perception sur les deux rendus. Les trois passent ou la page revient.

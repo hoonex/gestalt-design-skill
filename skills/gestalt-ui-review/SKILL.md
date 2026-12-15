@@ -5,7 +5,7 @@ description: Design, audit, or refine a website or app UI when users may misread
 
 # Gestalt UI Review (Legacy v1)
 
-> **Superseded by v2:** Use [`skills/gestalt-design/SKILL.md`](../gestalt-design/SKILL.md) (or [`SKILL.ko.md`](../gestalt-design/SKILL.ko.md)) for new projects. v2 compresses this 55 KB workflow to ~8.9 KB, adds creative-audacity direction ("Bookmark Test"), and pairs with `scripts/render.mjs` + `scripts/slop-lint.mjs`. This v1 file is kept for backward compatibility.
+> **Superseded by v2:** Use [`skills/gestalt-design/SKILL.md`](../gestalt-design/SKILL.md) for new projects. v2 compresses this 55 KB workflow into one compact file, focuses on background/surface craft and earned physical interaction, and pairs with `scripts/render.mjs` + `scripts/slop-lint.mjs`. This v1 file is kept for backward compatibility.
 
 Design for what a person perceives and does, not for how many rules are applied. Grouping, figure–ground and salience resolve within a few hundred milliseconds, before anyone reads a word: a screen is seen as a picture first and read as a document second. A wrong boundary is therefore not a matter of taste — it costs search time that no amount of polish gives back. A layout can also group everything correctly and still be forgettable, so both are reviewed here.
 

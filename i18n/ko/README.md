@@ -4,7 +4,7 @@
 
 100% 오픈소스 · 초압축 마크다운(`~8.9 KB`, v1 55 KB 대비 1/6) · Playwright 자동 렌더링 + 2026 AI-Tell 린터 내장 · MIT 라이선스.
 
-[English](../../README.md) · **한국어** · [SKILL.md (영문)](../../skills/gestalt-design/SKILL.md) · [SKILL.ko.md (한국어)](../../skills/gestalt-design/SKILL.ko.md)
+[English](../../README.md) · **한국어** · [SKILL.md 보기](../../skills/gestalt-design/SKILL.md)
 
 ---
 
@@ -19,7 +19,7 @@ Contra Labs의 **Frontier Design Benchmark**(2026.11)에서 Variant의 **Gestalt
 2. **"그냥 깔끔함(Merely Clean)" / 안티-슬롭 교복 함정**: 보라색 그라데이션을 금지했더니 대신 크림 종이 + 헤어라인이라는 신종 AI 교복으로 수렴.
 3. **창의적 아트 디렉션 엔진 부재**: AI 티만 지워서는 스크롤을 멈추게 하는 스튜디오급 임팩트가 나오지 않음.
 
-**v2 (`skills/gestalt-design/SKILL.md` / `SKILL.ko.md`)**는 핵심을 **~8.9 KB**로 압축하고, 6단계 실행 파이프라인 + Playwright 시각 자가수정 루프로 재설계했습니다:
+**v2.1 (`skills/gestalt-design/SKILL.md`)**는 핵심을 단일 파일(**~9.6 KB**)로 압축하고, 배경·표면 조형미와 상황별 물리적 상호작용(장난감 버튼 금지)을 중심으로 6단계 실행 파이프라인 + Playwright 시각 자가수정 루프로 재설계했습니다:
 
 1. **브리프 해체 & 군더더기 삭제** — 가짜 통계, 3단 기능 카드, 로고 월, 억지 FAQ 삭제 후 실제 카피 먼저 작성.
 2. **빅 비주얼 아이디어 도출** — 웹 밖의 매체(전시 포스터, 건축 모노그래프, 바이닐 슬리브, 기기 페이스플레이트)에서 조형 문법 차용.

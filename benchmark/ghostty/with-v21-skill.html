@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghostty — Native GPU Terminal Emulator</title>
+  <meta name="description" content="Ghostty is a fast, feature-rich, cross-platform terminal emulator written in Zig by Mitchell Hashimoto, pairing Metal and OpenGL rendering with genuine native macOS and Linux interfaces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Chromatic World — Monolithic Klein Cobalt + Drafting Chalk + Carbon Bay + Brushed Silver */
+      --cobalt: #0D228A;
+      --cobalt-hi: #1633B8;
+      --cobalt-lo: #07145E;
+      --carbon: #080C18;
+      --carbon-surface: #0E1426;
+      --chalk: #F4F5F1;
+      --silver: #E3E6EC;
+      --silver-hi: #ECEFF4;
+      --paper-sheet: #F9FAFC;
+
+      --ink-light: #F6F7FB;
+      --ink-light-muted: #B8C8FF;
+      --ink-carbon-muted: #A4B2D2;
+      --ink-dark: #0B1020;
+      --ink-dark-muted: #424B60;
+
+      --vermilion: #FF4F2B;
+      --vermilion-ink: #090C16;
+      --cobalt-bright: #4D82FF;
+
+      --rule-light: rgba(246, 247, 251, 0.18);
+      --rule-dark: rgba(11, 16, 32, 0.16);
+
+      /* Typography */
+      --font-display: 'Syne', 'Arial Black', sans-serif;
+      --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Layout */
+      --container-max: 1360px;
+      --gutter: clamp(1.125rem, 3.2vw, 3rem);
+      --radius-sharp: 2px;
+      --radius-win: 10px;
+
+      /* Subtle studio light coordinates */
+      --lx: 28%;
+      --ly: 18%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--carbon);
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.58;
+      overflow-x: clip;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--vermilion);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      background: var(--vermilion);
+      color: var(--vermilion-ink);
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Fine procedural lithographic grain overlay (zero blur blobs) */
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* =====================================================================
+       BAND 1 — MONOLITHIC KLEIN-COBALT EXHIBITION POSTER HERO
+       ===================================================================== */
+    .hero-band {
+      position: relative;
+      background-color: var(--cobalt);
+      background-image:
+        radial-gradient(circle at var(--lx) var(--ly), rgba(77, 130, 255, 0.36) 0%, rgba(13, 34, 138, 0) 56%),
+        linear-gradient(166deg, var(--cobalt-hi) 0%, var(--cobalt) 44%, var(--cobalt-lo) 100%);
+      color: var(--ink-light);
+      min-height: min(100svh, 900px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Crisp architectural registration grid */
+    .poster-grid-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(246, 247, 251, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(246, 247, 251, 0.055) 1px, transparent 1px);
+      background-size: calc(100% / 12) 120px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 100%);
+    }
+
+    /* Top Header */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      gap: 0.75rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.2rem, 1.8vw, 1.75rem);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.45rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      position: relative;
+      transition: color 180ms ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0.45rem;
+      right: 0.45rem;
+      bottom: 10px;
+      height: 1.5px;
+      background: var(--vermilion);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--ink-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Hero Main Content */
+    .hero-main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: clamp(1rem, 2.2vh, 2rem);
+      padding-bottom: clamp(1.75rem, 3.2vh, 2.75rem);
+      gap: clamp(1.2rem, 2.4vh, 2rem);
+    }
+
+    /* Monumental Full-Width Display Lockup (~9.5x body on desktop, zero clipping) */
+    .poster-title-row {
+      position: relative;
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: clamp(0.75rem, 1.6vh, 1.35rem);
+    }
+
+    .hero-display {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.5rem, 10.2vw, 9.45rem);
+      line-height: 0.86;
+      letter-spacing: -0.044em;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* Subtle Swiss poster corner crop crosshairs */
+    .crop-mark {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .crop-mark::before,
+    .crop-mark::after {
+      content: '';
+      position: absolute;
+      background: var(--ink-light);
+    }
+    .crop-mark::before {
+      top: 5px;
+      left: 0;
+      right: 0;
+      height: 1px;
+    }
+    .crop-mark::after {
+      left: 5px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+    .crop-tr { top: 0; right: 0; }
+    .crop-br { bottom: -6px; right: 0; }
+
+    /* Asymmetric Split below Monumental Headline */
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 4.8fr) minmax(0, 7.8fr);
+      gap: clamp(1.5rem, 3.2vw, 3.25rem);
+      align-items: end;
+    }
+
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-bottom: 0.25rem;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: clamp(1.12rem, 1.5vw, 1.38rem);
+      line-height: 1.42;
+      font-weight: 400;
+      color: var(--ink-light);
+      max-width: 34ch;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.54;
+      color: var(--ink-light-muted);
+      max-width: 40ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 0.75rem;
+      margin-top: 0.2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.45rem;
+      background: var(--ink-light);
+      color: var(--cobalt-lo);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--ink-light);
+      border-radius: var(--radius-sharp);
+      transition: transform 160ms ease, background-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--vermilion-ink);
+      transform: translateY(-1px);
+    }
+
+    .hero-cmd-bar {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      background: rgba(7, 13, 46, 0.8);
+      border: 1px solid rgba(246, 247, 251, 0.28);
+      border-radius: var(--radius-sharp);
+      padding-left: 0.9rem;
+      gap: 0.5rem;
+      max-width: 100%;
+    }
+
+    .hero-cmd-code {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cmd-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      min-width: 68px;
+      padding: 0 0.85rem;
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(246, 247, 251, 0.22);
+      color: var(--ink-light-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .cmd-copy-btn:hover {
+      background: rgba(246, 247, 251, 0.14);
+      color: var(--ink-light);
+    }
+
+    .hero-gesture-hint {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+    }
+
+    .vermilion-tick {
+      width: 18px;
+      height: 2px;
+      background: var(--vermilion);
+      flex-shrink: 0;
+    }
+
+    /* Centerpiece: Live Native macOS Ghostty Window + Draggable Vermilion X-Ray Curtain */
+    .terminal-stage {
+      position: relative;
+      width: 100%;
+    }
+
+    .ghostty-window {
+      position: relative;
+      background: #0A0F1E;
+      border-radius: var(--radius-win);
+      border: 1px solid rgba(246, 247, 251, 0.24);
+      box-shadow:
+        0 32px 68px rgba(4, 9, 36, 0.62),
+        0 4px 14px rgba(4, 9, 36, 0.45);
+      overflow: hidden;
+    }
+
+    /* Genuine macOS AppKit Native Titlebar & Tabs */
+    .win-titlebar {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 12px;
+      background: linear-gradient(to bottom, #1B2235, #141A2A);
+      border-bottom: 1px solid rgba(246, 247, 251, 0.1);
+      gap: 12px;
+      user-select: none;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .tl-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .tl-close { background: #FF5F56; }
+    .tl-min { background: #FFBD2E; }
+    .tl-max { background: #27C93F; }
+
+    .win-tabs {
+      display: flex;
+      align-items: stretch;
+      height: 100%;
+      flex: 1;
+      min-width: 0;
+      gap: 2px;
+    }
+
+    .win-tab {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 0.78rem;
+      color: #93A2C6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-right: 1px solid rgba(246, 247, 251, 0.06);
+    }
+
+    .win-tab.is-active {
+      background: #090E1C;
+      color: #F4F7FF;
+      font-weight: 500;
+      border-top: 2px solid var(--cobalt-bright);
+    }
+
+    /* Canvas Viewport + Draggable X-Ray Curtain */
+    .xray-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.8;
+      min-height: 320px;
+      max-height: 465px;
+      background: #090E1C;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      overflow: hidden;
+    }
+
+    #heroTerminalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Physical Draggable Vermilion Curtain Beam & Milled Handle */
+    .xray-curtain-control {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 48px;
+      margin-left: -24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 52px;
+      cursor: ew-resize;
+      z-index: 6;
+      background: transparent;
+      border: none;
+      padding-left: 0;
+      padding-right: 0;
+      padding-top: 0;
+      touch-action: none;
+    }
+
+    .xray-curtain-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--vermilion);
+      pointer-events: none;
+    }
+
+    .xray-curtain-grip {
+      position: relative;
+      width: 30px;
+      height: 54px;
+      border-radius: 3px;
+      background: var(--vermilion);
+      color: var(--vermilion-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: transform 140ms ease;
+    }
+
+    .xray-curtain-control:hover .xray-curtain-grip,
+    .xray-curtain-control:focus-visible .xray-curtain-grip {
+      transform: scale(1.06);
+    }
+
+    .grip-ridge {
+      width: 12px;
+      height: 1.5px;
+      background: var(--vermilion-ink);
+      opacity: 0.85;
+    }
+
+    .xray-corner-labels {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .xray-side-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 2px;
+      background: rgba(9, 14, 28, 0.88);
+      color: #DCE6FF;
+      border: 1px solid rgba(246, 247, 251, 0.16);
+    }
+
+    .xray-side-label.is-inspector {
+      color: #FFA08C;
+      border-color: rgba(255, 79, 43, 0.45);
+    }
+
+    /* =====================================================================
+       BAND 2 — STARK CHALK DRAFTING PLATE (ARCHITECTURE & LIBGHOSTTY)
+       ===================================================================== */
+    .chalk-band {
+      position: relative;
+      background-color: var(--chalk);
+      color: var(--ink-dark);
+      padding-block: clamp(3.6rem, 6.8vw, 6rem);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .section-h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 4.6vw, 3.95rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+
+    .arch-prose {
+      margin: 1.35rem 0 2rem;
+      font-size: 1.06rem;
+      line-height: 1.62;
+      color: var(--ink-dark-muted);
+      max-width: 46ch;
+    }
+
+    .arch-prose strong {
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    /* Hairline Editorial Ledger (Zero Cards) */
+    .editorial-ledger {
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 1.05rem;
+      border-bottom: 1px solid var(--rule-dark);
+      align-items: baseline;
+    }
+
+    .ledger-key {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+    }
+
+    .ledger-val {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--ink-dark-muted);
+    }
+
+    .ledger-val code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      color: var(--cobalt);
+      font-weight: 500;
+    }
+
+    /* Unified Orthographic Blueprint Section Cutaway */
+    .cutaway-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .cutaway-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule-dark);
+      padding-bottom: 0.7rem;
+      gap: 1rem;
+    }
+
+    .cutaway-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .cutaway-hint {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .stack-diagram {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(11, 16, 32, 0.24);
+      background: #FFFFFF;
+    }
+
+    /* Continuous architectural signal conduit connecting all 4 layers */
+    .stack-diagram::before {
+      content: '';
+      position: absolute;
+      left: 26px;
+      top: 22px;
+      bottom: 22px;
+      width: 2px;
+      background: rgba(13, 34, 138, 0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stack-layer-btn {
+      position: relative;
+      width: 100%;
+      min-height: 76px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1.1fr) minmax(0, 1.4fr);
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+      padding: 1rem 1.25rem 1rem 1.1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-dark);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .stack-layer-btn:last-child {
+      border-bottom: none;
+    }
+
+    .stack-layer-btn:hover {
+      background: rgba(13, 34, 138, 0.05);
+    }
+
+    .stack-layer-btn[aria-pressed="true"] {
+      background: var(--cobalt);
+      color: var(--ink-light);
+    }
+
+    .layer-node {
+      position: relative;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2.5px solid var(--cobalt);
+    }
+
+    .stack-layer-btn[aria-pressed="true"] .layer-node {
+      background: var(--vermilion);
+      border-color: var(--ink-light);
+    }
+
+    .layer-name {
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .layer-tech {
+      font-size: 0.9rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .stack-layer-btn[aria-pressed="true"] .layer-tech {
+      color: var(--ink-light-muted);
+    }
+
+    .cutaway-detail-box {
+      padding-top: 1.1rem;
+      border-top: 2px solid var(--ink-dark);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1rem 1.25rem;
+      align-items: start;
+    }
+
+    .cutaway-detail-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .cutaway-detail-body {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.56;
+      color: var(--ink-dark-muted);
+    }
+
+    .cutaway-abi-sig {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      padding: 0.55rem 0.8rem;
+      background: #E8EBF2;
+      color: var(--cobalt-lo);
+      border-left: 3px solid var(--vermilion);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       BAND 3 — DEEP CARBON OBSIDIAN BAY (120HZ PTY & OSCILLOSCOPE LAB)
+       ===================================================================== */
+    .carbon-band {
+      position: relative;
+      background-color: var(--carbon);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(22, 51, 184, 0.28) 0%, rgba(8, 12, 24, 0) 70%);
+      color: var(--ink-light);
+      padding-block: clamp(3.75rem, 6.8vw, 6.25rem);
+      overflow: hidden;
+    }
+
+    .lab-header-split {
+      display: grid;
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5.5fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+
+    .lab-lead {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink-carbon-muted);
+    }
+
+    /* Oscilloscope Instrument Bay */
+    .scope-frame {
+      position: relative;
+      background: #050811;
+      border: 1px solid rgba(246, 247, 251, 0.16);
+      border-radius: var(--radius-sharp);
+      overflow: hidden;
+    }
+
+    .scope-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid rgba(246, 247, 251, 0.12);
+      background: #0B1020;
+    }
+
+    .scope-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.86rem;
+      color: var(--ink-carbon-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 1px;
+    }
+
+    .scope-live-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-readout {
+      color: var(--ink-carbon-muted);
+    }
+
+    .metric-readout strong {
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .metric-readout strong.is-signal {
+      color: #FF785A;
+    }
+
+    .scope-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 276px;
+    }
+
+    #scopeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Physical Machined Throughput Throttle */
+    .throttle-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+      gap: 1rem 2rem;
+      align-items: center;
+      padding: 1.15rem 1.25rem;
+      border-top: 1px solid rgba(246, 247, 251, 0.12);
+      background: #0A0F1E;
+    }
+
+    .throttle-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .throttle-label {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink-light);
+    }
+
+    .throttle-workload {
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .throttle-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .throttle-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: ew-resize;
+      margin: 0;
+    }
+
+    .throttle-range::-webkit-slider-runnable-track {
+      height: 6px;
+      background: linear-gradient(to right, var(--cobalt-bright), var(--vermilion));
+      border-radius: 1px;
+    }
+
+    .throttle-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 30px;
+      margin-top: -12px;
+      background: var(--ink-light);
+      border: 2px solid var(--vermilion);
+      border-radius: 2px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .throttle-range::-moz-range-track {
+      height: 6px;
+      background: linear-gradient(to right, var(--cobalt-bright), var(--vermilion));
+      border-radius: 1px;
+    }
+
+    .throttle-range::-moz-range-thumb {
+      width: 24px;
+      height: 30px;
+      background: var(--ink-light);
+      border: 2px solid var(--vermilion);
+      border-radius: 2px;
+    }
+
+    .throttle-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--ink-carbon-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairline-divided protocol columns (Zero Card Boxes) */
+    .protocol-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3.2vw, 3rem);
+      margin-top: clamp(2.25rem, 4vw, 3.5rem);
+    }
+
+    .protocol-col {
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule-light);
+    }
+
+    .protocol-col h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-light);
+    }
+
+    .protocol-col p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ink-carbon-muted);
+    }
+
+    /* =====================================================================
+       BAND 4 — BRUSHED ANODIZED ALUMINUM (PLATFORM CRAFT & CONFIG SHEET)
+       ===================================================================== */
+    .silver-band {
+      position: relative;
+      background-color: var(--silver);
+      background-image:
+        linear-gradient(125deg, var(--silver-hi) 0%, var(--silver) 46%, #D7DBE4 100%);
+      color: var(--ink-dark);
+      padding-block: clamp(3.75rem, 6.8vw, 6.25rem);
+      overflow: hidden;
+    }
+
+    .platform-split {
+      display: grid;
+      grid-template-columns: minmax(0, 5.8fr) minmax(0, 6.2fr);
+      gap: clamp(2rem, 5vw, 4.75rem);
+      align-items: start;
+    }
+
+    .platform-intro {
+      margin: 1.25rem 0 2rem;
+      font-size: 1.05rem;
+      line-height: 1.62;
+      color: var(--ink-dark-muted);
+      max-width: 44ch;
+    }
+
+    .os-ledger {
+      border-top: 1px solid rgba(11, 16, 32, 0.22);
+    }
+
+    .os-entry {
+      padding-block: 1.25rem;
+      border-bottom: 1px solid rgba(11, 16, 32, 0.22);
+    }
+
+    .os-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .os-entry h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .os-stack-note {
+      font-size: 0.88rem;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    .os-entry p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: var(--ink-dark-muted);
+    }
+
+    /* Plain-Text Configuration Sheet */
+    .config-sheet {
+      background: var(--paper-sheet);
+      border: 1px solid rgba(11, 16, 32, 0.24);
+      border-radius: var(--radius-sharp);
+      box-shadow: 0 20px 44px rgba(11, 16, 32, 0.1);
+      overflow: hidden;
+    }
+
+    .config-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.65rem 0.55rem 1.25rem;
+      background: #ECEFF5;
+      border-bottom: 1px solid rgba(11, 16, 32, 0.16);
+      gap: 1rem;
+    }
+
+    .config-filepath {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .sheet-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 1rem;
+      background: var(--ink-dark);
+      color: var(--ink-light);
+      border: none;
+      border-radius: var(--radius-sharp);
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .sheet-copy-btn:hover {
+      background: var(--cobalt);
+    }
+
+    .config-pre {
+      margin: 0;
+      padding: 1.3rem 1.25rem 1.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: #161E34;
+      overflow-x: auto;
+    }
+
+    .cfg-comment { color: #54607A; }
+    .cfg-key { color: #0D228A; font-weight: 500; }
+    .cfg-val { color: #9E270F; }
+
+    .config-footnote {
+      padding: 0.9rem 1.25rem;
+      border-top: 1px solid rgba(11, 16, 32, 0.12);
+      background: #F2F4F8;
+      font-size: 0.88rem;
+      color: var(--ink-dark-muted);
+    }
+
+    .config-footnote code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+      color: var(--ink-dark);
+    }
+
+    /* =====================================================================
+       BAND 5 — KLEIN-COBALT INSTALL REPRISE & CARBON FOOTER
+       ===================================================================== */
+    .install-band {
+      position: relative;
+      background-color: var(--cobalt);
+      background-image:
+        linear-gradient(170deg, var(--cobalt-hi) 0%, var(--cobalt) 55%, var(--cobalt-lo) 100%);
+      color: var(--ink-light);
+      padding-block: clamp(3.75rem, 6.8vw, 5.75rem);
+      overflow: hidden;
+    }
+
+    .install-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .install-desc {
+      margin: 1.2rem 0 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--ink-light-muted);
+      max-width: 38ch;
+    }
+
+    .install-panel {
+      background: rgba(7, 12, 34, 0.88);
+      border: 1px solid rgba(246, 247, 251, 0.24);
+      border-radius: var(--radius-sharp);
+      overflow: hidden;
+    }
+
+    .os-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(246, 247, 251, 0.16);
+      background: rgba(5, 9, 26, 0.72);
+    }
+
+    .os-tab {
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 0 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-light-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .os-tab:hover {
+      color: var(--ink-light);
+      background: rgba(246, 247, 251, 0.06);
+    }
+
+    .os-tab[aria-selected="true"] {
+      color: var(--ink-light);
+      border-bottom-color: var(--vermilion);
+      background: rgba(246, 247, 251, 0.08);
+      font-weight: 600;
+    }
+
+    .install-cmd-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .install-cmd-text {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(0.88rem, 1.2vw, 1rem);
+      color: var(--ink-light);
+      word-break: break-word;
+    }
+
+    .install-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      min-width: 112px;
+      padding: 0 1.2rem;
+      background: var(--vermilion);
+      color: var(--vermilion-ink);
+      border: none;
+      border-radius: var(--radius-sharp);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .install-copy-btn:hover {
+      background: var(--ink-light);
+      color: var(--cobalt-lo);
+      transform: translateY(-1px);
+    }
+
+    .install-meta {
+      padding: 0.95rem 1.35rem;
+      border-top: 1px solid rgba(246, 247, 251, 0.14);
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .install-meta code {
+      font-family: var(--font-mono);
+      color: var(--ink-light);
+      font-size: 0.92em;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #060914;
+      color: var(--ink-carbon-muted);
+      border-top: 1px solid rgba(246, 247, 251, 0.12);
+      padding-block: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.92rem;
+      color: var(--ink-carbon-muted);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-light);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS (Mobile 390px + Tablet)
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .hero-split,
+      .arch-grid,
+      .lab-header-split,
+      .platform-split,
+      .install-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .protocol-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .throttle-deck {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-band {
+        min-height: auto;
+      }
+
+      .header-inner {
+        min-height: 54px;
+      }
+
+      .site-nav {
+        gap: 0.15rem;
+      }
+
+      .nav-link {
+        font-size: 0.82rem;
+        padding-inline: 0.35rem;
+      }
+
+      .nav-link.hide-mobile,
+      .nav-word-extra {
+        display: none;
+      }
+
+      .hero-display {
+        font-size: clamp(2.35rem, 11.4vw, 3.2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .hero-copy-col {
+        gap: 0.95rem;
+      }
+
+      .hero-lead {
+        font-size: 1.04rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cmd-bar {
+        justify-content: space-between;
+      }
+
+      .win-tab:not(.is-active) {
+        display: none;
+      }
+
+      .xray-viewport {
+        min-height: 265px;
+        aspect-ratio: 4 / 3.2;
+      }
+
+      .ledger-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.3rem;
+      }
+
+      .stack-layer-btn {
+        grid-template-columns: 20px minmax(0, 1fr);
+      }
+
+      .layer-tech {
+        grid-column: 2;
+      }
+
+      .cutaway-detail-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cutaway-abi-sig {
+        white-space: normal;
+      }
+
+      .scope-canvas-wrap {
+        height: 230px;
+      }
+
+      .throttle-ticks span:nth-child(2),
+      .throttle-ticks span:nth-child(3) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- =====================================================================
+       BAND 1 — KLEIN-COBALT EXHIBITION POSTER HERO
+       ===================================================================== -->
+  <section class="hero-band" id="hero" aria-label="Ghostty introduction">
+    <div class="poster-grid-lines" aria-hidden="true"></div>
+    <div class="grain-layer" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="#hero" aria-label="Ghostty home">
+          <svg class="brand-mark" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+            <path d="M12 1C5.925 1 1 5.925 1 12v14.2c0 .65.72 1.04 1.26.68l3.18-2.12a1 1 0 0 1 1.12 0l2.6 1.74a1 1 0 0 0 1.12 0l1.16-.77a1 1 0 0 1 1.12 0l1.16.77a1 1 0 0 0 1.12 0l2.6-1.74a1 1 0 0 1 1.12 0l3.18 2.12c.54.36 1.26-.03 1.26-.68V12C23 5.925 18.075 1 12 1Z" fill="#F6F7FB"/>
+            <rect x="7" y="9.5" width="3.2" height="4.4" rx="1.6" fill="#0D228A"/>
+            <rect x="13.8" y="9.5" width="3.2" height="4.4" rx="1.6" fill="#0D228A"/>
+          </svg>
+          <span>Ghostty</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="#architecture">Architecture</a>
+          <a class="nav-link" href="#io-lab">120Hz<span class="nav-word-extra">&nbsp;Lab</span></a>
+          <a class="nav-link hide-mobile" href="#platform">Config</a>
+          <a class="nav-link" href="#install">Install</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container hero-main" id="main-content">
+      <div class="poster-title-row">
+        <h1 class="hero-display">GHOSTTY</h1>
+        <span class="crop-mark crop-tr" aria-hidden="true"></span>
+        <span class="crop-mark crop-br" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero-split">
+        <div class="hero-copy-col">
+          <p class="hero-lead">Fast, feature-rich, and genuinely native. Ghostty pairs a multi-threaded Zig core and GPU rendering with real macOS AppKit and Linux GTK 4 interfaces.</p>
+          <p class="hero-sub">Written in Zig by Mitchell Hashimoto with zero Electron. Metal on macOS 13+, OpenGL on Linux, 120Hz non-blocking PTY I/O, and a built-in Terminal Inspector.</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#install">Install Ghostty</a>
+            <div class="hero-cmd-bar">
+              <code class="hero-cmd-code" id="heroCmdCode">brew install --cask ghostty</code>
+              <button class="cmd-copy-btn" type="button" data-copy-target="heroCmdCode" aria-label="Copy Homebrew install command">Copy</button>
+            </div>
+          </div>
+
+          <p class="hero-gesture-hint">
+            <span class="vermilion-tick" aria-hidden="true"></span>
+            <span>Drag the vermilion curtain across the terminal to X-ray live Metal rendering into raw VT escape sequences.</span>
+          </p>
+        </div>
+
+        <div class="terminal-stage">
+          <div class="ghostty-window" aria-label="Interactive Ghostty terminal and Terminal Inspector comparison">
+            <div class="win-titlebar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl-dot tl-close"></span>
+                <span class="tl-dot tl-min"></span>
+                <span class="tl-dot tl-max"></span>
+              </div>
+              <div class="win-tabs" aria-hidden="true">
+                <div class="win-tab is-active">zsh — libghostty</div>
+                <div class="win-tab">nvim — pty.zig</div>
+                <div class="win-tab">Quick Terminal</div>
+              </div>
+            </div>
+
+            <div class="xray-viewport" id="xrayViewport">
+              <canvas id="heroTerminalCanvas" width="780" height="475" aria-hidden="true"></canvas>
+
+              <div class="xray-corner-labels" aria-hidden="true">
+                <span class="xray-side-label">Metal GPU Frame</span>
+                <span class="xray-side-label is-inspector">Terminal Inspector VT</span>
+              </div>
+
+              <button
+                type="button"
+                class="xray-curtain-control"
+                id="xrayHandle"
+                role="slider"
+                aria-label="Drag to reveal Terminal Inspector escape sequences over the rendered Ghostty terminal"
+                aria-valuemin="12"
+                aria-valuemax="88"
+                aria-valuenow="53"
+                aria-valuetext="53 percent GPU output, 47 percent Terminal Inspector">
+                <span class="xray-curtain-beam" aria-hidden="true"></span>
+                <span class="xray-curtain-grip" aria-hidden="true">
+                  <span class="grip-ridge"></span>
+                  <span class="grip-ridge"></span>
+                  <span class="grip-ridge"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- =====================================================================
+         BAND 2 — STARK CHALK DRAFTING PLATE (ARCHITECTURE & LIBGHOSTTY)
+         ===================================================================== -->
+    <section class="chalk-band" id="architecture" aria-labelledby="arch-heading">
+      <div class="container arch-grid">
+        <div>
+          <h2 class="section-h2" id="arch-heading">Usually you pick two.</h2>
+          <p class="arch-prose">
+            Historically, terminal emulators force a compromise between <strong>speed</strong>, <strong>modern features</strong>, and <strong>native platform UI</strong>. Fast terminals often redraw their own chrome; feature-rich ones bundle a web browser. Ghostty delivers all three by compiling a single multi-threaded Zig engine—<code>libghostty</code>—and wrapping it in authentic Swift/AppKit on macOS and GTK 4 on Linux.
+          </p>
+
+          <div class="editorial-ledger">
+            <div class="ledger-row">
+              <div class="ledger-key">Native UI</div>
+              <p class="ledger-val">Swift and AppKit on macOS 13+; GTK 4 and libadwaita on Linux. Real tabs, splits, menus, and macOS Quick Terminal without Electron.</p>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-key">GPU Pipeline</div>
+              <p class="ledger-val">Metal on macOS and OpenGL on Linux draw instanced glyph quads with synchronized output, ligatures, and steady 120Hz frame pacing.</p>
+            </div>
+            <div class="ledger-row">
+              <div class="ledger-key">Embeddable Core</div>
+              <p class="ledger-val"><code>libghostty</code> exposes a clean C-compatible ABI so IDEs, editors, and native tools can embed a full terminal engine directly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cutaway-panel">
+          <div class="cutaway-header">
+            <h3 class="cutaway-title">Architectural section stack</h3>
+            <p class="cutaway-hint">Select a layer to inspect its boundary</p>
+          </div>
+
+          <div class="stack-diagram" role="group" aria-label="Ghostty architecture layers">
+            <button type="button" class="stack-layer-btn" data-layer="native" aria-pressed="true">
+              <span class="layer-node" aria-hidden="true"></span>
+              <span class="layer-name">Native Platform Shell</span>
+              <span class="layer-tech">Swift / AppKit &amp; GTK 4 / libadwaita</span>
+            </button>
+
+            <button type="button" class="stack-layer-btn" data-layer="abi" aria-pressed="false">
+              <span class="layer-node" aria-hidden="true"></span>
+              <span class="layer-name">libghostty C-ABI Boundary</span>
+              <span class="layer-tech">C-compatible header exports with zero wrapper overhead</span>
+            </button>
+
+            <button type="button" class="stack-layer-btn" data-layer="core" aria-pressed="false">
+              <span class="layer-node" aria-hidden="true"></span>
+              <span class="layer-name">Multi-Threaded Zig Core</span>
+              <span class="layer-tech">Dedicated PTY reader, SIMD VT parser, Kitty protocols</span>
+            </button>
+
+            <button type="button" class="stack-layer-btn" data-layer="gpu" aria-pressed="false">
+              <span class="layer-node" aria-hidden="true"></span>
+              <span class="layer-name">Hardware GPU Renderer</span>
+              <span class="layer-tech">Metal 3 on macOS &amp; OpenGL glyph atlas on Linux</span>
+            </button>
+          </div>
+
+          <div class="cutaway-detail-box" aria-live="polite">
+            <div>
+              <h4 class="cutaway-detail-title" id="layerDetailTitle">Native Platform Shell</h4>
+              <p class="cutaway-detail-body" id="layerDetailBody">macOS runs a genuine SwiftUI and AppKit application with native window tabs, split panes, Secure Keyboard Entry, and a global Quick Terminal. Linux ships native GTK 4 and libadwaita integration on Wayland and X11.</p>
+            </div>
+            <div class="cutaway-abi-sig" id="layerDetailSig">AppKit.NSWindow / GtkApplication</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 3 — DEEP CARBON OBSIDIAN BAY (120HZ PTY & INSPECTOR LAB)
+         ===================================================================== -->
+    <section class="carbon-band" id="io-lab" aria-labelledby="lab-heading">
+      <div class="grain-layer" aria-hidden="true"></div>
+      <div class="container">
+        <div class="lab-header-split">
+          <h2 class="section-h2" id="lab-heading">120Hz under fire.</h2>
+          <p class="lab-lead">Dumping gigabytes to stdout should never freeze your cursor or delay a keystroke. Ghostty isolates PTY I/O onto a dedicated Zig thread so Metal and OpenGL keep hitting 120Hz even while saturating your terminal.</p>
+        </div>
+
+        <div class="scope-frame">
+          <div class="scope-topbar">
+            <div class="scope-legend">
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#4D82FF;"></span>
+                <span>PTY Reader Thread (MB/s)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:#FF4F2B;"></span>
+                <span>GPU Render Frame Time (ms)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch" style="background:rgba(246,247,251,0.45);"></span>
+                <span>8.33 ms 120Hz Budget</span>
+              </span>
+            </div>
+
+            <div class="scope-live-numbers">
+              <span class="metric-readout">PTY <strong id="ptyRateVal">285 MB/s</strong></span>
+              <span class="metric-readout">Frame <strong class="is-signal" id="frameMsVal">1.44 ms</strong></span>
+              <span class="metric-readout">Pacing <strong id="fpsVal">120.0 Hz</strong></span>
+            </div>
+          </div>
+
+          <div class="scope-canvas-wrap">
+            <canvas id="scopeCanvas" width="1280" height="276" aria-label="Live dual-thread oscilloscope comparing PTY stdout throughput against steady 120Hz GPU render frame time"></canvas>
+          </div>
+
+          <div class="throttle-deck">
+            <div class="throttle-label-group">
+              <label class="throttle-label" for="ptyThrottle">Simulated stdout load</label>
+              <span class="throttle-workload" id="workloadReadout">zig build -Doptimize=ReleaseFast</span>
+            </div>
+
+            <div class="throttle-slider-wrap">
+              <input
+                type="range"
+                id="ptyThrottle"
+                class="throttle-range"
+                min="10"
+                max="640"
+                step="5"
+                value="285"
+                aria-label="Simulated PTY stdout throughput in megabytes per second">
+              <div class="throttle-ticks" aria-hidden="true">
+                <span>10 MB/s (idle prompt)</span>
+                <span>220 MB/s (ripgrep)</span>
+                <span>420 MB/s (zig build)</span>
+                <span>640 MB/s (raw flood)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="protocol-strip">
+          <div class="protocol-col">
+            <h3>Kitty Graphics Protocol</h3>
+            <p>Render sharp inline images directly in the GPU texture pipeline at native retina resolution—no sixel color limits or terminal multiplexer glitches.</p>
+          </div>
+          <div class="protocol-col">
+            <h3>Kitty Keyboard Protocol</h3>
+            <p>Unambiguous modifier encoding and key-release events let editors like Neovim, Helix, and Kakoune distinguish every shortcut cleanly.</p>
+          </div>
+          <div class="protocol-col">
+            <h3>Built-in Terminal Inspector</h3>
+            <p>Like browser DevTools for VT streams: inspect active cell attributes, glyph atlas lookups, Kitty payloads, and raw escape sequences live inside any window.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 4 — BRUSHED ANODIZED ALUMINUM (PLATFORM CRAFT & PLAIN-TEXT CONFIG)
+         ===================================================================== -->
+    <section class="silver-band" id="platform" aria-labelledby="platform-heading">
+      <div class="grain-layer" aria-hidden="true"></div>
+      <div class="container platform-split">
+        <div>
+          <h2 class="section-h2" id="platform-heading">Native down to the titlebar.</h2>
+          <p class="platform-intro">Ghostty works out of the box with zero mandatory setup—sensible typography, automatic shell integration, and native platform ergonomics on first launch. When you want to customize it, everything lives in one readable plain-text file.</p>
+
+          <div class="os-ledger">
+            <div class="os-entry">
+              <div class="os-entry-head">
+                <h3>macOS 13+</h3>
+                <span class="os-stack-note">Swift, AppKit, Metal</span>
+              </div>
+              <p>Includes a drop-down Quick Terminal bound to any global shortcut, native macOS tabs and split panes, Cocoa menu bar actions, and macOS Secure Input support.</p>
+            </div>
+
+            <div class="os-entry">
+              <div class="os-entry-head">
+                <h3>Linux</h3>
+                <span class="os-stack-note">GTK 4, libadwaita, OpenGL</span>
+              </div>
+              <p>Native Wayland and X11 windows with authentic GTK 4 headerbars, crisp OpenGL text rendering, and official packages across Arch, Fedora Copr, and Nix.</p>
+            </div>
+
+            <div class="os-entry">
+              <div class="os-entry-head">
+                <h3>Zero-config defaults</h3>
+                <span class="os-stack-note">Plain-text reload</span>
+              </div>
+              <p>No Lua runtime or nested JSON schemas required. Plain key-value pairs in <code>~/.config/ghostty/config</code> reload live without restarting running shell sessions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="config-sheet">
+          <div class="config-sheet-head">
+            <span class="config-filepath">~/.config/ghostty/config</span>
+            <button type="button" class="sheet-copy-btn" id="copyConfigBtn">Copy config</button>
+          </div>
+          <pre class="config-pre" id="configCode"><code><span class="cfg-comment"># Plain text configuration — zero setup required to start</span>
+<span class="cfg-comment"># Reload changes live with Cmd+Shift+, (macOS) or Ctrl+Shift+,</span>
+
+<span class="cfg-key">font-family</span> <span class="cfg-val">= JetBrains Mono</span>
+<span class="cfg-key">font-size</span> <span class="cfg-val">= 13.5</span>
+<span class="cfg-key">window-padding-x</span> <span class="cfg-val">= 12</span>
+<span class="cfg-key">window-padding-y</span> <span class="cfg-val">= 10</span>
+
+<span class="cfg-comment"># Native macOS Quick Terminal &amp; tabs</span>
+<span class="cfg-key">quick-terminal-position</span> <span class="cfg-val">= top</span>
+<span class="cfg-key">keybind</span> <span class="cfg-val">= global:ctrl+grave_accent=toggle_quick_terminal</span>
+<span class="cfg-key">macos-titlebar-style</span> <span class="cfg-val">= tabs</span>
+<span class="cfg-key">macos-option-as-alt</span> <span class="cfg-val">= true</span>
+
+<span class="cfg-comment"># Shell integration (zsh, bash, fish, elvish)</span>
+<span class="cfg-key">shell-integration</span> <span class="cfg-val">= detect</span></code></pre>
+          <div class="config-footnote">Run <code>ghostty +show-config --default --docs</code> in your shell to print every documented option.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 5 — KLEIN-COBALT INSTALL REPRISE
+         ===================================================================== -->
+    <section class="install-band" id="install" aria-labelledby="install-heading">
+      <div class="poster-grid-lines" aria-hidden="true"></div>
+      <div class="grain-layer" aria-hidden="true"></div>
+
+      <div class="container install-grid">
+        <div>
+          <h2 class="section-h2" id="install-heading">Install in one line.</h2>
+          <p class="install-desc">Ghostty is free and open source under the MIT license, maintained by Mitchell Hashimoto and contributors at ghostty.org. Pick your platform or compile from source with Zig.</p>
+        </div>
+
+        <div class="install-panel">
+          <div class="os-tablist" role="tablist" aria-label="Operating system installation method">
+            <button type="button" class="os-tab" role="tab" aria-selected="true" data-os="macos">macOS</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="arch">Arch Linux</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="fedora">Fedora Copr</button>
+            <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="nix">Nix Flake</button>
+          </div>
+
+          <div class="install-cmd-body" role="tabpanel" aria-live="polite">
+            <pre class="install-cmd-text" id="installCmdText">brew install --cask ghostty</pre>
+            <button type="button" class="install-copy-btn" id="installCopyBtn">Copy</button>
+          </div>
+
+          <div class="install-meta">
+            <span id="installNote">Requires macOS 13 Ventura or newer (Apple Silicon &amp; Intel).</span>
+            <span>Build core: <code>zig build -Doptimize=ReleaseFast</code></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+          <path d="M12 1C5.925 1 1 5.925 1 12v14.2c0 .65.72 1.04 1.26.68l3.18-2.12a1 1 0 0 1 1.12 0l2.6 1.74a1 1 0 0 0 1.12 0l1.16-.77a1 1 0 0 1 1.12 0l1.16.77a1 1 0 0 0 1.12 0l2.6-1.74a1 1 0 0 1 1.12 0l3.18 2.12c.54.36 1.26-.03 1.26-.68V12C23 5.925 18.075 1 12 1Z" fill="#F6F7FB"/>
+          <rect x="7" y="9.5" width="3.2" height="4.4" rx="1.6" fill="#060914"/>
+          <rect x="13.8" y="9.5" width="3.2" height="4.4" rx="1.6" fill="#060914"/>
+        </svg>
+        <span>Ghostty — MIT License. Written in Zig for macOS and Linux.</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://ghostty.org" target="_blank" rel="noopener noreferrer">ghostty.org</a>
+        <a href="https://ghostty.org/docs" target="_blank" rel="noopener noreferrer">Documentation</a>
+        <a href="#architecture">libghostty</a>
+        <a href="https://github.com/ghostty-org/ghostty" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ===================================================================
+         1. SUBTLE POINTER-REACTIVE STUDIO LIGHT ON KLEIN-COBALT HERO
+         =================================================================== */
+      const heroBand = document.getElementById('hero');
+      if (heroBand && !reducedMotion) {
+        heroBand.addEventListener('pointermove', (e) => {
+          const rect = heroBand.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          heroBand.style.setProperty('--lx', `${x.toFixed(1)}%`);
+          heroBand.style.setProperty('--ly', `${y.toFixed(1)}%`);
+        }, { passive: true });
+      }
+
+      /* ===================================================================
+         2. LIVE HERO GHOSTTY TERMINAL CANVAS + DRAGGABLE X-RAY CURTAIN
+         =================================================================== */
+      const xrayViewport = document.getElementById('xrayViewport');
+      const heroCanvas = document.getElementById('heroTerminalCanvas');
+      const xrayHandle = document.getElementById('xrayHandle');
+      const heroCtx = heroCanvas.getContext('2d');
+
+      let splitRatio = 0.53;
+      let isDraggingCurtain = false;
+      let heroTick = 0;
+
+      const termLines = [
+        { prompt: '~/ghostty', cmd: 'zig build -Doptimize=ReleaseFast' },
+        { tag: 'INFO', color: '#4D82FF', text: 'libghostty (aarch64-macos, Metal 3)' },
+        { tag: 'OK  ', color: '#46E0A0', text: 'pty_io: non-blocking kqueue (120Hz)' },
+        { tag: 'OK  ', color: '#46E0A0', text: 'kitty_gfx: RGBA texture atlas live' },
+        { tag: 'OK  ', color: '#46E0A0', text: 'kitty_kbd: disambiguate + release' },
+        { prompt: '~/ghostty', cmd: 'ghostty +version' },
+        { tag: '    ', color: '#DCE6FF', text: 'Ghostty 1.1.0 (Zig 0.13, AppKit)' },
+        { prompt: '~/ghostty', cmd: 'rg "ghostty_surface_new" include/' },
+        { tag: '142:', color: '#FF9E64', text: 'ghostty_surface_new(app, &cfg);' },
+        { tag: '158:', color: '#FF9E64', text: 'ghostty_surface_draw(surface);' },
+        { tag: 'STAT', color: '#8FA4D6', text: '2 matches, 0.38 ms, 0 dropped' }
+      ];
+
+      const inspectorStream = [
+        'ESC[?2026h  SYNC_BEGIN',
+        'CSI 38;2;77;130;255 m  SGR_FG',
+        'ESC_Ga=T,f=32,s=64,v=64;...ESC\\',
+        'CSI >15 u  KITTY_KBD_PUSH',
+        'CELL[4:18]  U+0067  ATLAS_PG=2',
+        'MTL_DRAW  INSTANCES=2880',
+        'CSI 38;2;255;158;100 m  LINE',
+        'ESC[?2026l  SYNC_COMMIT',
+        'PTY_FD=14  BUF=4096B  NONBLK'
+      ];
+
+      function updateCurtainPosition() {
+        const w = xrayViewport.clientWidth || 780;
+        const px = Math.round(splitRatio * w);
+        xrayHandle.style.transform = `translateX(${px}px)`;
+        const pct = Math.round(splitRatio * 100);
+        xrayHandle.setAttribute('aria-valuenow', String(pct));
+        xrayHandle.setAttribute('aria-valuetext', `${pct} percent GPU output, ${100 - pct} percent Terminal Inspector`);
+      }
+
+      function setSplitFromClientX(clientX) {
+        const rect = xrayViewport.getBoundingClientRect();
+        const raw = (clientX - rect.left) / rect.width;
+        splitRatio = Math.max(0.12, Math.min(0.88, raw));
+        updateCurtainPosition();
+      }
+
+      xrayViewport.addEventListener('pointerdown', (e) => {
+        isDraggingCurtain = true;
+        xrayViewport.setPointerCapture(e.pointerId);
+        setSplitFromClientX(e.clientX);
+      });
+
+      xrayViewport.addEventListener('pointermove', (e) => {
+        if (!isDraggingCurtain) return;
+        setSplitFromClientX(e.clientX);
+      });
+
+      const stopDrag = () => { isDraggingCurtain = false; };
+      xrayViewport.addEventListener('pointerup', stopDrag);
+      xrayViewport.addEventListener('pointercancel', stopDrag);
+
+      xrayHandle.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 0.1 : 0.04;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          splitRatio = Math.max(0.12, splitRatio - step);
+          updateCurtainPosition();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          splitRatio = Math.min(0.88, splitRatio + step);
+          updateCurtainPosition();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          splitRatio = 0.12;
+          updateCurtainPosition();
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          splitRatio = 0.88;
+          updateCurtainPosition();
+        }
+      });
+
+      function resizeHeroCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = xrayViewport.clientWidth || 780;
+        const h = xrayViewport.clientHeight || 475;
+        heroCanvas.width = Math.round(w * dpr);
+        heroCanvas.height = Math.round(h * dpr);
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        updateCurtainPosition();
+      }
+
+      function drawKittyGhostSprite(ctx, x, y, size, tick, wireframe) {
+        ctx.save();
+        if (!wireframe) {
+          ctx.fillStyle = '#0F1D44';
+          ctx.fillRect(x, y, size, size);
+          ctx.strokeStyle = 'rgba(77, 130, 255, 0.58)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+
+          // Fine broadcast CRT scanlines inside inline Kitty raster frame
+          ctx.fillStyle = 'rgba(77, 130, 255, 0.11)';
+          for (let sy = y + 4; sy < y + size; sy += 4) {
+            ctx.fillRect(x + 1, sy, size - 2, 1);
+          }
+        } else {
+          // X-Ray wireframe texture atlas inspection mode
+          ctx.fillStyle = 'rgba(255, 79, 43, 0.08)';
+          ctx.fillRect(x, y, size, size);
+          ctx.strokeStyle = '#FF4F2B';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(x + 0.5, y + 0.5, size - 1, size - 1);
+          ctx.setLineDash([]);
+
+          // UV diagonal cross
+          ctx.strokeStyle = 'rgba(255, 130, 102, 0.35)';
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + size, y + size);
+          ctx.moveTo(x + size, y);
+          ctx.lineTo(x, y + size);
+          ctx.stroke();
+        }
+
+        const cx = x + size * 0.5;
+        const cy = y + size * 0.48 + (reducedMotion ? 0 : Math.sin(tick * 0.05) * 2.2);
+        const r = size * 0.24;
+
+        ctx.beginPath();
+        ctx.arc(cx, cy - r * 0.18, r, Math.PI, 0, false);
+        ctx.lineTo(cx + r, cy + r * 0.94);
+        ctx.lineTo(cx + r * 0.55, cy + r * 0.65);
+        ctx.lineTo(cx + r * 0.15, cy + r * 0.96);
+        ctx.lineTo(cx - r * 0.15, cy + r * 0.96);
+        ctx.lineTo(cx - r * 0.55, cy + r * 0.65);
+        ctx.lineTo(cx - r, cy + r * 0.94);
+        ctx.closePath();
+
+        if (!wireframe) {
+          ctx.fillStyle = '#F6F7FB';
+          ctx.fill();
+          ctx.fillStyle = '#0D228A';
+          ctx.fillRect(cx - r * 0.44, cy - r * 0.38, r * 0.28, r * 0.42);
+          ctx.fillRect(cx + r * 0.16, cy - r * 0.38, r * 0.28, r * 0.42);
+        } else {
+          ctx.strokeStyle = '#FF8A70';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.strokeStyle = '#6FA0FF';
+          ctx.strokeRect(cx - r * 0.44, cy - r * 0.38, r * 0.28, r * 0.42);
+          ctx.strokeRect(cx + r * 0.16, cy - r * 0.38, r * 0.28, r * 0.42);
+        }
+
+        ctx.fillStyle = wireframe ? '#FF9A84' : '#95B4FF';
+        ctx.font = '500 9.5px "JetBrains Mono", monospace';
+        ctx.fillText(wireframe ? 'ESC_Ga=T,f=32' : 'kitty-gfx RGBA', x + 7, y + size - 7);
+        ctx.restore();
+      }
+
+      function renderHeroTerminal() {
+        const w = xrayViewport.clientWidth || 780;
+        const h = xrayViewport.clientHeight || 475;
+        const splitX = splitRatio * w;
+        const isCompact = w < 480;
+        const fontSize = isCompact ? 10.5 : 12;
+        const lineH = isCompact ? 19.5 : 24;
+        const padX = isCompact ? 12 : 18;
+        const startY = isCompact ? 48 : 54;
+
+        // Place the Kitty inline sprite straddling the vermilion X-ray beam in upper-mid zone
+        // cleanly ABOVE the lower-mounted grip handle so the ghost face is completely unobstructed!
+        const spriteSize = isCompact ? 80 : 112;
+        const spriteX = isCompact ? Math.round(w * 0.56) : Math.round(w * 0.455);
+        const spriteY = startY + (isCompact ? 34 : 44);
+
+        // ============================================================
+        // 1. LEFT CLIP: Metal GPU-Rendered Terminal Output
+        // ============================================================
+        heroCtx.save();
+        heroCtx.beginPath();
+        heroCtx.rect(0, 0, splitX, h);
+        heroCtx.clip();
+
+        heroCtx.fillStyle = '#090E1C';
+        heroCtx.fillRect(0, 0, w, h);
+
+        // Subtle split-pane vertical divider on right third
+        const paneSplitX = Math.round(w * 0.67);
+        if (!isCompact) {
+          heroCtx.strokeStyle = 'rgba(246, 247, 251, 0.1)';
+          heroCtx.lineWidth = 1;
+          heroCtx.beginPath();
+          heroCtx.moveTo(paneSplitX + 0.5, 38);
+          heroCtx.lineTo(paneSplitX + 0.5, h - 32);
+          heroCtx.stroke();
+        }
+
+        heroCtx.font = `400 ${fontSize}px "JetBrains Mono", monospace`;
+        heroCtx.textBaseline = 'top';
+
+        termLines.forEach((row, i) => {
+          const y = startY + i * lineH;
+          if (y > h - 42) return;
+
+          if (row.prompt) {
+            heroCtx.fillStyle = '#4D82FF';
+            heroCtx.fillText(row.prompt, padX, y);
+            const pw = heroCtx.measureText(row.prompt + ' ').width;
+            heroCtx.fillStyle = '#FF6A4A';
+            heroCtx.fillText('$', padX + pw, y);
+            heroCtx.fillStyle = '#F6F7FB';
+            heroCtx.fillText(row.cmd, padX + pw + 13, y);
+          } else {
+            heroCtx.fillStyle = row.color;
+            heroCtx.fillText(row.tag, padX, y);
+            const tw = heroCtx.measureText(row.tag + '  ').width;
+            heroCtx.fillStyle = '#DCE5FA';
+            heroCtx.fillText(row.text, padX + tw, y);
+          }
+        });
+
+        // Blinking native block cursor
+        const cursorY = startY + termLines.length * lineH + 4;
+        if (cursorY < h - 38) {
+          heroCtx.fillStyle = '#4D82FF';
+          heroCtx.fillText('~/ghostty', padX, cursorY);
+          const pw = heroCtx.measureText('~/ghostty ').width;
+          heroCtx.fillStyle = '#FF6A4A';
+          heroCtx.fillText('$', padX + pw, cursorY);
+          const blink = reducedMotion || Math.floor(heroTick / 32) % 2 === 0;
+          if (blink) {
+            heroCtx.fillStyle = '#F6F7FB';
+            heroCtx.fillRect(padX + pw + 13, cursorY, fontSize * 0.6, fontSize + 2);
+          }
+        }
+
+        // Inline Kitty Graphics raster ghost (visible on GPU side, straddling curtain!)
+        drawKittyGhostSprite(heroCtx, spriteX, spriteY, spriteSize, heroTick, false);
+
+        // Right split pane content (visible when user drags curtain right!)
+        if (!isCompact) {
+          const rx = paneSplitX + 14;
+          heroCtx.font = '500 11px "JetBrains Mono", monospace';
+          heroCtx.fillStyle = '#4D82FF';
+          heroCtx.fillText('nvim  src/pty.zig', rx, startY);
+          heroCtx.fillStyle = '#9EB3E4';
+          heroCtx.fillText('pub fn readLoop(self: *Pty)', rx, startY + 24);
+          heroCtx.fillStyle = '#DCE6FF';
+          heroCtx.fillText('  while (self.active) {', rx, startY + 46);
+          heroCtx.fillText('    const n = posix.read(', rx, startY + 68);
+          heroCtx.fillText('      self.master, &buf', rx, startY + 90);
+          heroCtx.fillText('    );', rx, startY + 112);
+          heroCtx.fillText('    self.vt.feed(buf[0..n]);', rx, startY + 134);
+          heroCtx.fillText('  }', rx, startY + 156);
+          heroCtx.fillStyle = '#46E0A0';
+          heroCtx.fillText('120.0 Hz  0.74 ms draw', rx, startY + 190);
+        }
+
+        // Bottom clean native status bar
+        heroCtx.fillStyle = '#0F172E';
+        heroCtx.fillRect(0, h - 30, w, 30);
+        heroCtx.fillStyle = '#95A9DA';
+        heroCtx.font = '400 11px "JetBrains Mono", monospace';
+        heroCtx.fillText('NORMAL   zsh   UTF-8   Metal 120Hz   0.74 ms', padX, h - 20);
+        heroCtx.restore();
+
+        // ============================================================
+        // 2. RIGHT CLIP: Built-in Terminal Inspector (Full-Width Rich View)
+        // ============================================================
+        heroCtx.save();
+        heroCtx.beginPath();
+        heroCtx.rect(splitX, 0, w - splitX, h);
+        heroCtx.clip();
+
+        heroCtx.fillStyle = '#070B17';
+        heroCtx.fillRect(0, 0, w, h);
+
+        // Precision cell-bounding grid across entire viewport
+        const cellW = isCompact ? 11 : 14;
+        heroCtx.strokeStyle = 'rgba(77, 130, 255, 0.14)';
+        heroCtx.lineWidth = 1;
+        for (let gx = padX; gx < w; gx += cellW * 2) {
+          heroCtx.beginPath();
+          heroCtx.moveTo(Math.round(gx) + 0.5, 38);
+          heroCtx.lineTo(Math.round(gx) + 0.5, h - 32);
+          heroCtx.stroke();
+        }
+        for (let gy = startY; gy < h - 34; gy += lineH) {
+          heroCtx.beginPath();
+          heroCtx.moveTo(0, Math.round(gy) + 0.5);
+          heroCtx.lineTo(w, Math.round(gy) + 0.5);
+          heroCtx.stroke();
+        }
+
+        // X-Ray wireframe over the exact same Kitty Graphics Ghostty sprite position!
+        drawKittyGhostSprite(heroCtx, spriteX, spriteY, spriteSize, heroTick, true);
+
+        // Active inspected VT row sweep
+        const inspectRow = reducedMotion ? 2 : Math.floor(heroTick / 58) % inspectorStream.length;
+        const activeY = startY + inspectRow * lineH;
+        heroCtx.fillStyle = 'rgba(255, 79, 43, 0.13)';
+        heroCtx.fillRect(0, activeY, w, lineH);
+        heroCtx.strokeStyle = 'rgba(255, 79, 43, 0.52)';
+        heroCtx.strokeRect(0, activeY + 0.5, w, lineH - 1);
+
+        // Left-side raw escape echo (visible when curtain dragged far left)
+        heroCtx.font = `400 ${fontSize - 0.8}px "JetBrains Mono", monospace`;
+        heroCtx.textBaseline = 'top';
+        inspectorStream.forEach((line, i) => {
+          const y = startY + i * lineH + 2;
+          if (y > h - 46) return;
+          heroCtx.fillStyle = i === inspectRow ? '#FFB4A2' : '#738CC8';
+          heroCtx.fillText(line, padX, y);
+        });
+
+        // Right-side Live Terminal Inspector Drawer (ALWAYS visible on right half of desktop!)
+        const drawerX = isCompact ? Math.round(w * 0.52) : Math.round(w * 0.62);
+        const drawerW = w - drawerX - 14;
+
+        // Vertical inspector split border
+        heroCtx.fillStyle = 'rgba(11, 16, 34, 0.92)';
+        heroCtx.fillRect(drawerX - 10, 42, drawerW + 24, h - 76);
+        heroCtx.strokeStyle = 'rgba(255, 79, 43, 0.35)';
+        heroCtx.beginPath();
+        heroCtx.moveTo(drawerX - 10.5, 42);
+        heroCtx.lineTo(drawerX - 10.5, h - 34);
+        heroCtx.stroke();
+
+        // Inspector Drawer Header & Live VT Stream
+        heroCtx.font = '500 10.5px "JetBrains Mono", monospace';
+        heroCtx.fillStyle = '#FF8C73';
+        heroCtx.fillText('VT ESCAPE STREAM', drawerX, startY);
+
+        heroCtx.font = '400 10.5px "JetBrains Mono", monospace';
+        inspectorStream.slice(0, isCompact ? 5 : 6).forEach((seq, idx) => {
+          const ry = startY + 20 + idx * 19;
+          const isHot = idx === (inspectRow % (isCompact ? 5 : 6));
+          heroCtx.fillStyle = isHot ? '#F6F7FB' : '#8BA4DC';
+          heroCtx.fillText(seq, drawerX, ry);
+        });
+
+        // Cell & Atlas Telemetry Block
+        const metaY = startY + (isCompact ? 124 : 148);
+        heroCtx.strokeStyle = 'rgba(246, 247, 251, 0.14)';
+        heroCtx.beginPath();
+        heroCtx.moveTo(drawerX, metaY - 8);
+        heroCtx.lineTo(w - 14, metaY - 8);
+        heroCtx.stroke();
+
+        heroCtx.fillStyle = '#FF8C73';
+        heroCtx.font = '500 10.5px "JetBrains Mono", monospace';
+        heroCtx.fillText('ACTIVE CELL & GPU BUDGET', drawerX, metaY);
+
+        heroCtx.fillStyle = '#DCE6FF';
+        heroCtx.font = '400 10.5px "JetBrains Mono", monospace';
+        heroCtx.fillText(`ROW ${inspectRow}  COL 18  UTF-8`, drawerX, metaY + 20);
+        heroCtx.fillStyle = '#8BA4DC';
+        heroCtx.fillText('ATLAS HIT 99.8%  LCD', drawerX, metaY + 38);
+
+        // Live GPU Frame-Time Mini Histogram against 8.33ms budget
+        const chartY = metaY + 62;
+        const chartH = Math.max(36, h - chartY - 46);
+        if (chartH >= 32) {
+          heroCtx.fillStyle = '#060A15';
+          heroCtx.fillRect(drawerX, chartY, drawerW, chartH);
+          heroCtx.strokeStyle = 'rgba(77, 130, 255, 0.25)';
+          heroCtx.strokeRect(drawerX + 0.5, chartY + 0.5, drawerW - 1, chartH - 1);
+
+          // 8.33ms dashed line near top of mini chart
+          const ceilY = chartY + 10;
+          heroCtx.save();
+          heroCtx.setLineDash([3, 3]);
+          heroCtx.strokeStyle = 'rgba(246, 247, 251, 0.45)';
+          heroCtx.beginPath();
+          heroCtx.moveTo(drawerX + 2, ceilY);
+          heroCtx.lineTo(drawerX + drawerW - 2, ceilY);
+          heroCtx.stroke();
+          heroCtx.restore();
+
+          // Instanced draw-time bars (0.7ms - 1.3ms, far below 8.33ms)
+          const bars = 24;
+          const bw = (drawerW - 10) / bars;
+          for (let b = 0; b < bars; b++) {
+            const ph = reducedMotion ? 0.24 : 0.18 + Math.abs(Math.sin(b * 0.6 + heroTick * 0.06)) * 0.16;
+            const bh = Math.round(chartH * ph);
+            heroCtx.fillStyle = b === bars - 1 ? '#FF4F2B' : '#4D82FF';
+            heroCtx.fillRect(drawerX + 5 + b * bw, chartY + chartH - bh - 2, Math.max(2, bw - 2), bh);
+          }
+
+          heroCtx.fillStyle = '#9FB6E8';
+          heroCtx.font = '400 9.5px "JetBrains Mono", monospace';
+          heroCtx.fillText('0.74 ms / 8.33 ms', drawerX + 6, chartY + 21);
+        }
+
+        // Inspector bottom bar
+        heroCtx.fillStyle = '#151224';
+        heroCtx.fillRect(0, h - 30, w, 30);
+        heroCtx.fillStyle = '#FF937A';
+        heroCtx.font = '500 11px "JetBrains Mono", monospace';
+        heroCtx.fillText(`INSPECTOR   CELLS 2,880   VT_STREAM LIVE   SYNC 2026`, padX, h - 20);
+        heroCtx.restore();
+      }
+
+      /* ===================================================================
+         3. INTERACTIVE ARCHITECTURE SECTION CUTAWAY (BAND 2)
+         =================================================================== */
+      const layerData = {
+        native: {
+          title: 'Native Platform Shell',
+          body: 'macOS runs a genuine SwiftUI and AppKit application with native window tabs, split panes, Secure Keyboard Entry, and a global Quick Terminal. Linux ships native GTK 4 and libadwaita integration on Wayland and X11.',
+          sig: 'AppKit.NSWindow / GtkApplication'
+        },
+        abi: {
+          title: 'libghostty C-ABI Boundary',
+          body: 'Every capability of Ghostty sits behind a clean C-compatible ABI compiled by Zig. Third-party IDEs, editors, and macOS or Linux apps can embed a production terminal surface without pulling in a browser runtime.',
+          sig: 'ghostty_surface_new(app, &config)'
+        },
+        core: {
+          title: 'Multi-Threaded Zig Core',
+          body: 'A dedicated I/O thread reads PTY descriptors off the main UI thread and feeds a SIMD-accelerated VT parser supporting Kitty Graphics, Kitty Keyboard, synchronized output, and live Terminal Inspector snapshots.',
+          sig: 'Thread.spawn(ptyReadLoop)'
+        },
+        gpu: {
+          title: 'Hardware GPU Renderer',
+          body: 'Metal on macOS and OpenGL on Linux batch cell backgrounds, underlines, ligatures, and inline Kitty textures into instanced draw calls that sustain 120Hz pacing under heavy terminal output.',
+          sig: 'MTLRenderCommandEncoder / glDraw'
+        }
+      };
+
+      const layerBtns = document.querySelectorAll('.stack-layer-btn');
+      const detailTitle = document.getElementById('layerDetailTitle');
+      const detailBody = document.getElementById('layerDetailBody');
+      const detailSig = document.getElementById('layerDetailSig');
+
+      layerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.layer;
+          layerBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          const info = layerData[key];
+          if (info) {
+            detailTitle.textContent = info.title;
+            detailBody.textContent = info.body;
+            detailSig.textContent = info.sig;
+          }
+        });
+      });
+
+      /* ===================================================================
+         4. LIVE 120HZ DUAL-THREAD OSCILLOSCOPE (BAND 3)
+         =================================================================== */
+      const scopeCanvas = document.getElementById('scopeCanvas');
+      const scopeCtx = scopeCanvas.getContext('2d');
+      const ptyThrottle = document.getElementById('ptyThrottle');
+      const ptyRateVal = document.getElementById('ptyRateVal');
+      const frameMsVal = document.getElementById('frameMsVal');
+      const fpsVal = document.getElementById('fpsVal');
+      const workloadReadout = document.getElementById('workloadReadout');
+
+      const HISTORY = 160;
+      const ptyHistory = new Float32Array(HISTORY).fill(285);
+      const gpuHistory = new Float32Array(HISTORY).fill(1.44);
+      let targetPty = 285;
+      let scopeTick = 0;
+
+      function workloadName(mb) {
+        if (mb < 60) return 'zsh — interactive prompt';
+        if (mb < 240) return 'rg --line-number libghostty';
+        if (mb < 480) return 'zig build -Doptimize=ReleaseFast';
+        return 'cat /dev/urandom | base64 (sustained flood)';
+      }
+
+      ptyThrottle.addEventListener('input', () => {
+        targetPty = Number(ptyThrottle.value);
+        workloadReadout.textContent = workloadName(targetPty);
+        if (reducedMotion) {
+          ptyRateVal.textContent = `${targetPty} MB/s`;
+          const ms = (0.78 + (targetPty / 640) * 1.48).toFixed(2);
+          frameMsVal.textContent = `${ms} ms`;
+          renderScope();
+        }
+      });
+
+      function resizeScopeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const wrap = scopeCanvas.parentElement;
+        const w = wrap.clientWidth || 1200;
+        const h = wrap.clientHeight || 276;
+        scopeCanvas.width = Math.round(w * dpr);
+        scopeCanvas.height = Math.round(h * dpr);
+        scopeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function stepScopeData() {
+        scopeTick++;
+        for (let i = 0; i < HISTORY - 1; i++) {
+          ptyHistory[i] = ptyHistory[i + 1];
+          gpuHistory[i] = gpuHistory[i + 1];
+        }
+        const wave = Math.sin(scopeTick * 0.19) * (targetPty * 0.11) + Math.cos(scopeTick * 0.49) * (targetPty * 0.06);
+        const curPty = Math.max(6, Math.min(680, targetPty + wave));
+        ptyHistory[HISTORY - 1] = curPty;
+
+        const baseMs = 0.78 + (targetPty / 640) * 1.48;
+        const jitter = Math.sin(scopeTick * 0.28) * 0.16 + Math.cos(scopeTick * 0.67) * 0.09;
+        const curGpu = Math.max(0.62, Math.min(3.1, baseMs + jitter));
+        gpuHistory[HISTORY - 1] = curGpu;
+
+        if (scopeTick % 8 === 0) {
+          ptyRateVal.textContent = `${Math.round(curPty)} MB/s`;
+          frameMsVal.textContent = `${curGpu.toFixed(2)} ms`;
+          fpsVal.textContent = '120.0 Hz';
+        }
+      }
+
+      function renderScope() {
+        const wrap = scopeCanvas.parentElement;
+        const w = wrap.clientWidth || 1200;
+        const h = wrap.clientHeight || 276;
+
+        scopeCtx.fillStyle = '#050811';
+        scopeCtx.fillRect(0, 0, w, h);
+
+        // Tektronix-inspired orthographic graticule
+        scopeCtx.strokeStyle = 'rgba(246, 247, 251, 0.075)';
+        scopeCtx.lineWidth = 1;
+        const cols = 12;
+        const rows = 6;
+        for (let c = 1; c < cols; c++) {
+          const x = Math.round((w / cols) * c) + 0.5;
+          scopeCtx.beginPath();
+          scopeCtx.moveTo(x, 0);
+          scopeCtx.lineTo(x, h);
+          scopeCtx.stroke();
+        }
+        for (let r = 1; r < rows; r++) {
+          const y = Math.round((h / rows) * r) + 0.5;
+          scopeCtx.beginPath();
+          scopeCtx.moveTo(0, y);
+          scopeCtx.lineTo(w, y);
+          scopeCtx.stroke();
+        }
+
+        // Mid divider between upper PTY trace & lower GPU frame-time trace
+        const midY = Math.round(h * 0.5) + 0.5;
+        scopeCtx.strokeStyle = 'rgba(246, 247, 251, 0.2)';
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, midY);
+        scopeCtx.lineTo(w, midY);
+        scopeCtx.stroke();
+
+        // 8.33ms 120Hz ceiling line inside bottom half (cleanly positioned below header label)
+        const botBase = h - 16;
+        const botSpan = h * 0.5 - 42;
+        const budgetY = Math.round(botBase - (8.33 / 10) * botSpan) + 0.5;
+        scopeCtx.save();
+        scopeCtx.setLineDash([6, 5]);
+        scopeCtx.strokeStyle = 'rgba(246, 247, 251, 0.45)';
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, budgetY);
+        scopeCtx.lineTo(w, budgetY);
+        scopeCtx.stroke();
+        scopeCtx.restore();
+
+        // Crisp non-overlapping channel labels
+        scopeCtx.font = '500 11px "IBM Plex Sans", sans-serif';
+        scopeCtx.textAlign = 'left';
+        scopeCtx.fillStyle = '#92B5FF';
+        scopeCtx.fillText('PTY I/O READER THREAD (NON-BLOCKING)', 14, 18);
+        scopeCtx.fillStyle = '#FF9078';
+        scopeCtx.fillText('METAL / OPENGL RENDER THREAD', 14, midY + 18);
+
+        // Right-aligned ceiling label so it NEVER collides with left label
+        scopeCtx.textAlign = 'right';
+        scopeCtx.fillStyle = 'rgba(246, 247, 251, 0.78)';
+        scopeCtx.fillText('8.33 ms CEILING (120Hz)', w - 14, budgetY - 6);
+        scopeCtx.textAlign = 'left';
+
+        // Plot Upper Trace: PTY Throughput (0..680 MB/s)
+        const topBase = midY - 12;
+        const topSpan = midY - 40;
+        let lastPtyY = topBase;
+        scopeCtx.beginPath();
+        for (let i = 0; i < HISTORY; i++) {
+          const x = (i / (HISTORY - 1)) * (w - 8);
+          const y = topBase - (ptyHistory[i] / 680) * topSpan;
+          if (i === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+          lastPtyY = y;
+        }
+        scopeCtx.strokeStyle = '#4D82FF';
+        scopeCtx.lineWidth = 2.2;
+        scopeCtx.stroke();
+
+        scopeCtx.lineTo(w - 8, topBase);
+        scopeCtx.lineTo(0, topBase);
+        scopeCtx.closePath();
+        scopeCtx.fillStyle = 'rgba(77, 130, 255, 0.16)';
+        scopeCtx.fill();
+
+        // Leading-edge oscilloscope phosphor dot (PTY)
+        scopeCtx.beginPath();
+        scopeCtx.arc(w - 8, lastPtyY, 4, 0, Math.PI * 2);
+        scopeCtx.fillStyle = '#8FB4FF';
+        scopeCtx.fill();
+
+        // Plot Lower Trace: GPU Frame Time (0..10 ms)
+        let lastGpuY = botBase;
+        scopeCtx.beginPath();
+        for (let i = 0; i < HISTORY; i++) {
+          const x = (i / (HISTORY - 1)) * (w - 8);
+          const y = botBase - (gpuHistory[i] / 10) * botSpan;
+          if (i === 0) scopeCtx.moveTo(x, y);
+          else scopeCtx.lineTo(x, y);
+          lastGpuY = y;
+        }
+        scopeCtx.strokeStyle = '#FF4F2B';
+        scopeCtx.lineWidth = 2.4;
+        scopeCtx.stroke();
+
+        // Leading-edge oscilloscope phosphor dot (GPU)
+        scopeCtx.beginPath();
+        scopeCtx.arc(w - 8, lastGpuY, 4, 0, Math.PI * 2);
+        scopeCtx.fillStyle = '#FF8A70';
+        scopeCtx.fill();
+      }
+
+      /* ===================================================================
+         5. INSTALL TABS & CLIPBOARD COPY CONTROLS
+         =================================================================== */
+      const installConfigs = {
+        macos: {
+          cmd: 'brew install --cask ghostty',
+          note: 'Requires macOS 13 Ventura or newer (Apple Silicon & Intel).'
+        },
+        arch: {
+          cmd: 'sudo pacman -S ghostty',
+          note: 'Available in the official Arch Linux extra repository.'
+        },
+        fedora: {
+          cmd: 'sudo dnf copr enable pgdev/ghostty && sudo dnf install ghostty',
+          note: 'Community-maintained Fedora Copr package for Wayland & X11.'
+        },
+        nix: {
+          cmd: 'nix run github:ghostty-org/ghostty',
+          note: 'Official Nix flake directly from the Ghostty repository.'
+        }
+      };
+
+      const osTabs = document.querySelectorAll('.os-tab');
+      const installCmdText = document.getElementById('installCmdText');
+      const installNote = document.getElementById('installNote');
+      const installCopyBtn = document.getElementById('installCopyBtn');
+
+      osTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const key = tab.dataset.os;
+          osTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          const data = installConfigs[key];
+          if (data) {
+            installCmdText.textContent = data.cmd;
+            installNote.textContent = data.note;
+          }
+        });
+      });
+
+      function copyWithFeedback(text, btn) {
+        const original = btn.textContent;
+        const done = () => {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = original; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          done();
+        }
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.dataset.copyTarget);
+          if (el) copyWithFeedback(el.textContent.trim(), btn);
+        });
+      });
+
+      installCopyBtn.addEventListener('click', () => {
+        copyWithFeedback(installCmdText.textContent.trim(), installCopyBtn);
+      });
+
+      document.getElementById('copyConfigBtn').addEventListener('click', (e) => {
+        const raw = document.getElementById('configCode').innerText.trim();
+        copyWithFeedback(raw, e.currentTarget);
+      });
+
+      /* ===================================================================
+         6. ANIMATION LOOP & RESIZE HANDLING
+         =================================================================== */
+      function initAll() {
+        resizeHeroCanvas();
+        resizeScopeCanvas();
+        for (let i = 0; i < HISTORY; i++) {
+          const wv = Math.sin(i * 0.19) * 32 + Math.cos(i * 0.49) * 18;
+          ptyHistory[i] = 285 + wv;
+          gpuHistory[i] = 1.44 + Math.sin(i * 0.28) * 0.16;
+        }
+        renderHeroTerminal();
+        renderScope();
+      }
+
+      window.addEventListener('resize', () => {
+        resizeHeroCanvas();
+        resizeScopeCanvas();
+        renderHeroTerminal();
+        renderScope();
+      });
+
+      initAll();
+
+      if (!reducedMotion) {
+        function frame() {
+          heroTick++;
+          renderHeroTerminal();
+          stepScopeData();
+          renderScope();
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+    })();
+  </script>
+</body>
+</html>

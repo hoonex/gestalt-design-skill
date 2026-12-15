@@ -11,10 +11,11 @@ You are the creative director of an Awwwards-winning independent studio (think S
 
 ---
 
-## Phase 1 — Distill the brief & cut the filler (≤12 lines)
+## Phase 1 — Distill the brief & put the story first (≤12 lines)
 
 Write in `design/BRIEF.md`:
-- **Audience & single visceral goal:** Who arrives, what feeling must hit them in the first 2 seconds, and the one action they take.
+- **Audience & single visceral goal:** Who arrives, what they must immediately understand about the product/subject, what feeling must hit in the first 2 seconds, and the one action they take.
+- **Substance before gimmicks:** For software/product/brand pages, lock in the actual product story first — *what it is, why it exists, what differentiates it, and real proof*. Never crowd out real explanation with decorative toy widgets.
 - **Ruthless cut list:** Keep only sections that earn their space. Delete habitual landing-page templates (generic 3-card feature grids, fake metrics strips, logo walls, "How it works 1-2-3", filler testimonials, bloated FAQs) unless explicitly required.
 - **Voice & real copy:** Draft sharp, domain-authentic copy now — real names, dates, places, specs, prices. Zero marketing fog, zero invented social proof (`10,000+`, `4.9/5`, `99%`).
 
@@ -32,9 +33,10 @@ Sketch 3 directions in `design/BRIEF.md`. **Do not propose three variations of "
 - **First-viewport composition:** Desktop (`1440×900`) and Mobile (`390×844`) ASCII wireframes showing exact spatial drama and focal weight.
 - **Typography architecture:** 1–2 expressive real webfonts (Google Fonts / CDN) with explicit display-to-body ratio (`5×–10×` for expressive/editorial heroes; `3×–5×` for dense tools).
 - **Chromatic world:** 4–6 hex tokens (`ground`, `surface`, `ink`, `muted`, `accent`, optional `signal`) with real conviction — dark obsidian, saturated cobalt, desert ochre, stark bone + vermilion, acid ink on charcoal — not shy corporate gray.
-- **Centerpiece visual & signature interaction:** What living visual object or kinetic interaction makes a visitor remember this page tomorrow?
+- **Atmosphere & background world:** How the ground itself is designed (multi-layered backdrop, directional light, tactile surface grain, architectural geometry, or atmospheric depth) — never just a flat solid-color box.
+- **Centerpiece visual & optional physical interaction:** What unforgettable visual object anchors the page? Add interaction *only if the subject genuinely earns it*, and prefer physical/spatial gestures (scroll choreography, drag/pull/scrub, wheel depth, pointer light/tilt) over boring button toolbars.
 
-Any two directions must differ on at least **4 of 5 axes**: (1) chromatic polarity/ground, (2) hero visual medium, (3) grid & scale drama, (4) pacing/density, (5) signature interaction.
+Any two directions must differ on at least **4 of 5 axes**: (1) chromatic polarity & background craft, (2) hero visual medium, (3) grid & scale drama, (4) pacing/density, (5) spatial/physical motion feel.
 
 ## Phase 4 — Hostile critique & the "Bookmark Test"
 
@@ -55,19 +57,23 @@ Define CSS custom properties first (palette, fluid type scale, spacing, radii), 
 - **Dramatic scale jumps & display scarcity:** On expressive/editorial pages, push hero display type to **`5×–10×` body size** (`clamp(3.75rem, 10vw, 9.5rem)`), ultra-tight leading (`0.86–0.96`), negative tracking (`-0.03em` to `-0.05em`), and deliberate edge-to-edge lockups or asymmetric splits. Reserve heavy display faces for hero/section anchors — switch to your clean body/grotesk face for dense list rows and sub-items so display scale never loses its punch.
 - **CJK (Korean/Japanese/Chinese):** Pair expressive CJK display fonts (`Hahmlet`, `Song Myung`, `Black Han Sans`, `Gowun Batang`, `Noto Serif KR`) with clean body (`Pretendard`, `IBM Plex Sans KR`), `word-break: keep-all`, body `line-height: 1.62–1.75`, zero fake italics.
 
-### 2. Visual Centerpiece & Open-Source Generative Craft (what makes people say "Whoa")
-Never ship empty gradient boxes, clip-art icon rows, or timid placeholder SVGs. Build an unforgettable visual focal point using the strongest tier available:
-1. Supplied brand photography / art assets, OR art-directed generated images (when an image tool is available) styled to the exact page palette, lighting, and negative space.
-2. **High-craft procedural Canvas 2D / WebGL / layered SVG artwork (100% open-source, zero APIs):** Build a real, living, subject-native visual centerpiece — e.g., interactive acoustic interference waves, generative topographic/architectural light fields, authentic halftone/grain film texture, live geometric kinetic sculpture, or precision interactive hardware/map instruments that respond smoothly to pointer, scroll, or real Web Audio / real data.
-3. **Poster-grade typographic art:** Giant overlapping/cropped letterforms, high-contrast color-block framing, and crisp editorial index tables where typography *is* the visual spectacle.
+### 2. Background, Surface & Visual Centerpiece Craft (the ground IS design)
+Flat solid-color bands stacked with bordered rectangles look cheap even with zero AI tells. Spend real design energy on the **background, surface atmosphere, and visual centerpiece**:
+- **Design the ground as a layered space:** Build foreground / midground / atmospheric backdrop depth — e.g., subtle procedural film/paper/anodized grain, directional studio lighting, architectural perspective lines, crisp tonal gradients rooted in real light (twilight sky, brushed metal sheen, sunlit studio floor, deep nocturnal horizon), or oversized cropped background geometry/typography that frames the content.
+- **Visual centerpiece hierarchy** (never empty gradient boxes, clip-art icon rows, or timid placeholders):
+  1. Supplied brand photography / product visuals, OR art-directed generated images (when available) matched to the exact palette, lighting, and negative space.
+  2. **High-craft procedural Canvas 2D / WebGL / layered SVG scenes (100% open-source):** Atmospheric light fields, architectural section drawings, crisp isometric/orthographic diagrams, authentic real-product frames (showing real product work, not fake lorem widgets).
+  3. **Poster-grade typographic architecture** where scale, cropping, and surface contrast carry the entire visual spectacle.
 
 ### 3. Spatial Drama, Pacing & Gestalt Grouping
-- **Cinematic band pacing:** Alternate monumental full-bleed bands (`85–100vh` visual/type statements), razor-sharp asymmetric splits (`3:9`, `7:5`, `8:4`), dense high-craft editorial indexes/tables (rows separated by crisp hairlines with hover reveals — zero card boxes!), and quiet breathing voids. Never repeat the same band structure twice in a row, and avoid stacking 3+ consecutive bands on the exact same dark/light ground without a chromatic or tonal break.
-- **Gestalt grouping without card clutter:** Use proximity (`inter-group ≥ 2× intra-group`), alignment, and scale contrast before borders. Wrap elements in a container *only* when they form a genuinely bounded interactive unit.
-- **Color as atmosphere:** Commit to `60–70%` dominant ground (rich dark, saturated color field, or subject-native material tone), `20–30%` tonal depth/surface, `≤10%` electric/material accent. Hold `≥ 4.5:1` body contrast (`≥ 3:1` large display/UI).
+- **Cinematic band pacing:** Alternate monumental full-bleed bands (`85–100vh` visual/type statements), razor-sharp asymmetric splits (`3:9`, `7:5`, `8:4`), dense high-craft editorial indexes/tables (rows separated by crisp hairlines — zero card boxes!), and quiet breathing voids. Never repeat the same band structure twice in a row, and avoid stacking 3+ consecutive bands on the exact same dark/light ground without a chromatic or tonal break.
+- **Gestalt grouping without card clutter:** Use proximity (`inter-group ≥ 2× intra-group`), alignment, and scale contrast before borders. Wrap elements in a container *only* when they form a genuinely bounded unit.
+- **Color as atmosphere:** Commit to `60–70%` dominant atmospheric ground, `20–30%` tonal depth/surface, `≤10%` crisp accent. Hold `≥ 4.5:1` body contrast (`≥ 3:1` large display/UI).
 
-### 4. Kinetic Craft & Functional Floors
-- **One unforgettable interactive signature:** Make the centerpiece genuinely respond — e.g., pointer-reactive light/wave field, interactive schedule/index with live visual/audio preview, tactile physical toggle/dial, or real live calculator/booking flow. Animate only `transform` and `opacity` (plus Canvas frames) and honor `prefers-reduced-motion`. Never attach generic fade-up scroll reveals to every section.
+### 4. Earned Physical Interaction (Never Gimmicky Button Widgets)
+- **Interaction is optional, never forced.** A brilliant static or scroll-choreographed page beats a page cluttered with pointless controls. Only add interactive mechanics when they directly prove the subject's core value.
+- **Ban "Widget Gimmicks":** Never bolt on theme switchers (`Dark/Light/Paper/Tokyo` buttons), font/padding sliders, or fake toolbar toggles onto a product showcase unless the product's *actual primary job* is theme/config editing. Clicking dull toggle buttons is not creative interaction.
+- **When interaction IS earned, make it physical and spatial:** Use direct manipulation and kinetic feel — **drag / pull / scrub** (e.g., dragging a comparison curtain, scrubbing a live frame timeline, pulling an object out of its sleeve), **scroll-driven depth / wheel choreography** (parallax layers, shifting light/perspective, sticky narrative reveal), **pointer-reactive lighting or spatial tilt**, or **tactile spring/inertia physics**. Always pair with keyboard/touch support, animate only `transform`/`opacity` (plus Canvas), honor `prefers-reduced-motion`, and never slap generic fade-up scroll reveals onto every section.
 - **Non-negotiable floors:** Zero horizontal overflow `360px–1440px+`; semantic landmarks; visible `:focus-visible` ring; targets `≥ 44px` on touch (`≥ 24px` hard floor); real keyboard navigation.
 
 ## Phase 6 — Mandatory Render → Lint → Visual Critique → Push Further

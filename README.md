@@ -4,7 +4,7 @@
 
 100% open-source · Plain Markdown (`~8.9 KB`, down from 55 KB in v1) · Bundled Playwright render + 2026 AI-tell linter · MIT licensed.
 
-[English](README.md) · [한국어](i18n/ko/README.md) · [Read SKILL.md (EN)](skills/gestalt-design/SKILL.md) · [SKILL.ko.md (KR)](skills/gestalt-design/SKILL.ko.md) · [Benchmarks](#benchmarks)
+[English](README.md) · [한국어](i18n/ko/README.md) · [Read SKILL.md](skills/gestalt-design/SKILL.md) · [Benchmarks](#benchmarks)
 
 ---
 
@@ -40,8 +40,6 @@ git clone --depth 1 https://github.com/hoonex/gestalt-design-skill /tmp/gds
 mkdir -p .claude/skills
 cp -r /tmp/gds/skills/gestalt-design .claude/skills/
 ```
-
-For Korean-first workflows, you can use [`skills/gestalt-design/SKILL.ko.md`](skills/gestalt-design/SKILL.ko.md).
 
 ### Optional (strongly recommended): Visual Render & AI-Tell Linter
 Requires Node.js 18+ and Chrome/Edge (or Chromium via Playwright):
@@ -100,8 +98,7 @@ Blind jury evaluation places pure-code `gestalt-design` v2 at roughly **75–80%
 ```text
 skills/
   gestalt-design/
-    SKILL.md             # Primary v2 skill (~8.9 KB, English)
-    SKILL.ko.md          # Primary v2 skill (Korean)
+    SKILL.md             # Primary v2.1 skill (~9.6 KB, single canonical source)
   gestalt-ui-review/     # Legacy v1 skill (kept for backward compatibility)
 scripts/
   render.mjs             # Playwright desktop (1440) + mobile (390) screenshot capture

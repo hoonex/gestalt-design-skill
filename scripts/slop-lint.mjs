@@ -197,6 +197,12 @@ const desktop = await page.evaluate(() => {
     if (dur > 0 && tr && tr !== 'none' && layoutProps.test(tr)) layoutTransitions++;
   }
 
+  // Check for overflow:hidden breaking position:sticky ancestors
+  const stickyCount = all.filter(el => getComputedStyle(el).position === 'sticky').length;
+  const htmlOv = getComputedStyle(document.documentElement).overflowX;
+  const bodyOv = getComputedStyle(document.body).overflowX;
+  const stickyBrokenByOverflowHidden = stickyCount > 0 && (htmlOv === 'hidden' || bodyOv === 'hidden');
+
   const sizes = all.filter(el => el.children.length === 0 && textOf(el)).map(el => parseFloat(getComputedStyle(el).fontSize));
   const bodySize = parseFloat(getComputedStyle(document.body).fontSize) || 16;
 
@@ -207,6 +213,7 @@ const desktop = await page.evaluate(() => {
       lowContrastSamples: lowContrast,
       targetsUnder24px: smallTargets,
       layoutTransitions,
+      stickyBrokenByOverflowHidden,
     },
     metrics: {
       displayRatio: +(Math.max(...sizes, 0) / bodySize).toFixed(2),

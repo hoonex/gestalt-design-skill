@@ -1,8 +1,8 @@
-# Gestalt Design Skill (v2)
+# Gestalt Design Skill (v3)
 
-**Art-direct AI coding agents so their UI looks made by a senior human studio — not an AI template, and not a sterile "clean unslop" wireframe.**
+**Art-direct AI coding agents to build creative, unslopped, continuous-scroll web experiences (Apple, OpenAI, Stripe, Awwwards SOTD caliber) — not AI templates, and not disconnected stacked boxes.**
 
-100% open-source · Plain Markdown (`~8.9 KB`, down from 55 KB in v1) · Bundled Playwright render + 2026 AI-tell linter · MIT licensed.
+100% open-source · Single canonical `SKILL.md` (`~10 KB`, down from 55 KB in v1) · Bundled Playwright `--scroll` keyframe renderer + 2026 AI-tell linter · MIT licensed.
 
 [English](README.md) · [한국어](i18n/ko/README.md) · [Read SKILL.md](skills/gestalt-design/SKILL.md) · [Benchmarks](#benchmarks)
 
@@ -19,14 +19,14 @@ v1 of this repo (`skills/gestalt-ui-review/`, 55 KB + 90 KB references) suffered
 2. **The "Merely Clean" / Anti-Slop Uniform Trap:** Banning purple gradients accidentally steered outputs toward a new AI uniform (cream paper + hairline rules + timid editorial layouts).
 3. **No creative audacity engine:** Removing slop alone leaves a tidy, forgettable page.
 
-**v2 (`skills/gestalt-design/SKILL.md`)** cuts the core skill down to **~8.9 KB** and shifts the center of gravity to a 6-phase Gestalt-inspired creative pipeline + mandatory Playwright visual self-critique loop:
+**v3 (`skills/gestalt-design/SKILL.md`)** cuts the core skill down to a single **~10 KB** file and replaces disconnected stacked bands with a 6-phase continuous storytelling pipeline + Playwright scroll-keyframe verification loop:
 
-1. **Distill & cut filler** — Strip habitual templates (fake stats, 3-card grids, logo walls, bloated FAQs); write real domain copy first.
-2. **Find the Big Visual Idea** — Pull visual grammar from outside the web (exhibition posters, architectural monographs, hardware faceplates, vinyl sleeves, timetables).
-3. **Explore 3 radically different aesthetic worlds** — Diverge across chromatic polarity, hero visual medium, grid/scale drama, pacing, and signature interaction.
-4. **Hostile critique & the Bookmark Test** — Explicitly fail "merely clean" drafts; spend extreme boldness in 1–2 signature moves.
-5. **Build with visual tension & open-source craft** — Monumental typography (`5×–10×` scale where earned), high-craft procedural Canvas 2D / SVG / Web Audio centerpieces (or art-directed imagery), borderless editorial indexes, and hard accessibility floors.
-6. **Render → Lint → Eyes-on-Pixels → Chanel Pass** — Capture `1440×900` and `390×844` via `scripts/render.mjs`, run deterministic `scripts/slop-lint.mjs`, inspect the PNGs directly, push visual drama further if timid, remove the weakest decorative element, and re-render (minimum 2 passes).
+1. **Story first, filler cut** — Communicate *what it is, why it exists, and real proof* before any interaction; strip habitual landing-page filler.
+2. **Design ONE continuous visual world** — Replace striped horizontal boxes with a continuous atmospheric substrate (fixed Canvas / OKLCH scroll-interpolated light) and a persistent visual object that evolves across scroll beats.
+3. **Explore 3 radically different spatial worlds** — Storyboard `p=0.0 → 0.33 → 0.66 → 1.0` scroll arcs across 4+ diverging axes.
+4. **Hostile critique & Stop-Scroll Test** — Explicitly fail stacked-box layouts, "merely clean" drafts, and gimmicky theme/padding button toolbars.
+5. **Build continuous craft (100% open-source)** — Sticky `100svh` theatrical runways (`overflow-x: clip`, never scroll-jacking), passive-scroll `rAF` lerp + `window.__seek(p)`, exploded 3D cutaways / live Canvas / earned physical gestures, and full `prefers-reduced-motion` static fallback.
+6. **Scroll-Keyframe Render → Lint → Eyes-on-Pixels → Chanel Pass** — Capture `0%, 25%, 50%, 75%, 100%` via `node scripts/render.mjs page.html out --scroll`, verify zero tells/contrast/sticky issues via `scripts/slop-lint.mjs`, inspect every keyframe PNG directly, refine, and re-render.
 
 ---
 
@@ -46,7 +46,7 @@ Requires Node.js 18+ and Chrome/Edge (or Chromium via Playwright):
 
 ```bash
 npm install
-node scripts/render.mjs path/to/index.html shots/pass1
+node scripts/render.mjs path/to/index.html shots/pass1 --scroll
 node scripts/slop-lint.mjs path/to/index.html
 ```
 
@@ -98,13 +98,15 @@ Blind jury evaluation places pure-code `gestalt-design` v2 at roughly **75–80%
 ```text
 skills/
   gestalt-design/
-    SKILL.md             # Primary v2.1 skill (~9.6 KB, single canonical source)
+    SKILL.md             # Primary v3.0 skill (~10 KB, single canonical source)
   gestalt-ui-review/     # Legacy v1 skill (kept for backward compatibility)
 scripts/
-  render.mjs             # Playwright desktop (1440) + mobile (390) screenshot capture
-  slop-lint.mjs          # Deterministic 2026 AI-tell + a11y/layout-transition linter
+  render.mjs             # Playwright desktop (1440) + mobile (390) fold/full & --scroll 5-keyframe capture
+  slop-lint.mjs          # Deterministic 2026 AI-tell + a11y/layout-transition/sticky-trap linter
   audit.mjs              # Legacy v1 static HTML auditor
 benchmark/
+  ghostty-continuous/    # v3.0 continuous scroll-storytelling showcase (0%→100% 3D cutaway arc)
+  ghostty/               # v2.1 Klein Cobalt poster + draggable X-Ray curtain showcase
   marfa-field/           # v2 English high-concept A/B benchmark + blind eval
   mokyo-press/           # v2 Korean 3-arm (Baseline vs v1 vs v2) benchmark
 recipes/                 # Optional micro-interaction & optical CSS recipes

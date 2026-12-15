@@ -1,0 +1,3700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>목요인쇄소 (MOKYO PRESS) — 을지로 소량 리소그래프 공방</title>
+  <meta name="description" content="서울 을지로 3가 골목 4층 소량 리소그래프 전문 인쇄 공방 목요인쇄소. 포스터, 진(Zine), 엽서 50~500부 소량 인쇄, 별색 6종 실시간 오버프린트 미리보기 및 견적 계산.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F4EFE6;
+      --bg-card: #FCF9F2;
+      --bg-muted: #EBE4D6;
+      --ink-black: #191816;
+      --ink-sub: #545049;
+      --ink-faint: #847E73;
+      --line: #CFC7B8;
+      --line-strong: #191816;
+
+      /* Riso Inks */
+      --riso-pink: #FF48B0;
+      --riso-blue: #294E9E;
+      --riso-sunflower: #FFB511;
+      --riso-green: #2C6E4E;
+      --riso-vermilion: #F04E36;
+      --riso-black: #1C1B19;
+
+      /* Paper Tints */
+      --paper-munken: #F6F2E7;
+      --paper-montblanc: #FCFBF7;
+      --paper-kraft: #D4B994;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-card: 0 10px 30px rgba(25, 24, 22, 0.06);
+      --shadow-paper: 0 18px 42px rgba(25, 24, 22, 0.14), 0 2px 6px rgba(25, 24, 22, 0.08);
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      color: var(--ink-black);
+      line-height: 1.6;
+      overflow-x: clip;
+      background-image:
+        radial-gradient(rgba(25, 24, 22, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(244, 239, 230, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--line-strong);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-mark .dot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      mix-blend-mode: multiply;
+    }
+
+    .brand-mark .dot-1 {
+      background: var(--riso-pink);
+      top: 2px;
+      left: 2px;
+    }
+
+    .brand-mark .dot-2 {
+      background: var(--riso-blue);
+      bottom: 2px;
+      right: 2px;
+    }
+
+    .brand-mark .dot-3 {
+      background: var(--riso-sunflower);
+      top: 9px;
+      left: 9px;
+      width: 14px;
+      height: 14px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--ink-sub);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-sub);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-black);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--riso-blue);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--line-strong);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease, color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--ink-black);
+      color: #FCF9F2;
+      box-shadow: 3px 3px 0 var(--riso-blue);
+    }
+
+    .btn-primary:hover {
+      background: var(--riso-blue);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--ink-black);
+      box-shadow: 3px 3px 0 rgba(25, 24, 22, 0.14);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-accent {
+      background: var(--riso-vermilion);
+      color: #FFFFFF;
+      border-color: var(--ink-black);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .btn-accent:hover {
+      background: #D94029;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-bottom: 1.5px solid var(--line-strong);
+      background: var(--bg-card);
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer a {
+      padding: 10px 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .mobile-drawer a:last-child {
+      border-bottom: none;
+    }
+
+    /* Status Ticker Strip */
+    .status-bar {
+      background: var(--ink-black);
+      color: #F4EFE6;
+      font-size: 0.82rem;
+      padding: 8px 0;
+    }
+
+    .status-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--riso-sunflower);
+      box-shadow: 0 0 0 3px rgba(255, 181, 17, 0.25);
+      flex-shrink: 0;
+    }
+
+    .status-meta {
+      color: #CFC7B8;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1.5px solid var(--line-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--bg-card);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-bar {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .eyebrow-bar span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .hero-title {
+      margin: 0 0 20px;
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+    }
+
+    .hero-title .highlight-ink {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .hero-title .highlight-ink::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: 4px;
+      height: 0.34em;
+      background: rgba(255, 72, 176, 0.32);
+      z-index: -1;
+      transform: rotate(-0.6deg);
+    }
+
+    .hero-desc {
+      margin: 0 0 28px;
+      font-size: 1.04rem;
+      color: var(--ink-sub);
+      max-width: 540px;
+      word-break: keep-all;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .fact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .fact-label {
+      font-size: 0.78rem;
+      color: var(--ink-faint);
+      font-weight: 500;
+    }
+
+    .fact-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Hero Showcase Poster */
+    .hero-showcase {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 4;
+      background: var(--paper-munken);
+      border: 1.5px solid var(--line-strong);
+      box-shadow: var(--shadow-paper);
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .poster-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      z-index: 5;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .crop-tl { top: 8px; left: 8px; border-top: 1px solid rgba(25,24,22,0.45); border-left: 1px solid rgba(25,24,22,0.45); }
+    .crop-tr { top: 8px; right: 8px; border-top: 1px solid rgba(25,24,22,0.45); border-right: 1px solid rgba(25,24,22,0.45); }
+    .crop-bl { bottom: 8px; left: 8px; border-bottom: 1px solid rgba(25,24,22,0.45); border-left: 1px solid rgba(25,24,22,0.45); }
+    .crop-br { bottom: 8px; right: 8px; border-bottom: 1px solid rgba(25,24,22,0.45); border-right: 1px solid rgba(25,24,22,0.45); }
+
+    .hero-poster-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .hero-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+
+    .hero-preset-btn.active,
+    .hero-preset-btn:hover {
+      border-color: var(--ink-black);
+      background: #FFFFFF;
+    }
+
+    .hero-preset-btn.active {
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .mini-dots {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(25, 24, 22, 0.25);
+      margin-left: -3px;
+    }
+
+    .mini-dots span:first-child {
+      margin-left: 0;
+    }
+
+    /* Section Shell */
+    .section {
+      padding: 72px 0;
+      border-bottom: 1.5px solid var(--line-strong);
+    }
+
+    .section-alt {
+      background: rgba(252, 249, 242, 0.65);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--riso-blue);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .section-lead {
+      margin: 8px 0 0;
+      color: var(--ink-sub);
+      font-size: 0.96rem;
+      max-width: 560px;
+      word-break: keep-all;
+    }
+
+    /* Calculator Section */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .calc-panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .control-group {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .control-group:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .control-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .control-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--ink-black);
+      color: #FCF9F2;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .control-hint {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+
+    /* Choice Grids */
+    .choice-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      padding: 12px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      transition: all 0.14s ease;
+      min-height: 48px;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--ink-black);
+    }
+
+    .choice-btn.active {
+      border-color: var(--ink-black);
+      background: var(--bg-paper);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .choice-btn.centered {
+      align-items: center;
+      text-align: center;
+      padding: 11px 6px;
+    }
+
+    .choice-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .choice-sub {
+      font-size: 0.75rem;
+      color: var(--ink-sub);
+      line-height: 1.25;
+    }
+
+    /* Ink Slots & Swatch Picker */
+    .ink-slots {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ink-slot-tab {
+      flex: 1;
+      min-width: 110px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+
+    .ink-slot-tab.editing {
+      border-color: var(--ink-black);
+      background: var(--bg-paper);
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .slot-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(25, 24, 22, 0.25);
+      flex-shrink: 0;
+    }
+
+    .slot-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+      min-width: 0;
+    }
+
+    .slot-order {
+      font-size: 0.68rem;
+      color: var(--ink-faint);
+      font-weight: 600;
+    }
+
+    .slot-name {
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .ink-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ink-swatch-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .ink-swatch-btn:hover {
+      border-color: var(--ink-black);
+    }
+
+    .ink-swatch-btn.selected {
+      border-color: var(--ink-black);
+      background: var(--bg-paper);
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .swatch-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(25, 24, 22, 0.2);
+      position: relative;
+    }
+
+    .swatch-labels {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .swatch-kr {
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .swatch-en {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-tag {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--ink-black);
+      color: #FCF9F2;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .quick-combos {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-combos-label {
+      font-size: 0.76rem;
+      color: var(--ink-faint);
+      margin-right: 4px;
+    }
+
+    .combo-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-sub);
+      transition: all 0.14s ease;
+    }
+
+    .combo-chip:hover {
+      border-color: var(--ink-black);
+      color: var(--ink-black);
+    }
+
+    /* Paper Choice Cards */
+    .paper-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .paper-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .paper-option:hover {
+      border-color: var(--ink-black);
+    }
+
+    .paper-option.active {
+      border-color: var(--ink-black);
+      background: var(--bg-paper);
+      box-shadow: 3px 3px 0 var(--ink-black);
+    }
+
+    .paper-sample {
+      width: 34px;
+      height: 34px;
+      border-radius: 4px;
+      border: 1px solid rgba(25, 24, 22, 0.25);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+    }
+
+    .paper-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .paper-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .paper-desc {
+      font-size: 0.76rem;
+      color: var(--ink-sub);
+      display: block;
+    }
+
+    .paper-rec {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink-black);
+      flex-shrink: 0;
+    }
+
+    /* Right Column: Preview + Quote */
+    .preview-sticky {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .preview-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .preview-tabs {
+      display: inline-flex;
+      background: var(--bg-muted);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+    }
+
+    .preview-tab {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border: none;
+      background: transparent;
+      border-radius: 3px;
+      color: var(--ink-sub);
+    }
+
+    .preview-tab.active {
+      background: #FFFFFF;
+      color: var(--ink-black);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+
+    .preview-toggles {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mini-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-sub);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mini-switch input {
+      accent-color: var(--riso-blue);
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .preview-stage {
+      background: #E5DDD0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 297 / 420;
+      background-color: var(--paper-munken);
+      box-shadow: var(--shadow-paper);
+      transition: background-color 0.25s ease, aspect-ratio 0.25s ease, max-width 0.25s ease;
+      overflow: hidden;
+      border: 1px solid rgba(25, 24, 22, 0.14);
+    }
+
+    .paper-sheet.format-a6 {
+      aspect-ratio: 148 / 105;
+      max-width: 340px;
+    }
+
+    .paper-sheet.format-b4 {
+      aspect-ratio: 257 / 364;
+      max-width: 278px;
+    }
+
+    .paper-sheet::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      z-index: 8;
+    }
+
+    .margin-guide {
+      position: absolute;
+      inset: 5%;
+      border: 1px dashed rgba(41, 78, 158, 0.55);
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .paper-sheet.show-margin .margin-guide {
+      opacity: 1;
+    }
+
+    .margin-guide-label {
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--riso-blue);
+      background: rgba(252, 249, 242, 0.85);
+      padding: 0 4px;
+    }
+
+    .riso-canvas-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .riso-layer {
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .paper-sheet.misregister .riso-layer-2 {
+      transform: translate(3.5px, -2.5px);
+    }
+
+    .paper-sheet.misregister .riso-layer-3 {
+      transform: translate(-3px, 3px);
+    }
+
+    .preview-legend {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--ink-sub);
+    }
+
+    .legend-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      background: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Quote Summary Card */
+    .quote-card {
+      background: var(--ink-black);
+      color: #FCF9F2;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--riso-blue);
+    }
+
+    .quote-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(252, 249, 242, 0.18);
+      flex-wrap: wrap;
+    }
+
+    .quote-label {
+      font-size: 0.8rem;
+      color: #C9C1B3;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .quote-price {
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .quote-price small {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-left: 2px;
+      color: #D7D0C3;
+    }
+
+    .quote-unit {
+      font-size: 0.82rem;
+      color: var(--riso-sunflower);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .eta-box {
+      background: rgba(252, 249, 242, 0.08);
+      border: 1px solid rgba(252, 249, 242, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: right;
+    }
+
+    .eta-date {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      display: block;
+    }
+
+    .eta-sub {
+      font-size: 0.74rem;
+      color: #C9C1B3;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .quote-breakdown {
+      margin: 16px 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #D7D0C3;
+    }
+
+    .breakdown-row strong {
+      font-family: var(--font-mono);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .quote-note {
+      font-size: 0.76rem;
+      color: #B4ACA0;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .quote-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .btn-quote-submit {
+      width: 100%;
+      background: var(--riso-sunflower);
+      color: var(--ink-black);
+      border: 1.5px solid var(--riso-sunflower);
+      padding: 13px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      border-radius: var(--radius-sm);
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+
+    .btn-quote-submit:hover {
+      background: #FFC438;
+      transform: translateY(-1px);
+    }
+
+    /* Materials (Inks & Papers) */
+    .ink-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .ink-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .ink-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--ink-black);
+    }
+
+    .ink-banner {
+      height: 82px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+
+    .ink-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0);
+      background-size: 6px 6px;
+      pointer-events: none;
+    }
+
+    .ink-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(25, 24, 22, 0.22);
+      color: #FFFFFF;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ink-card.light-ink .ink-code {
+      background: rgba(25, 24, 22, 0.12);
+      color: var(--ink-black);
+    }
+
+    .ink-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .ink-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ink-title-kr {
+      font-size: 1.02rem;
+      font-weight: 800;
+    }
+
+    .ink-title-en {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+    }
+
+    .ink-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    .ink-try-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      transition: all 0.14s ease;
+    }
+
+    .ink-try-btn:hover {
+      background: var(--ink-black);
+      color: #FCF9F2;
+    }
+
+    .paper-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .paper-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .paper-swatch-strip {
+      height: 54px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(25, 24, 22, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-swatch-strip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .paper-gsm {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+    }
+
+    .paper-card h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+    }
+
+    .paper-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .paper-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--ink-black);
+    }
+
+    /* File Guide Section */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .guide-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-badge {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--riso-blue);
+    }
+
+    .guide-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .guide-visual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+    }
+
+    .diagram-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .diagram-title {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .separation-demo {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sep-sheet {
+      background: #FFFFFF;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .sep-sheet svg {
+      width: 100%;
+      max-width: 96px;
+      height: auto;
+      margin: 0 auto 8px;
+    }
+
+    .sep-sheet span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .sep-op {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tips-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.87rem;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .tips-list li::before {
+      content: "■";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 0.7rem;
+      color: var(--riso-vermilion);
+    }
+
+    /* Weekly Schedule & Location */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .schedule-card, .location-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .day-cell {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 4px;
+      text-align: center;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .day-cell.closed {
+      background: var(--bg-muted);
+      color: var(--ink-faint);
+    }
+
+    .day-cell.today {
+      border: 2px solid var(--riso-vermilion);
+      box-shadow: 0 0 0 2px rgba(240, 78, 54, 0.14);
+    }
+
+    .day-today-tag {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.62rem;
+      font-weight: 800;
+      background: var(--riso-vermilion);
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .day-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .day-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+    }
+
+    .day-phase {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 3px;
+      margin-top: 2px;
+    }
+
+    .phase-proof { background: rgba(41, 78, 158, 0.12); color: var(--riso-blue); }
+    .phase-print { background: rgba(255, 72, 176, 0.15); color: #B81F78; }
+    .phase-pickup { background: rgba(44, 110, 78, 0.15); color: var(--riso-green); }
+    .phase-off { background: rgba(25, 24, 22, 0.06); color: var(--ink-faint); }
+
+    .cycle-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cycle-item {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+    }
+
+    .cycle-days {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--riso-blue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .cycle-item h4 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .cycle-item p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    /* Location & Contact */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 0.9rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-key {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+      width: 76px;
+    }
+
+    .info-val {
+      flex: 1;
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    .copy-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      background: var(--ink-black);
+      color: #FCF9F2;
+    }
+
+    .mini-map {
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #EFE9DC;
+    }
+
+    .contact-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0 48px;
+      background: var(--bg-paper);
+      font-size: 0.84rem;
+      color: var(--ink-sub);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 24, 22, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-card);
+      border: 2px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      box-shadow: 10px 10px 0 var(--ink-black);
+      overflow: hidden;
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1.5px solid var(--line-strong);
+      background: var(--bg-paper);
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--line-strong);
+      background: #FFFFFF;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .spec-summary-box {
+      background: var(--ink-black);
+      color: #FCF9F2;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .spec-summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .spec-summary-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--riso-sunflower);
+    }
+
+    .spec-summary-detail {
+      color: #D7D0C3;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--riso-blue);
+    }
+
+    .checklist-box {
+      background: #FFFFFF;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-sub);
+      cursor: pointer;
+    }
+
+    .check-label input {
+      accent-color: var(--riso-blue);
+      width: 15px;
+      height: 15px;
+    }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .modal-success.visible {
+      display: block;
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--riso-green);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink-black);
+      color: #FCF9F2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .calc-layout,
+      .schedule-grid,
+      .guide-visual-row {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-sticky {
+        position: static;
+      }
+
+      .ink-catalog-grid,
+      .paper-catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .header-cta-desktop {
+        padding: 9px 13px;
+        font-size: 0.84rem;
+      }
+
+      .status-bar {
+        font-size: 0.76rem;
+      }
+
+      .status-meta {
+        gap: 10px;
+      }
+
+      .hero {
+        padding: 36px 0 44px;
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .fact-value {
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .calc-panel {
+        padding: 18px;
+      }
+
+      .choice-btn {
+        padding: 10px 8px;
+      }
+
+      .choice-title {
+        font-size: 0.84rem;
+      }
+
+      .choice-sub {
+        font-size: 0.68rem;
+      }
+
+      .choice-grid-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .ink-picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ink-catalog-grid,
+      .paper-catalog-grid,
+      .guide-grid,
+      .cycle-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .separation-demo {
+        grid-template-columns: 1fr;
+      }
+
+      .sep-op {
+        transform: rotate(90deg);
+        line-height: 0.8;
+      }
+
+      .week-strip {
+        gap: 4px;
+      }
+
+      .day-cell {
+        padding: 8px 2px;
+      }
+
+      .day-phase {
+        font-size: 0.62rem;
+      }
+
+      .form-grid,
+      .checklist-items,
+      .contact-cta-row {
+        grid-template-columns: 1fr;
+      }
+
+      .eta-box {
+        text-align: left;
+        width: 100%;
+      }
+
+      .paper-rec {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Operational Status Bar -->
+  <div class="status-bar">
+    <div class="container status-bar-inner">
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusBannerText">이번 주 교정·접수 진행 중 · 수요일 18시 마감 시 토요일 출고</span>
+      </div>
+      <div class="status-meta">
+        <span>화–토 11:00–19:30 (일·월 휴무)</span>
+        <span class="mono">02-2274-0918</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="목요인쇄소 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="dot dot-1"></span>
+          <span class="dot dot-2"></span>
+          <span class="dot dot-3"></span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">목요인쇄소</span>
+          <span class="brand-sub">MOKYO PRESS</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="#calculator">견적·색상 조합</a>
+        <a href="#materials">보유 잉크·용지</a>
+        <a href="#guide">파일 접수 안내</a>
+        <a href="#schedule">일정·오시는 길</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary header-cta-desktop" id="openModalHeader">인쇄 접수</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5H17M3 10H17M3 15H17" stroke="#191816" stroke-width="2" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav aria-label="모바일 메뉴">
+        <a href="#calculator" class="drawer-link">실시간 견적·색상 조합</a>
+        <a href="#materials" class="drawer-link">보유 잉크 6종·용지 3종</a>
+        <a href="#guide" class="drawer-link">작업 파일 접수 안내</a>
+        <a href="#schedule" class="drawer-link">이번 주 일정·오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true">
+              <span style="background: var(--riso-pink);"></span>
+              <span style="background: var(--riso-blue);"></span>
+              <span style="background: var(--riso-sunflower);"></span>
+            </span>
+            <span>을지로 3가 골목 4층 · 소량 리소그래프 공방</span>
+          </div>
+
+          <h1 class="hero-title">
+            별색이 겹치는 순간,<br>
+            종이 위에서 살아나는<br>
+            <span class="highlight-ink">소량 리소그래프</span>
+          </h1>
+
+          <p class="hero-desc">
+            독립출판 진(Zine), 전시 포스터, 공연 엽서까지 50부부터 500부까지 정성껏 찍습니다.
+            보유 중인 6가지 콩기름 별색 잉크의 겹침 색감과 예상 견적, 출고일을 지금 바로 확인해보세요.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#calculator" class="btn btn-primary">잉크 조합 &amp; 견적 계산하기</a>
+            <a href="#guide" class="btn btn-secondary">파일 접수 규격 보기</a>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact-item">
+              <span class="fact-label">소량 인쇄 구간</span>
+              <span class="fact-value">50 ~ 500부</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">보유 별색 드럼</span>
+              <span class="fact-value">잉크 6종 · 용지 3종</span>
+            </div>
+            <div class="fact-item">
+              <span class="fact-label">주간 출고 주기</span>
+              <span class="fact-value">목·금 본쇄 / 토 픽업</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Riso Poster Showcase -->
+        <div class="hero-showcase">
+          <div class="poster-frame" id="heroPosterFrame" aria-label="리소그래프 오버프린트 포스터 예시">
+            <span class="crop-mark crop-tl"></span>
+            <span class="crop-mark crop-tr"></span>
+            <span class="crop-mark crop-bl"></span>
+            <span class="crop-mark crop-br"></span>
+
+            <svg class="hero-poster-svg" viewBox="0 0 360 480" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="heroDots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="1.7" fill="currentColor"/>
+                </pattern>
+                <pattern id="heroLines" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="currentColor" stroke-width="3"/>
+                </pattern>
+              </defs>
+
+              <!-- Layer 1 -->
+              <g id="heroLayer1" style="mix-blend-mode: multiply; color: #FF48B0;">
+                <circle cx="152" cy="198" r="102" fill="currentColor" opacity="0.88"/>
+                <rect x="34" y="346" width="166" height="84" fill="url(#heroLines)" opacity="0.9"/>
+                <text x="34" y="64" font-family="Noto Sans KR, sans-serif" font-weight="900" font-size="34" fill="currentColor" letter-spacing="-1">목요인쇄소</text>
+              </g>
+
+              <!-- Layer 2 -->
+              <g id="heroLayer2" style="mix-blend-mode: multiply; color: #294E9E;">
+                <circle cx="222" cy="248" r="96" fill="currentColor" opacity="0.86"/>
+                <rect x="34" y="88" width="292" height="4" fill="currentColor"/>
+                <rect x="190" y="328" width="136" height="102" fill="url(#heroDots)" opacity="0.9"/>
+                <text x="34" y="454" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="12" fill="currentColor">을지로 157-2, 4층 · MOKYO PRESS</text>
+              </g>
+
+              <!-- Layer 3 -->
+              <g id="heroLayer3" style="mix-blend-mode: multiply; color: #FFB511;">
+                <polygon points="180,104 282,296 78,296" fill="currentColor" opacity="0.82"/>
+                <circle cx="304" cy="52" r="18" fill="currentColor"/>
+                <text x="234" y="114" font-family="Noto Sans KR, sans-serif" font-weight="700" font-size="12" fill="currentColor">3도 별색 시안</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-preset-bar" role="group" aria-label="인기 별색 조합 미리보기">
+            <button type="button" class="hero-preset-btn active" data-hero-combo="pink,blue,sunflower">
+              <span class="mini-dots">
+                <span style="background: var(--riso-pink);"></span>
+                <span style="background: var(--riso-blue);"></span>
+                <span style="background: var(--riso-sunflower);"></span>
+              </span>
+              형광핑크+블루+선플라워
+            </button>
+            <button type="button" class="hero-preset-btn" data-hero-combo="vermilion,green,sunflower">
+              <span class="mini-dots">
+                <span style="background: var(--riso-vermilion);"></span>
+                <span style="background: var(--riso-green);"></span>
+                <span style="background: var(--riso-sunflower);"></span>
+              </span>
+              버밀리온+그린+선플라워
+            </button>
+            <button type="button" class="hero-preset-btn" data-hero-combo="blue,pink,black">
+              <span class="mini-dots">
+                <span style="background: var(--riso-blue);"></span>
+                <span style="background: var(--riso-pink);"></span>
+                <span style="background: var(--riso-black);"></span>
+              </span>
+              블루+형광핑크+블랙
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-time Simulator & Quote Calculator -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">01 / 실시간 조합 &amp; 견적</span>
+            <h2 class="section-title">잉크 조합 미리보기 및 예상 견적 계산기</h2>
+            <p class="section-lead">
+              판형, 도수, 별색 잉크, 용지, 부수를 고르면 오버프린트 시뮬레이션과 예상 금액, 출고 예정일이 즉시 계산됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <!-- Controls -->
+          <div class="calc-panel">
+            <!-- Step 1: Format -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label"><span class="step-badge">1</span> 판형 선택</span>
+                <span class="control-hint">사방 5mm 여백 포함 기준</span>
+              </div>
+              <div class="choice-grid-3" id="formatChoices" role="radiogroup" aria-label="판형 선택">
+                <button type="button" class="choice-btn active" data-format="A3">
+                  <span class="choice-title">A3 포스터</span>
+                  <span class="choice-sub mono">297×420mm</span>
+                </button>
+                <button type="button" class="choice-btn" data-format="B4">
+                  <span class="choice-title">B4 포스터·진</span>
+                  <span class="choice-sub mono">257×364mm</span>
+                </button>
+                <button type="button" class="choice-btn" data-format="A6">
+                  <span class="choice-title">엽서 A6</span>
+                  <span class="choice-sub mono">105×148mm</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Color Count & Inks -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label"><span class="step-badge">2</span> 잉크 도수 및 별색 선택</span>
+                <span class="control-hint">겹쳐 찍을수록 새로운 혼색이 생깁니다</span>
+              </div>
+
+              <div class="choice-grid-3" id="colorCountChoices" style="margin-bottom: 14px;" role="radiogroup" aria-label="잉크 도수 선택">
+                <button type="button" class="choice-btn centered" data-count="1">
+                  <span class="choice-title">1도 인쇄</span>
+                  <span class="choice-sub">단색 리소</span>
+                </button>
+                <button type="button" class="choice-btn centered active" data-count="2">
+                  <span class="choice-title">2도 인쇄</span>
+                  <span class="choice-sub">가장 인기</span>
+                </button>
+                <button type="button" class="choice-btn centered" data-count="3">
+                  <span class="choice-title">3도 인쇄</span>
+                  <span class="choice-sub">풍부한 혼색</span>
+                </button>
+              </div>
+
+              <!-- Active Ink Slots -->
+              <div class="ink-slots" id="inkSlots" aria-label="선택된 도수별 잉크 슬롯"></div>
+
+              <!-- 6 Riso Ink Swatches -->
+              <div class="ink-picker-grid" id="inkPickerGrid" aria-label="보유 잉크 6종 선택"></div>
+
+              <div class="quick-combos">
+                <span class="quick-combos-label">추천 조합:</span>
+                <button type="button" class="combo-chip" data-preset="pink,blue">형광핑크+페더럴블루</button>
+                <button type="button" class="combo-chip" data-preset="vermilion,sunflower">버밀리온+선플라워</button>
+                <button type="button" class="combo-chip" data-preset="green,pink">헌터그린+형광핑크</button>
+                <button type="button" class="combo-chip" data-preset="pink,blue,sunflower">3도 풀컬러 느낌</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Paper -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label"><span class="step-badge">3</span> 용지 선택</span>
+                <span class="control-hint">리소 잉크 흡수에 최적화된 비도공지</span>
+              </div>
+              <div class="paper-list" id="paperChoices" role="radiogroup" aria-label="용지 선택">
+                <button type="button" class="paper-option active" data-paper="munken">
+                  <span class="paper-sample" style="background: var(--paper-munken);"></span>
+                  <span class="paper-info">
+                    <span class="paper-name">문켄 프린트 화이트 115g</span>
+                    <span class="paper-desc">부드러운 미색과 자연스러운 촉감, 잉크 건조가 빠름</span>
+                  </span>
+                  <span class="paper-rec">포스터·진 추천</span>
+                </button>
+                <button type="button" class="paper-option" data-paper="montblanc">
+                  <span class="paper-sample" style="background: var(--paper-montblanc);"></span>
+                  <span class="paper-info">
+                    <span class="paper-name">몽블랑 화이트 240g</span>
+                    <span class="paper-desc">탄탄한 두께감과 맑은 발색, 고급 엽서 및 표지용</span>
+                  </span>
+                  <span class="paper-rec">엽서 추천</span>
+                </button>
+                <button type="button" class="paper-option" data-paper="kraft">
+                  <span class="paper-sample" style="background: var(--paper-kraft);"></span>
+                  <span class="paper-info">
+                    <span class="paper-name">크라프트 120g</span>
+                    <span class="paper-desc">따뜻한 갈색 톤 바탕, 어두운 잉크나 형광핑크와 대비 우수</span>
+                  </span>
+                  <span class="paper-rec">빈티지·포스터</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 4: Quantity -->
+            <div class="control-group">
+              <div class="control-header">
+                <span class="control-label"><span class="step-badge">4</span> 인쇄 부수</span>
+                <span class="control-hint">부수가 늘수록 장당 단가가 내려갑니다</span>
+              </div>
+              <div class="choice-grid-5" id="qtyChoices" role="radiogroup" aria-label="인쇄 부수 선택">
+                <button type="button" class="choice-btn centered" data-qty="50">
+                  <span class="choice-title">50부</span>
+                </button>
+                <button type="button" class="choice-btn centered active" data-qty="100">
+                  <span class="choice-title">100부</span>
+                </button>
+                <button type="button" class="choice-btn centered" data-qty="200">
+                  <span class="choice-title">200부</span>
+                </button>
+                <button type="button" class="choice-btn centered" data-qty="300">
+                  <span class="choice-title">300부</span>
+                </button>
+                <button type="button" class="choice-btn centered" data-qty="500">
+                  <span class="choice-title">500부</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Overprint Preview & Quote -->
+          <div class="preview-sticky">
+            <div class="preview-card">
+              <div class="preview-toolbar">
+                <div class="preview-tabs" role="tablist" aria-label="미리보기 도안 전환">
+                  <button type="button" class="preview-tab active" data-art="poster" role="tab" aria-selected="true">포스터 시안</button>
+                  <button type="button" class="preview-tab" data-art="zine" role="tab" aria-selected="false">전시·공연</button>
+                  <button type="button" class="preview-tab" data-art="chart" role="tab" aria-selected="false">혼색 차트</button>
+                </div>
+
+                <div class="preview-toggles">
+                  <label class="mini-switch">
+                    <input type="checkbox" id="toggleMisregister" checked>
+                    판밀림(±1.5mm)
+                  </label>
+                  <label class="mini-switch">
+                    <input type="checkbox" id="toggleMargin">
+                    5mm 여백선
+                  </label>
+                </div>
+              </div>
+
+              <div class="preview-stage">
+                <div class="paper-sheet misregister" id="paperSheet">
+                  <div class="margin-guide">
+                    <span class="margin-guide-label">5mm 여백</span>
+                  </div>
+                  <div id="previewCanvasHost" style="width: 100%; height: 100%;"></div>
+                </div>
+              </div>
+
+              <div class="preview-legend">
+                <div class="legend-swatches" id="previewLegendSwatches"></div>
+                <span id="previewPaperMeta" class="mono">A3 · 문켄 115g</span>
+              </div>
+            </div>
+
+            <!-- Live Quote Box -->
+            <div class="quote-card" aria-live="polite">
+              <div class="quote-top">
+                <div>
+                  <span class="quote-label">예상 인쇄 견적 (부가세 포함)</span>
+                  <div class="quote-price"><span id="quoteTotal">54,000</span><small>원</small></div>
+                  <div class="quote-unit" id="quoteUnit">1부당 약 540원 · 2도 / 100부 기준</div>
+                </div>
+                <div class="eta-box">
+                  <span class="quote-label" style="margin-bottom: 2px;">지금 접수 시 출고 예정</span>
+                  <span class="eta-date" id="quoteEtaDate">토요일 픽업 가능</span>
+                  <span class="eta-sub" id="quoteEtaSub">화·수 교정 → 목·금 본쇄</span>
+                </div>
+              </div>
+
+              <div class="quote-breakdown" id="quoteBreakdown"></div>
+
+              <p class="quote-note" id="quoteDynamicNote">
+                * 인쇄 테스트지 및 여분 3~5매가 함께 출고됩니다. 실제 색감은 모니터 환경과 종이 바탕색에 따라 미세하게 다를 수 있습니다.
+              </p>
+
+              <div class="quote-actions">
+                <button type="button" class="btn-quote-submit" id="openModalWithSpec">
+                  이 사양으로 견적·접수 요청하기 →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inks & Papers Catalog -->
+    <section class="section section-alt" id="materials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">02 / 공방 보유 재료</span>
+            <h2 class="section-title">보유 별색 잉크 6종 &amp; 추천 용지 3종</h2>
+            <p class="section-lead">
+              목요인쇄소는 식물성 콩기름 기반 리소 잉크 6종과 잉크 흡수·건조가 안정적인 비도공지 3종을 상시 구비하고 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 16px; font-size: 1.05rem; font-weight: 800;">별색 잉크 드럼 6종</h3>
+        <div class="ink-catalog-grid" id="inkCatalogGrid"></div>
+
+        <h3 style="margin: 0 0 16px; font-size: 1.05rem; font-weight: 800;">상시 보유 용지 3종</h3>
+        <div class="paper-catalog-grid">
+          <article class="paper-card">
+            <div class="paper-swatch-strip" style="background: var(--paper-munken); color: var(--ink-black);">
+              <span style="font-weight: 800; font-size: 0.85rem; position: relative; z-index: 1;">자연스러운 미색</span>
+              <span class="paper-gsm">115g/㎡</span>
+            </div>
+            <h3>문켄 프린트 화이트 115g</h3>
+            <p>
+              부드러운 러프 질감과 가벼운 볼륨감이 특징인 북유럽산 도서 용지입니다. 콩기름 잉크를 고르게 머금어 건조가 빠르고, 포스터와 독립출판물 내지에 두루 잘 어울립니다.
+            </p>
+            <div class="paper-tags">
+              <span class="tag">포스터 추천</span>
+              <span class="tag">진(Zine) 내지</span>
+              <span class="tag">건조 빠름</span>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div class="paper-swatch-strip" style="background: var(--paper-montblanc); color: var(--ink-black);">
+              <span style="font-weight: 800; font-size: 0.85rem; position: relative; z-index: 1;">맑은 백색·고평량</span>
+              <span class="paper-gsm">240g/㎡</span>
+            </div>
+            <h3>몽블랑 화이트 240g</h3>
+            <p>
+              도톰하고 탄탄한 힘과 고급스러운 표면 질감을 갖춘 용지입니다. 형광핑크·선플라워 같은 밝은 별색이 가장 맑게 올라오며 엽서, 초대장, 소책자 표지로 인기가 높습니다.
+            </p>
+            <div class="paper-tags">
+              <span class="tag">엽서 추천</span>
+              <span class="tag">전시 초대장</span>
+              <span class="tag">선명한 발색</span>
+            </div>
+          </article>
+
+          <article class="paper-card">
+            <div class="paper-swatch-strip" style="background: var(--paper-kraft); color: var(--ink-black);">
+              <span style="font-weight: 800; font-size: 0.85rem; position: relative; z-index: 1;">내추럴 브라운</span>
+              <span class="paper-gsm">120g/㎡</span>
+            </div>
+            <h3>크라프트 120g</h3>
+            <p>
+              천연 펄프 결이 살아있는 따뜻한 갈색 용지입니다. 반투명 리소 잉크가 종이 색과 어우러져 차분하고 빈티지한 인상을 줍니다. 블랙, 버밀리온, 헌터그린, 형광핑크 조합을 권합니다.
+            </p>
+            <div class="paper-tags">
+              <span class="tag">인디 공연 포스터</span>
+              <span class="tag">빈티지 무드</span>
+              <span class="tag">띠지·포장</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Preparation Guide -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">03 / 작업 파일 접수 규격</span>
+            <h2 class="section-title">처음 맡기셔도 실수 없는 분판 파일 준비</h2>
+            <p class="section-lead">
+              리소그래프는 색상별로 판(마스터)을 따로 만들어 한 색씩 겹쳐 찍습니다. 아래 4가지 기준만 맞춰 보내주시면 공방에서 교정 확인 후 바로 인쇄에 들어갑니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <div class="guide-card">
+            <span class="guide-badge">규격 01 · 파일 형식</span>
+            <h3>PDF 파일 제출</h3>
+            <p>
+              작업 원본은 인쇄용 <strong>PDF</strong>로 저장해 보내주세요. 서체는 반드시 윤곽선(아웃라인) 처리하고, 링크 이미지는 포함해 주셔야 깨지지 않습니다.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-badge">규격 02 · 해상도</span>
+            <h3>300dpi 권장</h3>
+            <p>
+              이미지 및 래스터 요소는 <strong>300dpi</strong>로 맞춰주세요. 너무 얇은 선(0.3pt 미만)은 제판 시 끊길 수 있어 0.5pt 이상을 권장합니다.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-badge">규격 03 · 분판 방식</span>
+            <h3>잉크별 흑백 분판</h3>
+            <p>
+              사용할 잉크마다 <strong>흑백(K 0~100%) 파일</strong>을 따로 나누어 저장합니다. 검은색이 진할수록 해당 잉크가 진하게 찍힙니다. 파일명에 잉크 이름을 적어주세요.
+            </p>
+          </div>
+
+          <div class="guide-card">
+            <span class="guide-badge">규격 04 · 인쇄 여백</span>
+            <h3>사방 여백 5mm 필수</h3>
+            <p>
+              리소그래프 급지 롤러 구조상 용지 끝단까지 인쇄할 수 없습니다. 반드시 <strong>사방 최소 5mm</strong>의 흰 여백을 비워두고 작업해주세요. (재단 시 별도 안내)
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-visual-row">
+          <div class="diagram-box">
+            <h3 class="diagram-title">
+              <span>흑백 분판 파일 구조 예시 (2도 기준)</span>
+              <span class="mono" style="font-size: 0.74rem; color: var(--ink-faint);">PDF / 300dpi / K-Only</span>
+            </h3>
+            <div class="separation-demo">
+              <div class="sep-sheet">
+                <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="88" height="118" fill="none" stroke="#CFC7B8" stroke-dasharray="3 2"/>
+                  <circle cx="44" cy="54" r="24" fill="#191816" opacity="0.88"/>
+                  <rect x="16" y="92" width="46" height="14" fill="#191816" opacity="0.5"/>
+                </svg>
+                <span>01_형광핑크.pdf</span>
+              </div>
+              <div class="sep-op">+</div>
+              <div class="sep-sheet">
+                <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="88" height="118" fill="none" stroke="#CFC7B8" stroke-dasharray="3 2"/>
+                  <circle cx="60" cy="70" r="22" fill="#191816" opacity="0.88"/>
+                  <rect x="38" y="92" width="46" height="14" fill="#191816" opacity="0.85"/>
+                </svg>
+                <span>02_페더럴블루.pdf</span>
+              </div>
+              <div class="sep-op">=</div>
+              <div class="sep-sheet" style="background: var(--paper-munken);">
+                <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="6" width="88" height="118" fill="none" stroke="#294E9E" stroke-opacity="0.35" stroke-dasharray="3 2"/>
+                  <g style="mix-blend-mode: multiply;">
+                    <circle cx="44" cy="54" r="24" fill="#FF48B0" opacity="0.9"/>
+                    <rect x="16" y="92" width="46" height="14" fill="#FF48B0" opacity="0.55"/>
+                  </g>
+                  <g style="mix-blend-mode: multiply;">
+                    <circle cx="60" cy="70" r="22" fill="#294E9E" opacity="0.9"/>
+                    <rect x="38" y="92" width="46" height="14" fill="#294E9E" opacity="0.88"/>
+                  </g>
+                </svg>
+                <span style="color: var(--ink-black);">완성 인쇄물 (겹침 혼색)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-box">
+            <h3 class="diagram-title"><span>인쇄 전 알아두시면 좋은 리소 특성</span></h3>
+            <ul class="tips-list">
+              <li><strong>자연스러운 판밀림 (±1~2mm)</strong>: 용지가 드럼을 통과하며 색별로 미세한 오차가 생길 수 있습니다. 얇은 테두리 맞춤보다는 면 겹침 디자인이 안정적입니다.</li>
+              <li><strong>베타(진한 면) 농도 조절</strong>: 넓은 면적을 100% 검정으로 채우면 잉크가 마르기 전 롤러 자국이 생길 수 있어 70~85% 농도로 낮추는 것을 추천합니다.</li>
+              <li><strong>분판이 막막하시다면</strong>: 레이어가 살아있는 AI·PSD 파일이나 컬러 시안을 함께 보내주시면 화·수 교정 시간에 맞춰 분판 확인을 도와드립니다.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly Schedule & Studio Info -->
+    <section class="section section-alt" id="schedule">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num">04 / 이번 주 공방 일정 &amp; 오시는 길</span>
+            <h2 class="section-title">매주 정해진 리듬으로 교정하고 찍습니다</h2>
+            <p class="section-lead">
+              화·수요일에 파일을 검수하고 목·금요일에 집중 본쇄와 건조를 거친 뒤, 토요일에 깔끔하게 찾아가실 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="schedule-grid">
+          <!-- Weekly Schedule -->
+          <div class="schedule-card">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800;">이번 주 목요인쇄소 인쇄 일정</h3>
+              <span class="mono" id="weekRangeLabel" style="font-size: 0.78rem; color: var(--ink-faint);"></span>
+            </div>
+
+            <div class="week-strip" id="weekStrip" aria-label="이번 주 요일별 공방 일정"></div>
+
+            <div class="cycle-steps">
+              <div class="cycle-item">
+                <span class="cycle-days">화 · 수요일</span>
+                <h4>접수 및 파일 교정</h4>
+                <p>수요일 18:00까지 파일 검수와 입금이 완료된 건이 해당 주 본쇄에 배정됩니다.</p>
+              </div>
+              <div class="cycle-item">
+                <span class="cycle-days" style="color: #B81F78;">목 · 금요일</span>
+                <h4>드럼 본쇄 및 건조</h4>
+                <p>색상별 본쇄와 자연 건조, 재단 작업을 진행합니다. 2~3도 작업은 색 사이 건조 시간을 충분히 둡니다.</p>
+              </div>
+              <div class="cycle-item">
+                <span class="cycle-days" style="color: var(--riso-green);">토요일</span>
+                <h4>공방 픽업 · 택배 출고</h4>
+                <p>토요일 13:00부터 을지로 공방에서 직접 수령하실 수 있으며, 요청 시 택배 발송도 가능합니다.</p>
+              </div>
+            </div>
+
+            <div style="background: var(--bg-paper); border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.84rem; color: var(--ink-sub);">
+              <strong style="color: var(--ink-black);">정기 휴무 안내:</strong> 일요일과 월요일은 공방 휴무일입니다. 휴무일 중 보내주신 메일은 화요일 오전 11시부터 순서대로 회신드립니다.
+            </div>
+          </div>
+
+          <!-- Location & Contact -->
+          <div class="location-card">
+            <h3 style="margin: 0; font-size: 1.08rem; font-weight: 800;">을지로 공방 위치 및 문의</h3>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-key">주소</span>
+                <span class="info-val">서울 중구 을지로 157-2, 4층<br><span style="font-size: 0.78rem; color: var(--ink-faint); font-weight: 500;">을지로3가역·을지로4가역 사이 인쇄골목 진입</span></span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">운영 시간</span>
+                <span class="info-val">화–토 11:00–19:30 <span style="color: var(--riso-vermilion); font-size: 0.82rem;">(일·월 휴무)</span></span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">파일 접수</span>
+                <span class="info-val mono" style="font-size: 0.88rem;"><a href="mailto:print@mokyopress.kr">print@mokyopress.kr</a></span>
+                <button type="button" class="copy-btn" data-copy="print@mokyopress.kr">복사</button>
+              </div>
+              <div class="info-row">
+                <span class="info-key">전화 문의</span>
+                <span class="info-val mono" style="font-size: 0.88rem;"><a href="tel:02-2274-0918">02-2274-0918</a></span>
+                <button type="button" class="copy-btn" data-copy="02-2274-0918">복사</button>
+              </div>
+            </div>
+
+            <!-- Euljiro Schematic Mini Map -->
+            <div class="mini-map" aria-label="을지로 목요인쇄소 약도">
+              <svg viewBox="0 0 420 155" xmlns="http://www.w3.org/2000/svg">
+                <rect width="420" height="155" fill="#EFE9DC"/>
+                <!-- Main Road: Euljiro -->
+                <rect x="0" y="62" width="420" height="24" fill="#DDD5C5"/>
+                <line x1="0" y1="74" x2="420" y2="74" stroke="#FCF9F2" stroke-width="1.5" stroke-dasharray="8 6"/>
+                <!-- Cross Streets -->
+                <rect x="86" y="0" width="16" height="155" fill="#E3DBCC"/>
+                <rect x="278" y="0" width="18" height="155" fill="#E3DBCC"/>
+                <rect x="210" y="86" width="10" height="69" fill="#E3DBCC"/>
+                <!-- Subway badges -->
+                <rect x="18" y="65" width="76" height="18" rx="9" fill="#2C6E4E"/>
+                <text x="56" y="77" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">을지로3가역</text>
+                <rect x="326" y="65" width="76" height="18" rx="9" fill="#294E9E"/>
+                <text x="364" y="77" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">을지로4가역</text>
+                <!-- Landmarks -->
+                <text x="287" y="28" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="9.5" font-weight="700" fill="#7D766A">세운상가 방면</text>
+                <text x="152" y="138" font-family="Noto Sans KR, sans-serif" font-size="9" fill="#7D766A">을지로 인쇄골목</text>
+                <!-- Studio Pin -->
+                <circle cx="215" cy="112" r="14" fill="#FF48B0" opacity="0.25"/>
+                <circle cx="215" cy="112" r="6" fill="#F04E36" stroke="#191816" stroke-width="1.8"/>
+                <rect x="150" y="92" width="130" height="22" rx="4" fill="#191816" transform="translate(0, -68)"/>
+                <text x="215" y="39" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="800" fill="#FCF9F2">목요인쇄소 (4층)</text>
+                <line x1="215" y1="46" x2="215" y2="104" stroke="#191816" stroke-width="1.2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+
+            <div class="contact-cta-row">
+              <button type="button" class="btn btn-primary" id="openModalContact">견적·접수 요청서 작성</button>
+              <a href="mailto:print@mokyopress.kr?subject=%5B목요인쇄소%5D%20리소그래프%20인쇄%20문의" class="btn btn-secondary">이메일 바로 보내기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong style="color: var(--ink-black); font-size: 0.96rem;">목요인쇄소 · MOKYO PRESS</strong>
+        <span>서울 중구 을지로 157-2, 4층 · 화–토 11:00–19:30 (일·월 휴무)</span>
+        <span>이메일 <span class="mono">print@mokyopress.kr</span> · 전화 <span class="mono">02-2274-0918</span></span>
+      </div>
+      <div class="footer-meta" style="text-align: right;">
+        <span>소량 리소그래프 전문 인쇄 공방</span>
+        <span class="mono" style="font-size: 0.76rem; color: var(--ink-faint);">© MOKYO PRESS. Euljiro, Seoul.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inquiry / File Submission Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">견적 확인 및 인쇄 접수 요청</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Spec Summary Auto-synced from Calculator -->
+        <div class="spec-summary-box" id="modalSpecSummary">
+          <div class="spec-summary-head">
+            <strong>선택하신 인쇄 사양</strong>
+            <span class="spec-summary-price" id="modalPriceText">54,000원</span>
+          </div>
+          <div class="spec-summary-detail" id="modalSpecDetail"></div>
+        </div>
+
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="clientName">성함 / 팀명 *</label>
+              <input type="text" id="clientName" required placeholder="예: 김목요 / 스튜디오 을지">
+            </div>
+            <div class="form-field">
+              <label for="clientContact">연락처 (전화 또는 이메일) *</label>
+              <input type="text" id="clientContact" required placeholder="예: 010-1234-5678">
+            </div>
+            <div class="form-field">
+              <label for="projectType">인쇄물 종류</label>
+              <select id="projectType">
+                <option value="포스터">포스터 (전시·공연·홍보)</option>
+                <option value="독립출판 진(Zine)">독립출판 진(Zine) · 소책자</option>
+                <option value="엽서·초대장">엽서 · 초대장 · 굿즈</option>
+                <option value="기타">기타 인쇄물</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pickupMethod">수령 방법</label>
+              <select id="pickupMethod">
+                <option value="토요일 공방 방문 픽업">토요일 공방 방문 픽업</option>
+                <option value="택배 발송 요청 (착불/선불 안내)">택배 발송 요청</option>
+                <option value="상담 후 결정">상담 후 결정</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="projectMemo">작업 메모 및 문의 사항</label>
+              <textarea id="projectMemo" rows="3" placeholder="재단 여부, 분판 파일 상태, 희망 수령일 등 궁금한 점을 자유롭게 적어주세요."></textarea>
+            </div>
+          </div>
+
+          <div class="checklist-box">
+            <p class="checklist-title">작업 파일 준비 체크리스트 (준비된 항목만 체크해주세요)</p>
+            <div class="checklist-items">
+              <label class="check-label"><input type="checkbox" name="prep" value="PDF 형식"> PDF 형식 저장</label>
+              <label class="check-label"><input type="checkbox" name="prep" value="300dpi 해상도"> 300dpi 해상도</label>
+              <label class="check-label"><input type="checkbox" name="prep" value="잉크별 흑백 분판"> 잉크별 흑백 분판 완료</label>
+              <label class="check-label"><input type="checkbox" name="prep" value="사방 여백 5mm"> 사방 여백 5mm 확보</label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px;">접수 요청 내용 정리하기</button>
+        </form>
+
+        <div class="modal-success" id="modalSuccess">
+          <div class="success-icon">✓</div>
+          <h4 style="margin: 0 0 8px; font-size: 1.12rem; font-weight: 900;">접수 요청서가 정리되었습니다</h4>
+          <p style="margin: 0 0 16px; font-size: 0.86rem; color: var(--ink-sub); word-break: keep-all;">
+            아래 버튼으로 <strong>print@mokyopress.kr</strong> 메일을 열어 분판 PDF 파일만 첨부해 보내시면 공방에서 화·수 교정 순번으로 접수해 드립니다.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="#" id="mailtoActionBtn" class="btn btn-primary" style="width: 100%;">이메일 앱으로 바로 보내기 (print@mokyopress.kr)</a>
+            <button type="button" id="copyOrderSummaryBtn" class="btn btn-secondary" style="width: 100%;">접수 요청 내용 클립보드에 복사</button>
+            <button type="button" id="resetModalFormBtn" style="border: none; background: transparent; font-size: 0.8rem; color: var(--ink-faint); padding: 6px; text-decoration: underline;">다시 수정하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Data Definitions ---
+      const INKS = [
+        {
+          id: 'pink',
+          kr: '형광핑크',
+          en: 'Fluorescent Pink',
+          hex: '#FF48B0',
+          light: true,
+          code: 'RISO-FP',
+          desc: '리소그래프의 상징 같은 강렬한 형광 분홍. 페더럴블루와 겹치면 보라빛, 선플라워와 겹치면 따스한 코랄 오렌지가 됩니다.'
+        },
+        {
+          id: 'blue',
+          kr: '페더럴블루',
+          en: 'Federal Blue',
+          hex: '#294E9E',
+          light: false,
+          code: 'RISO-FB',
+          desc: '깊고 단정한 클래식 청색. 블랙 대신 본문 텍스트로 써도 가독성이 뛰어나며 선플라워와 겹치면 짙은 숲색을 냅니다.'
+        },
+        {
+          id: 'sunflower',
+          kr: '선플라워',
+          en: 'Sunflower',
+          hex: '#FFB511',
+          light: true,
+          code: 'RISO-SF',
+          desc: '따뜻하고 밀도 높은 해바라기 노랑. 단독 포인트는 물론 2·3도 작업에서 밑색으로 깔아 혼색 폭을 넓히기에 좋습니다.'
+        },
+        {
+          id: 'green',
+          kr: '헌터그린',
+          en: 'Hunter Green',
+          hex: '#2C6E4E',
+          light: false,
+          code: 'RISO-HG',
+          desc: '차분하고 무게감 있는 깊은 초록. 문켄 미색이나 크라프트 용지 위에서 자연스럽고 정갈한 인상을 만듭니다.'
+        },
+        {
+          id: 'vermilion',
+          kr: '버밀리온',
+          en: 'Vermilion',
+          hex: '#F04E36',
+          light: false,
+          code: 'RISO-VM',
+          desc: '주홍빛이 살짝 감도는 생동감 있는 레드. 전시 포스터나 인디 공연 전단에서 시선을 단번에 붙잡는 별색입니다.'
+        },
+        {
+          id: 'black',
+          kr: '블랙',
+          en: 'Black',
+          hex: '#1C1B19',
+          light: false,
+          code: 'RISO-BK',
+          desc: '콩기름 잉크 특유의 매트하고 부드러운 먹색. 흑백 사진 하프톤이나 텍스트 중심의 진(Zine) 작업에 추천합니다.'
+        }
+      ];
+
+      const INK_MAP = Object.fromEntries(INKS.map((ink) => [ink.id, ink]));
+
+      const PAPERS = {
+        munken: {
+          id: 'munken',
+          name: '문켄 프린트 화이트 115g',
+          short: '문켄 115g',
+          bg: '#F6F2E7',
+          sheetCost: { A3: 220, B4: 190, A6: 70 }
+        },
+        montblanc: {
+          id: 'montblanc',
+          name: '몽블랑 화이트 240g',
+          short: '몽블랑 240g',
+          bg: '#FCFBF7',
+          sheetCost: { A3: 380, B4: 320, A6: 110 }
+        },
+        kraft: {
+          id: 'kraft',
+          name: '크라프트 120g',
+          short: '크라프트 120g',
+          bg: '#D4B994',
+          sheetCost: { A3: 240, B4: 210, A6: 80 }
+        }
+      };
+
+      const FORMATS = {
+        A3: { id: 'A3', label: 'A3 (297×420mm)', short: 'A3', masterFee: 5000, cutFee: 0 },
+        B4: { id: 'B4', label: 'B4 (257×364mm)', short: 'B4', masterFee: 5000, cutFee: 0 },
+        A6: { id: 'A6', label: '엽서 A6 (105×148mm)', short: '엽서 A6', masterFee: 4000, cutFee: 6000 }
+      };
+
+      const PRINT_RATE = {
+        A3: { 50: 140, 100: 110, 200: 85, 300: 72, 500: 58 },
+        B4: { 50: 130, 100: 100, 200: 78, 300: 66, 500: 54 },
+        A6: { 50: 60, 100: 48, 200: 38, 300: 32, 500: 26 }
+      };
+
+      // --- State ---
+      const state = {
+        format: 'A3',
+        colorCount: 2,
+        inks: ['pink', 'blue', 'sunflower'], // stores 3 slots; active slice is 0..colorCount
+        editingSlot: 0,
+        paper: 'munken',
+        qty: 100,
+        artMode: 'poster',
+        misregister: true,
+        showMargin: false
+      };
+
+      // --- Helpers ---
+      function formatKRW(num) {
+        return Math.round(num / 100) * 100;
+      }
+
+      function numStr(num) {
+        return num.toLocaleString('ko-KR');
+      }
+
+      function getActiveInks() {
+        return state.inks.slice(0, state.colorCount);
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      // Compute pickup date based on Euljiro Mokyo Press weekly cycle
+      // Tue-Wed: Proofing (Wed 18:00 cutoff) -> Thu-Fri: Printing -> Sat: Pickup
+      function computeScheduleInfo() {
+        const now = new Date();
+        const day = now.getDay(); // 0=Sun, 1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri, 6=Sat
+        const hour = now.getHours();
+
+        let daysToSat;
+        let isThisWeek = true;
+        if (day <= 2) {
+          daysToSat = 6 - day;
+        } else if (day === 3) {
+          if (hour < 18) {
+            daysToSat = 3;
+          } else {
+            daysToSat = 10;
+            isThisWeek = false;
+          }
+        } else {
+          // Thu(4)->+9, Fri(5)->+8, Sat(6)->+7
+          daysToSat = (6 - day) + 7;
+          isThisWeek = false;
+        }
+
+        const pickupDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysToSat);
+        const m = pickupDate.getMonth() + 1;
+        const d = pickupDate.getDate();
+
+        const subText = isThisWeek
+          ? '이번 주 수요일 18시 마감 기준 · 토 13시 픽업'
+          : '다음 주 화·수 교정 → 목·금 본쇄 후 출고';
+
+        return {
+          now,
+          day,
+          dateLabel: `${m}월 ${d}일 (토)`,
+          subText,
+          isThisWeek
+        };
+      }
+
+      function computeQuote() {
+        const fmt = FORMATS[state.format];
+        const paper = PAPERS[state.paper];
+        const qty = state.qty;
+        const colors = state.colorCount;
+
+        const masterCost = fmt.masterFee * colors;
+        const paperCost = paper.sheetCost[state.format] * qty;
+        const printCost = PRINT_RATE[state.format][qty] * colors * qty;
+        const cutCost = fmt.cutFee;
+        const total = formatKRW(masterCost + paperCost + printCost + cutCost);
+        const unit = Math.round(total / qty);
+
+        return { masterCost, paperCost, printCost, cutCost, total, unit };
+      }
+
+      // --- Render Functions ---
+      function renderInkSlots() {
+        const container = document.getElementById('inkSlots');
+        const active = getActiveInks();
+        container.innerHTML = '';
+
+        active.forEach((inkId, idx) => {
+          const ink = INK_MAP[inkId];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ink-slot-tab' + (state.editingSlot === idx ? ' editing' : '');
+          btn.innerHTML = `
+            <span class="slot-dot" style="background: ${ink.hex};"></span>
+            <span class="slot-meta">
+              <span class="slot-order">${idx + 1}도 잉크</span>
+              <span class="slot-name">${ink.kr}</span>
+            </span>
+          `;
+          btn.addEventListener('click', () => {
+            state.editingSlot = idx;
+            renderInkSlots();
+            renderInkPicker();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderInkPicker() {
+        const grid = document.getElementById('inkPickerGrid');
+        const active = getActiveInks();
+        grid.innerHTML = '';
+
+        INKS.forEach((ink) => {
+          const usedIndex = active.indexOf(ink.id);
+          const isSelected = usedIndex !== -1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ink-swatch-btn' + (isSelected ? ' selected' : '');
+          btn.innerHTML = `
+            <span class="swatch-circle" style="background: ${ink.hex};"></span>
+            <span class="swatch-labels">
+              <span class="swatch-kr">${ink.kr}</span>
+              <span class="swatch-en">${ink.en}</span>
+            </span>
+            ${isSelected ? `<span class="swatch-tag">${usedIndex + 1}도</span>` : ''}
+          `;
+          btn.addEventListener('click', () => {
+            if (usedIndex !== -1 && usedIndex !== state.editingSlot) {
+              // Swap colors between slots so no duplicate ink in same print
+              const prev = state.inks[state.editingSlot];
+              state.inks[state.editingSlot] = ink.id;
+              state.inks[usedIndex] = prev;
+            } else {
+              state.inks[state.editingSlot] = ink.id;
+            }
+            // Advance editing slot gently for multi-color flow
+            if (state.colorCount > 1) {
+              state.editingSlot = (state.editingSlot + 1) % state.colorCount;
+            }
+            updateAll();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function buildPreviewSVG() {
+        const active = getActiveInks().map((id) => INK_MAP[id]);
+        const c1 = active[0].hex;
+        const c2 = active[1] ? active[1].hex : null;
+        const c3 = active[2] ? active[2].hex : null;
+        const isLandscape = state.format === 'A6';
+        const vb = isLandscape ? '0 0 420 297' : '0 0 297 420';
+
+        // Shared SVG halftone / stripe patterns
+        const defs = `
+          <defs>
+            <pattern id="pDots1" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="2.5" cy="2.5" r="1.5" fill="${c1}"/>
+            </pattern>
+            <pattern id="pHatch1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <line x1="0" y1="0" x2="0" y2="8" stroke="${c1}" stroke-width="2.4"/>
+            </pattern>
+            ${c2 ? `
+            <pattern id="pDots2" width="6.5" height="6.5" patternUnits="userSpaceOnUse">
+              <circle cx="2.5" cy="2.5" r="1.4" fill="${c2}"/>
+            </pattern>
+            <pattern id="pHatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+              <line x1="0" y1="0" x2="0" y2="9" stroke="${c2}" stroke-width="2.6"/>
+            </pattern>` : ''}
+            ${c3 ? `
+            <pattern id="pDots3" width="7.5" height="7.5" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="3" r="1.7" fill="${c3}"/>
+            </pattern>` : ''}
+          </defs>
+        `;
+
+        if (state.artMode === 'chart') {
+          // Overprint Color Mixing Chart
+          if (isLandscape) {
+            return `
+              <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+                ${defs}
+                <g class="riso-layer riso-layer-1">
+                  <rect x="28" y="34" width="160" height="145" rx="4" fill="${c1}" opacity="0.9"/>
+                  <rect x="28" y="194" width="110" height="58" fill="url(#pDots1)"/>
+                  <text x="28" y="274" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="${c1}">01 ${active[0].en.toUpperCase()} 100% / 50%</text>
+                </g>
+                ${c2 ? `
+                <g class="riso-layer riso-layer-2">
+                  <rect x="132" y="64" width="165" height="145" rx="4" fill="${c2}" opacity="0.88"/>
+                  <rect x="150" y="194" width="110" height="58" fill="url(#pHatch2)"/>
+                  <text x="28" y="24" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="800" fill="${c2}">별색 겹침 테스트 차트 · ${state.colorCount}도</text>
+                </g>` : ''}
+                ${c3 ? `
+                <g class="riso-layer riso-layer-3">
+                  <circle cx="288" cy="148" r="82" fill="${c3}" opacity="0.86"/>
+                  <rect x="274" y="194" width="116" height="58" fill="url(#pDots3)"/>
+                </g>` : ''}
+              </svg>
+            `;
+          }
+          return `
+            <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+              ${defs}
+              <g class="riso-layer riso-layer-1">
+                <text x="24" y="42" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="900" fill="${c1}">별색 혼색 테스트 차트</text>
+                <circle cx="118" cy="158" r="76" fill="${c1}" opacity="0.9"/>
+                <rect x="24" y="290" width="76" height="72" fill="${c1}" opacity="0.9"/>
+                <rect x="24" y="368" width="76" height="24" fill="url(#pDots1)"/>
+              </g>
+              ${c2 ? `
+              <g class="riso-layer riso-layer-2">
+                <circle cx="182" cy="158" r="76" fill="${c2}" opacity="0.88"/>
+                <rect x="110" y="290" width="76" height="72" fill="${c2}" opacity="0.88"/>
+                <rect x="110" y="368" width="76" height="24" fill="url(#pDots2)"/>
+                <rect x="64" y="310" width="84" height="32" fill="${c2}" opacity="0.65"/>
+              </g>` : ''}
+              ${c3 ? `
+              <g class="riso-layer riso-layer-3">
+                <circle cx="150" cy="218" r="74" fill="${c3}" opacity="0.86"/>
+                <rect x="196" y="290" width="76" height="72" fill="${c3}" opacity="0.88"/>
+                <rect x="196" y="368" width="76" height="24" fill="url(#pDots3)"/>
+              </g>` : ''}
+            </svg>
+          `;
+        }
+
+        if (state.artMode === 'zine') {
+          // Exhibition / Indie Concert Layout
+          if (isLandscape) {
+            return `
+              <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+                ${defs}
+                <g class="riso-layer riso-layer-1">
+                  <rect x="26" y="26" width="190" height="245" fill="url(#pHatch1)" opacity="0.85"/>
+                  <circle cx="132" cy="152" r="76" fill="${c1}" opacity="0.9"/>
+                  <text x="234" y="72" font-family="Noto Sans KR, sans-serif" font-size="24" font-weight="900" fill="${c1}">을지로 야간전</text>
+                </g>
+                ${c2 ? `
+                <g class="riso-layer riso-layer-2">
+                  <rect x="114" y="96" width="144" height="128" fill="${c2}" opacity="0.85"/>
+                  <text x="234" y="106" font-family="Noto Sans KR, sans-serif" font-size="13" font-weight="700" fill="${c2}">목요인쇄소 리소 엽서전</text>
+                  <line x1="234" y1="120" x2="392" y2="120" stroke="${c2}" stroke-width="2"/>
+                  <text x="234" y="254" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="${c2}">MOKYO PRESS · SEOUL</text>
+                </g>` : ''}
+                ${c3 ? `
+                <g class="riso-layer riso-layer-3">
+                  <polygon points="315,138 386,236 244,236" fill="${c3}" opacity="0.88"/>
+                  <circle cx="164" cy="152" r="40" fill="${c3}" opacity="0.85"/>
+                </g>` : ''}
+              </svg>
+            `;
+          }
+          return `
+            <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+              ${defs}
+              <g class="riso-layer riso-layer-1">
+                <rect x="24" y="24" width="249" height="178" fill="url(#pHatch1)" opacity="0.85"/>
+                <circle cx="114" cy="212" r="74" fill="${c1}" opacity="0.9"/>
+                <text x="24" y="344" font-family="Noto Sans KR, sans-serif" font-size="28" font-weight="900" fill="${c1}" letter-spacing="-1">을지로 야간전</text>
+              </g>
+              ${c2 ? `
+              <g class="riso-layer riso-layer-2">
+                <rect x="108" y="114" width="165" height="162" fill="${c2}" opacity="0.86"/>
+                <rect x="24" y="362" width="249" height="3" fill="${c2}"/>
+                <text x="24" y="388" font-family="Noto Sans KR, sans-serif" font-size="11" font-weight="700" fill="${c2}">목·금 본쇄 · 토요일 픽업</text>
+              </g>` : ''}
+              ${c3 ? `
+              <g class="riso-layer riso-layer-3">
+                <polygon points="148,54 244,218 52,218" fill="${c3}" opacity="0.84"/>
+                <circle cx="244" cy="336" r="24" fill="${c3}" opacity="0.9"/>
+              </g>` : ''}
+            </svg>
+          `;
+        }
+
+        // Default: Poster Art
+        if (isLandscape) {
+          return `
+            <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+              ${defs}
+              <g class="riso-layer riso-layer-1">
+                <circle cx="130" cy="148" r="88" fill="${c1}" opacity="0.9"/>
+                <rect x="250" y="176" width="142" height="86" fill="url(#pDots1)"/>
+                <text x="26" y="54" font-family="Noto Sans KR, sans-serif" font-size="26" font-weight="900" fill="${c1}">목요인쇄소</text>
+              </g>
+              ${c2 ? `
+              <g class="riso-layer riso-layer-2">
+                <circle cx="216" cy="148" r="84" fill="${c2}" opacity="0.88"/>
+                <rect x="26" y="248" width="194" height="14" fill="${c2}" opacity="0.85"/>
+                <text x="252" y="52" font-family="Noto Sans KR, sans-serif" font-size="12" font-weight="700" fill="${c2}">엽서 A6 · ${state.colorCount}도</text>
+              </g>` : ''}
+              ${c3 ? `
+              <g class="riso-layer riso-layer-3">
+                <polygon points="318,74 388,196 248,196" fill="${c3}" opacity="0.86"/>
+                <circle cx="174" cy="148" r="46" fill="${c3}" opacity="0.82"/>
+              </g>` : ''}
+            </svg>
+          `;
+        }
+
+        return `
+          <svg class="riso-canvas-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">
+            ${defs}
+            <g class="riso-layer riso-layer-1">
+              <text x="24" y="56" font-family="Noto Sans KR, sans-serif" font-size="28" font-weight="900" fill="${c1}" letter-spacing="-1">목요인쇄소</text>
+              <circle cx="118" cy="186" r="82" fill="${c1}" opacity="0.9"/>
+              <rect x="24" y="312" width="144" height="72" fill="url(#pHatch1)" opacity="0.9"/>
+            </g>
+            ${c2 ? `
+            <g class="riso-layer riso-layer-2">
+              <rect x="24" y="72" width="249" height="3.5" fill="${c2}"/>
+              <circle cx="182" cy="232" r="78" fill="${c2}" opacity="0.88"/>
+              <rect x="148" y="300" width="125" height="84" fill="url(#pDots2)" opacity="0.92"/>
+              <text x="24" y="402" font-family="Noto Sans KR, sans-serif" font-size="10.5" font-weight="700" fill="${c2}">을지로 157-2, 4층 · MOKYO PRESS</text>
+            </g>` : ''}
+            ${c3 ? `
+            <g class="riso-layer riso-layer-3">
+              <polygon points="150,96 238,262 62,262" fill="${c3}" opacity="0.84"/>
+              <circle cx="250" cy="44" r="16" fill="${c3}" opacity="0.92"/>
+            </g>` : ''}
+          </svg>
+        `;
+      }
+
+      function renderPreview() {
+        const sheet = document.getElementById('paperSheet');
+        const host = document.getElementById('previewCanvasHost');
+        const paper = PAPERS[state.paper];
+
+        sheet.style.backgroundColor = paper.bg;
+        sheet.classList.toggle('format-a6', state.format === 'A6');
+        sheet.classList.toggle('format-b4', state.format === 'B4');
+        sheet.classList.toggle('misregister', state.misregister);
+        sheet.classList.toggle('show-margin', state.showMargin);
+
+        host.innerHTML = buildPreviewSVG();
+
+        // Legend swatches
+        const legend = document.getElementById('previewLegendSwatches');
+        legend.innerHTML = getActiveInks().map((id, idx) => {
+          const ink = INK_MAP[id];
+          return `<span class="legend-item"><span class="legend-dot" style="background: ${ink.hex};"></span>${idx + 1}도 ${ink.kr}</span>`;
+        }).join('');
+
+        document.getElementById('previewPaperMeta').textContent = `${FORMATS[state.format].short} · ${paper.short}`;
+      }
+
+      function renderQuote() {
+        const q = computeQuote();
+        const sched = computeScheduleInfo();
+        const fmt = FORMATS[state.format];
+        const paper = PAPERS[state.paper];
+
+        document.getElementById('quoteTotal').textContent = numStr(q.total);
+        document.getElementById('quoteUnit').textContent =
+          `1부당 약 ${numStr(q.unit)}원 · ${fmt.short} / ${state.colorCount}도 / ${state.qty}부`;
+
+        document.getElementById('quoteEtaDate').textContent = `${sched.dateLabel} 출고`;
+        document.getElementById('quoteEtaSub').textContent = sched.subText;
+
+        const breakdown = document.getElementById('quoteBreakdown');
+        const rows = [
+          [`마스터 제판비 (${state.colorCount}도 × ${numStr(fmt.masterFee)}원)`, `${numStr(q.masterCost)}원`],
+          [`용지비 (${paper.short} · ${state.qty}부)`, `${numStr(q.paperCost)}원`],
+          [`리소 인쇄비 (${state.colorCount}도 · ${state.qty}부)`, `${numStr(q.printCost)}원`]
+        ];
+        if (q.cutCost > 0) {
+          rows.push(['엽서 정밀 재단비 (A6 4면 재단)', `${numStr(q.cutCost)}원`]);
+        }
+
+        breakdown.innerHTML = rows.map(([k, v]) =>
+          `<div class="breakdown-row"><span>${k}</span><strong>${v}</strong></div>`
+        ).join('');
+
+        const noteEl = document.getElementById('quoteDynamicNote');
+        if (state.colorCount === 3) {
+          noteEl.textContent = '* 3도 인쇄는 색 사이 잉크 건조를 위해 목·금 이틀에 나누어 정성껏 인쇄합니다. 여분 3~5매가 함께 출고됩니다.';
+        } else if (state.paper === 'kraft') {
+          noteEl.textContent = '* 크라프트 120g은 바탕이 갈색이므로 밝은 잉크(선플라워 등)가 차분하게 발색됩니다. 여분 3~5매가 함께 출고됩니다.';
+        } else {
+          noteEl.textContent = '* 인쇄 테스트지 및 여분 3~5매가 함께 출고됩니다. 실제 색감은 모니터 환경과 종이 바탕색에 따라 미세하게 다를 수 있습니다.';
+        }
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('inkCatalogGrid');
+        grid.innerHTML = INKS.map((ink) => `
+          <article class="ink-card ${ink.light ? 'light-ink' : ''}">
+            <div class="ink-banner" style="background: ${ink.hex};">
+              <span class="ink-code">${ink.code}</span>
+              <span class="ink-code">${ink.hex}</span>
+            </div>
+            <div class="ink-body">
+              <div class="ink-title-row">
+                <span class="ink-title-kr">${ink.kr}</span>
+                <span class="ink-title-en">${ink.en}</span>
+              </div>
+              <p class="ink-desc">${ink.desc}</p>
+              <button type="button" class="ink-try-btn" data-try-ink="${ink.id}">계산기에 적용해보기 →</button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('[data-try-ink]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inkId = btn.dataset.tryInk;
+            const active = getActiveInks();
+            const existingIdx = active.indexOf(inkId);
+            if (existingIdx === -1) {
+              state.inks[0] = inkId;
+            }
+            state.editingSlot = 0;
+            updateAll();
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            showToast(`${INK_MAP[inkId].kr} 잉크를 계산기에 적용했습니다.`);
+          });
+        });
+      }
+
+      function renderWeeklySchedule() {
+        const now = new Date();
+        const todayDay = now.getDay(); // 0=Sun..6=Sat
+        // Build Mon..Sun week starting from Monday of current week
+        const diffToMon = todayDay === 0 ? -6 : 1 - todayDay;
+        const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+        const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+
+        document.getElementById('weekRangeLabel').textContent =
+          `${monday.getMonth() + 1}.${monday.getDate()} — ${sunday.getMonth() + 1}.${sunday.getDate()}`;
+
+        const daySpecs = [
+          { name: '월', phase: '휴무', cls: 'phase-off', closed: true },
+          { name: '화', phase: '교정', cls: 'phase-proof', closed: false },
+          { name: '수', phase: '교정마감', cls: 'phase-proof', closed: false },
+          { name: '목', phase: '본쇄', cls: 'phase-print', closed: false },
+          { name: '금', phase: '본쇄·건조', cls: 'phase-print', closed: false },
+          { name: '토', phase: '픽업·출고', cls: 'phase-pickup', closed: false },
+          { name: '일', phase: '휴무', cls: 'phase-off', closed: true }
+        ];
+
+        const strip = document.getElementById('weekStrip');
+        strip.innerHTML = daySpecs.map((spec, idx) => {
+          const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + idx);
+          const isToday =
+            d.getFullYear() === now.getFullYear() &&
+            d.getMonth() === now.getMonth() &&
+            d.getDate() === now.getDate();
+
+          return `
+            <div class="day-cell ${spec.closed ? 'closed' : ''} ${isToday ? 'today' : ''}">
+              ${isToday ? '<span class="day-today-tag">오늘</span>' : ''}
+              <span class="day-name">${spec.name}</span>
+              <span class="day-date">${d.getMonth() + 1}/${d.getDate()}</span>
+              <span class="day-phase ${spec.cls}">${spec.phase}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Update top banner text dynamically
+        const sched = computeScheduleInfo();
+        const banner = document.getElementById('statusBannerText');
+        if (todayDay === 0 || todayDay === 1) {
+          banner.textContent = `일·월 정기 휴무 · 화요일 교정 접수 시 ${sched.dateLabel} 출고`;
+        } else if (todayDay === 2 || todayDay === 3) {
+          banner.textContent = `화·수 파일 교정 중 · 지금 접수 시 ${sched.dateLabel} 픽업 가능`;
+        } else if (todayDay === 4 || todayDay === 5) {
+          banner.textContent = `목·금 드럼 본쇄 진행 중 · 신규 접수는 ${sched.dateLabel} 출고`;
+        } else {
+          banner.textContent = `토요일 픽업·출고일 (11:00–19:30) · 신규 접수는 ${sched.dateLabel} 출고`;
+        }
+      }
+
+      function updateAll() {
+        renderInkSlots();
+        renderInkPicker();
+        renderPreview();
+        renderQuote();
+      }
+
+      // --- Event Bindings ---
+
+      // Format buttons
+      document.querySelectorAll('#formatChoices .choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#formatChoices .choice-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.format = btn.dataset.format;
+          updateAll();
+        });
+      });
+
+      // Color count buttons
+      document.querySelectorAll('#colorCountChoices .choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#colorCountChoices .choice-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.colorCount = Number(btn.dataset.count);
+          if (state.editingSlot >= state.colorCount) {
+            state.editingSlot = 0;
+          }
+          // Ensure distinct inks in active slots
+          const seen = new Set();
+          for (let i = 0; i < state.colorCount; i++) {
+            if (seen.has(state.inks[i])) {
+              const fallback = INKS.find((k) => !seen.has(k.id));
+              if (fallback) state.inks[i] = fallback.id;
+            }
+            seen.add(state.inks[i]);
+          }
+          updateAll();
+        });
+      });
+
+      // Quick combo chips
+      document.querySelectorAll('.combo-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const list = chip.dataset.preset.split(',');
+          state.colorCount = list.length;
+          list.forEach((id, i) => { state.inks[i] = id; });
+          state.editingSlot = 0;
+          document.querySelectorAll('#colorCountChoices .choice-btn').forEach((b) => {
+            b.classList.toggle('active', Number(b.dataset.count) === state.colorCount);
+          });
+          updateAll();
+        });
+      });
+
+      // Paper buttons
+      document.querySelectorAll('#paperChoices .paper-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#paperChoices .paper-option').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.paper = btn.dataset.paper;
+          updateAll();
+        });
+      });
+
+      // Quantity buttons
+      document.querySelectorAll('#qtyChoices .choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#qtyChoices .choice-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.qty = Number(btn.dataset.qty);
+          updateAll();
+        });
+      });
+
+      // Preview artwork tabs
+      document.querySelectorAll('.preview-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.preview-tab').forEach((t) => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          state.artMode = tab.dataset.art;
+          renderPreview();
+        });
+      });
+
+      // Preview toggles
+      document.getElementById('toggleMisregister').addEventListener('change', (e) => {
+        state.misregister = e.target.checked;
+        renderPreview();
+      });
+
+      document.getElementById('toggleMargin').addEventListener('change', (e) => {
+        state.showMargin = e.target.checked;
+        renderPreview();
+      });
+
+      // Hero interactive poster presets
+      document.querySelectorAll('.hero-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.hero-preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const [i1, i2, i3] = btn.dataset.heroCombo.split(',');
+          document.getElementById('heroLayer1').style.color = INK_MAP[i1].hex;
+          document.getElementById('heroLayer2').style.color = INK_MAP[i2].hex;
+          document.getElementById('heroLayer3').style.color = INK_MAP[i3].hex;
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast(`${text} 복사되었습니다.`));
+          } else {
+            showToast(text);
+          }
+        });
+      });
+
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      menuToggle.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // --- Modal Logic ---
+      const modal = document.getElementById('inquiryModal');
+      const form = document.getElementById('inquiryForm');
+      const successBox = document.getElementById('modalSuccess');
+      let lastSummaryText = '';
+
+      function syncModalSummary() {
+        const q = computeQuote();
+        const sched = computeScheduleInfo();
+        const inkNames = getActiveInks().map((id) => INK_MAP[id].kr).join(' + ');
+        document.getElementById('modalPriceText').textContent = `${numStr(q.total)}원 (부가세 포함)`;
+        document.getElementById('modalSpecDetail').textContent =
+          `${FORMATS[state.format].label} · ${state.colorCount}도 (${inkNames}) · ${PAPERS[state.paper].name} · ${state.qty}부 · 출고 예정: ${sched.dateLabel}`;
+      }
+
+      function openModal() {
+        syncModalSummary();
+        form.style.display = 'block';
+        successBox.classList.remove('visible');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('openModalHeader').addEventListener('click', openModal);
+      document.getElementById('openModalWithSpec').addEventListener('click', openModal);
+      document.getElementById('openModalContact').addEventListener('click', openModal);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = computeQuote();
+        const sched = computeScheduleInfo();
+        const inkNames = getActiveInks().map((id) => INK_MAP[id].kr).join(' + ');
+        const name = document.getElementById('clientName').value.trim();
+        const contact = document.getElementById('clientContact').value.trim();
+        const pType = document.getElementById('projectType').value;
+        const pickup = document.getElementById('pickupMethod').value;
+        const memo = document.getElementById('projectMemo').value.trim() || '없음';
+        const checks = Array.from(form.querySelectorAll('input[name="prep"]:checked')).map((c) => c.value);
+
+        lastSummaryText = [
+          '[목요인쇄소 리소그래프 접수 요청]',
+          `- 신청자: ${name} (${contact})`,
+          `- 인쇄물 종류: ${pType}`,
+          `- 판형: ${FORMATS[state.format].label}`,
+          `- 잉크: ${state.colorCount}도 (${inkNames})`,
+          `- 용지: ${PAPERS[state.paper].name}`,
+          `- 부수: ${state.qty}부`,
+          `- 예상 견적: ${numStr(q.total)}원 (1부당 약 ${numStr(q.unit)}원, 부가세 포함)`,
+          `- 희망 수령: ${pickup} (예상 출고일: ${sched.dateLabel})`,
+          `- 파일 준비 상태: ${checks.length ? checks.join(', ') : '미체크'}`,
+          `- 메모: ${memo}`
+        ].join('\n');
+
+        const subject = encodeURIComponent(`[목요인쇄소 접수] ${name} - ${FORMATS[state.format].short} ${state.colorCount}도 ${state.qty}부`);
+        const body = encodeURIComponent(lastSummaryText + '\n\n(여기에 흑백 분판 PDF 파일을 첨부해 보내주세요.)');
+        document.getElementById('mailtoActionBtn').href = `mailto:print@mokyopress.kr?subject=${subject}&body=${body}`;
+
+        form.style.display = 'none';
+        successBox.classList.add('visible');
+      });
+
+      document.getElementById('copyOrderSummaryBtn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummaryText).then(() => showToast('접수 요청 내용을 복사했습니다.'));
+        } else {
+          showToast('이메일 보내기 버튼을 이용해 주세요.');
+        }
+      });
+
+      document.getElementById('resetModalFormBtn').addEventListener('click', () => {
+        form.style.display = 'block';
+        successBox.classList.remove('visible');
+      });
+
+      // --- Initial Render ---
+      renderCatalog();
+      renderWeeklySchedule();
+      updateAll();
+    })();
+  </script>
+</body>
+</html>

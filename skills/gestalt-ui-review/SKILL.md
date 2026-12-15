@@ -3,7 +3,9 @@ name: gestalt-ui-review
 description: Design, audit, or refine a website or app UI when users may misread what belongs together, what matters first, or what to do next — and when the result must feel distinct and crafted rather than generically tidy. Reasons from perceptual grouping and cognitive-load evidence, compares structurally different directions, and verifies the chosen design in real UI states. Not for backend-only changes or a requested one-line copy fix.
 ---
 
-# Gestalt UI Review
+# Gestalt UI Review (Legacy v1)
+
+> **Superseded by v2:** Use [`skills/gestalt-design/SKILL.md`](../gestalt-design/SKILL.md) (or [`SKILL.ko.md`](../gestalt-design/SKILL.ko.md)) for new projects. v2 compresses this 55 KB workflow to ~8.9 KB, adds creative-audacity direction ("Bookmark Test"), and pairs with `scripts/render.mjs` + `scripts/slop-lint.mjs`. This v1 file is kept for backward compatibility.
 
 Design for what a person perceives and does, not for how many rules are applied. Grouping, figure–ground and salience resolve within a few hundred milliseconds, before anyone reads a word: a screen is seen as a picture first and read as a document second. A wrong boundary is therefore not a matter of taste — it costs search time that no amount of polish gives back. A layout can also group everything correctly and still be forgettable, so both are reviewed here.
 

@@ -1,0 +1,2992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARFA FIELD — Desert Spatial Sound &amp; Architecture Gathering · Oct 16–18, 2026</title>
+  <meta name="description" content="MARFA FIELD: An intimate three-day spatial sound art, modular acoustics, and desert architecture gathering in Marfa, Texas. October 16–18, 2026. 400 passes only.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Chromatic World: Twilight Aperture + Caliche Architectural Plate */
+      --ground-dark: #0B0C10;
+      --surface-dark: #13151C;
+      --surface-elevated: #1A1D26;
+      --ink-light: #F3EFE6;
+      --ink-light-muted: #ABA79E;
+      --rule-dark: rgba(243, 239, 230, 0.16);
+      --rule-dark-strong: rgba(243, 239, 230, 0.34);
+
+      --ground-caliche: #EAE4D7;
+      --surface-caliche: #E0D8C7;
+      --ink-dark: #141412;
+      --ink-dark-muted: #4D4A42;
+      --rule-light: rgba(20, 20, 18, 0.18);
+      --rule-light-strong: rgba(20, 20, 18, 0.42);
+
+      --accent-cadmium: #EE6838;      /* High contrast with #0B0C10 (5.4:1) */
+      --accent-cadmium-text: #F47B4F; /* High contrast on #0B0C10 (6.7:1) */
+      --accent-sienna: #A6330E;       /* High contrast on #EAE4D7 (6.5:1) */
+
+      /* Typography */
+      --font-display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+      --font-body: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      /* Fluid Type Scale */
+      --text-hero: clamp(4.85rem, 18.8vw, 17.6rem);
+      --text-h2: clamp(3rem, 6.2vw, 5.6rem);
+      --text-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+      --text-small: 0.875rem;
+
+      /* Layout & Spacing */
+      --gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+      --max-w: 1440px;
+      --radius-sharp: 2px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cadmium-text);
+      outline-offset: 3px;
+    }
+
+    .caliche-band :focus-visible {
+      outline-color: var(--accent-sienna);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* =========================================================================
+       BAND 1: FULL-BLEED DUSK HORIZON & LIVING SPATIAL SOUNDFIELD HERO
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: clamp(720px, 100svh, 960px);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      background-color: #090C18;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Architectural Top Navigation */
+    .site-header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(243, 239, 230, 0.14);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 70px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.6rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 2.2vw, 2.25rem);
+    }
+
+    .nav-link {
+      font-size: var(--text-small);
+      font-weight: 500;
+      color: var(--ink-light);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-cadmium-text);
+    }
+
+    .nav-cta {
+      background-color: var(--accent-cadmium);
+      color: #0B0C10;
+      font-size: var(--text-small);
+      font-weight: 600;
+      padding: 0 1.25rem;
+      min-height: 44px;
+      border-radius: var(--radius-sharp);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .nav-cta:hover {
+      background-color: #F67C4F;
+      transform: translateY(-1px);
+    }
+
+    /* Single-Datum Horizon Coordinate Strip (Chanel-trimmed: zero redundant subtitles) */
+    .hero-datum-wrap {
+      position: relative;
+      z-index: 5;
+      padding-top: clamp(1rem, 2.4vh, 1.75rem);
+    }
+
+    .hero-meta-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .hero-meta-cell {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(243, 239, 230, 0.92);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-meta-cell:nth-child(4) {
+      text-align: right;
+      color: var(--accent-cadmium-text);
+    }
+
+    /* Monumental Poster Lockup */
+    .hero-poster-foot {
+      position: relative;
+      z-index: 5;
+      align-self: end;
+      padding-bottom: clamp(1.75rem, 4.2vh, 3.25rem);
+      padding-top: clamp(3.5rem, 12vh, 9rem);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--text-hero);
+      line-height: 0.80;
+      letter-spacing: -0.028em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin: 0 0 clamp(1.25rem, 2.8vh, 2.1rem) -0.025em;
+      user-select: none;
+      text-shadow: 0 14px 48px rgba(7, 9, 16, 0.62);
+    }
+
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(1.25rem, 3vw, 3rem);
+      align-items: end;
+      border-top: 1px solid rgba(243, 239, 230, 0.28);
+      padding-top: clamp(1.1rem, 2.2vh, 1.65rem);
+    }
+
+    .hero-statement {
+      margin: 0;
+      font-size: clamp(1.0625rem, 1.5vw, 1.32rem);
+      line-height: 1.42;
+      color: var(--ink-light);
+      max-width: 45ch;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.85rem;
+    }
+
+    .btn-listen {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 48px;
+      padding: 0 1.3rem;
+      border: 1px solid rgba(243, 239, 230, 0.48);
+      background-color: rgba(11, 12, 16, 0.80);
+      color: var(--ink-light);
+      font-size: var(--text-small);
+      font-weight: 500;
+      border-radius: var(--radius-sharp);
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-listen:hover {
+      border-color: var(--accent-cadmium-text);
+      background-color: rgba(20, 22, 30, 0.94);
+    }
+
+    .btn-listen[aria-pressed="true"] {
+      border-color: var(--accent-cadmium);
+      background-color: rgba(238, 104, 56, 0.18);
+      color: var(--ink-light);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 1.7rem;
+      background-color: var(--accent-cadmium);
+      color: #0B0C10;
+      font-size: var(--text-small);
+      font-weight: 600;
+      border-radius: var(--radius-sharp);
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #F67C4F;
+      transform: translateY(-1px);
+    }
+
+    /* Live Mini Acoustic Bar Icon */
+    .audio-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      width: 18px;
+    }
+
+    .audio-bars span {
+      display: block;
+      width: 3px;
+      height: 4px;
+      background-color: var(--accent-cadmium-text);
+      transform-origin: bottom center;
+      transition: transform 140ms ease;
+    }
+
+    .audio-bars span:nth-child(2) { height: 10px; }
+    .audio-bars span:nth-child(3) { height: 7px; }
+    .audio-bars span:nth-child(4) { height: 13px; }
+
+    .btn-dark-solid .audio-bars span {
+      background-color: var(--accent-cadmium);
+    }
+
+    .btn-dark-solid:hover .audio-bars span,
+    .btn-dark-solid[aria-pressed="true"] .audio-bars span {
+      background-color: #FFFFFF;
+    }
+
+    .btn-session-audio[aria-pressed="true"] .audio-bars span,
+    .btn-session-audio:hover .audio-bars span {
+      background-color: #0B0C10;
+    }
+
+    .is-playing .audio-bars span {
+      animation: barPulse 0.9s ease-in-out infinite alternate;
+    }
+    .is-playing .audio-bars span:nth-child(2) { animation-delay: 0.18s; }
+    .is-playing .audio-bars span:nth-child(3) { animation-delay: 0.36s; }
+    .is-playing .audio-bars span:nth-child(4) { animation-delay: 0.54s; }
+
+    @keyframes barPulse {
+      0% { transform: scaleY(0.32); }
+      100% { transform: scaleY(1); }
+    }
+
+    /* =========================================================================
+       BAND 2: SUN-BLEACHED CALICHE ARCHITECTURAL PLATE (FOUR PAVILIONS)
+       ========================================================================= */
+    .caliche-band {
+      background-color: var(--ground-caliche);
+      color: var(--ink-dark);
+      padding-block: clamp(4.25rem, 8.5vw, 7.5rem);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .section-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+      padding-bottom: clamp(2rem, 4vw, 3.25rem);
+      border-bottom: 1px solid var(--rule-light-strong);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: var(--text-h2);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: var(--text-lead);
+      line-height: 1.5;
+      max-width: 48ch;
+    }
+
+    .caliche-band .section-lead {
+      color: var(--ink-dark-muted);
+    }
+
+    .pavilions-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      padding-top: clamp(2rem, 4vw, 3.5rem);
+      align-items: start;
+    }
+
+    /* Hairline Pavilion Selector List */
+    .pavilion-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-light-strong);
+    }
+
+    .pavilion-tab {
+      text-align: left;
+      width: 100%;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid var(--rule-light);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 1.25rem;
+      align-items: baseline;
+      position: relative;
+      transition: opacity 180ms ease;
+    }
+
+    .pavilion-tab:hover .pavilion-tab-name {
+      color: var(--accent-sienna);
+    }
+
+    .pavilion-tab[aria-selected="true"] {
+      border-bottom: 2px solid var(--ink-dark);
+    }
+
+    .pavilion-tab[aria-selected="true"] .pavilion-tab-name {
+      color: var(--accent-sienna);
+    }
+
+    .pavilion-tab-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--ink-dark);
+      transition: color 160ms ease;
+    }
+
+    .pavilion-tab-rt {
+      font-size: 0.875rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-dark-muted);
+      white-space: nowrap;
+    }
+
+    .pavilion-tab[aria-selected="true"] .pavilion-tab-rt {
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .pavilion-tab-summary {
+      grid-column: 1 / -1;
+      font-size: 0.95rem;
+      color: var(--ink-dark-muted);
+      margin-top: 0.2rem;
+      line-height: 1.48;
+      max-width: 46ch;
+    }
+
+    /* Active Pavilion Architectural Plate */
+    .pavilion-plate {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blueprint-frame {
+      position: relative;
+      background-color: #E3DCCB;
+      border: 1px solid var(--rule-light-strong);
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pavilion-specs-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin: 0;
+      padding-block: 1.15rem;
+      border-top: 1px solid var(--rule-light-strong);
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .spec-item dt {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-dark-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .spec-item dd {
+      margin: 0;
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pavilion-plate-copy {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--ink-dark);
+      max-width: 62ch;
+    }
+
+    .pavilion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-dark-solid {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 46px;
+      padding: 0 1.4rem;
+      background-color: var(--ink-dark);
+      color: var(--ground-caliche);
+      font-size: var(--text-small);
+      font-weight: 500;
+      border-radius: var(--radius-sharp);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-dark-solid:hover,
+    .btn-dark-solid[aria-pressed="true"] {
+      background-color: var(--accent-sienna);
+      color: #FFFFFF;
+    }
+
+    .btn-light-outline {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 1.3rem;
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      font-size: var(--text-small);
+      font-weight: 500;
+      border-radius: var(--radius-sharp);
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-light-outline:hover {
+      background-color: var(--ink-dark);
+      color: var(--ground-caliche);
+    }
+
+    /* =========================================================================
+       BAND 3: 3-DAY PROGRAM — NOCTURNAL HAIRLINE CONCERT LEDGER
+       ========================================================================= */
+    .program-band {
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      padding-block: clamp(4.5rem, 9vw, 8rem);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .program-band .section-head-split {
+      border-bottom-color: var(--rule-dark-strong);
+    }
+
+    .program-band .section-lead {
+      color: var(--ink-light-muted);
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem 2rem;
+      padding-block: 1.45rem;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .filter-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      margin-right: 0.5rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0 0.95rem;
+      font-size: var(--text-small);
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sharp);
+      transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink-light);
+      border-color: var(--rule-dark-strong);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      color: #0B0C10;
+      background-color: var(--ink-light);
+      border-color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    /* Acoustic Preview Monitor Strip */
+    .audio-monitor {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 1rem 1.75rem;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      background-color: var(--surface-dark);
+      border: 1px solid var(--rule-dark-strong);
+    }
+
+    .monitor-play-btn {
+      min-height: 44px;
+      padding: 0 1.2rem;
+      background-color: var(--accent-cadmium);
+      color: #0B0C10;
+      font-size: var(--text-small);
+      font-weight: 600;
+      border-radius: var(--radius-sharp);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background-color 160ms ease;
+    }
+
+    .monitor-play-btn:hover {
+      background-color: #F67C4F;
+    }
+
+    .monitor-info {
+      min-width: 0;
+    }
+
+    .monitor-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .monitor-sub {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+      margin-top: 0.12rem;
+    }
+
+    .monitor-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .volume-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+    }
+
+    .volume-slider {
+      width: 96px;
+      accent-color: var(--accent-cadmium);
+      cursor: pointer;
+    }
+
+    .mute-btn {
+      min-height: 44px;
+      min-width: 72px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sharp);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .mute-btn:hover,
+    .mute-btn[aria-pressed="true"] {
+      border-color: var(--accent-cadmium-text);
+      color: var(--accent-cadmium-text);
+    }
+
+    /* Concert Ledger Rows */
+    .program-ledger {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--rule-dark-strong);
+    }
+
+    .session-row {
+      border-bottom: 1px solid var(--rule-dark);
+      transition: background-color 180ms ease;
+    }
+
+    .session-row.is-open {
+      background-color: var(--surface-dark);
+      border-bottom-color: var(--rule-dark-strong);
+    }
+
+    .session-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 1.35rem 0.75rem;
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1.55fr) minmax(0, 1fr) 96px;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      min-height: 68px;
+      transition: background-color 160ms ease;
+    }
+
+    .session-trigger:hover {
+      background-color: rgba(243, 239, 230, 0.04);
+    }
+
+    .session-time {
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: rgba(243, 239, 230, 0.86);
+      white-space: nowrap;
+    }
+
+    .session-artist {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--ink-light);
+      transition: color 160ms ease;
+    }
+
+    .session-trigger:hover .session-artist,
+    .session-row.is-open .session-artist {
+      color: var(--accent-cadmium-text);
+    }
+
+    .session-pavilion {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .session-pavilion span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--ink-light-muted);
+      margin-top: 0.1rem;
+    }
+
+    .session-toggle-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      text-align: right;
+    }
+
+    .session-row.is-open .session-toggle-label {
+      color: var(--accent-cadmium-text);
+    }
+
+    /* Expanded Acoustic Dossier */
+    .session-detail {
+      display: none;
+      padding: 0 0.75rem 1.85rem 0.75rem;
+    }
+
+    .session-row.is-open .session-detail {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1.55fr) minmax(0, 1fr) 96px;
+      gap: 1.25rem 1.5rem;
+      align-items: start;
+    }
+
+    .session-detail-body {
+      grid-column: 2 / 3;
+    }
+
+    .session-notes {
+      margin: 0 0 1.25rem 0;
+      font-size: 0.985rem;
+      line-height: 1.62;
+      color: var(--ink-light);
+      max-width: 58ch;
+    }
+
+    .session-detail-meta {
+      grid-column: 3 / 5;
+      border-left: 1px solid var(--rule-dark);
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .detail-kv {
+      font-size: 0.9rem;
+      color: var(--ink-light-muted);
+      line-height: 1.48;
+    }
+
+    .detail-kv strong {
+      color: var(--ink-light);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.12rem;
+    }
+
+    .btn-session-audio {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 46px;
+      padding: 0 1.25rem;
+      border: 1px solid var(--accent-cadmium);
+      color: var(--ink-light);
+      background-color: rgba(238, 104, 56, 0.14);
+      font-size: var(--text-small);
+      font-weight: 500;
+      border-radius: var(--radius-sharp);
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .btn-session-audio:hover,
+    .btn-session-audio[aria-pressed="true"] {
+      background-color: var(--accent-cadmium);
+      color: #0B0C10;
+      font-weight: 600;
+    }
+
+    .program-empty {
+      padding: 3rem 0;
+      font-size: 1rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* =========================================================================
+       BAND 4: FOUR HUNDRED PASSES — ARCHIVAL EDITION & RESERVATION LEDGER
+       ========================================================================= */
+    .passes-band {
+      background-color: var(--surface-dark);
+      color: var(--ink-light);
+      padding-block: clamp(4.5rem, 9vw, 8rem);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .passes-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+      gap: clamp(2.5rem, 5vw, 5.5rem);
+      align-items: start;
+    }
+
+    .passes-intro p {
+      margin: 1.25rem 0 2.25rem 0;
+      color: var(--ink-light-muted);
+      font-size: var(--text-lead);
+      line-height: 1.55;
+      max-width: 38ch;
+    }
+
+    /* Tactile Double-LP Archival Artifact */
+    .vinyl-artifact {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 360px;
+      padding-top: 0.25rem;
+    }
+
+    .vinyl-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .vinyl-caption {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+      margin-top: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Tier Rows (Borderless Architectural Ledger) */
+    .tier-list {
+      border-top: 1px solid var(--rule-dark-strong);
+    }
+
+    .tier-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.85rem 2rem;
+      align-items: start;
+      padding: 2.1rem 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .tier-row-featured {
+      border-bottom: 2px solid var(--accent-cadmium);
+    }
+
+    .tier-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.1rem, 3.5vw, 3.1rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      margin: 0 0 0.6rem 0;
+      color: var(--ink-light);
+    }
+
+    .tier-row-featured .tier-name {
+      color: var(--accent-cadmium-text);
+    }
+
+    .tier-desc {
+      margin: 0 0 1rem 0;
+      color: var(--ink-light-muted);
+      font-size: 0.98rem;
+      line-height: 1.56;
+      max-width: 50ch;
+    }
+
+    .tier-includes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .tier-includes li {
+      position: relative;
+      padding-left: 0.85rem;
+    }
+
+    .tier-includes li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent-cadmium);
+    }
+
+    .tier-price-col {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .tier-price {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 4.2vw, 3.6rem);
+      line-height: 0.88;
+      color: var(--ink-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-price small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--ink-light-muted);
+      margin-top: 0.35rem;
+    }
+
+    .btn-tier {
+      min-height: 46px;
+      padding: 0 1.45rem;
+      border: 1px solid var(--rule-dark-strong);
+      color: var(--ink-light);
+      font-size: var(--text-small);
+      font-weight: 600;
+      border-radius: var(--radius-sharp);
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-tier:hover {
+      background-color: var(--ink-light);
+      color: #0B0C10;
+      border-color: var(--ink-light);
+    }
+
+    .tier-row-featured .btn-tier {
+      background-color: var(--accent-cadmium);
+      color: #0B0C10;
+      border-color: var(--accent-cadmium);
+    }
+
+    .tier-row-featured .btn-tier:hover {
+      background-color: #F67C4F;
+      border-color: #F67C4F;
+    }
+
+    /* =========================================================================
+       BAND 5: FIELD NOTES, LOGISTICS & COLOPHON FOOTER
+       ========================================================================= */
+    .field-notes-band {
+      background-color: var(--ground-dark);
+      color: var(--ink-light);
+      padding-block: clamp(4rem, 7.5vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 4rem);
+      padding-top: 2.5rem;
+      padding-bottom: 3.5rem;
+      border-top: 1px solid var(--rule-dark-strong);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .field-col h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 2.4vw, 2.2rem);
+      line-height: 0.96;
+      text-transform: uppercase;
+      margin: 0 0 0.85rem 0;
+      color: var(--ink-light);
+    }
+
+    .field-col p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.62;
+      color: var(--ink-light-muted);
+    }
+
+    .field-col strong {
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    .colophon {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 2rem;
+      padding-top: 2rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-light-muted);
+    }
+
+    .colophon-email {
+      color: var(--ink-light);
+      border-bottom: 1px solid var(--accent-cadmium);
+      padding-bottom: 2px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms ease;
+    }
+
+    .colophon-email:hover {
+      color: var(--accent-cadmium-text);
+    }
+
+    /* =========================================================================
+       PASS RESERVATION MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(7, 8, 12, 0.84);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 92svh;
+      overflow-y: auto;
+      background-color: var(--surface-dark);
+      color: var(--ink-light);
+      border: 1px solid var(--rule-dark-strong);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.5rem;
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--rule-dark-strong);
+      color: var(--ink-light);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius-sharp);
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-cadmium-text);
+      color: var(--accent-cadmium-text);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+      gap: 1rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-group label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-light-muted);
+    }
+
+    .field-control {
+      min-height: 46px;
+      padding: 0 0.9rem;
+      background-color: var(--ground-dark);
+      border: 1px solid var(--rule-dark-strong);
+      border-radius: var(--radius-sharp);
+      color: var(--ink-light);
+      font-size: 0.95rem;
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--accent-cadmium-text);
+      outline-offset: 1px;
+    }
+
+    .total-ledger {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--rule-dark-strong);
+      border-bottom: 1px solid var(--rule-dark);
+      margin-top: 0.25rem;
+    }
+
+    .total-ledger-label {
+      font-size: 0.875rem;
+      color: var(--ink-light-muted);
+    }
+
+    .total-ledger-amount {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.6rem;
+      line-height: 0.9;
+      color: var(--accent-cadmium-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .confirmation-box {
+      padding: 1.5rem;
+      background-color: var(--ground-dark);
+      border: 1px solid var(--accent-cadmium);
+    }
+
+    .confirmation-code {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent-cadmium-text);
+      margin: 0.65rem 0 1rem 0;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (1440px -> 390px, ZERO OVERFLOW)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .pavilions-layout,
+      .passes-layout,
+      .section-head-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-meta-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-meta-cell:nth-child(4) {
+        text-align: left;
+      }
+
+      .hero-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+      }
+
+      .hero-actions {
+        justify-content: flex-start;
+      }
+
+      .session-trigger {
+        grid-template-columns: 145px minmax(0, 1fr) auto;
+      }
+
+      .session-pavilion {
+        grid-column: 2 / 3;
+      }
+
+      .session-toggle-label {
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+      }
+
+      .session-row.is-open .session-detail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .session-detail-body,
+      .session-detail-meta {
+        grid-column: 1 / -1;
+      }
+
+      .session-detail-meta {
+        border-left: none;
+        border-top: 1px solid var(--rule-dark);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+
+      .audio-monitor {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        min-height: 100svh;
+      }
+
+      .header-inner {
+        gap: 0.5rem;
+        min-height: 62px;
+      }
+
+      .brand-mark {
+        font-size: 1.32rem;
+      }
+
+      .site-nav {
+        gap: 0.7rem;
+      }
+
+      .nav-cta {
+        padding: 0 0.85rem;
+        font-size: 0.8125rem;
+      }
+
+      .nav-hide-sm {
+        display: none;
+      }
+
+      .hero-meta-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem 0.75rem;
+      }
+
+      .hero-meta-cell {
+        font-size: 0.8125rem;
+      }
+
+      .hero-meta-cell:nth-child(even) {
+        text-align: right;
+      }
+
+      .hero-title {
+        font-size: clamp(4.9rem, 23.5vw, 6.4rem);
+        line-height: 0.83;
+      }
+
+      .hero-poster-foot {
+        padding-top: 3rem;
+        padding-bottom: 1.5rem;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .hero-actions .btn-listen,
+      .hero-actions .btn-primary {
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+
+      .pavilion-specs-row,
+      .field-grid,
+      .form-row-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .session-trigger {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.35rem 0.75rem;
+        padding-inline: 0.25rem;
+      }
+
+      .session-time {
+        grid-column: 1 / 2;
+      }
+
+      .session-artist {
+        grid-column: 1 / -1;
+      }
+
+      .session-pavilion {
+        grid-column: 1 / -1;
+      }
+
+      .session-toggle-label {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+      }
+
+      .tier-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+      }
+
+      .tier-price-col {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .monitor-controls {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .is-playing .audio-bars span { animation: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       BAND 1: FULL-BLEED DUSK HORIZON & LIVING SPATIAL SOUNDFIELD HERO
+       ======================================================================= -->
+  <section class="hero" aria-label="Marfa Field Introduction">
+    <canvas id="dusk-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mark" id="top">Marfa Field</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#pavilions" class="nav-link">Pavilions</a>
+          <a href="#program" class="nav-link">Program</a>
+          <a href="#field-notes" class="nav-link nav-hide-sm">Field Notes</a>
+          <a href="#passes" class="nav-cta">Reserve Pass</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container hero-datum-wrap">
+      <div class="hero-meta-row" aria-label="Event dates, location, and capacity">
+        <div class="hero-meta-cell">October 16–18, 2026</div>
+        <div class="hero-meta-cell">Marfa, Texas (4,685 ft)</div>
+        <div class="hero-meta-cell">30.3095° N, 104.0206° W</div>
+        <div class="hero-meta-cell">400 Passes Only</div>
+      </div>
+    </div>
+
+    <div class="container hero-poster-foot">
+      <h1 class="hero-title">Marfa Field</h1>
+      <div class="hero-bottom-grid">
+        <p class="hero-statement">
+          Three days of spatial sound art, modular acoustics, and desert architecture across poured concrete, raw adobe, and the open rim of the Davis Mountains.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn-listen" id="hero-audio-btn" aria-pressed="false">
+            <span class="audio-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span id="hero-audio-label">Audition Dusk Field</span>
+          </button>
+          <a href="#passes" class="btn-primary">Reserve a Pass</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- =====================================================================
+         BAND 2: FOUR ARCHITECTURAL PAVILIONS — CALICHE DRAFTING PLATE
+         ===================================================================== -->
+    <section id="pavilions" class="caliche-band" aria-labelledby="pavilions-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="pavilions-heading" class="section-title">Four Pavilions</h2>
+          <p class="section-lead">
+            Every work is composed for a specific physical enclosure or open horizon. Select a pavilion to inspect its architectural acoustic section and audition a synthesized room-mode preview.
+          </p>
+        </div>
+
+        <div class="pavilions-layout">
+          <div class="pavilion-list" role="tablist" aria-label="Listening Pavilions">
+            <button type="button" class="pavilion-tab" role="tab" id="tab-cistern" aria-selected="true" aria-controls="pavilion-panel" data-pavilion="cistern">
+              <span class="pavilion-tab-name">Chinati Cistern</span>
+              <span class="pavilion-tab-rt">9.4s decay</span>
+              <span class="pavilion-tab-summary">32-channel subterranean concrete cylinder engineered for slow-blooming standing waves.</span>
+            </button>
+
+            <button type="button" class="pavilion-tab" role="tab" id="tab-adobe" aria-selected="false" aria-controls="pavilion-panel" data-pavilion="adobe">
+              <span class="pavilion-tab-name">Alamo Adobe Hall</span>
+              <span class="pavilion-tab-rt">2.8s decay</span>
+              <span class="pavilion-tab-summary">Unamplified heavy timber and raw-earth acoustics for strings, pipe organ, and brass.</span>
+            </button>
+
+            <button type="button" class="pavilion-tab" role="tab" id="tab-mesa" aria-selected="false" aria-controls="pavilion-panel" data-pavilion="mesa">
+              <span class="pavilion-tab-name">Salt Mesa Array</span>
+              <span class="pavilion-tab-rt">Open-air</span>
+              <span class="pavilion-tab-summary">Solar-powered 16-speaker perimeter ring facing the Davis Mountains at astronomical dusk.</span>
+            </button>
+
+            <button type="button" class="pavilion-tab" role="tab" id="tab-railhouse" aria-selected="false" aria-controls="pavilion-panel" data-pavilion="railhouse">
+              <span class="pavilion-tab-name">Railhouse Studio</span>
+              <span class="pavilion-tab-rt">0.9s decay</span>
+              <span class="pavilion-tab-summary">Late-night quadraphonic modular synth and quarter-inch magnetic tape listening room.</span>
+            </button>
+          </div>
+
+          <div class="pavilion-plate" id="pavilion-panel" role="tabpanel" aria-labelledby="tab-cistern">
+            <div class="blueprint-frame" id="blueprint-container" aria-label="Architectural acoustic section drawing">
+              <!-- Populated dynamically with high-craft SVG acoustic cross-sections -->
+            </div>
+
+            <dl class="pavilion-specs-row" id="pavilion-specs">
+              <div class="spec-item">
+                <dt>Acoustic Topology</dt>
+                <dd id="spec-topology">32-channel vertical &amp; perimeter ring</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Reverberation (RT60)</dt>
+                <dd id="spec-rt60">9.4 seconds natural decay</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Material Envelope</dt>
+                <dd id="spec-material">Poured board-formed concrete</dd>
+              </div>
+            </dl>
+
+            <p class="pavilion-plate-copy" id="pavilion-copy">
+              Sunk twelve feet into the Presidio caliche shelf, the Chinati Cistern behaves like an architectural resonator. A 32-loudspeaker ring traces the curved concrete wall, letting acoustic horns, percussion, and harmonic overtones suspend in 9.4 seconds of unbroken subterranean decay.
+            </p>
+
+            <div class="pavilion-actions">
+              <button type="button" class="btn-dark-solid" id="pavilion-audio-btn" aria-pressed="false">
+                <span class="audio-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span id="pavilion-audio-label">Audition Chinati Cistern</span>
+              </button>
+              <button type="button" class="btn-light-outline" id="pavilion-filter-jump">
+                View Sessions in this Pavilion
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 3: 3-DAY PROGRAM — NOCTURNAL HAIRLINE CONCERT LEDGER
+         ===================================================================== -->
+    <section id="program" class="program-band" aria-labelledby="program-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="program-heading" class="section-title">Three-Day Program</h2>
+          <p class="section-lead">
+            Ten commissioned spatial performances and dawn listening walks across October 16–18, 2026. Select any session to open architectural listening notes and trigger a live Web Audio pavilion preview.
+          </p>
+        </div>
+
+        <div class="filter-toolbar" aria-label="Filter sessions by day and pavilion">
+          <div class="filter-group" role="group" aria-label="Filter by day">
+            <span class="filter-label">Day</span>
+            <button type="button" class="filter-btn" data-filter-day="all" aria-pressed="true">All Days</button>
+            <button type="button" class="filter-btn" data-filter-day="fri" aria-pressed="false">Fri Oct 16</button>
+            <button type="button" class="filter-btn" data-filter-day="sat" aria-pressed="false">Sat Oct 17</button>
+            <button type="button" class="filter-btn" data-filter-day="sun" aria-pressed="false">Sun Oct 18</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter by pavilion">
+            <span class="filter-label">Pavilion</span>
+            <button type="button" class="filter-btn" data-filter-pavilion="all" aria-pressed="true">All Pavilions</button>
+            <button type="button" class="filter-btn" data-filter-pavilion="cistern" aria-pressed="false">Chinati Cistern</button>
+            <button type="button" class="filter-btn" data-filter-pavilion="adobe" aria-pressed="false">Alamo Adobe Hall</button>
+            <button type="button" class="filter-btn" data-filter-pavilion="mesa" aria-pressed="false">Salt Mesa Array</button>
+            <button type="button" class="filter-btn" data-filter-pavilion="railhouse" aria-pressed="false">Railhouse Studio</button>
+          </div>
+        </div>
+
+        <!-- Live Acoustic Synthesis Transport (Muted / Idle by default) -->
+        <div class="audio-monitor" aria-label="Live acoustic preview monitor">
+          <button type="button" class="monitor-play-btn" id="monitor-toggle-btn" aria-pressed="false">
+            <span id="monitor-toggle-text">Play Preview</span>
+          </button>
+          <div class="monitor-info">
+            <div class="monitor-title" id="monitor-title">Acoustic preview idle (muted by default)</div>
+            <div class="monitor-sub" id="monitor-sub">Select any pavilion or session to synthesize its room-mode harmonic signature via Web Audio API.</div>
+          </div>
+          <div class="monitor-controls">
+            <label class="volume-wrap" for="audio-volume">
+              <span>Gain</span>
+              <input type="range" id="audio-volume" class="volume-slider" min="0" max="100" value="65" aria-label="Acoustic preview volume">
+            </label>
+            <button type="button" class="mute-btn" id="audio-mute-btn" aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="program-ledger" id="program-ledger" aria-live="polite">
+          <!-- Populated by JavaScript with all 10 real sessions -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAND 4: FOUR HUNDRED PASSES — ARCHIVAL EDITION & RESERVATION LEDGER
+         ===================================================================== -->
+    <section id="passes" class="passes-band" aria-labelledby="passes-heading">
+      <div class="container">
+        <div class="passes-layout">
+          <div class="passes-intro">
+            <h2 id="passes-heading" class="section-title">Four Hundred Passes</h2>
+            <p>
+              Attendance is capped strictly at 400 listeners so every pavilion maintains its uncrowded acoustic sweet spot. No single-day door tickets will be issued.
+            </p>
+
+            <div class="vinyl-artifact" aria-label="Patron Archive numbered double-LP field recording edition">
+              <svg class="vinyl-svg" viewBox="0 0 360 270" role="img" aria-label="Illustration of the Patron Archive numbered double-LP desert field recording sleeve">
+                <!-- Disc peeking right -->
+                <circle cx="242" cy="135" r="106" fill="#0B0C10" stroke="rgba(243,239,230,0.24)" stroke-width="1"/>
+                <circle cx="242" cy="135" r="94" fill="none" stroke="rgba(243,239,230,0.09)" stroke-width="0.75"/>
+                <circle cx="242" cy="135" r="82" fill="none" stroke="rgba(243,239,230,0.09)" stroke-width="0.75"/>
+                <circle cx="242" cy="135" r="70" fill="none" stroke="rgba(243,239,230,0.09)" stroke-width="0.75"/>
+                <circle cx="242" cy="135" r="56" fill="none" stroke="rgba(243,239,230,0.09)" stroke-width="0.75"/>
+                <circle cx="242" cy="135" r="36" fill="#EE6838"/>
+                <circle cx="242" cy="135" r="5" fill="#0B0C10"/>
+                <!-- Archival Sleeve -->
+                <rect x="8" y="14" width="242" height="242" fill="#EAE4D7" stroke="#141412" stroke-width="1"/>
+                <!-- Blind-debossed topographic rings -->
+                <circle cx="129" cy="148" r="74" fill="none" stroke="rgba(20,20,18,0.16)" stroke-width="1"/>
+                <circle cx="129" cy="148" r="54" fill="none" stroke="rgba(20,20,18,0.18)" stroke-width="1"/>
+                <circle cx="129" cy="148" r="34" fill="none" stroke="rgba(166,51,14,0.48)" stroke-width="1.2"/>
+                <line x1="26" y1="148" x2="232" y2="148" stroke="rgba(20,20,18,0.22)" stroke-width="0.8"/>
+                <text x="24" y="54" fill="#141412" font-family="'Big Shoulders Display', sans-serif" font-weight="900" font-size="36" letter-spacing="-0.5">MARFA FIELD</text>
+                <text x="24" y="72" fill="#4D4A42" font-family="'DM Sans', sans-serif" font-size="10" font-weight="500">2xLP Desert Field Archive · 180g</text>
+                <text x="24" y="236" fill="#141412" font-family="'DM Sans', sans-serif" font-size="9.5" font-weight="500">30.3095° N, 104.0206° W</text>
+                <text x="180" y="236" fill="#A6330E" font-family="'DM Sans', sans-serif" font-size="9.5" font-weight="600">ED. 001/100</text>
+              </svg>
+              <div class="vinyl-caption">
+                Included with Patron Archive Pass: hand-numbered 180g double-LP mastered from binaural and ambisonic recordings made across the four pavilions.
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-list" aria-label="Pass tiers">
+            <article class="tier-row">
+              <div>
+                <h3 class="tier-name">Full Weekend Pass</h3>
+                <p class="tier-desc">
+                  Complete three-day admission across all four listening pavilions from Friday dusk through Sunday evening, including the Presidio Rim dawn walk.
+                </p>
+                <ul class="tier-includes">
+                  <li>All 10 sessions (Oct 16–18)</li>
+                  <li>Presidio Rim dawn field walk</li>
+                  <li>Printed architectural listening folio</li>
+                </ul>
+              </div>
+              <div class="tier-price-col">
+                <div class="tier-price">$380<small>per listener</small></div>
+                <button type="button" class="btn-tier" data-reserve-tier="weekend">Select Weekend Pass</button>
+              </div>
+            </article>
+
+            <article class="tier-row">
+              <div>
+                <h3 class="tier-name">Student / Artist Pass</h3>
+                <p class="tier-desc">
+                  Subsidized full weekend pass reserved for independent sound artists, composers, architectural researchers, and enrolled students.
+                </p>
+                <ul class="tier-includes">
+                  <li>All 10 sessions (Oct 16–18)</li>
+                  <li>Presidio Rim dawn field walk</li>
+                  <li>Verified at Marfa check-in</li>
+                </ul>
+              </div>
+              <div class="tier-price-col">
+                <div class="tier-price">$195<small>limited allocation</small></div>
+                <button type="button" class="btn-tier" data-reserve-tier="student">Select Artist Pass</button>
+              </div>
+            </article>
+
+            <article class="tier-row tier-row-featured">
+              <div>
+                <h3 class="tier-name">Patron Archive Pass</h3>
+                <p class="tier-desc">
+                  Direct patronage underwriting artist commissions and solar array infrastructure, paired with the numbered double-LP desert field recording edition.
+                </p>
+                <ul class="tier-includes">
+                  <li>All 10 sessions + sweet-spot seating</li>
+                  <li>Numbered 180g double-LP edition</li>
+                  <li>Private Saturday acoustic walk-through</li>
+                </ul>
+              </div>
+              <div class="tier-price-col">
+                <div class="tier-price">$720<small>includes 2xLP archive</small></div>
+                <button type="button" class="btn-tier" data-reserve-tier="patron">Select Patron Pass</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       BAND 5: FIELD NOTES, LOGISTICS & COLOPHON FOOTER
+       ======================================================================= -->
+  <footer id="field-notes" class="field-notes-band">
+    <div class="container">
+      <div class="section-head-split" style="border-bottom: none; padding-bottom: 1.5rem;">
+        <h2 class="section-title">Field Notes</h2>
+        <p class="section-lead" style="color: var(--ink-light-muted);">
+          Practical preparation for traveling into Presidio County and entering four strictly quiet acoustic enclosures.
+        </p>
+      </div>
+
+      <div class="field-grid">
+        <div class="field-col">
+          <h3>Desert Transit</h3>
+          <p>
+            Fly into <strong>El Paso International Airport (ELP)</strong> and plan a <strong>3-hour desert drive</strong> southeast along I-10 and US-90 to Marfa (4,685 ft elevation). Fuel up in Van Horn; nighttime stretches carry open-range wildlife and zero cellular service.
+          </p>
+        </div>
+
+        <div class="field-col">
+          <h3>42°F Night Air</h3>
+          <p>
+            October afternoons reach warm high-desert sun, then plunge rapidly after sunset to <strong>42°F (5.5°C)</strong>. Bring heavy wool layers, a windproof coat, and sturdy closed-toe shoes for dusk performances at Salt Mesa Array and the 07:30 Presidio Rim walk.
+          </p>
+        </div>
+
+        <div class="field-col">
+          <h3>Listening Policy</h3>
+          <p>
+            All four pavilions enforce a <strong>strict no-phone, no-camera, no-flash policy</strong>. Devices are placed in acoustic felt pouches at each threshold. Doors lock precisely at posted start times to preserve room silence; late entry cannot be accommodated.
+          </p>
+        </div>
+      </div>
+
+      <div class="colophon">
+        <div>MARFA FIELD · October 16–18, 2026 · 30.3095° N, 104.0206° W · 400 Passes Only</div>
+        <a href="mailto:desk@marfafield.org" class="colophon-email">desk@marfafield.org</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       PASS RESERVATION MODAL
+       ======================================================================= -->
+  <div class="modal-backdrop" id="reservation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-heading" class="modal-title">Reserve Pass</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close reservation dialog">Close</button>
+      </div>
+
+      <form id="reservation-form" class="form-grid" novalidate>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="res-tier">Pass Tier</label>
+            <select id="res-tier" class="field-control" required>
+              <option value="weekend">Full Weekend Pass ($380)</option>
+              <option value="student">Student / Artist Pass ($195)</option>
+              <option value="patron">Patron Archive Pass ($720)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="res-qty">Quantity</label>
+            <select id="res-qty" class="field-control" required>
+              <option value="1">1 Pass</option>
+              <option value="2">2 Passes</option>
+              <option value="3">3 Passes</option>
+              <option value="4">4 Passes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="res-name">Full Name</label>
+          <input type="text" id="res-name" class="field-control" placeholder="Elena Vance" required autocomplete="name">
+        </div>
+
+        <div class="field-group">
+          <label for="res-email">Email Address</label>
+          <input type="email" id="res-email" class="field-control" placeholder="elena@studio.org" required autocomplete="email">
+        </div>
+
+        <div class="field-group">
+          <label for="res-arrival">Arrival Plan (Optional)</label>
+          <input type="text" id="res-arrival" class="field-control" placeholder="Driving from ELP Friday morning">
+        </div>
+
+        <div class="total-ledger">
+          <div class="total-ledger-label" id="res-breakdown">1 × Full Weekend Pass · Zero service fees</div>
+          <div class="total-ledger-amount" id="res-total">$380</div>
+        </div>
+
+        <div id="res-error" role="alert" style="color: var(--accent-cadmium-text); font-size: 0.875rem; min-height: 1.2rem;"></div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; min-height: 50px;">Confirm Pass Reservation</button>
+      </form>
+
+      <div id="reservation-confirmation" hidden>
+        <div class="confirmation-box">
+          <div style="font-size: 0.875rem; color: var(--ink-light-muted);">Reservation Held · October 16–18, 2026</div>
+          <div class="confirmation-code" id="conf-code">MF26-0000</div>
+          <p id="conf-summary" style="margin: 0 0 1.25rem 0; font-size: 0.96rem; line-height: 1.55; color: var(--ink-light);"></p>
+          <p style="margin: 0; font-size: 0.875rem; color: var(--ink-light-muted);">
+            Check-in packet and Marfa pavilion coordinates will be dispatched from desk@marfafield.org.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.85rem; margin-top: 1.25rem;">
+          <button type="button" class="btn-listen" id="copy-code-btn" style="flex: 1; justify-content: center;">Copy Reservation Code</button>
+          <button type="button" class="btn-primary" id="new-res-btn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+         1. DOMAIN DATA: PAVILIONS, SESSIONS, PASS TIERS
+         ===================================================================== */
+      const PAVILIONS = {
+        cistern: {
+          id: 'cistern',
+          name: 'Chinati Cistern',
+          rtLabel: '9.4s decay',
+          topology: '32-channel vertical & perimeter ring',
+          rt60: '9.4 seconds natural decay',
+          material: 'Poured board-formed concrete cylinder',
+          copy: 'Sunk twelve feet into the Presidio caliche shelf, the Chinati Cistern behaves like an architectural resonator. A 32-loudspeaker ring traces the curved concrete wall, letting acoustic horns, percussion, and harmonic overtones suspend in 9.4 seconds of unbroken subterranean decay.',
+          audioProfile: {
+            freqs: [92.5, 138.59, 185.0, 220.0, 277.18],
+            rtSeconds: 7.5,
+            dampingHz: 950,
+            oscType: 'sine',
+            detune: 4,
+            panRate: 0.08,
+            noiseLevel: 0.008
+          }
+        },
+        adobe: {
+          id: 'adobe',
+          name: 'Alamo Adobe Hall',
+          rtLabel: '2.8s decay',
+          topology: 'Unamplified timber & raw-earth acoustics',
+          rt60: '2.8 seconds warm mid-band bloom',
+          material: '24-inch adobe walls & Douglas fir trusses',
+          copy: 'Thick lime-washed earth walls absorb harsh high-frequency glare while pitched timber trusses project pure acoustic overtones downward. Designed strictly without PA reinforcement for pipe organ, bowed strings, and sustained brass intervals.',
+          audioProfile: {
+            freqs: [73.42, 110.0, 146.83, 185.0, 220.0, 293.66],
+            rtSeconds: 3.4,
+            dampingHz: 1450,
+            oscType: 'triangle',
+            detune: 2.2,
+            panRate: 0.04,
+            noiseLevel: 0.004
+          }
+        },
+        mesa: {
+          id: 'mesa',
+          name: 'Salt Mesa Array',
+          rtLabel: 'Open-air',
+          topology: '16-speaker solar-powered perimeter ring',
+          rt60: 'Free-field desert horizon radiation',
+          material: 'Compacted alkali flat facing Davis Mountains',
+          copy: 'Positioned three miles west of town with an unbroken 180-degree view toward the Davis Mountains, sixteen battery-buffered solar loudspeakers encircle listeners on wool ground mats as astronomical twilight drops across the basin.',
+          audioProfile: {
+            freqs: [65.41, 98.0, 146.83, 196.0, 246.94],
+            rtSeconds: 2.4,
+            dampingHz: 1850,
+            oscType: 'sine',
+            detune: 6,
+            panRate: 0.16,
+            noiseLevel: 0.022
+          }
+        },
+        railhouse: {
+          id: 'railhouse',
+          name: 'Railhouse Studio',
+          rtLabel: '0.9s decay',
+          topology: 'Quadraphonic corner horns & 1/4" tape',
+          rt60: '0.9 seconds damped nocturnal room',
+          material: 'Corrugated steel shell & raw wool baffles',
+          copy: 'An old freight depot beside the Southern Pacific tracks converted into an intimate late-night listening chamber. Four corner horn stacks and reel-to-reel tape loops deliver tactile low-end pressure and close-range spatial movement.',
+          audioProfile: {
+            freqs: [55.0, 82.41, 110.0, 130.81, 164.81],
+            rtSeconds: 1.5,
+            dampingHz: 780,
+            oscType: 'sawtooth',
+            detune: 8.5,
+            panRate: 0.24,
+            noiseLevel: 0.014
+          }
+        }
+      };
+
+      const SESSIONS = [
+        {
+          id: 'barbieri',
+          day: 'fri',
+          dayLabel: 'Fri Oct 16',
+          time: '19:30',
+          artist: 'Caterina Barbieri & MFO',
+          pavilion: 'mesa',
+          pavilionName: 'Salt Mesa Array',
+          setup: '16-channel modular spatialization & dusk light',
+          notes: 'Opening twilight commission as civil dusk fades over the Davis Mountains. Barbieri’s cyclic arpeggiated harmonic lattices rotate across the 16-speaker solar perimeter while MFO modulates subtle horizon light cues.',
+          freqs: [65.41, 98.0, 130.81, 196.0, 261.63, 329.63]
+        },
+        {
+          id: 'malone',
+          day: 'fri',
+          dayLabel: 'Fri Oct 16',
+          time: '21:00',
+          artist: 'Kali Malone',
+          pavilion: 'adobe',
+          pavilionName: 'Alamo Adobe Hall',
+          setup: 'Unamplified portable pipe organ in meantone tuning',
+          notes: 'Sustained contrapuntal organ canons voiced specifically for the 2.8-second timber-and-adobe resonance of Alamo Hall. Listeners sit on benches encircling the instrument as slow acoustic beating shifts with every head movement.',
+          freqs: [73.42, 110.0, 146.83, 183.5, 220.0]
+        },
+        {
+          id: 'giske',
+          day: 'fri',
+          dayLabel: 'Fri Oct 16',
+          time: '22:45',
+          artist: 'Bendik Giske',
+          pavilion: 'cistern',
+          pavilionName: 'Chinati Cistern',
+          setup: 'Acoustic alto saxophone & 32-channel close-mic ring',
+          notes: 'Circular-breathing saxophone mechanics, key clicks, and breathless overtones feed directly into the cistern’s 9.4-second cylindrical decay—turning the subterranean concrete shell into a breathing physical instrument.',
+          freqs: [103.83, 155.56, 207.65, 246.94, 311.13]
+        },
+        {
+          id: 'takada',
+          day: 'sat',
+          dayLabel: 'Sat Oct 17',
+          time: '16:00',
+          artist: 'Midori Takada',
+          pavilion: 'cistern',
+          pavilionName: 'Chinati Cistern',
+          setup: 'Marimba, resonant bronze percussion & natural cistern decay',
+          notes: 'Late-afternoon subterranean solo performance. Sparse strikes on wooden bars, gongs, and stone chimes hang inside the concrete cylinder until new rhythmic intervals emerge from the lingering overtone clouds.',
+          freqs: [87.31, 130.81, 174.61, 220.0, 261.63]
+        },
+        {
+          id: 'english',
+          day: 'sat',
+          dayLabel: 'Sat Oct 17',
+          time: '18:45',
+          artist: 'Lawrence English',
+          pavilion: 'mesa',
+          pavilionName: 'Salt Mesa Array',
+          setup: '16-channel Chihuahuan field recordings & sub-horizon pressure',
+          notes: 'Site-composed from wind shear, alkali crust vibrations, and distant freight corridors recorded across Presidio County, projected outward across the open-air solar array right as the desert temperature drops.',
+          freqs: [55.0, 82.41, 123.47, 164.81, 220.0]
+        },
+        {
+          id: 'davachi',
+          day: 'sat',
+          dayLabel: 'Sat Oct 17',
+          time: '20:30',
+          artist: 'Sarah Davachi',
+          pavilion: 'adobe',
+          pavilionName: 'Alamo Adobe Hall',
+          setup: 'Unamplified strings, reed organ & slow harmonic drift',
+          notes: 'Microtonal sustained chords for chamber strings and reed organ explore subtle acoustic difference tones inside the lime-washed adobe hall, inviting deep stillness with zero electronic reinforcement.',
+          freqs: [69.3, 103.83, 138.59, 174.61, 207.65]
+        },
+        {
+          id: 'kangding',
+          day: 'sat',
+          dayLabel: 'Sat Oct 17',
+          time: '23:00',
+          artist: 'Kangding Ray',
+          pavilion: 'railhouse',
+          pavilionName: 'Railhouse Studio',
+          setup: 'Quadraphonic modular system & quarter-inch tape saturation',
+          notes: 'Late-night spatial study built for the Railhouse’s damped 0.9-second room. Sculpted sub-bass pulses and saturated tape loops orbit the four corner horn stacks with stark architectural precision.',
+          freqs: [49.0, 73.42, 98.0, 116.54, 146.83]
+        },
+        {
+          id: 'dawn-walk',
+          day: 'sun',
+          dayLabel: 'Sun Oct 18',
+          time: '07:30',
+          artist: 'Dawn Field Recording Walk — Presidio Rim',
+          pavilion: 'mesa',
+          pavilionName: 'Salt Mesa Array (Trailhead)',
+          setup: 'Guided silent listening walk & parabolic desert microphones',
+          notes: 'Two-mile unhurried walk along the Presidio Rim at first light in 42°F air. Participants listen first unaided, then through shared high-gain parabolic field microphones capturing dawn wind currents and distant desert fauna.',
+          freqs: [82.41, 123.47, 164.81, 246.94, 329.63]
+        },
+        {
+          id: 'arkbro',
+          day: 'sun',
+          dayLabel: 'Sun Oct 18',
+          time: '11:00',
+          artist: 'Ellen Arkbro',
+          pavilion: 'adobe',
+          pavilionName: 'Alamo Adobe Hall',
+          setup: 'Just-intonation brass ensemble & morning light acoustics',
+          notes: 'Long-form brass intervals tuned in pure harmonic ratios fill Alamo Hall as mid-morning West Texas sunlight cuts across the raw adobe floor, producing crystalline acoustic standing waves in the room.',
+          freqs: [77.78, 116.54, 155.56, 194.45, 233.08]
+        },
+        {
+          id: 'irisarri',
+          day: 'sun',
+          dayLabel: 'Sun Oct 18',
+          time: '17:30',
+          artist: 'Rafael Anton Irisarri',
+          pavilion: 'mesa',
+          pavilionName: 'Salt Mesa Array',
+          setup: '16-speaker bowed guitar, cello & decaying magnetic tape loops',
+          notes: 'Closing Sunday dusk elegy facing the Davis Mountains. Bowed strings and weathering tape loops expand slowly across the open desert floor until the last horizon light extinguishes into full night.',
+          freqs: [61.74, 92.5, 123.47, 185.0, 233.08]
+        }
+      ];
+
+      const TIERS = {
+        weekend: { label: 'Full Weekend Pass', price: 380, codePrefix: 'WKD' },
+        student: { label: 'Student / Artist Pass', price: 195, codePrefix: 'ART' },
+        patron:  { label: 'Patron Archive Pass', price: 720, codePrefix: 'PTR' }
+      };
+
+      /* =====================================================================
+         2. DOM REFERENCES (DECLARED FIRST TO PREVENT TDZ ERRORS)
+         ===================================================================== */
+      const canvas = document.getElementById('dusk-canvas');
+      const ctx = canvas.getContext('2d');
+      const heroAudioBtn = document.getElementById('hero-audio-btn');
+      const heroAudioLabel = document.getElementById('hero-audio-label');
+
+      const pavilionTabs = document.querySelectorAll('.pavilion-tab');
+      const blueprintContainer = document.getElementById('blueprint-container');
+      const specTopology = document.getElementById('spec-topology');
+      const specRt60 = document.getElementById('spec-rt60');
+      const specMaterial = document.getElementById('spec-material');
+      const pavilionCopy = document.getElementById('pavilion-copy');
+      const pavilionAudioBtn = document.getElementById('pavilion-audio-btn');
+      const pavilionAudioLabel = document.getElementById('pavilion-audio-label');
+      const pavilionFilterJump = document.getElementById('pavilion-filter-jump');
+      const pavilionPanel = document.getElementById('pavilion-panel');
+
+      const programLedger = document.getElementById('program-ledger');
+      const dayButtons = document.querySelectorAll('[data-filter-day]');
+      const pavFilterButtons = document.querySelectorAll('[data-filter-pavilion]');
+      const monitorToggleBtn = document.getElementById('monitor-toggle-btn');
+      const monitorToggleText = document.getElementById('monitor-toggle-text');
+      const monitorTitle = document.getElementById('monitor-title');
+      const monitorSub = document.getElementById('monitor-sub');
+      const audioVolume = document.getElementById('audio-volume');
+      const audioMuteBtn = document.getElementById('audio-mute-btn');
+
+      const modal = document.getElementById('reservation-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const resForm = document.getElementById('reservation-form');
+      const resTier = document.getElementById('res-tier');
+      const resQty = document.getElementById('res-qty');
+      const resName = document.getElementById('res-name');
+      const resEmail = document.getElementById('res-email');
+      const resBreakdown = document.getElementById('res-breakdown');
+      const resTotal = document.getElementById('res-total');
+      const resError = document.getElementById('res-error');
+      const resConf = document.getElementById('reservation-confirmation');
+      const confCode = document.getElementById('conf-code');
+      const confSummary = document.getElementById('conf-summary');
+      const copyCodeBtn = document.getElementById('copy-code-btn');
+      const newResBtn = document.getElementById('new-res-btn');
+
+      /* =====================================================================
+         3. ARCHITECTURAL SVG ACOUSTIC BLUEPRINTS (4 BESPOKE DRAWINGS)
+         ===================================================================== */
+      function renderBlueprintSVG(pavilionId) {
+        const ink = '#141412';
+        const muted = '#524E45';
+        const accent = '#A6330E';
+        const grid = 'rgba(20,20,18,0.08)';
+
+        const gridLines = `
+          <defs>
+            <pattern id="draft-grid-${pavilionId}" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${grid}" stroke-width="0.75"/>
+            </pattern>
+          </defs>
+          <rect width="640" height="400" fill="url(#draft-grid-${pavilionId})"/>
+        `;
+
+        if (pavilionId === 'cistern') {
+          let speakers = '';
+          for (let i = 0; i < 16; i++) {
+            const ang = (i / 16) * Math.PI * 2;
+            const x = 185 + Math.cos(ang) * 96;
+            const y = 205 + Math.sin(ang) * 96;
+            speakers += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="${accent}"/>`;
+          }
+          return `<svg class="blueprint-svg" viewBox="0 0 640 400" role="img" aria-label="Architectural plan and cross-section of Chinati Cistern showing 32-channel speaker ring and 9.4 second decay curve">
+            ${gridLines}
+            <text x="24" y="34" fill="${ink}" font-family="'DM Sans', sans-serif" font-size="11.5" font-weight="600">CHINATI CISTERN — PLAN &amp; SUBTERRANEAN SECTION</text>
+            <text x="24" y="50" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">Diameter 18.4 m / Depth -3.7 m / 32-Ch Ring / RT60 9.4 s</text>
+
+            <circle cx="185" cy="205" r="112" fill="none" stroke="${ink}" stroke-width="6"/>
+            <circle cx="185" cy="205" r="102" fill="none" stroke="${ink}" stroke-width="1"/>
+            <circle cx="185" cy="205" r="72" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle cx="185" cy="205" r="44" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="3 3"/>
+            <circle cx="185" cy="205" r="16" fill="none" stroke="${accent}" stroke-width="1.3"/>
+            <path d="M 117 137 L 253 273 M 253 137 L 117 273 M 89 205 L 281 205 M 185 109 L 185 301" stroke="rgba(166,51,14,0.42)" stroke-width="0.9"/>
+            ${speakers}
+            <text x="185" y="348" text-anchor="middle" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">Plan View · 32 Perimeter Transducers</text>
+
+            <line x1="352" y1="112" x2="612" y2="112" stroke="${ink}" stroke-width="1.2"/>
+            <text x="612" y="103" text-anchor="end" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="9.5">Caliche Grade 0.0 m</text>
+            <path d="M 380 112 L 380 232 L 584 232 L 584 112" fill="rgba(20,20,18,0.06)" stroke="${ink}" stroke-width="4.5"/>
+            <line x1="380" y1="138" x2="584" y2="138" stroke="${ink}" stroke-width="1" stroke-dasharray="6 4"/>
+            <polyline points="402,158 482,226 562,158 455,140 520,226" fill="none" stroke="${accent}" stroke-width="1.3"/>
+            <circle cx="402" cy="158" r="3.5" fill="${accent}"/>
+            <circle cx="562" cy="158" r="3.5" fill="${accent}"/>
+
+            <line x1="364" y1="336" x2="604" y2="336" stroke="${ink}" stroke-width="1"/>
+            <line x1="364" y1="268" x2="364" y2="336" stroke="${ink}" stroke-width="1"/>
+            <path d="M 364 272 Q 430 282 490 308 T 598 334" fill="none" stroke="${accent}" stroke-width="2.2"/>
+            <text x="364" y="259" fill="${ink}" font-family="'DM Sans', sans-serif" font-size="9.5" font-weight="600">Decay Envelope (-60 dB at 9.4 s)</text>
+            <text x="604" y="352" text-anchor="end" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="9.5">9.4 s</text>
+            <text x="364" y="352" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="9.5">0.0 s</text>
+          </svg>`;
+        }
+
+        if (pavilionId === 'adobe') {
+          return `<svg class="blueprint-svg" viewBox="0 0 640 400" role="img" aria-label="Architectural cross-section of Alamo Adobe Hall showing raw adobe walls, timber rafters, and unamplified acoustic reflection paths">
+            ${gridLines}
+            <text x="24" y="34" fill="${ink}" font-family="'DM Sans', sans-serif" font-size="11.5" font-weight="600">ALAMO ADOBE HALL — TRANSVERSE ACOUSTIC SECTION</text>
+            <text x="24" y="50" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">24-in Raw Adobe / Timber Truss / Unamplified / RT60 2.8 s</text>
+
+            <line x1="48" y1="316" x2="592" y2="316" stroke="${ink}" stroke-width="1.5"/>
+            <rect x="92" y="156" width="26" height="160" fill="rgba(20,20,18,0.14)" stroke="${ink}" stroke-width="2"/>
+            <rect x="522" y="156" width="26" height="160" fill="rgba(20,20,18,0.14)" stroke="${ink}" stroke-width="2"/>
+            <polygon points="80,156 320,82 560,156 548,166 320,96 92,166" fill="rgba(20,20,18,0.12)" stroke="${ink}" stroke-width="2"/>
+            <line x1="118" y1="156" x2="522" y2="156" stroke="${ink}" stroke-width="1.4"/>
+            <line x1="320" y1="96" x2="320" y2="156" stroke="${ink}" stroke-width="1.4"/>
+            <line x1="210" y1="126" x2="210" y2="156" stroke="${ink}" stroke-width="1.2"/>
+            <line x1="430" y1="126" x2="430" y2="156" stroke="${ink}" stroke-width="1.2"/>
+            <line x1="210" y1="156" x2="320" y2="112" stroke="${ink}" stroke-width="1"/>
+            <line x1="430" y1="156" x2="320" y2="112" stroke="${ink}" stroke-width="1"/>
+
+            <rect x="304" y="254" width="32" height="62" fill="${ink}"/>
+            <line x1="310" y1="226" x2="310" y2="254" stroke="${ink}" stroke-width="2.5"/>
+            <line x1="317" y1="214" x2="317" y2="254" stroke="${ink}" stroke-width="2.5"/>
+            <line x1="324" y1="220" x2="324" y2="254" stroke="${ink}" stroke-width="2.5"/>
+            <line x1="331" y1="232" x2="331" y2="254" stroke="${ink}" stroke-width="2.5"/>
+
+            <path d="M 320 226 L 196 132 L 154 294" fill="none" stroke="${accent}" stroke-width="1.4"/>
+            <path d="M 320 226 L 444 132 L 486 294" fill="none" stroke="${accent}" stroke-width="1.4"/>
+            <path d="M 320 226 L 118 206 L 236 300" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="4 3"/>
+            <path d="M 320 226 L 522 206 L 404 300" fill="none" stroke="${accent}" stroke-width="1" stroke-dasharray="4 3"/>
+            <path d="M 320 226 L 260 112 L 260 296" fill="none" stroke="rgba(166,51,14,0.45)" stroke-width="1"/>
+            <path d="M 320 226 L 380 112 L 380 296" fill="none" stroke="rgba(166,51,14,0.45)" stroke-width="1"/>
+
+            <rect x="148" y="302" width="110" height="8" fill="none" stroke="${ink}" stroke-width="1.2"/>
+            <rect x="382" y="302" width="110" height="8" fill="none" stroke="${ink}" stroke-width="1.2"/>
+
+            <text x="320" y="354" text-anchor="middle" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">Direct Timber Ceiling Reflections · Zero Electronic Amplification</text>
+          </svg>`;
+        }
+
+        if (pavilionId === 'mesa') {
+          let ringNodes = '';
+          let radialLines = '';
+          for (let i = 0; i < 16; i++) {
+            const ang = (i / 16) * Math.PI * 2;
+            const x = 320 + Math.cos(ang) * 116;
+            const y = 224 + Math.sin(ang) * 92;
+            const ix = 320 + Math.cos(ang) * 32;
+            const iy = 224 + Math.sin(ang) * 25;
+            radialLines += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${ix.toFixed(1)}" y2="${iy.toFixed(1)}" stroke="rgba(166,51,14,0.3)" stroke-width="0.9"/>`;
+            ringNodes += `<rect x="${(x - 4).toFixed(1)}" y="${(y - 4).toFixed(1)}" width="8" height="8" fill="${accent}" stroke="${ink}" stroke-width="0.8"/>`;
+          }
+          return `<svg class="blueprint-svg" viewBox="0 0 640 400" role="img" aria-label="Site plan of Salt Mesa Array showing 16 open-air solar loudspeakers oriented toward the Davis Mountains">
+            ${gridLines}
+            <text x="24" y="34" fill="${ink}" font-family="'DM Sans', sans-serif" font-size="11.5" font-weight="600">SALT MESA ARRAY — OPEN-AIR PERIMETER SITE PLAN</text>
+            <text x="24" y="50" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">16 Solar Speakers / 44 m Ring / Azimuth 284° WNW Davis Mts</text>
+
+            <polyline points="24,108 110,96 184,78 260,94 342,68 424,88 512,74 616,104" fill="none" stroke="${ink}" stroke-width="1.6"/>
+            <line x1="24" y1="108" x2="616" y2="108" stroke="${muted}" stroke-width="0.8" stroke-dasharray="5 5"/>
+            <text x="612" y="96" text-anchor="end" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="9">Davis Mountains Horizon (WNW)</text>
+
+            <ellipse cx="320" cy="224" rx="164" ry="126" fill="none" stroke="rgba(20,20,18,0.16)" stroke-width="1" stroke-dasharray="4 4"/>
+            <ellipse cx="320" cy="224" rx="116" ry="92" fill="none" stroke="${ink}" stroke-width="1.5"/>
+            <ellipse cx="320" cy="224" rx="74" ry="58" fill="none" stroke="${accent}" stroke-width="1.1" stroke-dasharray="3 3"/>
+            <ellipse cx="320" cy="224" rx="32" ry="25" fill="rgba(166,51,14,0.08)" stroke="${accent}" stroke-width="1.2"/>
+            ${radialLines}
+            ${ringNodes}
+
+            <rect x="48" y="294" width="66" height="32" fill="none" stroke="${ink}" stroke-width="1.2"/>
+            <line x1="70" y1="294" x2="70" y2="326" stroke="${ink}" stroke-width="0.8"/>
+            <line x1="92" y1="294" x2="92" y2="326" stroke="${ink}" stroke-width="0.8"/>
+            <line x1="114" y1="310" x2="210" y2="262" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="48" y="342" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="9">Solar Battery Bank</text>
+
+            <text x="320" y="376" text-anchor="middle" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">Free-Field 360° Listening Mats · Zero Wall Reflections</text>
+          </svg>`;
+        }
+
+        return `<svg class="blueprint-svg" viewBox="0 0 640 400" role="img" aria-label="Floor plan of Railhouse Studio showing quadraphonic corner horn stacks and quarter-inch tape console">
+          ${gridLines}
+          <text x="24" y="34" fill="${ink}" font-family="'DM Sans', sans-serif" font-size="11.5" font-weight="600">RAILHOUSE STUDIO — QUADRAPHONIC FLOOR PLAN</text>
+          <text x="24" y="50" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">4 Corner Horns / 1/4-in Tape Console / RT60 0.9 s</text>
+
+          <rect x="116" y="88" width="408" height="236" fill="rgba(20,20,18,0.04)" stroke="${ink}" stroke-width="3.5"/>
+          <line x1="156" y1="98" x2="484" y2="98" stroke="${ink}" stroke-width="2" stroke-dasharray="14 6"/>
+          <line x1="156" y1="314" x2="484" y2="314" stroke="${ink}" stroke-width="2" stroke-dasharray="14 6"/>
+          <line x1="126" y1="128" x2="126" y2="284" stroke="${ink}" stroke-width="2" stroke-dasharray="14 6"/>
+          <line x1="514" y1="128" x2="514" y2="284" stroke="${ink}" stroke-width="2" stroke-dasharray="14 6"/>
+
+          <polygon points="122,94 166,94 122,138" fill="${accent}"/>
+          <polygon points="518,94 474,94 518,138" fill="${accent}"/>
+          <polygon points="122,318 166,318 122,274" fill="${accent}"/>
+          <polygon points="518,318 474,318 518,274" fill="${accent}"/>
+
+          <line x1="144" y1="116" x2="496" y2="296" stroke="${accent}" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <line x1="496" y1="116" x2="144" y2="296" stroke="${accent}" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+          <circle cx="320" cy="206" r="56" fill="none" stroke="${accent}" stroke-width="1.3"/>
+          <circle cx="320" cy="206" r="24" fill="none" stroke="${ink}" stroke-width="1"/>
+          <rect x="292" y="194" width="56" height="24" fill="${ink}"/>
+          <circle cx="308" cy="206" r="6" fill="none" stroke="#EAE4D7" stroke-width="1.2"/>
+          <circle cx="332" cy="206" r="6" fill="none" stroke="#EAE4D7" stroke-width="1.2"/>
+
+          <text x="320" y="356" text-anchor="middle" fill="${muted}" font-family="'DM Sans', sans-serif" font-size="10">Southern Pacific Siding · Damped Sub-Bass Chamber</text>
+        </svg>`;
+      }
+
+      /* =====================================================================
+         4. GENUINE WEB AUDIO API SPATIAL ACOUSTIC SYNTHESIS ENGINE
+         ===================================================================== */
+      class AcousticEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.analyser = null;
+          this.freqData = null;
+          this.activeNodes = [];
+          this.isPlaying = false;
+          this.isMuted = false;
+          this.volume = 0.65;
+          this.currentKey = null;
+          this.currentLabel = '';
+          this.currentSub = '';
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0;
+
+            this.analyser = this.ctx.createAnalyser();
+            this.analyser.fftSize = 128;
+            this.analyser.smoothingTimeConstant = 0.86;
+            this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+            this.masterGain.connect(this.analyser);
+            this.analyser.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        }
+
+        buildImpulseResponse(durationSec, dampingHz) {
+          const sr = this.ctx.sampleRate;
+          const length = Math.floor(sr * durationSec);
+          const impulse = this.ctx.createBuffer(2, length, sr);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            let prev = 0;
+            const alpha = Math.min(0.95, Math.max(0.05, dampingHz / (sr * 0.25)));
+            for (let i = 0; i < length; i++) {
+              const t = i / length;
+              const env = Math.pow(1 - t, 2.75);
+              const white = (Math.random() * 2 - 1) * env;
+              prev = prev + alpha * (white - prev);
+              data[i] = prev * 0.85;
+            }
+          }
+          return impulse;
+        }
+
+        stop(immediate = false) {
+          if (!this.ctx || !this.isPlaying) {
+            this.isPlaying = false;
+            this.currentKey = null;
+            return;
+          }
+          const now = this.ctx.currentTime;
+          const fade = immediate ? 0.08 : 0.65;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(0.0001, now + fade);
+
+          const nodesToClean = this.activeNodes.slice();
+          this.activeNodes = [];
+          this.isPlaying = false;
+          this.currentKey = null;
+
+          setTimeout(() => {
+            nodesToClean.forEach(n => {
+              try {
+                if (typeof n.stop === 'function') n.stop();
+                if (typeof n.disconnect === 'function') n.disconnect();
+              } catch (_) {}
+            });
+          }, Math.ceil(fade * 1000) + 60);
+        }
+
+        play({ key, label, sub, pavilionId, customFreqs }) {
+          if (this.isPlaying && this.currentKey === key) {
+            this.stop();
+            return false;
+          }
+
+          this.ensureContext();
+          if (this.isPlaying) {
+            this.stop(true);
+          }
+
+          const pav = PAVILIONS[pavilionId] || PAVILIONS.mesa;
+          const profile = pav.audioProfile;
+          const freqs = customFreqs || profile.freqs;
+          const now = this.ctx.currentTime;
+
+          const dryGain = this.ctx.createGain();
+          dryGain.gain.value = 0.42;
+
+          const wetGain = this.ctx.createGain();
+          wetGain.gain.value = 0.68;
+
+          const convolver = this.ctx.createConvolver();
+          convolver.buffer = this.buildImpulseResponse(profile.rtSeconds, profile.dampingHz);
+
+          const lowpass = this.ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.value = profile.dampingHz;
+          lowpass.Q.value = 0.8;
+
+          const filterLfo = this.ctx.createOscillator();
+          const filterLfoGain = this.ctx.createGain();
+          filterLfo.frequency.value = profile.panRate * 0.6;
+          filterLfoGain.gain.value = profile.dampingHz * 0.22;
+          filterLfo.connect(filterLfoGain);
+          filterLfoGain.connect(lowpass.frequency);
+          filterLfo.start(now);
+
+          dryGain.connect(lowpass);
+          convolver.connect(wetGain);
+          wetGain.connect(lowpass);
+          lowpass.connect(this.masterGain);
+
+          const nodes = [dryGain, wetGain, convolver, lowpass, filterLfo, filterLfoGain];
+
+          freqs.forEach((hz, idx) => {
+            const osc = this.ctx.createOscillator();
+            osc.type = idx === 0 ? 'sine' : profile.oscType;
+            osc.frequency.setValueAtTime(hz, now);
+            osc.detune.setValueAtTime((idx % 2 === 0 ? 1 : -1) * profile.detune * (idx * 0.35), now);
+
+            const voiceGain = this.ctx.createGain();
+            const baseAmp = (0.14 / Math.sqrt(freqs.length)) * (idx === 0 ? 1.25 : 0.85);
+            voiceGain.gain.value = baseAmp;
+
+            const panner = this.ctx.createStereoPanner();
+            const panLfo = this.ctx.createOscillator();
+            const panDepth = this.ctx.createGain();
+            panLfo.frequency.value = profile.panRate * (0.7 + idx * 0.23);
+            panDepth.gain.value = 0.55;
+            panLfo.connect(panDepth);
+            panDepth.connect(panner.pan);
+            panLfo.start(now);
+
+            osc.connect(voiceGain);
+            voiceGain.connect(panner);
+            panner.connect(dryGain);
+            panner.connect(convolver);
+            osc.start(now);
+
+            nodes.push(osc, voiceGain, panner, panLfo, panDepth);
+          });
+
+          if (profile.noiseLevel > 0) {
+            const bufLen = this.ctx.sampleRate * 3;
+            const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+            const out = noiseBuf.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < bufLen; i++) {
+              const w = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + w * 0.029;
+              b1 = 0.985 * b1 + w * 0.032;
+              b2 = 0.950 * b2 + w * 0.048;
+              out[i] = (b0 + b1 + b2) * 0.3;
+            }
+            const noiseSrc = this.ctx.createBufferSource();
+            noiseSrc.buffer = noiseBuf;
+            noiseSrc.loop = true;
+            const noiseGain = this.ctx.createGain();
+            noiseGain.gain.value = profile.noiseLevel;
+            noiseSrc.connect(noiseGain);
+            noiseGain.connect(convolver);
+            noiseSrc.start(now);
+            nodes.push(noiseSrc, noiseGain);
+          }
+
+          this.activeNodes = nodes;
+          this.isPlaying = true;
+          this.currentKey = key;
+          this.currentLabel = label;
+          this.currentSub = sub;
+
+          const targetGain = this.isMuted ? 0.0001 : this.volume * 0.72;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(0.0001, now);
+          this.masterGain.gain.linearRampToValueAtTime(targetGain, now + 1.1);
+
+          return true;
+        }
+
+        setVolume(val) {
+          this.volume = val;
+          if (this.ctx && this.isPlaying && !this.isMuted) {
+            this.masterGain.gain.setTargetAtTime(this.volume * 0.72, this.ctx.currentTime, 0.08);
+          }
+        }
+
+        toggleMute() {
+          this.isMuted = !this.isMuted;
+          if (this.ctx && this.isPlaying) {
+            const target = this.isMuted ? 0.0001 : this.volume * 0.72;
+            this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.06);
+          }
+          return this.isMuted;
+        }
+
+        getEnergy() {
+          if (!this.isPlaying || !this.analyser || this.isMuted) return 0;
+          this.analyser.getByteFrequencyData(this.freqData);
+          let sum = 0;
+          for (let i = 0; i < 24; i++) sum += this.freqData[i];
+          return sum / (24 * 255);
+        }
+      }
+
+      const audioEngine = new AcousticEngine();
+
+      /* =====================================================================
+         5. LIVING CHIHUAHUAN DUSK HORIZON & ACOUSTIC WAVE CANVAS 2D (ENHANCED)
+         ===================================================================== */
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const grainCanvas = document.createElement('canvas');
+      grainCanvas.width = 160;
+      grainCanvas.height = 160;
+      const gCtx = grainCanvas.getContext('2d');
+      const gImg = gCtx.createImageData(160, 160);
+      for (let i = 0; i < gImg.data.length; i += 4) {
+        const v = Math.floor(Math.random() * 255);
+        gImg.data[i] = v;
+        gImg.data[i + 1] = v;
+        gImg.data[i + 2] = v;
+        gImg.data[i + 3] = 15;
+      }
+      gCtx.putImageData(gImg, 0, 0);
+      let grainPattern = null;
+
+      let width = 0;
+      let height = 0;
+      let pointerX = 0.54;
+      let pointerY = 0.5;
+      let smoothPX = 0.54;
+      let smoothPY = 0.5;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(320, Math.floor(rect.width));
+        height = Math.max(540, Math.floor(rect.height));
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        grainPattern = ctx.createPattern(grainCanvas, 'repeat');
+      }
+
+      function drawDuskScene(timeMs) {
+        const t = timeMs * 0.00055;
+        smoothPX += (pointerX - smoothPX) * 0.04;
+        smoothPY += (pointerY - smoothPY) * 0.04;
+        const energy = audioEngine.getEnergy();
+        const horizonY = height * 0.53;
+
+        // 1. Turrell Skyspace Astronomical Twilight Sky Gradient
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY + 26);
+        skyGrad.addColorStop(0.00, '#060916');
+        skyGrad.addColorStop(0.24, '#0E1B42');
+        skyGrad.addColorStop(0.50, '#1D2958');
+        skyGrad.addColorStop(0.71, '#5F3448');
+        skyGrad.addColorStop(0.86, '#C44B27');
+        skyGrad.addColorStop(0.95, '#F0803D');
+        skyGrad.addColorStop(1.00, '#FAD08A');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, width, horizonY + 14);
+
+        // 2. Solar Dusk Aperture Glow along Horizon
+        const sunX = width * (0.56 + (smoothPX - 0.5) * 0.09);
+        const sunGrad = ctx.createRadialGradient(sunX, horizonY, 6, sunX, horizonY, width * 0.55);
+        sunGrad.addColorStop(0.0, `rgba(255, 218, 152, ${0.52 + energy * 0.30})`);
+        sunGrad.addColorStop(0.28, `rgba(238, 104, 56, ${0.30 + energy * 0.20})`);
+        sunGrad.addColorStop(1.0, 'rgba(11, 12, 16, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // 3. Concentric Acoustic Phase Rings rising into Twilight Sky
+        const ringCenterX = width * 0.5 + (smoothPX - 0.5) * 52;
+        const ringCenterY = horizonY - 1;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, horizonY + 2);
+        ctx.clip();
+        const ringCount = 10;
+        for (let r = 1; r <= ringCount; r++) {
+          const baseRadius = (r / ringCount) * Math.min(width * 0.48, height * 0.50);
+          const breathe = Math.sin(t * 1.35 - r * 0.52) * (5 + energy * 20);
+          const alpha = (1 - r / (ringCount + 1)) * (0.34 + energy * 0.34);
+          ctx.beginPath();
+          ctx.arc(ringCenterX, ringCenterY, Math.max(12, baseRadius + breathe), Math.PI, Math.PI * 2);
+          ctx.strokeStyle = r % 3 === 0 ? `rgba(250, 200, 128, ${alpha})` : `rgba(243, 239, 230, ${alpha * 0.78})`;
+          ctx.lineWidth = r % 3 === 0 ? 1.35 : 0.9;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 4. Davis Mountains Layered Mesa Silhouettes
+        const pxShift = (smoothPX - 0.5) * 28;
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY + 4);
+        const farSteps = 28;
+        for (let i = 0; i <= farSteps; i++) {
+          const x = (i / farSteps) * width;
+          const nx = (i / farSteps) * 5.2 + 0.6;
+          const ridge = Math.sin(nx * 1.7) * 20 + Math.cos(nx * 3.9) * 10 + Math.sin(nx * 7.1) * 4;
+          const mesaFlat = Math.min(ridge, 21);
+          ctx.lineTo(x, horizonY - 13 - Math.max(0, mesaFlat + 8));
+        }
+        ctx.lineTo(width, horizonY + 12);
+        ctx.closePath();
+        ctx.fillStyle = '#291E2D';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY + 8);
+        const nearSteps = 34;
+        for (let i = 0; i <= nearSteps; i++) {
+          const x = (i / nearSteps) * width;
+          const nx = ((x + pxShift * 0.4) / width) * 6.4;
+          const peak = Math.sin(nx * 1.45 + 1.1) * 15 + Math.cos(nx * 3.1) * 8;
+          const plateau = Math.max(-4, Math.min(14, peak));
+          ctx.lineTo(x, horizonY - 2 - Math.max(0, plateau + 5));
+        }
+        ctx.lineTo(width, horizonY + 14);
+        ctx.closePath();
+        ctx.fillStyle = '#0D0E14';
+        ctx.fill();
+
+        // 5. Basalt Desert Floor Below Horizon
+        const floorGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+        floorGrad.addColorStop(0.0, '#131017');
+        floorGrad.addColorStop(0.22, '#0B0C10');
+        floorGrad.addColorStop(1.0, '#090A0E');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, horizonY, width, height - horizonY);
+
+        // 6. Perspective Spatial Soundfield Basin Lines
+        const rows = 22;
+        const cols = 52;
+        for (let row = 0; row < rows; row++) {
+          const progress = row / (rows - 1);
+          const persp = Math.pow(progress, 1.82);
+          const yBase = horizonY + 6 + persp * (height - horizonY - 10);
+          const amp = (2.8 + persp * 15) * (1 + energy * 2.8);
+          const lineAlpha = 0.12 + (1 - Math.abs(progress - 0.34)) * 0.28 + energy * 0.16;
+
+          ctx.beginPath();
+          for (let col = 0; col <= cols; col++) {
+            const u = col / cols;
+            const x = u * width;
+            const distFromPointer = Math.abs(u - smoothPX);
+            const focusEnvelope = Math.exp(-Math.pow(distFromPointer * 3.2, 2));
+            const wave =
+              Math.sin(u * 11.5 - t * 2.1 + row * 0.45) * 0.55 +
+              Math.cos(u * 21.0 + t * 1.35 - row * 0.7) * 0.35 +
+              Math.sin((u - smoothPX) * 18.0 - t * 3.0) * focusEnvelope * 0.95;
+            const y = yBase + wave * amp;
+            if (col === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = row < 6
+            ? `rgba(240, 114, 62, ${Math.min(0.75, lineAlpha * 1.45)})`
+            : `rgba(243, 239, 230, ${Math.min(0.32, lineAlpha * 0.72)})`;
+          ctx.lineWidth = row < 5 ? 1.15 : 0.8;
+          ctx.stroke();
+        }
+
+        // 7. Horizon 16-Speaker Perimeter Silhouettes
+        const arrayStart = width * 0.08;
+        const arrayEnd = width * 0.92;
+        for (let s = 0; s < 16; s++) {
+          const sx = arrayStart + (s / 15) * (arrayEnd - arrayStart);
+          const pulse = energy > 0.02 ? Math.sin(t * 6 + s * 0.7) * energy * 10 : 0;
+          ctx.fillStyle = 'rgba(250, 210, 152, 0.72)';
+          ctx.fillRect(sx - 1, horizonY - 7 - Math.max(0, pulse), 2, 7 + Math.max(0, pulse));
+        }
+
+        // 8. Analog 35mm Desert Grain Overlay
+        if (grainPattern) {
+          ctx.fillStyle = grainPattern;
+          ctx.fillRect(0, 0, width, height);
+        }
+      }
+
+      function animate(now) {
+        drawDuskScene(now);
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(animate);
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (prefersReducedMotion) drawDuskScene(1400);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        pointerX = e.clientX / Math.max(1, window.innerWidth);
+        pointerY = e.clientY / Math.max(1, window.innerHeight);
+      }, { passive: true });
+
+      resizeCanvas();
+      if (prefersReducedMotion) {
+        drawDuskScene(1400);
+      } else {
+        requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         6. STATE & UI SYNC
+         ===================================================================== */
+      let activePavilionId = 'cistern';
+      let activeFilterDay = 'all';
+      let activeFilterPavilion = 'all';
+      let openSessionId = 'barbieri';
+
+      function syncAudioUI() {
+        const playing = audioEngine.isPlaying;
+        const heroPlaying = playing && audioEngine.currentKey === 'hero-dusk';
+        heroAudioBtn.setAttribute('aria-pressed', String(heroPlaying));
+        heroAudioBtn.classList.toggle('is-playing', heroPlaying);
+        heroAudioLabel.textContent = heroPlaying ? 'Stop Dusk Field' : 'Audition Dusk Field';
+
+        const pavObj = PAVILIONS[activePavilionId];
+        const pavPlaying = playing && audioEngine.currentKey === `pav-${activePavilionId}`;
+        pavilionAudioBtn.setAttribute('aria-pressed', String(pavPlaying));
+        pavilionAudioBtn.classList.toggle('is-playing', pavPlaying);
+        pavilionAudioLabel.textContent = pavPlaying ? `Stop ${pavObj.name}` : `Audition ${pavObj.name}`;
+
+        monitorToggleBtn.setAttribute('aria-pressed', String(playing));
+        monitorToggleText.textContent = playing ? 'Stop Audio' : 'Play Preview';
+
+        if (playing) {
+          monitorTitle.textContent = audioEngine.currentLabel;
+          monitorSub.textContent = audioEngine.isMuted
+            ? 'Synthesizer active (output muted)'
+            : audioEngine.currentSub;
+        } else {
+          monitorTitle.textContent = 'Acoustic preview idle (muted by default)';
+          monitorSub.textContent = 'Select any pavilion or session to synthesize its room-mode harmonic signature via Web Audio API.';
+        }
+
+        audioMuteBtn.setAttribute('aria-pressed', String(audioEngine.isMuted));
+        audioMuteBtn.textContent = audioEngine.isMuted ? 'Unmute' : 'Mute';
+      }
+
+      /* =====================================================================
+         7. PAVILIONS EXPLORER
+         ===================================================================== */
+      function selectPavilion(id) {
+        activePavilionId = id;
+        const p = PAVILIONS[id];
+        pavilionTabs.forEach(tab => {
+          tab.setAttribute('aria-selected', String(tab.dataset.pavilion === id));
+        });
+        pavilionPanel.setAttribute('aria-labelledby', `tab-${id}`);
+        blueprintContainer.innerHTML = renderBlueprintSVG(id);
+        specTopology.textContent = p.topology;
+        specRt60.textContent = p.rt60;
+        specMaterial.textContent = p.material;
+        pavilionCopy.textContent = p.copy;
+        syncAudioUI();
+      }
+
+      pavilionTabs.forEach(tab => {
+        tab.addEventListener('click', () => selectPavilion(tab.dataset.pavilion));
+      });
+
+      pavilionAudioBtn.addEventListener('click', () => {
+        const p = PAVILIONS[activePavilionId];
+        audioEngine.play({
+          key: `pav-${p.id}`,
+          label: `${p.name} — Acoustic Room Model`,
+          sub: `${p.topology} · ${p.rt60}`,
+          pavilionId: p.id
+        });
+        syncAudioUI();
+        renderProgram();
+      });
+
+      pavilionFilterJump.addEventListener('click', () => {
+        activeFilterDay = 'all';
+        activeFilterPavilion = activePavilionId;
+        updateFilterButtons();
+        renderProgram();
+        document.getElementById('program').scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      });
+
+      /* =====================================================================
+         8. 3-DAY PROGRAM LEDGER & FILTERS
+         ===================================================================== */
+      function updateFilterButtons() {
+        dayButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.filterDay === activeFilterDay));
+        });
+        pavFilterButtons.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.filterPavilion === activeFilterPavilion));
+        });
+      }
+
+      function renderProgram() {
+        const filtered = SESSIONS.filter(s => {
+          const matchDay = activeFilterDay === 'all' || s.day === activeFilterDay;
+          const matchPav = activeFilterPavilion === 'all' || s.pavilion === activeFilterPavilion;
+          return matchDay && matchPav;
+        });
+
+        if (filtered.length === 0) {
+          programLedger.innerHTML = `<div class="program-empty">No sessions match this day and pavilion combination. Reset either filter to view all ten performances.</div>`;
+          return;
+        }
+
+        programLedger.innerHTML = filtered.map(s => {
+          const isOpen = openSessionId === s.id;
+          const audioKey = `sess-${s.id}`;
+          const isThisPlaying = audioEngine.isPlaying && audioEngine.currentKey === audioKey;
+          const pavObj = PAVILIONS[s.pavilion];
+          return `
+            <article class="session-row ${isOpen ? 'is-open' : ''}" data-session-id="${s.id}">
+              <button type="button" class="session-trigger" aria-expanded="${isOpen}" aria-controls="detail-${s.id}" data-toggle-session="${s.id}">
+                <span class="session-time">${s.dayLabel} · ${s.time}</span>
+                <span class="session-artist">${s.artist}</span>
+                <span class="session-pavilion">${s.pavilionName}<span>${pavObj.rtLabel}</span></span>
+                <span class="session-toggle-label">${isOpen ? 'Close' : 'Notes'}</span>
+              </button>
+              <div class="session-detail" id="detail-${s.id}">
+                <div class="session-detail-body">
+                  <p class="session-notes">${s.notes}</p>
+                  <button type="button" class="btn-session-audio ${isThisPlaying ? 'is-playing' : ''}" data-play-session="${s.id}" aria-pressed="${isThisPlaying}">
+                    <span class="audio-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                    <span>${isThisPlaying ? 'Stop Acoustic Preview' : 'Play Pavilion Acoustic Preview'}</span>
+                  </button>
+                </div>
+                <div class="session-detail-meta">
+                  <div class="detail-kv"><strong>Spatial Configuration</strong>${s.setup}</div>
+                  <div class="detail-kv"><strong>Acoustic Profile</strong>${pavObj.rt60}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        programLedger.querySelectorAll('[data-toggle-session]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleSession;
+            openSessionId = openSessionId === id ? null : id;
+            renderProgram();
+          });
+        });
+
+        programLedger.querySelectorAll('[data-play-session]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.playSession;
+            const s = SESSIONS.find(item => item.id === id);
+            if (!s) return;
+            audioEngine.play({
+              key: `sess-${s.id}`,
+              label: `${s.artist} — ${s.pavilionName}`,
+              sub: `${s.dayLabel} ${s.time} · ${s.setup}`,
+              pavilionId: s.pavilion,
+              customFreqs: s.freqs
+            });
+            syncAudioUI();
+            renderProgram();
+          });
+        });
+      }
+
+      dayButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilterDay = btn.dataset.filterDay;
+          updateFilterButtons();
+          renderProgram();
+        });
+      });
+
+      pavFilterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilterPavilion = btn.dataset.filterPavilion;
+          updateFilterButtons();
+          renderProgram();
+        });
+      });
+
+      /* =====================================================================
+         9. AUDIO TRANSPORT & HERO LISTEN CONTROLS
+         ===================================================================== */
+      heroAudioBtn.addEventListener('click', () => {
+        audioEngine.play({
+          key: 'hero-dusk',
+          label: 'Chihuahuan Dusk Field — Salt Mesa Array',
+          sub: '16-speaker desert horizon harmonic synthesis (Web Audio API)',
+          pavilionId: 'mesa'
+        });
+        syncAudioUI();
+        renderProgram();
+      });
+
+      monitorToggleBtn.addEventListener('click', () => {
+        if (audioEngine.isPlaying) {
+          audioEngine.stop();
+        } else {
+          const targetSession = SESSIONS.find(s => s.id === openSessionId) || SESSIONS[0];
+          audioEngine.play({
+            key: `sess-${targetSession.id}`,
+            label: `${targetSession.artist} — ${targetSession.pavilionName}`,
+            sub: `${targetSession.dayLabel} ${targetSession.time} · ${targetSession.setup}`,
+            pavilionId: targetSession.pavilion,
+            customFreqs: targetSession.freqs
+          });
+        }
+        syncAudioUI();
+        renderProgram();
+      });
+
+      audioVolume.addEventListener('input', (e) => {
+        audioEngine.setVolume(Number(e.target.value) / 100);
+      });
+
+      audioMuteBtn.addEventListener('click', () => {
+        audioEngine.toggleMute();
+        syncAudioUI();
+      });
+
+      /* =====================================================================
+         10. PASS RESERVATION MODAL & TOTAL CALCULATOR
+         ===================================================================== */
+      let lastFocusedEl = null;
+
+      function updateTotal() {
+        const tier = TIERS[resTier.value] || TIERS.weekend;
+        const qty = Number(resQty.value) || 1;
+        const total = tier.price * qty;
+        resBreakdown.textContent = `${qty} × ${tier.label} · Zero service fees`;
+        resTotal.textContent = `$${total.toLocaleString('en-US')}`;
+      }
+
+      function openModal(tierKey) {
+        lastFocusedEl = document.activeElement;
+        if (tierKey && TIERS[tierKey]) {
+          resTier.value = tierKey;
+        }
+        resForm.hidden = false;
+        resConf.hidden = true;
+        resError.textContent = '';
+        updateTotal();
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        resName.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-reserve-tier]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.reserveTier));
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      newResBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      resTier.addEventListener('change', updateTotal);
+      resQty.addEventListener('change', updateTotal);
+
+      resForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = resName.value.trim();
+        const email = resEmail.value.trim();
+        if (!name || !email || !email.includes('@')) {
+          resError.textContent = 'Please enter your full name and a valid email address.';
+          return;
+        }
+        resError.textContent = '';
+        const tier = TIERS[resTier.value];
+        const qty = Number(resQty.value);
+        const total = tier.price * qty;
+        const serial = String(Math.floor(1000 + Math.random() * 8999));
+        const code = `MF26-${tier.codePrefix}-${serial}`;
+
+        confCode.textContent = code;
+        confSummary.textContent = `${name} — ${qty} × ${tier.label} ($${total.toLocaleString('en-US')}) reserved for October 16–18, 2026 in Marfa, Texas. Confirmation sent to ${email}.`;
+        resForm.hidden = true;
+        resConf.hidden = false;
+        copyCodeBtn.textContent = 'Copy Reservation Code';
+        copyCodeBtn.focus();
+      });
+
+      copyCodeBtn.addEventListener('click', () => {
+        const text = confCode.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            copyCodeBtn.textContent = 'Code Copied';
+          }).catch(() => {
+            copyCodeBtn.textContent = text;
+          });
+        } else {
+          copyCodeBtn.textContent = text;
+        }
+      });
+
+      // Initialize UI cleanly after all declarations
+      selectPavilion('cistern');
+      renderProgram();
+      syncAudioUI();
+    })();
+  </script>
+</body>
+</html>

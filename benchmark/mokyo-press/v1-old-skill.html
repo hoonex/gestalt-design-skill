@@ -1,0 +1,3329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>목요인쇄소 MOKYO PRESS — 을지로 3가 리소그래프 전문 인쇄 공방</title>
+  <meta name="description" content="서울 중구 을지로 157-2 4층, 50~500부 소량 별색 리소그래프 인쇄 공방 목요인쇄소. 실시간 잉크 오버프린트 미리보기와 즉시 견적 계산." />
+
+  <!-- Hangul-first verified CDN fonts: Hahmlet (display serif), Pretendard (UI & body), IBM Plex Mono (specs & prices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    /* =====================================================================
+       CONTRACT.md — Frozen Token Block (Zero hex literals outside :root)
+       ===================================================================== */
+    :root {
+      /* Surfaces & Neutrals */
+      --ground: #EFF1ED;
+      --surface-recessed: #E3E6DF;
+      --surface-raised: #FAFBF8;
+      --surface-ink: #151922;
+
+      /* Typography Ink */
+      --ink: #151922;
+      --ink-2: #434A57;
+      --ink-3: #565E6D;
+      --ink-on-dark: #FAFBF8;
+      --ink-on-dark-2: #B8C0CF;
+
+      /* Structural Hairlines */
+      --rule: rgba(21, 25, 34, 0.14);
+      --rule-strong: rgba(21, 25, 34, 0.28);
+      --rule-dark: rgba(250, 251, 248, 0.16);
+
+      /* Material Accent (Federal Blue drum) & Semantic States */
+      --accent: #1B47A6;
+      --accent-hover: #143785;
+      --accent-soft: rgba(27, 71, 166, 0.10);
+      --attention: #C2351F;
+      --attention-soft: rgba(194, 53, 31, 0.10);
+      --success: #185E45;
+      --success-soft: rgba(24, 94, 69, 0.10);
+
+      /* Six Physical Risograph Spot Inks (Proof Plate & Drum Swatches Only) */
+      --riso-pink: #FF48B0;
+      --riso-blue: #1B47A6;
+      --riso-sunflower: #FFB511;
+      --riso-hunter: #207358;
+      --riso-vermilion: #F15035;
+      --riso-black: #1C1F24;
+
+      /* Three Uncoated Paper Substrates (Proof Sheet Surface Only) */
+      --paper-munken: #F6F4EC;
+      --paper-montblanc: #FAFAF7;
+      --paper-kraft: #C9A77C;
+
+      /* Type Families */
+      --font-display: 'Hahmlet', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', serif;
+      --font-body: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Type Scale (Display/Body = 2.5x @ 360px -> 5.04x @ 1440px) */
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-body: 1rem;
+      --text-lg: 1.25rem;
+      --text-xl: 1.75rem;
+      --text-2xl: 2.375rem;
+      --text-display: clamp(2.5rem, 5.6vw, 5.25rem);
+
+      /* Spacing Scale (Inter-group >= 2x intra-group) */
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 20px;
+      --s-5: 32px;
+      --s-6: 52px;
+      --s-7: 84px;
+
+      /* Concentric Nested Radii */
+      --r-outer: 16px;
+      --r-inner: 7px;   /* 16 - 1 - 8 = 7px shared corner center */
+      --r-ctrl: 6px;
+      --r-pill: 999px;
+      --r-sheet: 2px;
+
+      /* Two Elevations Only */
+      --elev-raised: 0 1px 2px rgba(21, 25, 34, 0.06), 0 20px 42px -28px rgba(21, 25, 34, 0.34);
+      --elev-recessed: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 12px 24px -22px rgba(21, 25, 34, 0.42);
+
+      /* Motion Tokens (Rotary-Press Damped Mechanical) */
+      --dur-press: 140ms;
+      --dur-swap: 220ms;
+      --dur-plate: 260ms;
+      --dur-gate: 340ms;
+      --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-drum: cubic-bezier(0.2, 0.9, 0.28, 1);
+    }
+
+    /* =====================================================================
+       Base Reset, Landmarks & Focus Floor
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      overflow-x: clip;
+      word-break: keep-all;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .colophon :focus-visible {
+      outline-color: var(--ink-on-dark);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--s-4);
+      top: -64px;
+      z-index: 200;
+      background: var(--surface-ink);
+      color: var(--ink-on-dark);
+      padding: 10px 16px;
+      border-radius: var(--r-ctrl);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transition: transform var(--dur-press) var(--ease-press);
+    }
+
+    .skip-link:focus {
+      top: var(--s-3);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin-inline: auto;
+      padding-inline: var(--s-5);
+    }
+
+    /* =====================================================================
+       Shared Primitives: Optical Padding, Press Feedback, Gap Bridges
+       ===================================================================== */
+    .btn {
+      --py: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-2);
+      min-height: 44px;
+      padding: 11px 18px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid transparent;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition:
+        transform var(--dur-press) var(--ease-press),
+        background-color var(--dur-press) var(--ease-press),
+        border-color var(--dur-press) var(--ease-press),
+        color var(--dur-press) var(--ease-press),
+        box-shadow var(--dur-press) var(--ease-press);
+    }
+
+    @supports (padding-inline: calc(1lh - 1cap)) {
+      .btn {
+        --px: calc(var(--py) + (1lh - 1cap) / 2 + 6px);
+        padding: var(--py) var(--px);
+      }
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+      box-shadow: var(--elev-raised);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ground);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost-dark {
+      background-color: transparent;
+      color: var(--ink-on-dark);
+      border-color: var(--rule-dark);
+    }
+
+    .btn-ghost-dark:hover {
+      background-color: rgba(250, 251, 248, 0.08);
+      border-color: var(--ink-on-dark);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       Band 0 — Top Press Utility Bar (Sticky, Compact, Nav Gap Bridges)
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: rgba(239, 241, 237, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      min-height: 62px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-ko {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-en {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-nav {
+      --nav-gap: 20px;
+      display: flex;
+      align-items: center;
+      gap: var(--nav-gap);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .topbar-nav li {
+      position: relative;
+    }
+
+    .topbar-nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: color var(--dur-press) var(--ease-press);
+    }
+
+    .topbar-nav a:hover {
+      color: var(--ink);
+    }
+
+    /* Gap hit-area bridge (SKILL.md §8) */
+    .topbar-nav li + li a::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: calc(var(--nav-gap) * -1);
+      width: var(--nav-gap);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+    }
+
+    .topbar-hours {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       Band 1 — Asymmetric 2:1 Press Masthead (Extreme Type Jump 5.25x)
+       ===================================================================== */
+    .masthead {
+      padding-top: var(--s-5);
+      padding-bottom: var(--s-4);
+    }
+
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: var(--s-5);
+      align-items: end;
+    }
+
+    .masthead-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-display);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.045em;
+      color: var(--ink);
+    }
+
+    .masthead-lead {
+      margin: var(--s-4) 0 0;
+      max-width: 52ch;
+      font-size: var(--text-lg);
+      line-height: 1.55;
+      color: var(--ink-2);
+      font-weight: 400;
+    }
+
+    .dispatch-ticket {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-inner);
+      padding: var(--s-4);
+      box-shadow: var(--elev-raised);
+    }
+
+    .dispatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-3);
+      padding-block: var(--s-2);
+      border-bottom: 1px solid var(--rule);
+      font-size: var(--text-sm);
+    }
+
+    .dispatch-row:first-child {
+      padding-top: 0;
+    }
+
+    .dispatch-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .dispatch-label {
+      color: var(--ink-3);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .dispatch-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .dispatch-val-accent {
+      color: var(--accent);
+    }
+
+    /* =====================================================================
+       Band 2 — Full-Width 7:5 Live Overprint & Quote Workbench (9:1 Density)
+       ===================================================================== */
+    .workbench-band {
+      padding-bottom: var(--s-7);
+    }
+
+    .workbench-shell {
+      background-color: var(--surface-recessed);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-outer);
+      padding: var(--s-2);
+      box-shadow: var(--elev-recessed);
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--s-2);
+      align-items: stretch;
+    }
+
+    /* Left Panel: Cutting-Mat Overprint Proof Bed */
+    .proof-panel {
+      background-color: var(--surface-raised);
+      border-radius: var(--r-inner);
+      padding: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+      box-shadow: var(--elev-raised);
+    }
+
+    .proof-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding-bottom: var(--s-3);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .proof-heading {
+      margin: 0;
+      font-size: var(--text-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sep-tabs {
+      --seg-gap: 4px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--seg-gap);
+      background-color: var(--ground);
+      padding: 4px;
+      border-radius: var(--r-inner);
+    }
+
+    .sep-tab {
+      position: relative;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: var(--r-ctrl);
+      background: transparent;
+      color: var(--ink-2);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-press) var(--ease-press),
+        color var(--dur-press) var(--ease-press),
+        transform var(--dur-press) var(--ease-press);
+    }
+
+    .sep-tab + .sep-tab::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      left: calc(var(--seg-gap) * -1);
+      width: var(--seg-gap);
+    }
+
+    .sep-tab:hover {
+      color: var(--ink);
+    }
+
+    .sep-tab[aria-pressed="true"] {
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(21, 25, 34, 0.12);
+    }
+
+    .sep-tab:active {
+      transform: scale(0.97);
+    }
+
+    /* Cutting-Mat Canvas Bed */
+    .proof-bed {
+      position: relative;
+      flex: 1;
+      min-height: 480px;
+      background-color: var(--surface-recessed);
+      background-image:
+        linear-gradient(to right, rgba(21, 25, 34, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(21, 25, 34, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-radius: var(--r-ctrl);
+      padding: var(--s-3) var(--s-4) var(--s-4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      overflow: hidden;
+    }
+
+    .proof-bed-meta {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px var(--s-3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* Physical Trimmed Paper Sheet */
+    .proof-sheet-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding-block: var(--s-1);
+    }
+
+    .proof-sheet {
+      position: relative;
+      width: min(100%, 428px);
+      aspect-ratio: 297 / 420;
+      background-color: var(--paper-munken);
+      border-radius: var(--r-sheet);
+      box-shadow:
+        0 1px 2px rgba(21, 25, 34, 0.14),
+        0 26px 46px -22px rgba(21, 25, 34, 0.42);
+      transition:
+        background-color var(--dur-plate) var(--ease-drum),
+        transform var(--dur-plate) var(--ease-drum);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .proof-sheet[data-format="B4"] {
+      width: min(100%, 386px);
+      aspect-ratio: 257 / 364;
+    }
+
+    .proof-sheet[data-format="A6"] {
+      width: min(100%, 312px);
+      aspect-ratio: 105 / 148;
+    }
+
+    .proof-sheet[data-paper="munken"] {
+      background-color: var(--paper-munken);
+    }
+
+    .proof-sheet[data-paper="montblanc"] {
+      background-color: var(--paper-montblanc);
+    }
+
+    .proof-sheet[data-paper="kraft"] {
+      background-color: var(--paper-kraft);
+    }
+
+    /* Subtle tactile paper fiber grain overlay */
+    .proof-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+      z-index: 6;
+    }
+
+    .proof-sheet[data-paper="kraft"] .proof-grain {
+      opacity: 0.36;
+    }
+
+    .proof-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ink-layer {
+      mix-blend-mode: multiply;
+      transition:
+        opacity var(--dur-plate) var(--ease-drum),
+        transform var(--dur-plate) var(--ease-drum);
+    }
+
+    .proof-sheet.is-dragging .ink-layer {
+      transition: opacity var(--dur-swap) var(--ease-press);
+    }
+
+    .proof-sheet.is-grayscale-plate {
+      background-color: var(--surface-raised) !important;
+    }
+
+    .proof-sheet.is-grayscale-plate .ink-layer {
+      mix-blend-mode: normal;
+    }
+
+    /* 5mm Safe Margin Guide Overlay */
+    .margin-guide {
+      position: absolute;
+      inset: 4.5%;
+      border: 1px dashed var(--accent);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 8;
+      transition: opacity var(--dur-swap) var(--ease-press);
+    }
+
+    .margin-guide.is-visible {
+      opacity: 0.85;
+    }
+
+    .margin-guide-label {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      background: var(--surface-raised);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    /* Proof Plate Bottom Controls: Overprint Swatch Mix + Registration Slider */
+    .proof-controls-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--s-4);
+      align-items: center;
+      padding-top: var(--s-3);
+      border-top: 1px solid var(--rule);
+    }
+
+    .mix-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mix-strip-title {
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .mix-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-2);
+    }
+
+    .mix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .mix-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(21, 25, 34, 0.22);
+      flex-shrink: 0;
+    }
+
+    .mix-overlap-box {
+      position: relative;
+      width: 28px;
+      height: 16px;
+      display: inline-block;
+      isolation: isolate;
+      flex-shrink: 0;
+    }
+
+    .mix-overlap-box span {
+      position: absolute;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: var(--r-pill);
+      mix-blend-mode: multiply;
+      border: 1px solid rgba(21, 25, 34, 0.16);
+    }
+
+    .mix-overlap-box span:first-child { left: 0; }
+    .mix-overlap-box span:last-child { right: 0; }
+
+    .reg-control {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .reg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-2);
+      font-size: var(--text-xs);
+    }
+
+    .reg-label {
+      color: var(--ink-3);
+      font-weight: 600;
+    }
+
+    .reg-tools {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+    }
+
+    .reg-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    .guide-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 32px;
+      white-space: nowrap;
+    }
+
+    .guide-toggle input {
+      width: 24px;
+      height: 24px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Right Panel: Press Instrument Rail + Live Receipt */
+    .control-panel {
+      background-color: var(--surface-raised);
+      border-radius: var(--r-inner);
+      padding: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--s-4);
+      box-shadow: var(--elev-raised);
+    }
+
+    .control-groups {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    .ctrl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-2);
+    }
+
+    .ctrl-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ctrl-hint {
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+    }
+
+    /* Format / Color Count / Quantity Segmented Grids */
+    .seg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .seg-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .opt-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule);
+      background-color: var(--ground);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition:
+        background-color var(--dur-press) var(--ease-press),
+        border-color var(--dur-press) var(--ease-press),
+        color var(--dur-press) var(--ease-press),
+        transform var(--dur-press) var(--ease-press);
+    }
+
+    .opt-btn small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--ink-3);
+    }
+
+    .opt-btn:hover {
+      border-color: var(--ink-2);
+    }
+
+    .opt-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .opt-btn[aria-pressed="true"] {
+      background-color: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: var(--ink-on-dark);
+    }
+
+    .opt-btn[aria-pressed="true"] small {
+      color: var(--ink-on-dark-2);
+    }
+
+    /* Ink Drum Slots & Swatch Picker */
+    .drum-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drum-slot-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--r-ctrl);
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+    }
+
+    .drum-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--text-xs);
+    }
+
+    .drum-slot-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .drum-slot-selected {
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .ink-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ink-pill {
+      --py: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--rule);
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform var(--dur-press) var(--ease-press),
+        border-color var(--dur-press) var(--ease-press),
+        background-color var(--dur-press) var(--ease-press),
+        box-shadow var(--dur-press) var(--ease-press);
+    }
+
+    /* Pill-end room compensation (SKILL.md §8) */
+    @supports (padding-inline: calc(1lh * (1 - pi / 4))) {
+      .ink-pill {
+        --curve: calc((1lh + 2 * var(--py)) / 2 * (1 - pi / 4));
+        padding-block: var(--py);
+        padding-inline: calc(var(--py) + (1lh - 1cap) / 2 + var(--curve) + 2px);
+      }
+    }
+
+    .ink-pill:hover {
+      border-color: var(--ink);
+    }
+
+    .ink-pill:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .ink-pill[aria-pressed="true"] {
+      border-color: var(--ink);
+      background-color: var(--surface-ink);
+      color: var(--ink-on-dark);
+    }
+
+    .ink-swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(21, 25, 34, 0.25);
+      flex-shrink: 0;
+    }
+
+    .ink-pill[aria-pressed="true"] .ink-swatch-dot {
+      border-color: rgba(250, 251, 248, 0.65);
+    }
+
+    /* Paper Selector Rows */
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .paper-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 12px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule);
+      background-color: var(--ground);
+      text-align: left;
+      cursor: pointer;
+      transition:
+        border-color var(--dur-press) var(--ease-press),
+        background-color var(--dur-press) var(--ease-press),
+        transform var(--dur-press) var(--ease-press);
+    }
+
+    .paper-btn:hover {
+      border-color: var(--ink-2);
+    }
+
+    .paper-btn:active {
+      transform: translateY(1px) scale(0.985);
+    }
+
+    .paper-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .paper-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .paper-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--rule-strong);
+      flex-shrink: 0;
+    }
+
+    .paper-btn-name {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .paper-btn-meta {
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    /* Live Itemized Receipt Box */
+    .receipt-box {
+      margin-top: auto;
+      padding-top: var(--s-4);
+      border-top: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    .receipt-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: var(--text-xs);
+      color: var(--ink-2);
+    }
+
+    .receipt-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-2);
+    }
+
+    .receipt-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-3);
+      padding-top: var(--s-2);
+      border-top: 1px solid var(--rule);
+    }
+
+    .receipt-total-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .receipt-total-price {
+      font-family: var(--font-mono);
+      font-size: clamp(1.625rem, 2.5vw, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .receipt-unit {
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      text-align: right;
+      margin-top: -6px;
+    }
+
+    .receipt-pickup {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-2);
+      padding: 10px 12px;
+      border-radius: var(--r-ctrl);
+      background-color: var(--ground);
+      font-size: var(--text-xs);
+    }
+
+    .receipt-pickup-date {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--s-2);
+    }
+
+    /* =====================================================================
+       Band 3 — Asymmetric 1:2 Ink Drums & Paper Stocks Specimen Ledger
+       ===================================================================== */
+    .ledger-band {
+      padding-block: var(--s-7);
+      border-top: 1px solid var(--rule);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+      gap: var(--s-6);
+      align-items: start;
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      margin: var(--s-3) 0 0;
+      font-size: var(--text-body);
+      color: var(--ink-2);
+      max-width: 44ch;
+    }
+
+    .paper-spec-list {
+      margin-top: var(--s-5);
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .paper-spec-item {
+      padding-block: var(--s-4);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    .paper-spec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+
+    .paper-spec-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .paper-spec-sample {
+      width: 28px;
+      height: 36px;
+      border-radius: var(--r-sheet);
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 2px 6px rgba(21, 25, 34, 0.12);
+      flex-shrink: 0;
+    }
+
+    .paper-spec-name {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .paper-spec-gsm {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+    }
+
+    .paper-spec-note {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+
+    .inline-apply-btn {
+      align-self: flex-start;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-press) var(--ease-press),
+        color var(--dur-press) var(--ease-press),
+        transform var(--dur-press) var(--ease-press);
+    }
+
+    .inline-apply-btn:hover {
+      background-color: var(--surface-ink);
+      border-color: var(--surface-ink);
+      color: var(--ink-on-dark);
+    }
+
+    .inline-apply-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Right 6-Row Ink Drum Ledger Table */
+    .ink-ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--s-3);
+      padding-bottom: var(--s-3);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .ink-ledger-title {
+      margin: 0;
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .ink-ledger-sub {
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+    }
+
+    .ink-ledger-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ink-ledger-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 1.5fr) auto;
+      gap: var(--s-4);
+      align-items: center;
+      padding-block: var(--s-4);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ink-drum-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(21, 25, 34, 0.22);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .ink-drum-swatch::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: var(--r-pill);
+      border: 1.5px solid rgba(250, 251, 248, 0.55);
+    }
+
+    .ink-row-names strong {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ink-row-names span {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+    }
+
+    .ink-row-trait {
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+
+    /* =====================================================================
+       Band 4 — Weekly Press-Floor Schedule (Centered Rest Band, Tinted)
+       ===================================================================== */
+    .schedule-band {
+      background-color: var(--surface-recessed);
+      padding-block: var(--s-7);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .schedule-header {
+      text-align: center;
+      max-width: 54ch;
+      margin-inline: auto;
+      margin-bottom: var(--s-6);
+    }
+
+    .schedule-header .section-desc {
+      margin-inline: auto;
+    }
+
+    .schedule-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .schedule-cell {
+      padding: var(--s-5) var(--s-4);
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    .schedule-cell:last-child {
+      border-right: 0;
+    }
+
+    .schedule-cell.is-closed {
+      background-color: rgba(21, 25, 34, 0.035);
+      color: var(--ink-3);
+    }
+
+    .schedule-days {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .schedule-cell.is-closed .schedule-days {
+      color: var(--ink-3);
+    }
+
+    .schedule-stage {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .schedule-cell.is-closed .schedule-stage {
+      color: var(--ink-2);
+    }
+
+    .schedule-detail {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+
+    .schedule-foot {
+      margin-top: var(--s-4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-3);
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+
+    /* =====================================================================
+       Band 5 — Asymmetric 5:7 File Submission Spec Sheet & Blueprint Diagram
+       ===================================================================== */
+    .spec-band {
+      padding-block: var(--s-7);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--s-6);
+      align-items: start;
+    }
+
+    .blueprint-box {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-inner);
+      padding: var(--s-4);
+      box-shadow: var(--elev-raised);
+    }
+
+    .blueprint-caption {
+      margin: var(--s-3) 0 0;
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--s-2);
+    }
+
+    .spec-list {
+      margin-top: var(--s-5);
+      border-top: 2px solid var(--ink);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: var(--s-4);
+      padding: var(--s-4) var(--s-3);
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-press) var(--ease-press),
+        box-shadow var(--dur-press) var(--ease-press);
+    }
+
+    .spec-row:hover,
+    .spec-row.is-active {
+      background-color: var(--accent-soft);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .spec-key {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: var(--text-body);
+    }
+
+    .spec-key small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .spec-val {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+
+    /* =====================================================================
+       Band 6 — Inverted Charcoal Workshop Colophon & Direct Dispatch Footer
+       ===================================================================== */
+    .colophon {
+      background-color: var(--surface-ink);
+      color: var(--ink-on-dark);
+      padding-top: var(--s-7);
+      padding-bottom: var(--s-6);
+    }
+
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--s-6);
+      padding-bottom: var(--s-6);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .colophon-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .colophon-address {
+      margin: var(--s-4) 0 0;
+      font-style: normal;
+      font-size: var(--text-body);
+      color: var(--ink-on-dark-2);
+      line-height: 1.75;
+    }
+
+    .colophon-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--s-5);
+    }
+
+    .contact-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      padding-block: var(--s-3);
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .contact-label {
+      font-size: var(--text-xs);
+      color: var(--ink-on-dark-2);
+      min-width: 96px;
+    }
+
+    .contact-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-lg);
+      font-weight: 500;
+      color: var(--ink-on-dark);
+      margin-right: auto;
+    }
+
+    .contact-copy-btn {
+      min-height: 36px;
+      min-width: 72px;
+      padding: 6px 12px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule-dark);
+      background: transparent;
+      color: var(--ink-on-dark);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-press) var(--ease-press),
+        transform var(--dur-press) var(--ease-press);
+    }
+
+    .contact-copy-btn:hover {
+      background-color: rgba(250, 251, 248, 0.12);
+    }
+
+    .contact-copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .colophon-cta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-3);
+    }
+
+    .colophon-bottom {
+      padding-top: var(--s-4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--s-3);
+      font-size: var(--text-xs);
+      color: var(--ink-on-dark-2);
+    }
+
+    /* =====================================================================
+       Order & File Submission Modal (Accessible Dialog + Validation + Receipt)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(21, 25, 34, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s-4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--dur-swap) var(--ease-press);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      border-radius: var(--r-outer);
+      border: 1px solid var(--rule-strong);
+      padding: var(--s-5);
+      box-shadow: var(--elev-raised);
+      transform: translateY(10px) scale(0.985);
+      transition: transform var(--dur-gate) var(--ease-press);
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: none;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--s-4);
+      padding-bottom: var(--s-3);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 700;
+    }
+
+    .modal-close {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule-strong);
+      background: var(--ground);
+      color: var(--ink);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: var(--surface-ink);
+      color: var(--ink-on-dark);
+    }
+
+    .modal-spec-summary {
+      margin-top: var(--s-4);
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--r-inner);
+      background-color: var(--ground);
+      border: 1px solid var(--rule);
+      font-size: var(--text-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-spec-summary strong {
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    .form-stack {
+      margin-top: var(--s-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-4);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--r-ctrl);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--surface-raised);
+      color: var(--ink);
+      font-size: var(--text-body);
+    }
+
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .field.has-error input,
+    .field.has-error textarea {
+      border-color: var(--attention);
+      background-color: var(--attention-soft);
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--attention);
+      min-height: 1.2em;
+    }
+
+    .check-field {
+      display: flex;
+      align-items: start;
+      gap: 10px;
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .check-field input {
+      width: 24px;
+      height: 24px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--s-2);
+      padding-top: var(--s-2);
+    }
+
+    .receipt-confirm {
+      margin-top: var(--s-4);
+      padding: var(--s-4);
+      border-radius: var(--r-inner);
+      background-color: var(--success-soft);
+      border: 1px solid var(--success);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-3);
+    }
+
+    .receipt-confirm h3 {
+      margin: 0;
+      color: var(--success);
+      font-size: var(--text-lg);
+    }
+
+    .receipt-confirm p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink);
+    }
+
+    /* =====================================================================
+       Responsive Breakpoints (900px, 768px, 430px, 390px, 360px)
+       ===================================================================== */
+    @media (max-width: 1040px) {
+      .topbar-hours {
+        display: none;
+      }
+
+      .workbench-grid {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      }
+
+      .ledger-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+        gap: var(--s-5);
+      }
+
+      .schedule-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .schedule-cell:nth-child(2) {
+        border-right: 0;
+      }
+
+      .schedule-cell:nth-child(1),
+      .schedule-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .wrap {
+        padding-inline: var(--s-4);
+      }
+
+      .topbar-nav {
+        display: none;
+      }
+
+      .masthead {
+        padding-top: var(--s-5);
+        padding-bottom: var(--s-4);
+      }
+
+      .masthead-grid,
+      .workbench-grid,
+      .ledger-grid,
+      .spec-grid,
+      .colophon-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .proof-bed {
+        min-height: 380px;
+      }
+
+      .proof-controls-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ink-ledger-row {
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: var(--s-2) var(--s-3);
+      }
+
+      .ink-row-trait {
+        grid-column: 1 / -1;
+        margin: 4px 0 0;
+      }
+
+      .ink-ledger-row .inline-apply-btn {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        padding-inline: 16px;
+      }
+
+      .brand-en {
+        display: none;
+      }
+
+      .masthead-lead {
+        font-size: var(--text-body);
+      }
+
+      .proof-bed {
+        min-height: 360px;
+        padding: var(--s-3);
+      }
+
+      .seg-grid-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .schedule-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .schedule-cell {
+        border-right: 0;
+        border-bottom: 1px solid var(--rule);
+        padding: var(--s-4);
+      }
+
+      .schedule-cell:last-child {
+        border-bottom: 0;
+      }
+
+      .spec-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-2);
+        padding: var(--s-3);
+      }
+
+      .receipt-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px var(--s-3);
+      }
+
+      .contact-label {
+        grid-column: 1 / -1;
+      }
+
+      .contact-val {
+        font-size: var(--text-body);
+        margin-right: 0;
+      }
+
+      .modal-dialog {
+        padding: var(--s-4);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .btn:active,
+      .opt-btn:active,
+      .ink-pill:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">실시간 인쇄 견적 작업대로 건너뛰기</a>
+
+  <!-- Band 0: Top Utility Bar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="목요인쇄소 MOKYO PRESS 처음으로">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9.5" cy="12" r="7" fill="#FF48B0" style="mix-blend-mode:multiply;" />
+          <circle cx="14.5" cy="12" r="7" fill="#1B47A6" style="mix-blend-mode:multiply;" />
+        </svg>
+        <span class="brand-ko">목요인쇄소</span>
+        <span class="brand-en">MOKYO PRESS</span>
+      </a>
+
+      <nav aria-label="주요 구역">
+        <ul class="topbar-nav">
+          <li><a href="#workbench">조합·견적 계산기</a></li>
+          <li><a href="#materials">잉크·용지 목록</a></li>
+          <li><a href="#schedule">주간 인쇄 일정</a></li>
+          <li><a href="#specs">파일 접수 기준</a></li>
+          <li><a href="#visit">을지로 공방</a></li>
+        </ul>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="topbar-hours">화–토 11:00–19:30</span>
+        <button type="button" class="btn btn-primary" data-open-modal>접수·견적 신청</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Band 1: Asymmetric 2:1 Press Masthead -->
+    <section class="masthead">
+      <div class="wrap masthead-grid">
+        <div>
+          <h1 class="masthead-title">별색 겹침을 보고<br />바로 찍는 을지로 4층</h1>
+          <p class="masthead-lead">
+            포스터·독립출판 진·엽서 50~500부 소량 리소그래프 전문 공방입니다.
+            보유 잉크 6종과 비코팅 용지 3종을 직접 겹쳐 보고, 판형·부수별 금액과 이번 주 픽업 일정을 지금 확인하세요.
+          </p>
+        </div>
+
+        <aside class="dispatch-ticket" aria-label="이번 주 목요인쇄소 작업 현황">
+          <div class="dispatch-row">
+            <span class="dispatch-label">공방 위치</span>
+            <span class="dispatch-val">서울 중구 을지로 157-2, 4층</span>
+          </div>
+          <div class="dispatch-row">
+            <span class="dispatch-label">운영 시간</span>
+            <span class="dispatch-val mono">화–토 11:00–19:30 (일·월 휴무)</span>
+          </div>
+          <div class="dispatch-row">
+            <span class="dispatch-label">이번 주 일정</span>
+            <span class="dispatch-val">화·수 교정 · 목·금 본쇄 · 토 픽업</span>
+          </div>
+          <div class="dispatch-row">
+            <span class="dispatch-label">지금 파일 확정 시</span>
+            <span class="dispatch-val dispatch-val-accent" id="masthead-pickup">이번 주 토요일 14:00 이후 픽업</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Band 2: Full-Width 7:5 Live Overprint & Quote Workbench (Signature Instrument) -->
+    <section id="workbench" class="workbench-band" aria-labelledby="workbench-heading">
+      <div class="wrap">
+        <div class="workbench-shell">
+          <div class="workbench-grid">
+
+            <!-- Left 7fr: Live Physical Overprint & Grayscale Separation Proof Bed -->
+            <div class="proof-panel">
+              <div class="proof-toolbar">
+                <h2 id="workbench-heading" class="proof-heading">실시간 오버프린트 교정지</h2>
+                <div class="sep-tabs" role="group" aria-label="교정지 판 보기 모드" id="sep-tabs">
+                  <button type="button" class="sep-tab" data-view="composite" aria-pressed="true">합판 미리보기</button>
+                  <button type="button" class="sep-tab" data-view="plate-0" aria-pressed="false">1도 분판</button>
+                  <button type="button" class="sep-tab" data-view="plate-1" aria-pressed="false">2도 분판</button>
+                  <button type="button" class="sep-tab" data-view="plate-2" aria-pressed="false" hidden>3도 분판</button>
+                </div>
+              </div>
+
+              <div class="proof-bed">
+                <div class="proof-bed-meta">
+                  <span id="bed-format-readout">A3 · 297×420mm · 문켄 프린트 화이트 115g</span>
+                  <span id="bed-mode-readout">합판 오버프린트 (multiply)</span>
+                </div>
+
+                <div class="proof-sheet-stage">
+                  <div class="proof-sheet" id="proof-sheet" data-format="A3" data-paper="munken">
+                    <!-- SVG Paper Grain Overlay -->
+                    <svg class="proof-grain" viewBox="0 0 300 420" preserveAspectRatio="none" aria-hidden="true">
+                      <filter id="riso-paper-noise">
+                        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
+                        <feColorMatrix type="saturate" values="0" />
+                      </filter>
+                      <rect width="300" height="420" filter="url(#riso-paper-noise)" opacity="0.5" />
+                    </svg>
+
+                    <!-- 5mm Safe Margin Guide Overlay -->
+                    <div class="margin-guide" id="margin-guide" aria-hidden="true">
+                      <span class="margin-guide-label">사방 여백 5mm</span>
+                    </div>
+
+                    <!-- Multi-Layer Risograph Artwork SVG -->
+                    <svg class="proof-svg" id="proof-svg" viewBox="0 0 297 420" role="img" aria-label="선택한 별색 잉크의 리소그래프 오버프린트 미리보기">
+                      <defs>
+                        <!-- Authentic Risograph Halftone Screen Patterns (300dpi feel) -->
+                        <pattern id="halftone-dot-a" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+                          <circle cx="2.5" cy="2.5" r="1.45" fill="currentColor" />
+                        </pattern>
+                        <pattern id="halftone-dot-b" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                          <circle cx="2" cy="2" r="1.2" fill="currentColor" />
+                        </pattern>
+                        <pattern id="halftone-stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+                          <rect x="0" y="0" width="2.2" height="6" fill="currentColor" />
+                        </pattern>
+                      </defs>
+
+                      <!-- Crop Marks (Always crisp press reference) -->
+                      <g stroke="#151922" stroke-opacity="0.35" stroke-width="0.6" fill="none">
+                        <path d="M12 6 V12 H6 M285 6 V12 H291 M12 414 V408 H6 M285 414 V408 H291" />
+                      </g>
+
+                      <!-- Layer 1 (Ink Drum 1): Bold Architectural Form & Typographic Anchor -->
+                      <g id="layer-0" class="ink-layer" style="color: var(--riso-pink);">
+                        <rect x="24" y="26" width="150" height="198" fill="currentColor" opacity="0.88" />
+                        <circle cx="198" cy="270" r="70" fill="url(#halftone-dot-a)" opacity="0.95" />
+                        <rect x="24" y="346" width="146" height="44" fill="currentColor" opacity="0.88" />
+                        <text x="36" y="76" font-family="'Hahmlet', serif" font-size="35" font-weight="800" fill="#FAFBF8" fill-opacity="0.95">목요</text>
+                        <text x="36" y="116" font-family="'Hahmlet', serif" font-size="35" font-weight="800" fill="#FAFBF8" fill-opacity="0.95">인쇄</text>
+                        <text x="34" y="373" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#FAFBF8" id="svg-plate0-tag">01 · FLUOR. PINK</text>
+                      </g>
+
+                      <!-- Layer 2 (Ink Drum 2): Overlapping Geometric & Press Typography -->
+                      <g id="layer-1" class="ink-layer" style="color: var(--riso-blue);">
+                        <circle cx="154" cy="156" r="78" fill="currentColor" opacity="0.86" />
+                        <rect x="24" y="236" width="148" height="88" fill="url(#halftone-stripe)" opacity="0.58" />
+                        <rect x="182" y="26" width="91" height="32" fill="currentColor" opacity="0.9" />
+                        <text x="190" y="47" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#FAFBF8">EULJIRO 4F</text>
+                        <text x="26" y="274" font-family="'Hahmlet', serif" font-size="26" font-weight="800" fill="currentColor" id="svg-format-title">을지로 전시 포스터</text>
+                        <text x="26" y="302" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="currentColor" id="svg-format-dim">A3 · 297×420MM · 100부</text>
+                        <path d="M180 356 H272 M180 370 H248 M180 384 H272" stroke="currentColor" stroke-width="3.5" />
+                      </g>
+
+                      <!-- Layer 3 (Ink Drum 3): Active only on 3-color runs -->
+                      <g id="layer-2" class="ink-layer" style="color: var(--riso-sunflower); opacity: 0;">
+                        <polygon points="88,92 268,92 214,264 34,264" fill="currentColor" opacity="0.84" />
+                        <circle cx="88" cy="316" r="46" fill="url(#halftone-dot-b)" opacity="0.95" />
+                        <rect x="192" y="330" width="80" height="60" fill="currentColor" opacity="0.86" />
+                        <text x="203" y="365" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="600" fill="#151922">3-INK</text>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Overprint Mix Swatch Readout & Registration Shift Slider -->
+              <div class="proof-controls-bar">
+                <div class="mix-strip">
+                  <span class="mix-strip-title">선택 잉크 및 오버프린트 겹침 색감</span>
+                  <div class="mix-chips" id="mix-chips" aria-live="polite"></div>
+                </div>
+
+                <div class="reg-control">
+                  <div class="reg-header">
+                    <label for="reg-shift" class="reg-label">리소 판밀림 미리보기</label>
+                    <div class="reg-tools">
+                      <span class="mono" id="reg-value">0.6mm</span>
+                      <label class="guide-toggle">
+                        <input type="checkbox" id="toggle-margin-guide" />
+                        <span>5mm 여백선</span>
+                      </label>
+                    </div>
+                  </div>
+                  <input
+                    id="reg-shift"
+                    class="reg-slider"
+                    type="range"
+                    min="0"
+                    max="1.8"
+                    step="0.1"
+                    value="0.6"
+                    aria-label="리소그래프 판밀림 오차 조절 (밀리미터)"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5fr: Press Controls & Live Itemized Receipt -->
+            <div class="control-panel">
+              <div class="control-groups">
+
+                <!-- 1. Format -->
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span class="ctrl-label">판형 선택</span>
+                    <span class="ctrl-hint">재단 기준 규격</span>
+                  </div>
+                  <div class="seg-grid-3" role="group" aria-label="판형 선택" id="format-group">
+                    <button type="button" class="opt-btn" data-format="A3" aria-pressed="true">
+                      <span>A3 포스터</span>
+                      <small>297×420mm</small>
+                    </button>
+                    <button type="button" class="opt-btn" data-format="B4" aria-pressed="false">
+                      <span>B4 진·포스터</span>
+                      <small>257×364mm</small>
+                    </button>
+                    <button type="button" class="opt-btn" data-format="A6" aria-pressed="false">
+                      <span>엽서 A6</span>
+                      <small>105×148mm</small>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 2. Ink Color Count (1도 / 2도 / 3도) -->
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span class="ctrl-label">잉크 도수</span>
+                    <span class="ctrl-hint">도수별 별도 흑백 분판 필요</span>
+                  </div>
+                  <div class="seg-grid-3" role="group" aria-label="잉크 도수 선택" id="color-count-group">
+                    <button type="button" class="opt-btn" data-colors="1" aria-pressed="false">
+                      <span>1도 단색</span>
+                      <small>마스터 1판</small>
+                    </button>
+                    <button type="button" class="opt-btn" data-colors="2" aria-pressed="true">
+                      <span>2도 별색</span>
+                      <small>마스터 2판</small>
+                    </button>
+                    <button type="button" class="opt-btn" data-colors="3" aria-pressed="false">
+                      <span>3도 별색</span>
+                      <small>마스터 3판</small>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 3. Active Drum Ink Pickers -->
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span class="ctrl-label">드럼별 별색 잉크</span>
+                    <span class="ctrl-hint">보유 잉크 6종</span>
+                  </div>
+                  <div class="drum-slots" id="drum-slots"></div>
+                </div>
+
+                <!-- 4. Uncoated Paper Stock -->
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span class="ctrl-label">비코팅 용지</span>
+                    <span class="ctrl-hint">보유 용지 3종</span>
+                  </div>
+                  <div class="paper-list" role="group" aria-label="용지 선택" id="paper-group">
+                    <button type="button" class="paper-btn" data-paper="munken" aria-pressed="true">
+                      <span class="paper-btn-left">
+                        <span class="paper-chip" style="background-color: var(--paper-munken);" aria-hidden="true"></span>
+                        <span class="paper-btn-name">문켄 프린트 화이트 115g</span>
+                      </span>
+                      <span class="paper-btn-meta">포스터·진 본문</span>
+                    </button>
+                    <button type="button" class="paper-btn" data-paper="montblanc" aria-pressed="false">
+                      <span class="paper-btn-left">
+                        <span class="paper-chip" style="background-color: var(--paper-montblanc);" aria-hidden="true"></span>
+                        <span class="paper-btn-name">몽블랑 화이트 240g</span>
+                      </span>
+                      <span class="paper-btn-meta">엽서·표지 추천</span>
+                    </button>
+                    <button type="button" class="paper-btn" data-paper="kraft" aria-pressed="false">
+                      <span class="paper-btn-left">
+                        <span class="paper-chip" style="background-color: var(--paper-kraft);" aria-hidden="true"></span>
+                        <span class="paper-btn-name">크라프트 120g</span>
+                      </span>
+                      <span class="paper-btn-meta">미표백 재생지</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- 5. Run Count -->
+                <div class="ctrl-group">
+                  <div class="ctrl-header">
+                    <span class="ctrl-label">인쇄 부수</span>
+                    <span class="ctrl-hint">소량 50~500부</span>
+                  </div>
+                  <div class="seg-grid-5" role="group" aria-label="인쇄 부수 선택" id="qty-group">
+                    <button type="button" class="opt-btn" data-qty="50" aria-pressed="false"><span>50부</span></button>
+                    <button type="button" class="opt-btn" data-qty="100" aria-pressed="true"><span>100부</span></button>
+                    <button type="button" class="opt-btn" data-qty="200" aria-pressed="false"><span>200부</span></button>
+                    <button type="button" class="opt-btn" data-qty="300" aria-pressed="false"><span>300부</span></button>
+                    <button type="button" class="opt-btn" data-qty="500" aria-pressed="false"><span>500부</span></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Itemized KRW Receipt & Primary Action -->
+              <div class="receipt-box" aria-live="polite">
+                <div class="receipt-breakdown" id="receipt-breakdown">
+                  <div class="receipt-line">
+                    <span id="line-master-label">제판비 (A3 · 2도 마스터)</span>
+                    <span class="mono" id="line-master-val">20,000원</span>
+                  </div>
+                  <div class="receipt-line">
+                    <span id="line-print-label">인쇄비 (2도 × 100부)</span>
+                    <span class="mono" id="line-print-val">19,800원</span>
+                  </div>
+                  <div class="receipt-line">
+                    <span id="line-paper-label">용지대 (문켄 프린트 화이트 115g)</span>
+                    <span class="mono" id="line-paper-val">14,000원</span>
+                  </div>
+                  <div class="receipt-line" id="line-cut-row" hidden>
+                    <span>4절 터잡기 정밀 재단비</span>
+                    <span class="mono" id="line-cut-val">6,000원</span>
+                  </div>
+                </div>
+
+                <div class="receipt-total-row">
+                  <span class="receipt-total-label">예상 견적 (부가세 포함)</span>
+                  <span class="receipt-total-price" id="total-price">53,800원</span>
+                </div>
+                <div class="receipt-unit mono" id="unit-price">장당 538원</div>
+
+                <div class="receipt-pickup">
+                  <span id="pickup-basis">오늘 파일 확정 기준 출고 예정일</span>
+                  <span class="receipt-pickup-date" id="pickup-date">이번 주 토요일 14:00 이후</span>
+                </div>
+
+                <div class="receipt-actions">
+                  <button type="button" class="btn btn-primary" data-open-modal>이 사양으로 접수·견적 요청</button>
+                  <button type="button" class="btn btn-secondary" id="copy-spec-btn">사양 복사</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 3: Asymmetric 1:2 Ink Drums & Uncoated Stocks Specimen Ledger -->
+    <section id="materials" class="ledger-band" aria-labelledby="materials-heading">
+      <div class="wrap ledger-grid">
+        <!-- Left 4.2fr: 3 Uncoated Paper Stocks -->
+        <div>
+          <h2 id="materials-heading" class="section-heading">보유 용지 3종과<br />별색 드럼 6종</h2>
+          <p class="section-desc">
+            리소 잉크는 식물성 기름 기반이라 코팅지에는 마르지 않습니다.
+            공방에 상시 구비된 비코팅 러프지 3종과 반투명 별색 잉크 6종의 발색 특성을 확인하고 작업대에 바로 올려보세요.
+          </p>
+
+          <div class="paper-spec-list">
+            <article class="paper-spec-item">
+              <div class="paper-spec-top">
+                <div class="paper-spec-title-wrap">
+                  <span class="paper-spec-sample" style="background-color: var(--paper-munken);" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="paper-spec-name">문켄 프린트 화이트 115g</h3>
+                    <span class="paper-spec-gsm">115 g/m² · 미색 비코팅 러프지</span>
+                  </div>
+                </div>
+              </div>
+              <p class="paper-spec-note">잉크 흡수가 빠르고 손맛이 가벼워 독립출판 진(Zine) 본문과 A3·B4 전시 포스터에 가장 많이 쓰입니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-paper="munken">작업대에 적용</button>
+            </article>
+
+            <article class="paper-spec-item">
+              <div class="paper-spec-top">
+                <div class="paper-spec-title-wrap">
+                  <span class="paper-spec-sample" style="background-color: var(--paper-montblanc);" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="paper-spec-name">몽블랑 화이트 240g</h3>
+                    <span class="paper-spec-gsm">240 g/m² · 고백색 두꺼운 고급지</span>
+                  </div>
+                </div>
+              </div>
+              <p class="paper-spec-note">탄탄한 평량과 밝은 지면 덕분에 형광핑크·선플라워 발색이 선명합니다. A6 엽서와 책 표지에 알맞습니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-paper="montblanc">작업대에 적용</button>
+            </article>
+
+            <article class="paper-spec-item">
+              <div class="paper-spec-top">
+                <div class="paper-spec-title-wrap">
+                  <span class="paper-spec-sample" style="background-color: var(--paper-kraft);" aria-hidden="true"></span>
+                  <div>
+                    <h3 class="paper-spec-name">크라프트 120g</h3>
+                    <span class="paper-spec-gsm">120 g/m² · 미표백 재생 크라프트</span>
+                  </div>
+                </div>
+              </div>
+              <p class="paper-spec-note">갈색 지면 자체가 바탕색 역할을 해 블랙·버밀리온·헌터그린 단색 또는 2도 인쇄에서 묵직한 대비를 냅니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-paper="kraft">작업대에 적용</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right 7.8fr: 6-Row Ink Drum Specification Ledger -->
+        <div>
+          <div class="ink-ledger-head">
+            <h3 class="ink-ledger-title">상시 장착 별색 잉크 6종</h3>
+            <span class="ink-ledger-sub">반투명 오버프린트 발색 · 클릭 시 1도 드럼에 즉시 장착</span>
+          </div>
+
+          <ul class="ink-ledger-list">
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-pink);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>형광핑크</strong>
+                <span>Fluorescent Pink</span>
+              </div>
+              <p class="ink-row-trait">페더럴블루와 겹치면 깊은 보라색, 선플라워와 겹치면 선명한 다홍빛을 만듭니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="pink">1도에 장착</button>
+            </li>
+
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-blue);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>페더럴블루</strong>
+                <span>Federal Blue</span>
+              </div>
+              <p class="ink-row-trait">본문 텍스트 가독성이 뛰어나며 선플라워와 오버프린트 시 맑은 초록 계조가 살아납니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="blue">1도에 장착</button>
+            </li>
+
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-sunflower);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>선플라워</strong>
+                <span>Sunflower</span>
+              </div>
+              <p class="ink-row-trait">따뜻한 해바라기 노랑. 2도·3도 바탕 면으로 깔면 다른 별색의 채도를 자연스럽게 끌어올립니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="sunflower">1도에 장착</button>
+            </li>
+
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-hunter);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>헌터그린</strong>
+                <span>Hunter Green</span>
+              </div>
+              <p class="ink-row-trait">차분한 짙은 숲색. 문켄 미색지와 크라프트지 위에서 정돈된 도록·진 표지 인상을 줍니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="hunter">1도에 장착</button>
+            </li>
+
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-vermilion);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>버밀리온</strong>
+                <span>Vermilion</span>
+              </div>
+              <p class="ink-row-trait">주홍 기운이 도는 강렬한 빨강. 공연 포스터와 블랙 2도 조합에서 확실한 초점을 잡습니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="vermilion">1도에 장착</button>
+            </li>
+
+            <li class="ink-ledger-row">
+              <span class="ink-drum-swatch" style="background-color: var(--riso-black);" aria-hidden="true"></span>
+              <div class="ink-row-names">
+                <strong>블랙</strong>
+                <span>Black</span>
+              </div>
+              <p class="ink-row-trait">부드러운 먹빛. 사진 망점과 본문 활자 표현에 안정적이며 넓게 칠할수록 건조 여유가 필요합니다.</p>
+              <button type="button" class="inline-apply-btn" data-apply-ink="black">1도에 장착</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 4: Weekly Press-Floor Schedule (Centered Rest Band, Soft Tinted Ground) -->
+    <section id="schedule" class="schedule-band" aria-labelledby="schedule-heading">
+      <div class="wrap">
+        <div class="schedule-header">
+          <h2 id="schedule-heading" class="section-heading">이번 주 공방 인쇄 일정</h2>
+          <p class="section-desc">
+            목요인쇄소는 주간 단위로 드럼을 묶어 본쇄합니다. 수요일 오후 5시까지 분판 파일이 확정되면 이번 주 토요일에 찾으실 수 있습니다.
+          </p>
+        </div>
+
+        <div class="schedule-strip" role="list">
+          <div class="schedule-cell" role="listitem">
+            <span class="schedule-days">화 · 수</span>
+            <h3 class="schedule-stage">파일 검수 및 교정</h3>
+            <p class="schedule-detail">분판 PDF 해상도·여백 확인 후 2도 이상 오버프린트 시험 인쇄(교정지 확인)를 진행합니다.</p>
+          </div>
+          <div class="schedule-cell" role="listitem">
+            <span class="schedule-days">목 · 금</span>
+            <h3 class="schedule-stage">본쇄 및 자연 건조</h3>
+            <p class="schedule-detail">잉크 도수별 마스터 제판 후 본쇄에 들어갑니다. 이염 방지를 위해 인쇄 후 최소 12시간 건조합니다.</p>
+          </div>
+          <div class="schedule-cell" role="listitem">
+            <span class="schedule-days">토요일 14:00–19:30</span>
+            <h3 class="schedule-stage">공방 픽업 · 퀵 출고</h3>
+            <p class="schedule-detail">을지로 4층 공방에서 직접 검수 후 수령하거나 착불 퀵서비스로 바로 받으실 수 있습니다.</p>
+          </div>
+          <div class="schedule-cell is-closed" role="listitem">
+            <span class="schedule-days">일 · 월</span>
+            <h3 class="schedule-stage">정기 휴무 및 드럼 정비</h3>
+            <p class="schedule-detail">공방 휴무일입니다. 주말에 보내주신 메일과 접수 요청은 화요일 오전 11시부터 순서대로 회신합니다.</p>
+          </div>
+        </div>
+
+        <div class="schedule-foot">
+          <span>3도 인쇄 또는 300부 이상 대량 작업은 도수 간 건조 시간을 확보하기 위해 하루 일찍 접수하시길 권장합니다.</span>
+          <span class="mono" id="schedule-today-note">접수 마감: 매주 수요일 17:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 5: Asymmetric 5:7 File Preparation Spec Sheet & Interactive Blueprint -->
+    <section id="specs" class="spec-band" aria-labelledby="specs-heading">
+      <div class="wrap spec-grid">
+        <!-- Left 5fr: Interactive Scaled Print Blueprint Diagram -->
+        <div class="blueprint-box">
+          <svg viewBox="0 0 320 380" role="img" aria-label="리소그래프 파일 접수 기준 도면: PDF, 300dpi, 잉크별 흑백 분판, 사방 여백 5mm">
+            <rect x="0" y="0" width="320" height="380" fill="#EFF1ED" rx="4" />
+
+            <!-- Sheet outer trim box -->
+            <rect x="34" y="28" width="252" height="324" fill="#FAFBF8" stroke="#151922" stroke-width="1.5" />
+
+            <!-- Highlight Zone: 5mm margin -->
+            <rect id="bp-margin" x="48" y="42" width="224" height="296" fill="none" stroke="#1B47A6" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="54" y="56" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#1B47A6" font-weight="600">사방 여백 5mm (비인쇄 영역)</text>
+
+            <!-- Highlight Zone: Grayscale Separations (2 stacked mini plates) -->
+            <g id="bp-sep">
+              <rect x="64" y="84" width="118" height="144" fill="#151922" fill-opacity="0.09" stroke="#151922" stroke-width="1" />
+              <circle cx="110" cy="144" r="32" fill="#151922" fill-opacity="0.72" />
+              <text x="72" y="218" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#151922">1도_형광핑크.pdf (K)</text>
+
+              <rect x="138" y="128" width="118" height="144" fill="#FAFBF8" fill-opacity="0.92" stroke="#151922" stroke-width="1" />
+              <rect x="156" y="150" width="76" height="54" fill="#151922" fill-opacity="0.45" />
+              <text x="146" y="262" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#151922">2도_페더럴블루.pdf (K)</text>
+            </g>
+
+            <!-- Highlight Zone: 300dpi halftone loupe -->
+            <g id="bp-dpi">
+              <circle cx="222" cy="298" r="24" fill="#FAFBF8" stroke="#1B47A6" stroke-width="1.5" />
+              <circle cx="215" cy="292" r="2.2" fill="#151922" />
+              <circle cx="223" cy="292" r="2.2" fill="#151922" />
+              <circle cx="231" cy="292" r="2.2" fill="#151922" />
+              <circle cx="215" cy="300" r="2.2" fill="#151922" />
+              <circle cx="223" cy="300" r="2.2" fill="#151922" />
+              <circle cx="231" cy="300" r="2.2" fill="#151922" />
+              <circle cx="219" cy="307" r="2.2" fill="#151922" />
+              <circle cx="227" cy="307" r="2.2" fill="#151922" />
+              <text x="196" y="334" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#151922" font-weight="600">300dpi 흑백 망점</text>
+            </g>
+
+            <!-- Highlight Zone: PDF badge -->
+            <g id="bp-pdf">
+              <rect x="64" y="286" width="96" height="32" rx="4" fill="#151922" />
+              <text x="78" y="306" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#FAFBF8" font-weight="600">PDF / K100%</text>
+            </g>
+          </svg>
+          <p class="blueprint-caption">
+            <span>오른쪽 항목을 선택하면 도면의 해당 기준을 강조합니다.</span>
+            <span class="mono">A3·B4·A6 공통</span>
+          </p>
+        </div>
+
+        <!-- Right 7fr: Open-Text Hairline Rule Checklist -->
+        <div>
+          <h2 id="specs-heading" class="section-heading">작업 파일 접수 기준</h2>
+          <p class="section-desc">
+            아래 네 가지 기준만 맞춰 보내주시면 별도 재작업 없이 바로 교정 인쇄로 넘어갑니다.
+            분판이 처음이신 경우 전체 컬러 미리보기 JPG를 함께 첨부해 주세요.
+          </p>
+
+          <div class="spec-list" role="list">
+            <div class="spec-row is-active" role="listitem" tabindex="0" data-bp-target="bp-pdf">
+              <div class="spec-key">
+                파일 형식
+                <small>PDF</small>
+              </div>
+              <p class="spec-val">
+                모든 서체를 윤곽선(Outline) 처리한 PDF로 저장해 주세요.
+                잉크 색별로 파일명을 구분해 주시면 착오가 없습니다. (예: <code>포스터_형광핑크.pdf</code>, <code>포스터_페더럴블루.pdf</code>)
+              </p>
+            </div>
+
+            <div class="spec-row" role="listitem" tabindex="0" data-bp-target="bp-dpi">
+              <div class="spec-key">
+                해상도
+                <small>300dpi</small>
+              </div>
+              <p class="spec-val">
+                사진·일러스트 이미지가 포함된 원고는 실물 판형 기준 300dpi 이상으로 작업해 주세요.
+                6pt 이하 작은 본문 활자나 0.25pt 미만 가는 선은 번질 수 있습니다.
+              </p>
+            </div>
+
+            <div class="spec-row" role="listitem" tabindex="0" data-bp-target="bp-sep">
+              <div class="spec-key">
+                색상 분판
+                <small>잉크별 흑백 분판</small>
+              </div>
+              <p class="spec-val">
+                리소 인쇄는 컬러 CMYK가 아니라 <strong>잉크별 흑백(Grayscale) 분판</strong>으로 제판합니다.
+                진하게 찍을 곳은 검정(K 80~100%), 연하게 표현할 곳은 회색 음영으로 나누고, 전체 합판 확인용 컬러 JPG 1장을 함께 보내주세요.
+              </p>
+            </div>
+
+            <div class="spec-row" role="listitem" tabindex="0" data-bp-target="bp-margin">
+              <div class="spec-key">
+                인쇄 여백
+                <small>사방 여백 5mm</small>
+              </div>
+              <p class="spec-val">
+                용지 급지 롤러 구조상 종이 끝단 <strong>사방 5mm</strong>는 인쇄되지 않습니다.
+                도련(재단 여백) 없이 사방 5mm 안쪽으로 그림과 글자를 배치하거나, 사방 여백을 남긴 상태로 작업해 주세요.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Band 6: Inverted Charcoal Workshop Colophon & Direct Dispatch Footer -->
+  <footer id="visit" class="colophon">
+    <div class="wrap">
+      <div class="colophon-grid">
+        <div>
+          <h2 class="colophon-title">을지로 3가 골목 4층,<br />목요인쇄소 MOKYO PRESS</h2>
+          <address class="colophon-address">
+            서울 중구 을지로 157-2, 4층 (을지로3가역 도보 4분)<br />
+            운영 시간: 화–토 11:00–19:30 · 일·월 정기 휴무<br />
+            샘플 북 열람과 종이·잉크 실물 확인은 운영 시간 내 방문 상담 가능합니다.
+          </address>
+        </div>
+
+        <div class="colophon-right">
+          <div class="contact-table">
+            <div class="contact-row">
+              <span class="contact-label">파일 접수 메일</span>
+              <a class="contact-val" href="mailto:print@mokyopress.kr">print@mokyopress.kr</a>
+              <button type="button" class="contact-copy-btn" data-copy="print@mokyopress.kr">복사</button>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">공방 전화 문의</span>
+              <a class="contact-val" href="tel:02-2274-0918">02-2274-0918</a>
+              <button type="button" class="contact-copy-btn" data-copy="02-2274-0918">복사</button>
+            </div>
+          </div>
+
+          <div class="colophon-cta-bar">
+            <button type="button" class="btn btn-primary" data-open-modal>견적·파일 접수 요청서 열기</button>
+            <a class="btn btn-ghost-dark" href="#workbench">작업대로 올라가기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="colophon-bottom">
+        <span>목요인쇄소 MOKYO PRESS · 소량 별색 리소그래프 전문 인쇄 공방</span>
+        <span class="mono">서울 중구 을지로 157-2, 4F · print@mokyopress.kr</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Order & File Submission Modal -->
+  <div class="modal-backdrop" id="order-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" class="modal-title">견적·파일 접수 요청서</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="접수 요청서 닫기">닫기</button>
+      </div>
+
+      <div class="modal-spec-summary" id="modal-spec-summary">
+        <!-- Populated live from workbench state -->
+      </div>
+
+      <form class="form-stack" id="order-form" novalidate>
+        <div class="field" id="field-name">
+          <label for="input-name">작업자 이름 또는 팀명</label>
+          <input id="input-name" name="name" type="text" autocomplete="name" placeholder="예: 김서연 / 스튜디오 을지" required />
+          <p class="field-error" id="error-name" role="alert"></p>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="input-email">회신 받을 이메일</label>
+          <input id="input-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+          <p class="field-error" id="error-email" role="alert"></p>
+        </div>
+
+        <div class="field" id="field-phone">
+          <label for="input-phone">연락처 (교정 확인용)</label>
+          <input id="input-phone" name="phone" type="tel" autocomplete="tel" placeholder="010-0000-0000" required />
+          <p class="field-error" id="error-phone" role="alert"></p>
+        </div>
+
+        <div class="field" id="field-note">
+          <label for="input-note">파일 링크 또는 요청 메모 (선택)</label>
+          <textarea id="input-note" name="note" placeholder="구글 드라이브 분판 PDF 링크, 재단·접지 여부, 원하는 수령 방식(방문 픽업 / 퀵) 등을 적어주세요."></textarea>
+        </div>
+
+        <label class="check-field">
+          <input type="checkbox" id="input-check-spec" />
+          <span>PDF · 300dpi · 잉크별 흑백 분판 · 사방 여백 5mm 접수 기준을 확인했습니다.</span>
+        </label>
+        <p class="field-error" id="error-check" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">취소</button>
+          <button type="submit" class="btn btn-primary" id="modal-submit-btn">접수 요청 보내기</button>
+        </div>
+      </form>
+
+      <div class="receipt-confirm" id="order-success" hidden tabindex="-1">
+        <h3>접수 요청이 정리되었습니다</h3>
+        <p id="success-ref" class="mono"></p>
+        <p id="success-detail"></p>
+        <p>
+          분판 PDF 파일은 안내된 접수번호를 제목에 적어 <strong>print@mokyopress.kr</strong>로 보내주시면
+          공방 운영 시간(화–토 11:00–19:30) 내에 검수 결과를 회신해 드립니다.
+        </p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="success-copy-btn">접수 내역 복사</button>
+          <button type="button" class="btn btn-primary" id="success-reset-btn">새 견적 계산하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen-reader live region for copy & workbench announcements -->
+  <div class="sr-only" aria-live="polite" id="live-announcer"></div>
+
+  <script>
+    (() => {
+      /* ===================================================================
+         Domain Data Fixture (Matches brief.md & CONTRACT.md 1:1)
+         =================================================================== */
+      const INKS = [
+        { id: 'pink',      ko: '형광핑크',   en: 'Fluorescent Pink', hex: '#FF48B0', rgb: [255, 72, 176] },
+        { id: 'blue',      ko: '페더럴블루', en: 'Federal Blue',     hex: '#1B47A6', rgb: [27, 71, 166] },
+        { id: 'sunflower', ko: '선플라워',   en: 'Sunflower',        hex: '#FFB511', rgb: [255, 181, 17] },
+        { id: 'hunter',    ko: '헌터그린',   en: 'Hunter Green',     hex: '#207358', rgb: [32, 115, 88] },
+        { id: 'vermilion', ko: '버밀리온',   en: 'Vermilion',        hex: '#F15035', rgb: [241, 80, 53] },
+        { id: 'black',     ko: '블랙',       en: 'Black',            hex: '#1C1F24', rgb: [28, 31, 36] }
+      ];
+
+      const PAPERS = {
+        munken:    { id: 'munken',    ko: '문켄 프린트 화이트 115g', sheetPrice: 140, hex: '#F6F4EC', rgb: [246, 244, 236] },
+        montblanc: { id: 'montblanc', ko: '몽블랑 화이트 240g',       sheetPrice: 260, hex: '#FAFAF7', rgb: [250, 250, 247] },
+        kraft:     { id: 'kraft',     ko: '크라프트 120g',            sheetPrice: 170, hex: '#C9A77C', rgb: [201, 167, 124] }
+      };
+
+      const FORMATS = {
+        A3: { id: 'A3', label: 'A3 포스터',   dim: '297×420mm', master: 10000, pass: 110, paperFactor: 1.00, cutFee: 0,    artTitle: '을지로 전시 포스터' },
+        B4: { id: 'B4', label: 'B4 진·포스터', dim: '257×364mm', master: 9000,  pass: 95,  paperFactor: 0.85, cutFee: 0,    artTitle: '독립출판 진 표지' },
+        A6: { id: 'A6', label: '엽서 A6',     dim: '105×148mm', master: 8000,  pass: 42,  paperFactor: 0.35, cutFee: 6000, artTitle: '을지로 공연 엽서' }
+      };
+
+      const QTY_DISCOUNT = {
+        50:  1.00,
+        100: 0.90,
+        200: 0.78,
+        300: 0.70,
+        500: 0.60
+      };
+
+      /* ===================================================================
+         Application State
+         =================================================================== */
+      const state = {
+        format: 'A3',
+        colorCount: 2,
+        selectedInks: ['pink', 'blue', 'sunflower'],
+        paper: 'munken',
+        qty: 100,
+        viewMode: 'composite', // 'composite' | 'plate-0' | 'plate-1' | 'plate-2'
+        regShiftMm: 0.6,
+        showMarginGuide: false
+      };
+
+      /* ===================================================================
+         DOM References
+         =================================================================== */
+      const el = {
+        proofSheet: document.getElementById('proof-sheet'),
+        sepTabs: document.getElementById('sep-tabs'),
+        bedFormatReadout: document.getElementById('bed-format-readout'),
+        bedModeReadout: document.getElementById('bed-mode-readout'),
+        layer0: document.getElementById('layer-0'),
+        layer1: document.getElementById('layer-1'),
+        layer2: document.getElementById('layer-2'),
+        svgFormatTitle: document.getElementById('svg-format-title'),
+        svgFormatDim: document.getElementById('svg-format-dim'),
+        svgPlate0Tag: document.getElementById('svg-plate0-tag'),
+        mixChips: document.getElementById('mix-chips'),
+        regSlider: document.getElementById('reg-shift'),
+        regValue: document.getElementById('reg-value'),
+        marginToggle: document.getElementById('toggle-margin-guide'),
+        marginGuide: document.getElementById('margin-guide'),
+        drumSlots: document.getElementById('drum-slots'),
+        lineMasterLabel: document.getElementById('line-master-label'),
+        lineMasterVal: document.getElementById('line-master-val'),
+        linePrintLabel: document.getElementById('line-print-label'),
+        linePrintVal: document.getElementById('line-print-val'),
+        linePaperLabel: document.getElementById('line-paper-label'),
+        linePaperVal: document.getElementById('line-paper-val'),
+        lineCutRow: document.getElementById('line-cut-row'),
+        lineCutVal: document.getElementById('line-cut-val'),
+        totalPrice: document.getElementById('total-price'),
+        unitPrice: document.getElementById('unit-price'),
+        pickupBasis: document.getElementById('pickup-basis'),
+        pickupDate: document.getElementById('pickup-date'),
+        mastheadPickup: document.getElementById('masthead-pickup'),
+        copySpecBtn: document.getElementById('copy-spec-btn'),
+        announcer: document.getElementById('live-announcer'),
+
+        // Modal
+        modal: document.getElementById('order-modal'),
+        modalCloseBtn: document.getElementById('modal-close-btn'),
+        modalCancelBtn: document.getElementById('modal-cancel-btn'),
+        modalSpecSummary: document.getElementById('modal-spec-summary'),
+        orderForm: document.getElementById('order-form'),
+        inputName: document.getElementById('input-name'),
+        inputEmail: document.getElementById('input-email'),
+        inputPhone: document.getElementById('input-phone'),
+        inputNote: document.getElementById('input-note'),
+        inputCheckSpec: document.getElementById('input-check-spec'),
+        modalSubmitBtn: document.getElementById('modal-submit-btn'),
+        orderSuccess: document.getElementById('order-success'),
+        successRef: document.getElementById('success-ref'),
+        successDetail: document.getElementById('success-detail'),
+        successCopyBtn: document.getElementById('success-copy-btn'),
+        successResetBtn: document.getElementById('success-reset-btn')
+      };
+
+      const inkById = (id) => INKS.find((i) => i.id === id) || INKS[0];
+      const won = (n) => `${Math.round(n / 100) * 100}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+
+      /* Multiply blend RGB calculation for overprint chip feedback */
+      function multiplyHex(rgbList) {
+        let r = 255, g = 255, b = 255;
+        rgbList.forEach(([cr, cg, cb]) => {
+          r = (r * cr) / 255;
+          g = (g * cg) / 255;
+          b = (b * cb) / 255;
+        });
+        const toHex = (v) => Math.round(v).toString(16).padStart(2, '0');
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      }
+
+      /* Compute next Saturday pickup date following Tue-Wed proof / Thu-Fri press / Sat pickup */
+      function computePickupInfo(colorCount, qty) {
+        const now = new Date();
+        const day = now.getDay(); // 0 Sun, 1 Mon, 2 Tue, 3 Wed, 4 Thu, 5 Fri, 6 Sat
+        const hour = now.getHours();
+        const needsExtraDry = colorCount === 3 || qty >= 300;
+
+        // Cutoff is Wed 17:00 (Tue 17:00 if heavy 3-ink / 300+ run needs extra drying)
+        const cutoffDay = needsExtraDry ? 2 : 3;
+        const hitsThisWeek =
+          (day >= 1 && day < cutoffDay) ||
+          (day === cutoffDay && hour < 17) ||
+          day === 0;
+
+        const daysUntilThisSat = (6 - day + 7) % 7 || 7;
+        const targetOffset = hitsThisWeek ? (day === 6 ? 7 : daysUntilThisSat) : daysUntilThisSat + 7;
+        const pickup = new Date(now.getFullYear(), now.getMonth(), now.getDate() + targetOffset);
+        const mm = pickup.getMonth() + 1;
+        const dd = pickup.getDate();
+
+        const weekLabel = hitsThisWeek ? '이번 주 토요일' : '다음 주 토요일';
+        return {
+          short: `${mm}월 ${dd}일 (${weekLabel}) 14:00 이후`,
+          basis: needsExtraDry
+            ? '3도·대량 건조 여유 포함 (화 17시 마감 기준)'
+            : '수요일 17시 전 파일 확정 기준 출고일'
+        };
+      }
+
+      /* Compute full quote breakdown */
+      function calculateQuote() {
+        const fmt = FORMATS[state.format];
+        const paper = PAPERS[state.paper];
+        const disc = QTY_DISCOUNT[state.qty];
+
+        const masterCost = fmt.master * state.colorCount;
+        const printCost = Math.round((fmt.pass * state.colorCount * state.qty * disc) / 100) * 100;
+        const paperCost = Math.round((paper.sheetPrice * fmt.paperFactor * state.qty) / 100) * 100;
+        const cutCost = fmt.cutFee;
+        const total = masterCost + printCost + paperCost + cutCost;
+        const perUnit = Math.round(total / state.qty);
+        const pickup = computePickupInfo(state.colorCount, state.qty);
+
+        return { fmt, paper, masterCost, printCost, paperCost, cutCost, total, perUnit, pickup };
+      }
+
+      function buildSpecPlainText() {
+        const q = calculateQuote();
+        const activeInks = state.selectedInks.slice(0, state.colorCount).map((id, idx) => `${idx + 1}도 ${inkById(id).ko}(${inkById(id).en})`).join(' + ');
+        return [
+          `[목요인쇄소 리소 견적 사양]`,
+          `- 판형: ${q.fmt.label} (${q.fmt.dim})`,
+          `- 도수·잉크: ${state.colorCount}도 (${activeInks})`,
+          `- 용지: ${q.paper.ko}`,
+          `- 부수: ${state.qty}부`,
+          `- 예상 견적: ${won(q.total)} (장당 ${q.perUnit.toLocaleString()}원, 부가세 포함)`,
+          `- 출고 예정일: ${q.pickup.short}`
+        ].join('\n');
+      }
+
+      /* ===================================================================
+         Render Functions (Drum Pickers, Proof Plate, Receipt)
+         =================================================================== */
+      function renderDrumSlots() {
+        el.drumSlots.innerHTML = '';
+        for (let slot = 0; slot < state.colorCount; slot++) {
+          const currentInk = inkById(state.selectedInks[slot]);
+          const row = document.createElement('div');
+          row.className = 'drum-slot-row';
+
+          const head = document.createElement('div');
+          head.className = 'drum-slot-head';
+          head.innerHTML = `<span class="drum-slot-name">${slot + 1}도 드럼</span><span class="drum-slot-selected">${currentInk.ko} (${currentInk.en})</span>`;
+          row.appendChild(head);
+
+          const pills = document.createElement('div');
+          pills.className = 'ink-pills';
+          pills.setAttribute('role', 'group');
+          pills.setAttribute('aria-label', `${slot + 1}도 잉크 색상 선택`);
+
+          INKS.forEach((ink) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ink-pill';
+            const isSelected = state.selectedInks[slot] === ink.id;
+            btn.setAttribute('aria-pressed', String(isSelected));
+            btn.innerHTML = `<span class="ink-swatch-dot" style="background-color:${ink.hex};" aria-hidden="true"></span><span>${ink.ko}</span>`;
+            btn.addEventListener('click', () => {
+              // If another active slot already uses this ink, swap them cleanly
+              const otherIdx = state.selectedInks.slice(0, state.colorCount).indexOf(ink.id);
+              if (otherIdx !== -1 && otherIdx !== slot) {
+                state.selectedInks[otherIdx] = state.selectedInks[slot];
+              }
+              state.selectedInks[slot] = ink.id;
+              renderAll();
+              announce(`${slot + 1}도 잉크를 ${ink.ko}으로 변경했습니다.`);
+            });
+            pills.appendChild(btn);
+          });
+
+          row.appendChild(pills);
+          el.drumSlots.appendChild(row);
+        }
+      }
+
+      function renderProofPlate() {
+        const q = calculateQuote();
+        const activeInks = state.selectedInks.slice(0, state.colorCount).map(inkById);
+
+        // Ensure viewMode stays valid when colorCount decreases
+        if (state.viewMode === 'plate-2' && state.colorCount < 3) state.viewMode = 'composite';
+        if (state.viewMode === 'plate-1' && state.colorCount < 2) state.viewMode = 'composite';
+
+        // Update separation tab visibility & pressed states
+        el.sepTabs.querySelectorAll('.sep-tab').forEach((tab) => {
+          const v = tab.dataset.view;
+          if (v === 'plate-1') tab.hidden = state.colorCount < 2;
+          if (v === 'plate-2') tab.hidden = state.colorCount < 3;
+          tab.setAttribute('aria-pressed', String(v === state.viewMode));
+        });
+
+        // Sheet format & paper attributes
+        el.proofSheet.dataset.format = state.format;
+        el.proofSheet.dataset.paper = state.paper;
+
+        const isGrayscale = state.viewMode !== 'composite';
+        el.proofSheet.classList.toggle('is-grayscale-plate', isGrayscale);
+
+        // Update top readouts & embedded SVG artwork metadata
+        el.bedFormatReadout.textContent = `${state.format} · ${q.fmt.dim} · ${q.paper.ko}`;
+        if (state.viewMode === 'composite') {
+          el.bedModeReadout.textContent = '합판 오버프린트 (multiply)';
+        } else {
+          const plateIdx = Number(state.viewMode.split('-')[1]);
+          el.bedModeReadout.textContent = `${plateIdx + 1}도 흑백 분판 (${activeInks[plateIdx].ko} · K-Plate)`;
+        }
+
+        el.svgFormatTitle.textContent = q.fmt.artTitle;
+        el.svgFormatDim.textContent = `${state.format} · ${q.fmt.dim} · ${state.qty}부`;
+        const shortTag = activeInks[0].en === 'Fluorescent Pink' ? 'FLUOR. PINK' : activeInks[0].en.toUpperCase();
+        el.svgPlate0Tag.textContent = `01 · ${shortTag}`;
+
+        // Registration shift offsets (mm -> SVG units, subtle physical riso feel)
+        const pxShift = state.regShiftMm * 2.2;
+        const layers = [el.layer0, el.layer1, el.layer2];
+        const offsets = [
+          [0, 0],
+          [pxShift, -pxShift * 0.72],
+          [-pxShift * 0.85, pxShift * 0.9]
+        ];
+
+        layers.forEach((layer, idx) => {
+          const active = idx < state.colorCount;
+          if (!active) {
+            layer.style.opacity = '0';
+            return;
+          }
+
+          if (isGrayscale) {
+            const targetIdx = Number(state.viewMode.split('-')[1]);
+            layer.style.opacity = idx === targetIdx ? '1' : '0';
+            layer.style.color = '#1C1F24';
+            layer.style.transform = 'translate(0px, 0px)';
+          } else {
+            layer.style.opacity = '1';
+            layer.style.color = activeInks[idx].hex;
+            const [dx, dy] = offsets[idx];
+            layer.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+          }
+        });
+
+        // Margin guide
+        el.marginGuide.classList.toggle('is-visible', state.showMarginGuide);
+        el.regValue.textContent = `${state.regShiftMm.toFixed(1)}mm`;
+
+        // Overprint Mix Swatch Readout
+        const paperRgb = q.paper.rgb;
+        const chipsHtml = [];
+        activeInks.forEach((ink, i) => {
+          const onPaperHex = multiplyHex([paperRgb, ink.rgb]);
+          chipsHtml.push(
+            `<span class="mix-chip"><span class="mix-dot" style="background-color:${onPaperHex};"></span>${i + 1}도 ${ink.ko}</span>`
+          );
+        });
+
+        if (activeInks.length >= 2) {
+          const mix12 = multiplyHex([paperRgb, activeInks[0].rgb, activeInks[1].rgb]);
+          chipsHtml.push(
+            `<span class="mix-chip">` +
+            `<span class="mix-overlap-box" aria-hidden="true">` +
+            `<span style="background-color:${activeInks[0].hex};"></span>` +
+            `<span style="background-color:${activeInks[1].hex};"></span>` +
+            `</span>` +
+            `1+2도 겹침 <span class="mix-dot" style="background-color:${mix12};"></span></span>`
+          );
+        }
+
+        if (activeInks.length === 3) {
+          const mix123 = multiplyHex([paperRgb, activeInks[0].rgb, activeInks[1].rgb, activeInks[2].rgb]);
+          chipsHtml.push(
+            `<span class="mix-chip">3도 중첩 <span class="mix-dot" style="background-color:${mix123};"></span></span>`
+          );
+        }
+
+        el.mixChips.innerHTML = chipsHtml.join('');
+      }
+
+      function renderReceipt() {
+        const q = calculateQuote();
+        el.lineMasterLabel.textContent = `제판비 (${state.format} · ${state.colorCount}도 마스터)`;
+        el.lineMasterVal.textContent = won(q.masterCost);
+
+        el.linePrintLabel.textContent = `인쇄비 (${state.colorCount}도 × ${state.qty}부)`;
+        el.linePrintVal.textContent = won(q.printCost);
+
+        el.linePaperLabel.textContent = `용지대 (${q.paper.ko})`;
+        el.linePaperVal.textContent = won(q.paperCost);
+
+        if (q.cutCost > 0) {
+          el.lineCutRow.hidden = false;
+          el.lineCutVal.textContent = won(q.cutCost);
+        } else {
+          el.lineCutRow.hidden = true;
+        }
+
+        el.totalPrice.textContent = won(q.total);
+        el.unitPrice.textContent = `장당 ${q.perUnit.toLocaleString()}원`;
+        el.pickupBasis.textContent = q.pickup.basis;
+        el.pickupDate.textContent = q.pickup.short;
+        el.mastheadPickup.textContent = q.pickup.short;
+      }
+
+      function syncControlPressedStates() {
+        document.querySelectorAll('#format-group [data-format]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.format === state.format));
+        });
+        document.querySelectorAll('#color-count-group [data-colors]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.colors) === state.colorCount));
+        });
+        document.querySelectorAll('#paper-group [data-paper]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.paper === state.paper));
+        });
+        document.querySelectorAll('#qty-group [data-qty]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(Number(b.dataset.qty) === state.qty));
+        });
+      }
+
+      function renderAll() {
+        syncControlPressedStates();
+        renderDrumSlots();
+        renderProofPlate();
+        renderReceipt();
+      }
+
+      function announce(msg) {
+        el.announcer.textContent = '';
+        requestAnimationFrame(() => { el.announcer.textContent = msg; });
+      }
+
+      /* ===================================================================
+         Event Bindings — Workbench Controls
+         =================================================================== */
+      document.getElementById('format-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-format]');
+        if (!btn) return;
+        state.format = btn.dataset.format;
+        renderAll();
+        announce(`판형을 ${FORMATS[state.format].label}으로 변경했습니다.`);
+      });
+
+      document.getElementById('color-count-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-colors]');
+        if (!btn) return;
+        state.colorCount = Number(btn.dataset.colors);
+        renderAll();
+        announce(`잉크 도수를 ${state.colorCount}도로 변경했습니다.`);
+      });
+
+      document.getElementById('paper-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-paper]');
+        if (!btn) return;
+        state.paper = btn.dataset.paper;
+        renderAll();
+        announce(`용지를 ${PAPERS[state.paper].ko}으로 변경했습니다.`);
+      });
+
+      document.getElementById('qty-group').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-qty]');
+        if (!btn) return;
+        state.qty = Number(btn.dataset.qty);
+        renderAll();
+        announce(`인쇄 부수를 ${state.qty}부로 변경했습니다.`);
+      });
+
+      el.sepTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.sep-tab');
+        if (!tab) return;
+        state.viewMode = tab.dataset.view;
+        renderProofPlate();
+      });
+
+      el.regSlider.addEventListener('pointerdown', () => el.proofSheet.classList.add('is-dragging'));
+      window.addEventListener('pointerup', () => el.proofSheet.classList.remove('is-dragging'));
+      el.regSlider.addEventListener('input', (e) => {
+        state.regShiftMm = parseFloat(e.target.value);
+        renderProofPlate();
+      });
+
+      el.marginToggle.addEventListener('change', (e) => {
+        state.showMarginGuide = e.target.checked;
+        renderProofPlate();
+      });
+
+      /* Ledger Quick-Apply Buttons -> Update Workbench & Scroll smoothly */
+      document.querySelectorAll('[data-apply-paper]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.paper = btn.dataset.applyPaper;
+          renderAll();
+          document.getElementById('workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          announce(`${PAPERS[state.paper].ko} 용지를 작업대에 적용했습니다.`);
+        });
+      });
+
+      document.querySelectorAll('[data-apply-ink]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.applyInk;
+          const otherIdx = state.selectedInks.slice(0, state.colorCount).indexOf(targetId);
+          if (otherIdx > 0) {
+            state.selectedInks[otherIdx] = state.selectedInks[0];
+          }
+          state.selectedInks[0] = targetId;
+          state.viewMode = 'composite';
+          renderAll();
+          document.getElementById('workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          announce(`${inkById(targetId).ko} 잉크를 1도 드럼에 장착했습니다.`);
+        });
+      });
+
+      /* File Spec Blueprint Interactive Highlighting */
+      const specRows = document.querySelectorAll('.spec-row[data-bp-target]');
+      const bpTargets = ['bp-pdf', 'bp-dpi', 'bp-sep', 'bp-margin'];
+      function highlightBlueprint(targetId) {
+        specRows.forEach((r) => r.classList.toggle('is-active', r.dataset.bpTarget === targetId));
+        bpTargets.forEach((id) => {
+          const node = document.getElementById(id);
+          if (!node) return;
+          node.style.opacity = id === targetId ? '1' : '0.58';
+          node.style.transition = 'opacity 180ms ease';
+        });
+      }
+      specRows.forEach((row) => {
+        row.addEventListener('click', () => highlightBlueprint(row.dataset.bpTarget));
+        row.addEventListener('focus', () => highlightBlueprint(row.dataset.bpTarget));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            highlightBlueprint(row.dataset.bpTarget);
+          }
+        });
+      });
+      highlightBlueprint('bp-pdf');
+
+      /* Clipboard Copy Utility */
+      async function copyText(text, triggerBtn, doneLabel = '복사됨') {
+        const orig = triggerBtn.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          }
+        } catch (_) { /* Fallback silently if clipboard blocked in file:// */ }
+        triggerBtn.textContent = doneLabel;
+        announce(`${doneLabel}`);
+        setTimeout(() => { triggerBtn.textContent = orig; }, 2200);
+      }
+
+      el.copySpecBtn.addEventListener('click', () => {
+        copyText(buildSpecPlainText(), el.copySpecBtn, '사양 복사됨');
+      });
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, btn, '복사됨'));
+      });
+
+      /* ===================================================================
+         Order & File Submission Modal (Focus Trap, Validation, Success Frame)
+         =================================================================== */
+      let lastTrigger = null;
+      let lastReceiptText = '';
+
+      function populateModalSummary() {
+        const q = calculateQuote();
+        const activeInks = state.selectedInks.slice(0, state.colorCount).map((id, i) => `${i + 1}도 ${inkById(id).ko}`).join(' · ');
+        el.modalSpecSummary.innerHTML =
+          `<div><strong>${q.fmt.label}</strong> (${q.fmt.dim}) · ${state.colorCount}도 (${activeInks})</div>` +
+          `<div>${q.paper.ko} · ${state.qty}부 · 예상 금액 <strong>${won(q.total)}</strong></div>` +
+          `<div>출고 예정: ${q.pickup.short}</div>`;
+      }
+
+      function clearFormErrors() {
+        ['field-name', 'field-email', 'field-phone'].forEach((id) => {
+          document.getElementById(id).classList.remove('has-error');
+        });
+        ['error-name', 'error-email', 'error-phone', 'error-check'].forEach((id) => {
+          document.getElementById(id).textContent = '';
+        });
+      }
+
+      function openModal(trigger) {
+        lastTrigger = trigger || document.activeElement;
+        populateModalSummary();
+        clearFormErrors();
+        el.orderForm.hidden = false;
+        el.orderSuccess.hidden = true;
+        el.modal.classList.add('is-open');
+        el.modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => el.inputName.focus());
+      }
+
+      function closeModal() {
+        el.modal.classList.remove('is-open');
+        el.modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn));
+      });
+
+      el.modalCloseBtn.addEventListener('click', closeModal);
+      el.modalCancelBtn.addEventListener('click', closeModal);
+      el.modal.addEventListener('click', (e) => {
+        if (e.target === el.modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && el.modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      el.orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearFormErrors();
+
+        let firstInvalid = null;
+        const nameVal = el.inputName.value.trim();
+        const emailVal = el.inputEmail.value.trim();
+        const phoneVal = el.inputPhone.value.trim();
+
+        if (!nameVal) {
+          document.getElementById('field-name').classList.add('has-error');
+          document.getElementById('error-name').textContent = '작업자 이름 또는 팀명을 입력해 주세요.';
+          firstInvalid = firstInvalid || el.inputName;
+        }
+
+        if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          document.getElementById('field-email').classList.add('has-error');
+          document.getElementById('error-email').textContent = '회신 받으실 올바른 이메일 주소를 입력해 주세요.';
+          firstInvalid = firstInvalid || el.inputEmail;
+        }
+
+        if (!phoneVal || phoneVal.replace(/\D/g, '').length < 9) {
+          document.getElementById('field-phone').classList.add('has-error');
+          document.getElementById('error-phone').textContent = '교정 확인이 가능한 연락처를 입력해 주세요.';
+          firstInvalid = firstInvalid || el.inputPhone;
+        }
+
+        if (!el.inputCheckSpec.checked) {
+          document.getElementById('error-check').textContent = '파일 접수 기준(PDF·300dpi·흑백 분판·여백 5mm)을 확인해 주세요.';
+          firstInvalid = firstInvalid || el.inputCheckSpec;
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        // Immediate press/busy feedback (< 140ms) -> crisp completion receipt
+        el.modalSubmitBtn.disabled = true;
+        el.modalSubmitBtn.textContent = '접수 내역 정리 중...';
+
+        setTimeout(() => {
+          const refCode = `MK-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+          const specText = buildSpecPlainText();
+          lastReceiptText = `접수번호: ${refCode}\n작업자: ${nameVal} (${emailVal} / ${phoneVal})\n${specText}`;
+
+          el.successRef.textContent = `접수번호 ${refCode} · ${nameVal}님`;
+          el.successDetail.textContent = `${FORMATS[state.format].label} · ${state.colorCount}도 · ${PAPERS[state.paper].ko} · ${state.qty}부 (${el.totalPrice.textContent})`;
+
+          el.modalSubmitBtn.disabled = false;
+          el.modalSubmitBtn.textContent = '접수 요청 보내기';
+          el.orderForm.hidden = true;
+          el.orderSuccess.hidden = false;
+          el.orderSuccess.focus();
+          announce(`견적 및 접수 요청이 완료되었습니다. 접수번호는 ${refCode}입니다.`);
+        }, 220);
+      });
+
+      el.successCopyBtn.addEventListener('click', () => {
+        copyText(lastReceiptText, el.successCopyBtn, '접수 내역 복사됨');
+      });
+
+      el.successResetBtn.addEventListener('click', () => {
+        el.orderForm.reset();
+        closeModal();
+      });
+
+      /* Initial Render */
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

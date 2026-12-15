@@ -1,0 +1,3730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARFA FIELD — Desert Spatial Sound &amp; Architecture Gathering | Oct 16–18, 2026</title>
+  <meta name="description" content="MARFA FIELD is an intimate 3-day spatial sound art, modular acoustics, and desert architecture gathering taking place October 16–18, 2026 in Marfa, Texas. Strictly limited to 400 passes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sand: #F3EFE7;
+      --bg-sand-alt: #EAE4D8;
+      --bg-card: #F8F5EE;
+      --bg-obsidian: #151412;
+      --bg-obsidian-card: #1D1B18;
+      --bg-obsidian-elev: #25221E;
+
+      --ink: #171513;
+      --ink-muted: #58534B;
+      --ink-subtle: #7A7368;
+      --ink-light: #F2ECE1;
+      --ink-light-muted: #A9A093;
+
+      --terracotta: #A84A2A;
+      --terracotta-hover: #8E3D21;
+      --terracotta-glow: #D4724E;
+      --sage: #586357;
+
+      --line: rgba(23, 21, 19, 0.14);
+      --line-strong: rgba(23, 21, 19, 0.28);
+      --line-dark: rgba(242, 236, 225, 0.14);
+      --line-dark-strong: rgba(242, 236, 225, 0.28);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --container-max: 1320px;
+      --pad-x: clamp(1.25rem, 4vw, 3.25rem);
+      --radius: 2px;
+      --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-sand);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(243, 239, 231, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .brand-meta {
+        display: inline-block;
+      }
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 2.1rem;
+    }
+
+    @media (min-width: 820px) {
+      .nav-desktop {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--transition);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--terracotta);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius);
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg-sand);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .btn-terracotta {
+      background: var(--terracotta);
+      color: #FFFBF6;
+      border: 1px solid var(--terracotta);
+    }
+
+    .btn-terracotta:hover {
+      background: var(--terracotta-hover);
+      border-color: var(--terracotta-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(23, 21, 19, 0.04);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--ink-light);
+      border: 1px solid var(--line-dark-strong);
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--terracotta-glow);
+      color: #fff;
+      background: rgba(212, 114, 78, 0.12);
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.68rem;
+    }
+
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-menu-btn {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--bg-sand);
+      padding: 1.25rem var(--pad-x) 1.5rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .mobile-drawer-links a {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-block: 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: linear-gradient(180deg, #EFEAE0 0%, #F3EFE7 55%, #EBE4D7 100%);
+    }
+
+    .hero-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+
+    #heroCanvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding-top: clamp(3.5rem, 8vw, 6.5rem);
+      padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: clamp(2rem, 5vw, 3.75rem);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      display: inline-block;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: end;
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(3.4rem, 10.5vw, 8.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--terracotta);
+    }
+
+    .hero-subtitle {
+      margin-top: 1.4rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      font-weight: 400;
+      line-height: 1.28;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-left: none;
+      padding-left: 0;
+    }
+
+    @media (min-width: 980px) {
+      .hero-aside {
+        border-left: 1px solid var(--line);
+        padding-left: 2.25rem;
+      }
+    }
+
+    .hero-lead {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      margin-top: clamp(2.5rem, 6vw, 4.5rem);
+      padding-top: 1.35rem;
+      gap: 1.25rem 1.5rem;
+    }
+
+    @media (min-width: 760px) {
+      .hero-telemetry {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .telemetry-item {
+      min-width: 0;
+    }
+
+    .telemetry-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 0.3rem;
+    }
+
+    .telemetry-value {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ================= SECTION CHROME ================= */
+    .section {
+      padding-block: clamp(4rem, 8vw, 6.75rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-dark {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .section-alt {
+      background: var(--bg-sand-alt);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem 2.5rem;
+      align-items: end;
+      margin-bottom: clamp(2.25rem, 5vw, 3.75rem);
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-dark .section-header {
+      border-bottom-color: var(--line-dark);
+    }
+
+    @media (min-width: 860px) {
+      .section-header {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .section-dark .section-index {
+      color: var(--terracotta-glow);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.3rem, 5vw, 3.85rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .section-dark .section-desc {
+      color: var(--ink-light-muted);
+    }
+
+    /* ================= PAVILIONS ================= */
+    .pavilions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 780px) {
+      .pavilions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pavilion-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      min-width: 0;
+    }
+
+    .pavilion-card:hover {
+      border-color: var(--line-strong);
+      box-shadow: 0 14px 36px rgba(23, 21, 19, 0.05);
+    }
+
+    .pavilion-card.is-playing {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 1px var(--terracotta);
+    }
+
+    .pavilion-blueprint {
+      position: relative;
+      background: #EDE7DB;
+      border-bottom: 1px solid var(--line);
+      padding: 1.35rem 1.5rem;
+      aspect-ratio: 16 / 8.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pavilion-blueprint svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .blueprint-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .blueprint-rt {
+      position: absolute;
+      top: 0.85rem;
+      right: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      background: rgba(248, 245, 238, 0.88);
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--line);
+    }
+
+    .pavilion-body {
+      padding: 1.5rem 1.5rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 1rem;
+    }
+
+    .pavilion-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pavilion-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .pavilion-cap {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-subtle);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .pavilion-summary {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .pavilion-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+    }
+
+    .spec-k {
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .spec-v {
+      color: var(--ink);
+    }
+
+    .pavilion-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-top: 0.85rem;
+      margin-top: auto;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ================= PROGRAM & ACOUSTIC PREVIEW (DARK SECTION) ================= */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 960px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .filter-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+      margin-right: 0.4rem;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.85rem;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-light-muted);
+      border-radius: var(--radius);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--line-dark-strong);
+      color: var(--ink-light);
+    }
+
+    .filter-btn.is-active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #FFFBF6;
+    }
+
+    .program-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1020px) {
+      .program-layout {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      }
+    }
+
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .session-empty {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--ink-light-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .session-row {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr) auto;
+      gap: 0.6rem 1.1rem;
+      align-items: center;
+      padding: 1.2rem 1rem;
+      border-bottom: 1px solid var(--line-dark);
+      transition: background-color var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .session-row:hover {
+      background: rgba(242, 236, 225, 0.04);
+    }
+
+    .session-row.is-selected {
+      background: var(--bg-obsidian-card);
+      box-shadow: inset 3px 0 0 var(--terracotta-glow);
+    }
+
+    @media (max-width: 540px) {
+      .session-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 1.05rem 0.75rem;
+      }
+    }
+
+    .session-time-col {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light-muted);
+      line-height: 1.45;
+    }
+
+    .session-day-tag {
+      display: block;
+      font-size: 0.63rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta-glow);
+    }
+
+    @media (max-width: 540px) {
+      .session-time-col {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 0.75rem;
+        align-items: baseline;
+      }
+    }
+
+    .session-main-col {
+      min-width: 0;
+    }
+
+    .session-artist {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .session-meta-line {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-light-muted);
+      letter-spacing: 0.05em;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .session-indicator {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .session-row.is-selected .session-indicator {
+      color: var(--terracotta-glow);
+    }
+
+    .playing-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .playing-bars span {
+      width: 2px;
+      background: var(--terracotta-glow);
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+
+    .playing-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+    .playing-bars span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+    .playing-bars span:nth-child(3) { height: 7px; animation-delay: 0.4s; }
+
+    @keyframes eqPulse {
+      from { transform: scaleY(0.35); }
+      to { transform: scaleY(1); }
+    }
+
+    /* ================= ACOUSTIC INSPECTOR PANEL ================= */
+    .inspector-card {
+      background: var(--bg-obsidian-card);
+      border: 1px solid var(--line-dark);
+      padding: clamp(1.35rem, 3vw, 2rem);
+      position: sticky;
+      top: 90px;
+      min-width: 0;
+    }
+
+    .inspector-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta-glow);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .inspector-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.08;
+      color: var(--ink-light);
+      margin-bottom: 0.45rem;
+    }
+
+    .inspector-work {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink-light-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .inspector-notes {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: rgba(242, 236, 225, 0.84);
+      margin-bottom: 1.4rem;
+    }
+
+    .inspector-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 1rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 1.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+    }
+
+    .inspector-specs .spec-k {
+      color: var(--ink-light-muted);
+    }
+
+    .inspector-specs .spec-v {
+      color: var(--ink-light);
+    }
+
+    /* Web Audio Player Box */
+    .audio-console {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--line-dark-strong);
+      padding: 1.1rem;
+    }
+
+    .audio-console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .audio-console-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+    }
+
+    .audio-status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--line-dark);
+      color: var(--ink-light-muted);
+    }
+
+    .audio-status-badge.is-live {
+      border-color: var(--terracotta-glow);
+      color: var(--terracotta-glow);
+      background: rgba(212, 114, 78, 0.1);
+    }
+
+    .visualizer-wrap {
+      position: relative;
+      height: 76px;
+      background: #100F0D;
+      border: 1px solid var(--line-dark);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    #audioVisualizer {
+      width: 100%;
+      height: 100%;
+    }
+
+    .visualizer-caption {
+      position: absolute;
+      bottom: 5px;
+      left: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: rgba(169, 160, 147, 0.7);
+      pointer-events: none;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .audio-play-btn {
+      flex: 1 1 160px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      background: var(--terracotta);
+      color: #FFFBF6;
+      border: 1px solid var(--terracotta);
+      padding: 0.7rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      transition: background-color var(--transition);
+    }
+
+    .audio-play-btn:hover {
+      background: var(--terracotta-hover);
+    }
+
+    .audio-play-btn.is-active {
+      background: transparent;
+      border-color: var(--terracotta-glow);
+      color: var(--terracotta-glow);
+    }
+
+    .audio-play-btn.is-active:hover {
+      background: rgba(212, 114, 78, 0.12);
+    }
+
+    .audio-vol-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1 1 140px;
+    }
+
+    .audio-mute-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-dark-strong);
+      color: var(--ink-light);
+      flex-shrink: 0;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .audio-mute-btn:hover {
+      border-color: var(--terracotta-glow);
+      color: var(--terracotta-glow);
+    }
+
+    .audio-mute-btn.is-muted {
+      color: var(--ink-light-muted);
+      border-color: var(--line-dark);
+    }
+
+    .vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--line-dark-strong);
+      outline: none;
+    }
+
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      background: var(--terracotta-glow);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .vol-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      background: var(--terracotta-glow);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .vol-readout {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--ink-light-muted);
+      width: 34px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .audio-footnote {
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      line-height: 1.5;
+      color: var(--ink-light-muted);
+    }
+
+    /* ================= PASSES ================= */
+    .capacity-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .capacity-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .capacity-bar {
+      width: 140px;
+      height: 6px;
+      background: var(--bg-sand-alt);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .capacity-fill {
+      width: 78%;
+      height: 100%;
+      background: var(--terracotta);
+    }
+
+    .passes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .passes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .pass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 1.85rem 1.6rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color var(--transition), transform var(--transition);
+      min-width: 0;
+    }
+
+    .pass-card:hover {
+      border-color: var(--line-strong);
+    }
+
+    .pass-card.is-featured {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      border-color: var(--bg-obsidian);
+    }
+
+    .pass-card.is-selected {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 1px var(--terracotta);
+    }
+
+    .pass-tier-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pass-card.is-featured .pass-tier-tag {
+      color: var(--terracotta-glow);
+    }
+
+    .pass-name {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.6rem;
+    }
+
+    .pass-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pass-card.is-featured .pass-price-row {
+      border-bottom-color: var(--line-dark);
+    }
+
+    .pass-price {
+      font-family: var(--font-serif);
+      font-size: 2.85rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+
+    .pass-currency {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+      letter-spacing: 0.08em;
+    }
+
+    .pass-card.is-featured .pass-currency {
+      color: var(--ink-light-muted);
+    }
+
+    .pass-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .pass-card.is-featured .pass-features {
+      color: rgba(242, 236, 225, 0.82);
+    }
+
+    .pass-features li {
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.48;
+    }
+
+    .pass-features li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--terracotta);
+    }
+
+    .pass-card.is-featured .pass-features li::before {
+      color: var(--terracotta-glow);
+    }
+
+    .pass-quickbar {
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .quickbar-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 2rem;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-sand);
+    }
+
+    .qty-stepper button {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      transition: background-color var(--transition);
+    }
+
+    .qty-stepper button:hover {
+      background: rgba(23, 21, 19, 0.08);
+    }
+
+    .qty-stepper span {
+      min-width: 36px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* ================= FIELD NOTES ================= */
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    @media (min-width: 720px) {
+      .logistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .logistics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .logistics-cell {
+      padding: 1.8rem 1.5rem;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .logistics-num {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--terracotta);
+    }
+
+    .logistics-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .logistics-body {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .logistics-highlight {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .copy-chip {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+      transition: all var(--transition);
+    }
+
+    .copy-chip:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding-block: 3.5rem 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    @media (min-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--ink-light-muted);
+      max-width: 40ch;
+      line-height: 1.65;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--terracotta-glow);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-light-muted);
+    }
+
+    .footer-list a:hover {
+      color: var(--ink-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-top: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-light-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ================= FLOATING NOW PLAYING BAR ================= */
+    .now-playing-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 1.15rem;
+      transform: translateX(-50%) translateY(130%);
+      z-index: 95;
+      width: min(calc(100% - 2rem), 620px);
+      background: rgba(21, 20, 18, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--terracotta-glow);
+      color: var(--ink-light);
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .now-playing-bar.is-visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .np-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .np-text {
+      min-width: 0;
+    }
+
+    .np-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* ================= RESERVATION MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(16, 14, 12, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-sand);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      width: 100%;
+      max-width: 600px;
+      max-height: calc(100vh - 2rem);
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-card);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: var(--bg-sand);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 520px) {
+      .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--line-strong);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.9rem;
+      border-radius: var(--radius);
+      transition: border-color var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.85rem;
+      background: var(--bg-sand-alt);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .checkbox-field input {
+      margin-top: 0.22rem;
+      accent-color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .modal-total-box {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-error {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--terracotta);
+      min-height: 1.1rem;
+    }
+
+    .confirmation-box {
+      display: none;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .confirmation-box.is-visible {
+      display: flex;
+    }
+
+    .res-code-card {
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      padding: 1.5rem;
+      border: 1px solid var(--terracotta-glow);
+      text-align: center;
+    }
+
+    .res-code-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: 0.16em;
+      color: var(--terracotta-glow);
+      margin-block: 0.5rem 0.75rem;
+      font-weight: 500;
+    }
+
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .receipt-table td {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .receipt-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="MARFA FIELD home">
+        <span class="brand-title">Marfa Field</span>
+        <span class="brand-meta">OCT 16–18, 2026 · 30.3095° N, 104.0206° W</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="#pavilions" class="nav-link">Pavilions</a>
+        <a href="#program" class="nav-link">Program</a>
+        <a href="#passes" class="nav-link">Passes</a>
+        <a href="#field-notes" class="nav-link">Field Notes</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="headerReserveBtn">Reserve Pass</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="2" y1="5" x2="16" y2="5"></line>
+            <line x1="2" y1="9" x2="16" y2="9"></line>
+            <line x1="2" y1="13" x2="16" y2="13"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav class="mobile-drawer-links" aria-label="Mobile navigation">
+        <a href="#pavilions">01 / Pavilions</a>
+        <a href="#program">02 / 3-Day Program</a>
+        <a href="#passes">03 / Passes &amp; Allocation</a>
+        <a href="#field-notes">04 / Field Notes &amp; Logistics</a>
+      </nav>
+      <div class="mono" style="font-size: 0.68rem; color: var(--ink-muted);">
+        OCT 16–18, 2026 · MARFA, TEXAS · 400 PASSES ONLY
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="heroCanvas"></canvas>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-kicker-row">
+          <span>Chihuahuan Desert · 4,685 ft Elevation · Marfa, Texas</span>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            400 Passes Only · Allocation Open
+          </span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">MARFA<br /><em>FIELD</em></h1>
+            <p class="hero-subtitle">
+              Desert Spatial Sound &amp; Architecture Gathering
+            </p>
+          </div>
+
+          <div class="hero-aside">
+            <p class="hero-lead">
+              Over three autumn days in West Texas, four hundred listeners gather across four site-specific architectural pavilions—subterranean cast concrete, raw adobe timber, high-desert perimeter arrays, and late-night magnetic tape rooms—for ten commissioned works tuned directly to the Chihuahuan acoustics.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#program" class="btn btn-primary">Explore 3-Day Program</a>
+              <button type="button" class="btn btn-outline" id="heroReserveBtn">Reserve a Pass</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="telemetry-item">
+            <div class="telemetry-label">Dates</div>
+            <div class="telemetry-value">October 16–18, 2026</div>
+          </div>
+          <div class="telemetry-item">
+            <div class="telemetry-label">Coordinates</div>
+            <div class="telemetry-value">30.3095° N, 104.0206° W</div>
+          </div>
+          <div class="telemetry-item">
+            <div class="telemetry-label">Listening Architecture</div>
+            <div class="telemetry-value">4 Pavilions · 10 Sessions</div>
+          </div>
+          <div class="telemetry-item">
+            <div class="telemetry-label">Capacity</div>
+            <div class="telemetry-value">400 Passes Strictly</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAVILIONS ================= -->
+    <section class="section" id="pavilions">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / Architectural Listening Pavilions</span>
+            <h2 class="section-title">Four Instruments Built in Concrete, Earth &amp; Horizon</h2>
+          </div>
+          <p class="section-desc">
+            Every work on the MARFA FIELD program is composed or adapted for the exact reverberation time, structural geometry, and spatial speaker topography of its pavilion. Audition each room's acoustic signature or filter the schedule below.
+          </p>
+        </div>
+
+        <div class="pavilions-grid" id="pavilionsGrid">
+          <!-- Pavilion 1: Chinati Cistern -->
+          <article class="pavilion-card" data-pavilion-card="Chinati Cistern">
+            <div class="pavilion-blueprint">
+              <span class="blueprint-tag">PAVILION 01 · PLAN &amp; DECAY</span>
+              <span class="blueprint-rt">RT60 9.4s</span>
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural plan of Chinati Cistern 32-channel circular concrete chamber">
+                <g stroke="#171513" stroke-opacity="0.22" stroke-width="0.75">
+                  <line x1="20" y1="105" x2="400" y2="105" stroke-dasharray="3 4"/>
+                  <line x1="210" y1="16" x2="210" y2="194" stroke-dasharray="3 4"/>
+                </g>
+                <!-- Reverberation rings -->
+                <circle cx="210" cy="105" r="78" stroke="#171513" stroke-width="4.5" stroke-opacity="0.82"/>
+                <circle cx="210" cy="105" r="66" stroke="#A84A2A" stroke-width="1" stroke-dasharray="2 3"/>
+                <circle cx="210" cy="105" r="46" stroke="#A84A2A" stroke-width="0.85" stroke-opacity="0.65"/>
+                <circle cx="210" cy="105" r="24" stroke="#A84A2A" stroke-width="0.7" stroke-opacity="0.45"/>
+                <!-- 32 perimeter speaker ticks -->
+                <g stroke="#A84A2A" stroke-width="1.6">
+                  <circle cx="210" cy="105" r="71" stroke-dasharray="1.5 12.44" stroke-width="4"/>
+                </g>
+                <!-- Subterranean section elevation on right -->
+                <g stroke="#171513" stroke-opacity="0.55" stroke-width="1">
+                  <line x1="312" y1="68" x2="395" y2="68"/>
+                  <rect x="326" y="68" width="56" height="96" fill="#171513" fill-opacity="0.06"/>
+                  <line x1="326" y1="100" x2="382" y2="100" stroke-dasharray="2 2" stroke="#A84A2A"/>
+                </g>
+                <text x="326" y="59" font-family="IBM Plex Mono, monospace" font-size="8" fill="#58534B">GRADE ±0.0m</text>
+                <text x="326" y="177" font-family="IBM Plex Mono, monospace" font-size="8" fill="#58534B">-8.6m DEPTH</text>
+                <text x="30" y="182" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#58534B">32-CH SUBTERRANEAN RING</text>
+              </svg>
+            </div>
+            <div class="pavilion-body">
+              <div class="pavilion-title-row">
+                <h3 class="pavilion-name">Chinati Cistern</h3>
+                <span class="pavilion-cap">32-CHANNEL · SUBTERRANEAN</span>
+              </div>
+              <p class="pavilion-summary">
+                A 32-channel subterranean concrete cylinder with a 9.4-second natural decay. Cast-in-place curved walls transform single breath tones and percussive transients into suspended architectural standing waves.
+              </p>
+              <div class="pavilion-specs">
+                <div><span class="spec-k">Spatial Array</span><span class="spec-v">32-ch Ambisonic Ring</span></div>
+                <div><span class="spec-k">Natural Decay</span><span class="spec-v">9.4s RT60 Subterranean</span></div>
+                <div><span class="spec-k">Materiality</span><span class="spec-v">Poured Raw Concrete</span></div>
+                <div><span class="spec-k">Listening Mode</span><span class="spec-v">Concentric Seated Floor</span></div>
+              </div>
+              <div class="pavilion-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-filter-pavilion="Chinati Cistern">View Sessions (2)</button>
+                <button type="button" class="btn btn-primary btn-sm" data-audition-pavilion="Chinati Cistern">Audition Room Acoustics</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pavilion 2: Alamo Adobe Hall -->
+          <article class="pavilion-card" data-pavilion-card="Alamo Adobe Hall">
+            <div class="pavilion-blueprint">
+              <span class="blueprint-tag">PAVILION 02 · TIMBER &amp; EARTH SECTION</span>
+              <span class="blueprint-rt">UNAMPLIFIED</span>
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural cross-section of Alamo Adobe Hall showing unamplified acoustic reflection vectors">
+                <!-- Thick adobe walls -->
+                <rect x="64" y="64" width="16" height="106" fill="#171513" fill-opacity="0.78"/>
+                <rect x="340" y="64" width="16" height="106" fill="#171513" fill-opacity="0.78"/>
+                <line x1="42" y1="170" x2="378" y2="170" stroke="#171513" stroke-width="1.5"/>
+                <!-- Timber roof truss -->
+                <path d="M56 64 L210 26 L364 64 Z" stroke="#171513" stroke-width="1.5" fill="#171513" fill-opacity="0.04"/>
+                <line x1="80" y1="64" x2="340" y2="64" stroke="#171513" stroke-width="1.2"/>
+                <line x1="210" y1="26" x2="210" y2="64" stroke="#171513" stroke-width="1"/>
+                <line x1="145" y1="45" x2="145" y2="64" stroke="#171513" stroke-width="0.9"/>
+                <line x1="275" y1="45" x2="275" y2="64" stroke="#171513" stroke-width="0.9"/>
+                <!-- Natural acoustic ray reflections -->
+                <g stroke="#A84A2A" stroke-width="1" stroke-dasharray="3 3">
+                  <path d="M126 154 L210 66 L300 154"/>
+                  <path d="M126 154 L168 66 L246 154"/>
+                  <path d="M126 154 L298 154" stroke-dasharray="none" stroke-opacity="0.5"/>
+                </g>
+                <circle cx="126" cy="154" r="5" fill="#A84A2A"/>
+                <!-- Seating ticks -->
+                <g stroke="#171513" stroke-opacity="0.45" stroke-width="1.2">
+                  <line x1="215" y1="164" x2="215" y2="170"/>
+                  <line x1="235" y1="164" x2="235" y2="170"/>
+                  <line x1="255" y1="164" x2="255" y2="170"/>
+                  <line x1="275" y1="164" x2="275" y2="170"/>
+                  <line x1="295" y1="164" x2="295" y2="170"/>
+                  <line x1="315" y1="164" x2="315" y2="170"/>
+                </g>
+                <text x="64" y="189" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#58534B">24&quot; RAW ADOBE WALLS · DOUGLAS FIR TRUSSES · 2.1s WARM DECAY</text>
+              </svg>
+            </div>
+            <div class="pavilion-body">
+              <div class="pavilion-title-row">
+                <h3 class="pavilion-name">Alamo Adobe Hall</h3>
+                <span class="pavilion-cap">ACOUSTIC · UNAMPLIFIED</span>
+              </div>
+              <p class="pavilion-summary">
+                Unamplified timber and raw-earth acoustics tuned for strings, pipe organ, and brass. Two-foot-thick sun-dried adobe walls absorb harsh transients while Douglas fir trusses project luminous harmonic overtones.
+              </p>
+              <div class="pavilion-specs">
+                <div><span class="spec-k">Amplification</span><span class="spec-v">Zero PA · Pure Acoustic</span></div>
+                <div><span class="spec-k">Natural Decay</span><span class="spec-v">2.1s Warm Dry Timber</span></div>
+                <div><span class="spec-k">Instrumentation</span><span class="spec-v">Strings, Organ, Brass</span></div>
+                <div><span class="spec-k">Materiality</span><span class="spec-v">Raw Earth &amp; Fir Beams</span></div>
+              </div>
+              <div class="pavilion-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-filter-pavilion="Alamo Adobe Hall">View Sessions (3)</button>
+                <button type="button" class="btn btn-primary btn-sm" data-audition-pavilion="Alamo Adobe Hall">Audition Room Acoustics</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pavilion 3: Salt Mesa Array -->
+          <article class="pavilion-card" data-pavilion-card="Salt Mesa Array">
+            <div class="pavilion-blueprint">
+              <span class="blueprint-tag">PAVILION 03 · OPEN-AIR PERIMETER</span>
+              <span class="blueprint-rt">16-CH SOLAR</span>
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topographic diagram of Salt Mesa Array 16-speaker perimeter ring facing the Davis Mountains">
+                <!-- Davis Mountains silhouette -->
+                <path d="M18 74 L84 58 L138 66 L205 38 L254 54 L318 44 L365 62 L404 58" stroke="#171513" stroke-opacity="0.45" stroke-width="1.2"/>
+                <line x1="18" y1="74" x2="404" y2="74" stroke="#171513" stroke-opacity="0.2" stroke-dasharray="2 3"/>
+                <text x="206" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#58534B">DAVIS MOUNTAINS · NW HORIZON</text>
+                <!-- Perspective perimeter ring of 16 speakers -->
+                <ellipse cx="210" cy="134" rx="142" ry="42" stroke="#A84A2A" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <ellipse cx="210" cy="134" rx="92" ry="26" stroke="#171513" stroke-opacity="0.22" stroke-width="0.9"/>
+                <ellipse cx="210" cy="134" rx="44" ry="12" stroke="#171513" stroke-opacity="0.2" stroke-width="0.9"/>
+                <!-- 16 speaker nodes on ellipse -->
+                <g fill="#171513">
+                  <circle cx="352" cy="134" r="3"/><circle cx="341" cy="150" r="3"/><circle cx="310" cy="164" r="3"/><circle cx="264" cy="173" r="3"/>
+                  <circle cx="210" cy="176" r="3"/><circle cx="156" cy="173" r="3"/><circle cx="110" cy="164" r="3"/><circle cx="79" cy="150" r="3"/>
+                  <circle cx="68" cy="134" r="3"/><circle cx="79" cy="118" r="3"/><circle cx="110" cy="104" r="3"/><circle cx="156" cy="95" r="3"/>
+                  <circle cx="210" cy="92" r="3"/><circle cx="264" cy="95" r="3"/><circle cx="310" cy="104" r="3"/><circle cx="341" cy="118" r="3"/>
+                </g>
+                <text x="26" y="196" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#58534B">OFF-GRID SOLAR ARRAY · 60m DIAMETER · DUSK LISTENING</text>
+              </svg>
+            </div>
+            <div class="pavilion-body">
+              <div class="pavilion-title-row">
+                <h3 class="pavilion-name">Salt Mesa Array</h3>
+                <span class="pavilion-cap">OPEN-AIR · 16-SPEAKER RING</span>
+              </div>
+              <p class="pavilion-summary">
+                An open-air, solar-powered 16-speaker perimeter ring set directly on the alkali mesa facing the Davis Mountains at dusk. Sound travels unobstructed into the desert twilight with zero generator noise.
+              </p>
+              <div class="pavilion-specs">
+                <div><span class="spec-k">Spatial Array</span><span class="spec-v">16-Point Ring + 4 Subs</span></div>
+                <div><span class="spec-k">Acoustic Field</span><span class="spec-v">Free-Field Desert Dusk</span></div>
+                <div><span class="spec-k">Power System</span><span class="spec-v">Silent Solar Battery Bank</span></div>
+                <div><span class="spec-k">Orientation</span><span class="spec-v">312° NW Davis Mountains</span></div>
+              </div>
+              <div class="pavilion-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-filter-pavilion="Salt Mesa Array">View Sessions (3)</button>
+                <button type="button" class="btn btn-primary btn-sm" data-audition-pavilion="Salt Mesa Array">Audition Room Acoustics</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pavilion 4: Railhouse Studio -->
+          <article class="pavilion-card" data-pavilion-card="Railhouse Studio">
+            <div class="pavilion-blueprint">
+              <span class="blueprint-tag">PAVILION 04 · QUADRAPHONIC PLAN</span>
+              <span class="blueprint-rt">4-CH ANALOG</span>
+              <svg viewBox="0 0 420 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Floorplan of Railhouse Studio showing four corner quadraphonic speaker horns and central modular desk">
+                <!-- Rectangular railhouse shell -->
+                <rect x="76" y="42" width="268" height="126" stroke="#171513" stroke-width="2.2" fill="#171513" fill-opacity="0.04"/>
+                <!-- 4 corner quad speakers & dispersion cones -->
+                <g stroke="#A84A2A" stroke-width="1" stroke-dasharray="3 3" fill="#A84A2A" fill-opacity="0.06">
+                  <path d="M84 50 L185 88 L155 125 Z"/>
+                  <path d="M336 50 L235 88 L265 125 Z"/>
+                  <path d="M84 160 L185 122 L155 85 Z"/>
+                  <path d="M336 160 L235 122 L265 85 Z"/>
+                </g>
+                <rect x="80" y="46" width="12" height="12" fill="#171513"/>
+                <rect x="328" y="46" width="12" height="12" fill="#171513"/>
+                <rect x="80" y="152" width="12" height="12" fill="#171513"/>
+                <rect x="328" y="152" width="12" height="12" fill="#171513"/>
+                <!-- Central modular & tape island -->
+                <rect x="190" y="95" width="40" height="20" stroke="#171513" stroke-width="1.3" fill="#F8F5EE"/>
+                <circle cx="202" cy="105" r="4" stroke="#A84A2A" stroke-width="1.1"/>
+                <circle cx="218" cy="105" r="4" stroke="#A84A2A" stroke-width="1.1"/>
+                <text x="76" y="188" font-family="IBM Plex Mono, monospace" font-size="8.5" fill="#58534B">QUADRAPHONIC HORN CORNERS · REEL-TO-REEL &amp; MODULAR ISLAND</text>
+              </svg>
+            </div>
+            <div class="pavilion-body">
+              <div class="pavilion-title-row">
+                <h3 class="pavilion-name">Railhouse Studio</h3>
+                <span class="pavilion-cap">QUADRAPHONIC · LATE-NIGHT</span>
+              </div>
+              <p class="pavilion-summary">
+                A late-night quadraphonic modular synth and magnetic tape room housed inside a former 1924 freight railhouse. Tightly controlled 0.85s timber-and-steel acoustics deliver physical sub-bass and crisp spatial rotation.
+              </p>
+              <div class="pavilion-specs">
+                <div><span class="spec-k">Spatial Array</span><span class="spec-v">4-Corner Quad Horns</span></div>
+                <div><span class="spec-k">Natural Decay</span><span class="spec-v">0.85s Treated Steel</span></div>
+                <div><span class="spec-k">Signal Path</span><span class="spec-v">Modular &amp; 1/2&quot; Tape</span></div>
+                <div><span class="spec-k">Schedule Slot</span><span class="spec-v">Late-Night Immersion</span></div>
+              </div>
+              <div class="pavilion-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-filter-pavilion="Railhouse Studio">View Sessions (1)</button>
+                <button type="button" class="btn btn-primary btn-sm" data-audition-pavilion="Railhouse Studio">Audition Room Acoustics</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3-DAY PROGRAM & LIVE ACOUSTIC PREVIEW ================= -->
+    <section class="section section-dark" id="program">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / 3-Day Program &amp; Spatial Listening Preview</span>
+            <h2 class="section-title">October 16–18, 2026</h2>
+          </div>
+          <p class="section-desc">
+            Filter the ten commissioned sessions by day or architectural pavilion. Select any session to inspect its spatial arrangement and trigger a live Web Audio API acoustic study tuned to that room's resonant character.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Program filters">
+          <div class="filter-group" role="group" aria-label="Filter by day">
+            <span class="filter-group-label">Day</span>
+            <button type="button" class="filter-btn is-active" data-day-filter="ALL" aria-pressed="true">All (10)</button>
+            <button type="button" class="filter-btn" data-day-filter="FRI" aria-pressed="false">Fri · Oct 16</button>
+            <button type="button" class="filter-btn" data-day-filter="SAT" aria-pressed="false">Sat · Oct 17</button>
+            <button type="button" class="filter-btn" data-day-filter="SUN" aria-pressed="false">Sun · Oct 18</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter by pavilion">
+            <span class="filter-group-label">Pavilion</span>
+            <button type="button" class="filter-btn is-active" data-pavilion-filter="ALL" aria-pressed="true">All Venues</button>
+            <button type="button" class="filter-btn" data-pavilion-filter="Chinati Cistern" aria-pressed="false">Chinati Cistern</button>
+            <button type="button" class="filter-btn" data-pavilion-filter="Alamo Adobe Hall" aria-pressed="false">Alamo Adobe Hall</button>
+            <button type="button" class="filter-btn" data-pavilion-filter="Salt Mesa Array" aria-pressed="false">Salt Mesa Array</button>
+            <button type="button" class="filter-btn" data-pavilion-filter="Railhouse Studio" aria-pressed="false">Railhouse Studio</button>
+            <button type="button" class="filter-btn" data-pavilion-filter="Presidio Rim" aria-pressed="false">Presidio Rim</button>
+          </div>
+        </div>
+
+        <div class="program-layout">
+          <!-- Session List -->
+          <div class="session-list" id="sessionList" role="list" aria-label="Scheduled sessions">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Selected Session Acoustic Dossier & Live Web Audio Synth -->
+          <aside class="inspector-card" id="sessionInspector" aria-live="polite">
+            <div class="inspector-eyebrow">
+              <span id="inspDayTime">FRI, OCT 16 · 19:30</span>
+              <span id="inspPavilion">SALT MESA ARRAY</span>
+            </div>
+
+            <h3 class="inspector-title" id="inspArtist">Caterina Barbieri &amp; MFO</h3>
+            <p class="inspector-work" id="inspWork">Patterns of Consciousness — 16-Point Mesa Edition</p>
+            <p class="inspector-notes" id="inspNotes"></p>
+
+            <div class="inspector-specs">
+              <div><span class="spec-k">Spatial Array</span><span class="spec-v" id="inspArray"></span></div>
+              <div><span class="spec-k">Decay / Field</span><span class="spec-v" id="inspDecay"></span></div>
+              <div><span class="spec-k">Harmonic Center</span><span class="spec-v" id="inspTuning"></span></div>
+              <div><span class="spec-k">Environment</span><span class="spec-v" id="inspEnv"></span></div>
+            </div>
+
+            <!-- Interactive Web Audio API Preview -->
+            <div class="audio-console">
+              <div class="audio-console-head">
+                <span class="audio-console-label">Web Audio API · Live Acoustic Preview</span>
+                <span class="audio-status-badge" id="audioStatusBadge">Standby · Muted</span>
+              </div>
+
+              <div class="visualizer-wrap">
+                <canvas id="audioVisualizer"></canvas>
+                <span class="visualizer-caption" id="visualizerCaption">CLICK PLAY TO SYNTHESIZE PAVILION HARMONICS</span>
+              </div>
+
+              <div class="audio-controls-row">
+                <button type="button" class="audio-play-btn" id="audioPlayBtn" aria-pressed="false">
+                  <svg id="playIcon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <polygon points="2,1 11,6 2,11"></polygon>
+                  </svg>
+                  <span id="playBtnText">Play Acoustic Preview</span>
+                </button>
+
+                <div class="audio-vol-group">
+                  <button type="button" class="audio-mute-btn" id="audioMuteBtn" aria-label="Mute or unmute audio preview" aria-pressed="false" title="Mute / Unmute">
+                    <svg id="volIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="volIconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                      <line x1="23" y1="9" x2="17" y2="15"></line>
+                      <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                  </button>
+                  <label for="audioVolume" class="sr-only">Preview volume</label>
+                  <input type="range" id="audioVolume" class="vol-slider" min="0" max="100" value="68" />
+                  <span class="vol-readout" id="volReadout">68%</span>
+                </div>
+              </div>
+
+              <p class="audio-footnote">
+                Real-time browser synthesis modeling this pavilion's reverb tail, spatial modulation, and harmonic voicing. Headphones recommended; muted by default until triggered.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PASSES & RESERVATION ================= -->
+    <section class="section" id="passes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">03 / Pass Allocation</span>
+            <h2 class="section-title">Strictly Limited to 400 Listeners</h2>
+          </div>
+          <p class="section-desc">
+            Every pass covers all three days of MARFA FIELD. Attendance is permanently capped at 400 to preserve acoustic intimacy across the Chinati Cistern and Alamo Adobe Hall. No single-day door sales are issued.
+          </p>
+        </div>
+
+        <div class="capacity-banner">
+          <div>
+            <strong>2026 EDITION ALLOCATION</strong> · OCTOBER 16–18, 2026 · MARFA, TX
+          </div>
+          <div class="capacity-meter-wrap">
+            <span style="color: var(--ink-muted);">312 / 400 ALLOCATED</span>
+            <div class="capacity-bar" aria-hidden="true"><div class="capacity-fill"></div></div>
+            <span style="color: var(--terracotta); font-weight: 500;">88 PASSES REMAINING</span>
+          </div>
+        </div>
+
+        <div class="passes-grid" id="passesGrid">
+          <!-- Tier 1: Full Weekend Pass -->
+          <article class="pass-card is-selected" data-tier="weekend">
+            <div>
+              <div class="pass-tier-tag">
+                <span>TIER 01 · STANDARD</span>
+                <span>AVAILABLE</span>
+              </div>
+              <h3 class="pass-name">Full Weekend Pass</h3>
+              <div class="pass-price-row">
+                <span class="pass-price">$380</span>
+                <span class="pass-currency">USD · ALL 3 DAYS</span>
+              </div>
+              <ul class="pass-features">
+                <li>Admission to all 10 scheduled sessions across all four pavilions</li>
+                <li>Sunday 07:30 Dawn Field Recording Walk along Presidio Rim</li>
+                <li>Printed 64-page architectural &amp; acoustic program monograph</li>
+                <li>El Paso (ELP) attendee carpool &amp; desert transit directory</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary" data-select-tier="weekend" style="width:100%;">
+              Select Full Weekend — $380
+            </button>
+          </article>
+
+          <!-- Tier 2: Student / Artist Pass -->
+          <article class="pass-card" data-tier="student">
+            <div>
+              <div class="pass-tier-tag">
+                <span>TIER 02 · ACCESS</span>
+                <span>LIMITED QUOTA</span>
+              </div>
+              <h3 class="pass-name">Student / Artist Pass</h3>
+              <div class="pass-price-row">
+                <span class="pass-price">$195</span>
+                <span class="pass-currency">USD · ALL 3 DAYS</span>
+              </div>
+              <ul class="pass-features">
+                <li>Full 3-day listening access to every pavilion and dawn walk</li>
+                <li>Reserved for enrolled students, working sound artists, and architects</li>
+                <li>Printed architectural &amp; acoustic program monograph</li>
+                <li>Simple ID or practice verification upon check-in in Marfa</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline" data-select-tier="student" style="width:100%;">
+              Select Student / Artist — $195
+            </button>
+          </article>
+
+          <!-- Tier 3: Patron Archive Pass -->
+          <article class="pass-card is-featured" data-tier="patron">
+            <div>
+              <div class="pass-tier-tag">
+                <span>TIER 03 · EDITION OF 60</span>
+                <span>ARCHIVE EDITION</span>
+              </div>
+              <h3 class="pass-name">Patron Archive Pass</h3>
+              <div class="pass-price-row">
+                <span class="pass-price">$720</span>
+                <span class="pass-currency">USD · ALL 3 DAYS + 2xLP</span>
+              </div>
+              <ul class="pass-features">
+                <li><strong>Numbered double-LP desert field recording</strong> (180g archival vinyl, hand-stamped)</li>
+                <li>Reserved acoustic sweet-spot seating across all four pavilions</li>
+                <li>Friday 15:00 private architect's acoustic walk-through of Chinati Cistern</li>
+                <li>Direct patronage supporting commissioned artist residencies &amp; student passes</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-terracotta" data-select-tier="patron" style="width:100%;">
+              Select Patron Archive — $720
+            </button>
+          </article>
+        </div>
+
+        <!-- Interactive Pass Calculator & Reservation Trigger Bar -->
+        <div class="pass-quickbar" aria-live="polite">
+          <div class="quickbar-summary">
+            <div>
+              <div class="telemetry-label">Selected Pass</div>
+              <div class="telemetry-value" id="qbTierName">Full Weekend Pass ($380)</div>
+            </div>
+
+            <div>
+              <div class="telemetry-label">Quantity</div>
+              <div class="qty-stepper">
+                <button type="button" id="qbDec" aria-label="Decrease pass quantity">−</button>
+                <span id="qbQty">1</span>
+                <button type="button" id="qbInc" aria-label="Increase pass quantity">+</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="telemetry-label">Estimated Total (No Fees)</div>
+              <div class="telemetry-value" id="qbTotal" style="font-size: 1.15rem; color: var(--terracotta);">$380 USD</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-terracotta" id="openReservationBtn">
+            Complete Reservation &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FIELD NOTES & TRAVEL LOGISTICS ================= -->
+    <section class="section section-alt" id="field-notes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">04 / Field Notes &amp; Travel Logistics</span>
+            <h2 class="section-title">Preparing for the High Desert</h2>
+          </div>
+          <p class="section-desc">
+            Marfa sits at 4,685 feet in the remote Chihuahuan Desert of far West Texas. Read these essential travel, climate, and acoustic etiquette notes before booking your flights.
+          </p>
+        </div>
+
+        <div class="logistics-grid">
+          <article class="logistics-cell">
+            <span class="logistics-num">NOTE 01 · TRANSIT</span>
+            <h3 class="logistics-title">El Paso (ELP) &amp; Desert Drive</h3>
+            <p class="logistics-body">
+              Fly into <strong>El Paso International Airport (ELP)</strong>, followed by a scenic <strong>3-hour desert drive</strong> (195 miles) southeast via I-10 East and US-90 through Van Horn and Valentine. Fuel up in Van Horn; cell reception narrows across the high plains.
+            </p>
+            <div class="logistics-highlight">
+              <span>ELP &rarr; MARFA · 3 HR DRIVE</span>
+              <span>US-90 EAST</span>
+            </div>
+          </article>
+
+          <article class="logistics-cell">
+            <span class="logistics-num">NOTE 02 · CLIMATE</span>
+            <h3 class="logistics-title">42°F Desert Nights</h3>
+            <p class="logistics-body">
+              At <strong>4,685 ft elevation</strong>, sunlit afternoons sit around 74°F, but temperatures drop sharply to <strong>42°F after sundown</strong>. Bring heavy <strong>wool layers</strong>, a windproof coat for Salt Mesa Array at dusk, and sturdy boots for the Presidio Rim dawn walk.
+            </p>
+            <div class="logistics-highlight">
+              <span>NIGHT LOW: 42°F / 5.5°C</span>
+              <span>PACK WOOL LAYERS</span>
+            </div>
+          </article>
+
+          <article class="logistics-cell">
+            <span class="logistics-num">NOTE 03 · PROTOCOL</span>
+            <h3 class="logistics-title">Strict No-Phone / No-Flash Policy</h3>
+            <p class="logistics-body">
+              MARFA FIELD operates under a <strong>strict no-phone, no-camera, and no-flash listening policy</strong> inside all four pavilions. Devices must be powered fully off—not merely muted—at the door to preserve total acoustic quiet and dark-sky sightlines.
+            </p>
+            <div class="logistics-highlight">
+              <span>ZERO SCREENS · ZERO FLASH</span>
+              <span>ACTIVE LISTENING</span>
+            </div>
+          </article>
+
+          <article class="logistics-cell">
+            <span class="logistics-num">NOTE 04 · INSTITUTIONAL DESK</span>
+            <h3 class="logistics-title">Patron &amp; Press Desk</h3>
+            <p class="logistics-body">
+              For accessibility accommodations, group architect studio allocations, press accreditation, or travel inquiries regarding lodging in Marfa, Alpine, and Fort Davis, write directly to our curatorial desk.
+            </p>
+            <div class="logistics-highlight">
+              <a href="mailto:desk@marfafield.org" style="text-decoration: underline; text-underline-offset: 3px;">desk@marfafield.org</a>
+              <button type="button" class="copy-chip" id="copyEmailBtn">Copy Email</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-wordmark">MARFA FIELD</div>
+          <p class="footer-note">
+            An annual gathering dedicated to spatial sound art, modular acoustics, and desert architecture in the Chihuahuan Desert of West Texas.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Coordinates &amp; Dates</div>
+          <ul class="footer-list">
+            <li>October 16–18, 2026</li>
+            <li>Marfa, Texas 79843</li>
+            <li>30.3095° N, 104.0206° W</li>
+            <li>Elevation: 4,685 ft (1,428 m)</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation &amp; Desk</div>
+          <ul class="footer-list">
+            <li><a href="#pavilions">Architectural Pavilions</a></li>
+            <li><a href="#program">3-Day Program &amp; Audio Preview</a></li>
+            <li><a href="#passes">Pass Allocation (400 Limit)</a></li>
+            <li><a href="mailto:desk@marfafield.org">desk@marfafield.org</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 MARFA FIELD · CHIHUAHUAN DESERT ACOUSTIC ARCHIVE</span>
+        <span>NO PHONES · NO FLASH · 400 PASSES ONLY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING AUDIO BAR ================= -->
+  <div class="now-playing-bar" id="nowPlayingBar" role="region" aria-label="Active acoustic preview">
+    <div class="np-info">
+      <div class="playing-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="np-text">
+        <div class="np-title" id="npTitle">Caterina Barbieri &amp; MFO</div>
+        <div class="np-sub" id="npSub">Salt Mesa Array · Web Audio Acoustic Study</div>
+      </div>
+    </div>
+    <div class="np-actions">
+      <button type="button" class="btn btn-outline-light btn-sm" id="npMuteBtn">Mute</button>
+      <button type="button" class="btn btn-terracotta btn-sm" id="npStopBtn">Stop</button>
+    </div>
+  </div>
+
+  <!-- ================= PASS RESERVATION MODAL ================= -->
+  <div class="modal-backdrop" id="reservationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="mono" style="font-size: 0.65rem; letter-spacing: 0.14em; color: var(--terracotta); text-transform: uppercase;">
+            MARFA FIELD · OCT 16–18, 2026
+          </div>
+          <h2 class="serif" id="modalTitle" style="font-size: 1.75rem; font-weight: 400; line-height: 1.15;">
+            Pass Reservation Request
+          </h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close reservation dialog">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Reservation Form -->
+        <form id="reservationForm" class="form-grid" novalidate>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="modalTier">Pass Tier</label>
+              <select id="modalTier" name="tier">
+                <option value="weekend">Full Weekend Pass — $380</option>
+                <option value="student">Student / Artist Pass — $195</option>
+                <option value="patron">Patron Archive Pass — $720 (incl. 2xLP)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="modalQty">Quantity (Max 4)</label>
+              <select id="modalQty" name="qty">
+                <option value="1">1 Pass</option>
+                <option value="2">2 Passes</option>
+                <option value="3">3 Passes</option>
+                <option value="4">4 Passes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-total-box">
+            <div>
+              <div class="mono" style="font-size: 0.65rem; letter-spacing: 0.12em; color: var(--ink-light-muted); text-transform: uppercase;">
+                Reservation Total (Zero Platform Fees)
+              </div>
+              <div class="mono" id="modalSummaryLine" style="font-size: 0.78rem; margin-top: 0.2rem;">
+                1 &times; Full Weekend Pass
+              </div>
+            </div>
+            <div class="serif" id="modalTotalAmount" style="font-size: 2.1rem; line-height: 1; color: var(--terracotta-glow);">
+              $380
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="resName">Full Name *</label>
+              <input type="text" id="resName" name="name" placeholder="Elena Vance" required autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="resEmail">Email Address *</label>
+              <input type="email" id="resEmail" name="email" placeholder="elena@studio.org" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="resOrigin">Origin City / Affiliation</label>
+              <input type="text" id="resOrigin" name="origin" placeholder="Chicago, IL" />
+            </div>
+
+            <div class="field">
+              <label for="resArrival">Planned Arrival</label>
+              <select id="resArrival" name="arrival">
+                <option value="ELP Drive (Fri Morning)">ELP Airport + 3-Hr Drive (Fri Morning)</option>
+                <option value="ELP Drive (Thu Evening)">ELP Airport + 3-Hr Drive (Thu Evening)</option>
+                <option value="Regional Texas Drive">Regional Texas Drive</option>
+                <option value="Local / West Texas">Local / West Texas Resident</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="resPolicy" required />
+            <span>
+              I acknowledge MARFA FIELD's <strong>strict no-phone, no-camera, and no-flash listening policy</strong> inside all four pavilions and understand that desert nights drop to 42°F.
+            </span>
+          </label>
+
+          <div class="modal-error" id="modalError" role="alert"></div>
+
+          <button type="submit" class="btn btn-terracotta" style="width:100%; padding-block: 0.95rem;">
+            Confirm Allocation &amp; Generate Code
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div class="confirmation-box" id="confirmationBox">
+          <div class="res-code-card">
+            <div class="mono" style="font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-light-muted);">
+              Allocation Hold Confirmed
+            </div>
+            <div class="res-code-value" id="confCode">MF26-WKD-4821</div>
+            <button type="button" class="btn btn-outline-light btn-sm" id="copyCodeBtn">Copy Reservation Code</button>
+          </div>
+
+          <table class="receipt-table" aria-label="Reservation summary">
+            <tbody>
+              <tr><td>Passholder</td><td id="confName"></td></tr>
+              <tr><td>Email</td><td id="confEmail"></td></tr>
+              <tr><td>Tier &amp; Quantity</td><td id="confTierQty"></td></tr>
+              <tr><td>Total Due at Invoice</td><td id="confTotal"></td></tr>
+              <tr><td>Event Dates</td><td>Oct 16–18, 2026 · Marfa, TX</td></tr>
+            </tbody>
+          </table>
+
+          <p style="font-size: 0.84rem; color: var(--ink-muted); line-height: 1.6;">
+            Your 48-hour institutional allocation hold is registered. Formal settlement instructions, pavilion coordinates, and the El Paso (ELP) carpool roster are dispatched from <strong>desk@marfafield.org</strong>.
+          </p>
+
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" id="confDoneBtn" style="flex:1;">Return to Program</button>
+            <button type="button" class="btn btn-outline" id="confResetBtn">New Reservation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= REAL PROGRAM DATA (10 SESSIONS) ================= */
+      const SESSIONS = [
+        {
+          id: 'barbieri-mfo',
+          dayCode: 'FRI',
+          dayLabel: 'Fri, Oct 16',
+          time: '19:30',
+          artist: 'Caterina Barbieri & MFO',
+          work: 'Patterns of Consciousness — Mesa Dusk Study',
+          pavilion: 'Salt Mesa Array',
+          array: '16-Speaker Solar Perimeter',
+          decay: 'Open-Air Desert Twilight',
+          tuning: 'D3 / 146.8 Hz Arpeggiated Fifths',
+          env: 'Sunset 19:08 · 56°F Dropping',
+          notes: 'Opening the gathering as twilight settles over the Davis Mountains, Caterina Barbieri deploys interlocking modular synthesizer arpeggios routed individually around the 60-meter solar speaker ring, paired with MFO’s minimal horizon light architecture.',
+          audioProfile: {
+            type: 'mesa',
+            baseFreq: 146.83,
+            ratios: [1, 1.5, 2, 2.25, 3],
+            reverbSec: 3.4,
+            filterHz: 1150,
+            pulseRate: 3.2,
+            panSpeed: 0.22
+          }
+        },
+        {
+          id: 'kali-malone',
+          dayCode: 'FRI',
+          dayLabel: 'Fri, Oct 16',
+          time: '21:00',
+          artist: 'Kali Malone',
+          work: 'The Sacrificial Code — Unamplified Adobe Edition',
+          pavilion: 'Alamo Adobe Hall',
+          array: 'Strictly Unamplified Acoustic',
+          decay: '2.1s Warm Timber & Earth',
+          tuning: 'G2 / 98.0 Hz Meantone Temperament',
+          env: 'Candlelit Raw Adobe · Silence',
+          notes: 'Performed entirely without amplification on a custom portable positive pipe organ tuned in quarter-comma meantone. The two-foot adobe walls cradle dense contrapuntal clusters while upper harmonics bloom along the Douglas fir ceiling beams.',
+          audioProfile: {
+            type: 'adobe',
+            baseFreq: 98.0,
+            ratios: [1, 1.25, 1.5, 2, 2.5],
+            reverbSec: 2.3,
+            filterHz: 780,
+            pulseRate: 0.14,
+            panSpeed: 0.08
+          }
+        },
+        {
+          id: 'bendik-giske',
+          dayCode: 'FRI',
+          dayLabel: 'Fri, Oct 16',
+          time: '22:45',
+          artist: 'Bendik Giske',
+          work: 'Circular Breath & Cylinder Resonance',
+          pavilion: 'Chinati Cistern',
+          array: '32-Ch Subterranean Concrete',
+          decay: '9.4s Natural Concrete Decay',
+          tuning: 'A2 / 110.0 Hz Overblown Harmonics',
+          env: 'Subterranean -8.6m · 54°F Constant',
+          notes: 'Using circular breathing, key percussion, and close-miked breath transients fed gently into the 32-channel overhead ring, Bendik Giske treats the 9.4-second subterranean cistern as a single monumental resonator.',
+          audioProfile: {
+            type: 'cistern',
+            baseFreq: 110.0,
+            ratios: [1, 1.498, 2.004, 2.996, 4.01],
+            reverbSec: 8.6,
+            filterHz: 920,
+            pulseRate: 0.45,
+            panSpeed: 0.16
+          }
+        },
+        {
+          id: 'midori-takada',
+          dayCode: 'SAT',
+          dayLabel: 'Sat, Oct 17',
+          time: '16:00',
+          artist: 'Midori Takada',
+          work: 'Through the Looking Cistern — Solo Percussion',
+          pavilion: 'Chinati Cistern',
+          array: '32-Ch Spatial Acoustic Capture',
+          decay: '9.4s Natural Concrete Decay',
+          tuning: 'C3 / 130.8 Hz Pentatonic Marimba',
+          env: 'Afternoon Subterranean Cool',
+          notes: 'Master percussionist Midori Takada performs an unhurried afternoon meditation on marimba, tuned gongs, and wooden blocks. Each mallet strike hangs for nearly ten seconds in the subterranean concrete chamber before dissolving into the next gesture.',
+          audioProfile: {
+            type: 'cistern-mallet',
+            baseFreq: 130.81,
+            ratios: [1, 1.125, 1.5, 1.667, 2.25],
+            reverbSec: 8.8,
+            filterHz: 1400,
+            pulseRate: 0.62,
+            panSpeed: 0.19
+          }
+        },
+        {
+          id: 'lawrence-english',
+          dayCode: 'SAT',
+          dayLabel: 'Sat, Oct 17',
+          time: '18:45',
+          artist: 'Lawrence English',
+          work: 'Horizon Field & Chihuahuan Pressure',
+          pavilion: 'Salt Mesa Array',
+          array: '16-Speaker Solar Perimeter',
+          decay: 'Free-Field Desert Horizon',
+          tuning: 'F2 / 87.3 Hz Sub-Horizon Drone',
+          env: 'Golden Hour to Dusk · 60°F',
+          notes: 'Constructed from field recordings captured across the Big Bend and Presidio mesas during the preceding week, Lawrence English sculpts slow-moving pressure fronts and brass-like tonal walls that merge indistinguishably with the desert wind.',
+          audioProfile: {
+            type: 'mesa-wind',
+            baseFreq: 87.31,
+            ratios: [1, 1.5, 2, 2.5, 3],
+            reverbSec: 4.1,
+            filterHz: 640,
+            pulseRate: 0.12,
+            panSpeed: 0.11
+          }
+        },
+        {
+          id: 'sarah-davachi',
+          dayCode: 'SAT',
+          dayLabel: 'Sat, Oct 17',
+          time: '20:30',
+          artist: 'Sarah Davachi',
+          work: 'Cantus for Strings, Reed Organ & Horn',
+          pavilion: 'Alamo Adobe Hall',
+          array: 'Strictly Unamplified Acoustic',
+          decay: '2.1s Warm Timber & Earth',
+          tuning: 'E2 / 82.4 Hz Just Intonation',
+          env: 'Evening Adobe Sanctuary',
+          notes: 'Joined by cello, viola, and French horn, Sarah Davachi investigates gradual timbral decay and psychoacoustic beating tones. In Alamo Adobe Hall’s dry, earthy intimacy, subtle pitch micro-shifts become palpable physical contours.',
+          audioProfile: {
+            type: 'adobe',
+            baseFreq: 82.41,
+            ratios: [1, 1.333, 1.5, 2, 2.667],
+            reverbSec: 2.4,
+            filterHz: 700,
+            pulseRate: 0.1,
+            panSpeed: 0.06
+          }
+        },
+        {
+          id: 'kangding-ray',
+          dayCode: 'SAT',
+          dayLabel: 'Sat, Oct 17',
+          time: '23:00',
+          artist: 'Kangding Ray',
+          work: 'Quadraphonic Magnetic Study (Late Night)',
+          pavilion: 'Railhouse Studio',
+          array: '4-Corner Quadraphonic Horns',
+          decay: '0.85s Treated Steel & Timber',
+          tuning: 'D#2 / 77.8 Hz Analog Tape Pulse',
+          env: 'Late-Night Freight Railhouse',
+          notes: 'Architect-turned-composer David Letellier (Kangding Ray) builds a tactile late-night architecture of Buchla sequences, 1/2-inch magnetic tape loops, and kinetic sub-bass spinning cleanly across Railhouse Studio’s four horn-loaded corners.',
+          audioProfile: {
+            type: 'railhouse',
+            baseFreq: 77.78,
+            ratios: [1, 1.5, 2, 2.378, 3],
+            reverbSec: 1.15,
+            filterHz: 980,
+            pulseRate: 2.1,
+            panSpeed: 0.42
+          }
+        },
+        {
+          id: 'dawn-walk',
+          dayCode: 'SUN',
+          dayLabel: 'Sun, Oct 18',
+          time: '07:30',
+          artist: 'Dawn Field Recording Walk — Presidio Rim',
+          work: 'Guided Acoustic Ecology & Parabolic Listening',
+          pavilion: 'Presidio Rim',
+          array: 'Natural Desert Amphitheater',
+          decay: 'Open Canyon Reflections',
+          tuning: 'Ambient Wind · 42°F First Light',
+          env: 'Sunrise 07:49 · Bring Wool Layers',
+          notes: 'Led by field recordists and desert ecologists along the volcanic rim south of Marfa. Participants walk in silence with open ears—or optional shared binaural microphones—listening as thermal drafts rise across the creosote flats at daybreak.',
+          audioProfile: {
+            type: 'dawn',
+            baseFreq: 196.0,
+            ratios: [1, 1.5, 2.25, 3],
+            reverbSec: 4.5,
+            filterHz: 1200,
+            pulseRate: 0.09,
+            panSpeed: 0.14
+          }
+        },
+        {
+          id: 'ellen-arkbro',
+          dayCode: 'SUN',
+          dayLabel: 'Sun, Oct 18',
+          time: '11:00',
+          artist: 'Ellen Arkbro',
+          work: 'Chords for Brass & Organ in Morning Light',
+          pavilion: 'Alamo Adobe Hall',
+          array: 'Strictly Unamplified Acoustic',
+          decay: '2.1s Warm Timber & Earth',
+          tuning: 'Bb2 / 116.5 Hz Septimal Harmonics',
+          env: 'Sunlit Morning Clerestory',
+          notes: 'Conceived for late-morning desert light streaming across raw earth plaster, Ellen Arkbro’s harmonic intervals for pipe organ and low brass illuminate seventh-partial resonances that gently saturate the room without ever raising volume.',
+          audioProfile: {
+            type: 'adobe',
+            baseFreq: 116.54,
+            ratios: [1, 1.25, 1.5, 1.75, 2],
+            reverbSec: 2.2,
+            filterHz: 850,
+            pulseRate: 0.11,
+            panSpeed: 0.07
+          }
+        },
+        {
+          id: 'rafael-irisarri',
+          dayCode: 'SUN',
+          dayLabel: 'Sun, Oct 18',
+          time: '17:30',
+          artist: 'Rafael Anton Irisarri',
+          work: 'Closing Elegy for the Chihuahuan Dusk',
+          pavilion: 'Salt Mesa Array',
+          array: '16-Speaker Solar Perimeter',
+          decay: 'Open-Air Desert Twilight',
+          tuning: 'C#2 / 69.3 Hz Bowed Guitar & Tape',
+          env: 'Closing Dusk · Davis Mountains',
+          notes: 'Closing MARFA FIELD as the Sunday sun drops behind Mount Livermore, Rafael Anton Irisarri sends bowed electric guitar, cello harmonics, and weathered tape loops orbiting slowly across all sixteen perimeter speakers into the deepening West Texas blue hour.',
+          audioProfile: {
+            type: 'mesa',
+            baseFreq: 138.59,
+            ratios: [1, 1.2, 1.5, 2, 2.4],
+            reverbSec: 4.8,
+            filterHz: 890,
+            pulseRate: 0.25,
+            panSpeed: 0.13
+          }
+        }
+      ];
+
+      const PASS_TIERS = {
+        weekend: { name: 'Full Weekend Pass', code: 'WKD', price: 380 },
+        student: { name: 'Student / Artist Pass', code: 'STU', price: 195 },
+        patron: { name: 'Patron Archive Pass (incl. 2xLP)', code: 'PAT', price: 720 }
+      };
+
+      /* ================= STATE ================= */
+      const state = {
+        dayFilter: 'ALL',
+        pavilionFilter: 'ALL',
+        selectedSessionId: SESSIONS[0].id,
+        selectedTier: 'weekend',
+        quantity: 1,
+        audio: {
+          isPlaying: false,
+          isMuted: false,
+          volume: 0.68,
+          playingSessionId: null,
+          ctx: null,
+          masterGain: null,
+          analyser: null,
+          activeNodes: [],
+          pulseTimer: null
+        }
+      };
+
+      /* ================= DOM REFS ================= */
+      const sessionListEl = document.getElementById('sessionList');
+      const inspDayTime = document.getElementById('inspDayTime');
+      const inspPavilion = document.getElementById('inspPavilion');
+      const inspArtist = document.getElementById('inspArtist');
+      const inspWork = document.getElementById('inspWork');
+      const inspNotes = document.getElementById('inspNotes');
+      const inspArray = document.getElementById('inspArray');
+      const inspDecay = document.getElementById('inspDecay');
+      const inspTuning = document.getElementById('inspTuning');
+      const inspEnv = document.getElementById('inspEnv');
+
+      const audioPlayBtn = document.getElementById('audioPlayBtn');
+      const playBtnText = document.getElementById('playBtnText');
+      const playIcon = document.getElementById('playIcon');
+      const audioMuteBtn = document.getElementById('audioMuteBtn');
+      const volIconOn = document.getElementById('volIconOn');
+      const volIconOff = document.getElementById('volIconOff');
+      const audioVolume = document.getElementById('audioVolume');
+      const volReadout = document.getElementById('volReadout');
+      const audioStatusBadge = document.getElementById('audioStatusBadge');
+      const visualizerCaption = document.getElementById('visualizerCaption');
+      const visualizerCanvas = document.getElementById('audioVisualizer');
+
+      const nowPlayingBar = document.getElementById('nowPlayingBar');
+      const npTitle = document.getElementById('npTitle');
+      const npSub = document.getElementById('npSub');
+      const npMuteBtn = document.getElementById('npMuteBtn');
+      const npStopBtn = document.getElementById('npStopBtn');
+
+      /* ================= MOBILE MENU ================= */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        const open = mobileDrawer.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      });
+      mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.remove('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ================= HERO ARCHITECTURAL CANVAS ================= */
+      const heroCanvas = document.getElementById('heroCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      let heroPointer = { x: 0.62, y: 0.45 };
+      let heroTick = 0;
+
+      function resizeHeroCanvas() {
+        const rect = heroCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        heroCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeHeroCanvas);
+      window.addEventListener('pointermove', (e) => {
+        heroPointer.x = e.clientX / Math.max(window.innerWidth, 1);
+        heroPointer.y = e.clientY / Math.max(window.innerHeight, 1);
+      }, { passive: true });
+
+      function drawHeroCanvas() {
+        const w = heroCanvas.parentElement.clientWidth;
+        const h = heroCanvas.parentElement.clientHeight;
+        heroCtx.clearRect(0, 0, w, h);
+
+        heroTick += state.audio.isPlaying && !state.audio.isMuted ? 0.018 : 0.006;
+
+        // Subtle architectural grid hairlines
+        heroCtx.strokeStyle = 'rgba(23, 21, 19, 0.045)';
+        heroCtx.lineWidth = 1;
+        const cols = 6;
+        for (let i = 1; i < cols; i++) {
+          const x = (w / cols) * i;
+          heroCtx.beginPath();
+          heroCtx.moveTo(x, 0);
+          heroCtx.lineTo(x, h);
+          heroCtx.stroke();
+        }
+
+        // Spatial acoustic concentric rings centered near upper-right horizon
+        const cx = w * (0.72 + (heroPointer.x - 0.5) * 0.05);
+        const cy = h * (0.42 + (heroPointer.y - 0.5) * 0.04);
+        const maxR = Math.max(w, h) * 0.58;
+        const ringCount = 9;
+
+        for (let i = 1; i <= ringCount; i++) {
+          const progress = ((i / ringCount) + (heroTick * 0.08)) % 1;
+          const r = progress * maxR + 28;
+          const alpha = (1 - progress) * (state.audio.isPlaying ? 0.18 : 0.1);
+          heroCtx.beginPath();
+          heroCtx.arc(cx, cy, r, 0, Math.PI * 2);
+          heroCtx.strokeStyle = i % 3 === 0
+            ? `rgba(168, 74, 42, ${alpha.toFixed(3)})`
+            : `rgba(23, 21, 19, ${(alpha * 0.85).toFixed(3)})`;
+          heroCtx.lineWidth = i % 3 === 0 ? 1.1 : 0.8;
+          heroCtx.stroke();
+        }
+
+        // Davis Mountains topographic horizon contours along lower third
+        const baseY = h * 0.78;
+        for (let layer = 0; layer < 3; layer++) {
+          heroCtx.beginPath();
+          const amp = 14 + layer * 8;
+          const offset = layer * 16;
+          for (let x = 0; x <= w; x += 24) {
+            const nx = x / Math.max(w, 1);
+            const ridge =
+              Math.sin(nx * 5.2 + layer * 1.1) * amp +
+              Math.cos(nx * 11.4 - heroTick * 0.35 + layer) * (amp * 0.25) -
+              Math.exp(-Math.pow((nx - 0.68) * 4.2, 2)) * (32 - layer * 7);
+            const y = baseY + offset + ridge;
+            if (x === 0) heroCtx.moveTo(x, y);
+            else heroCtx.lineTo(x, y);
+          }
+          heroCtx.strokeStyle = layer === 0
+            ? 'rgba(168, 74, 42, 0.16)'
+            : 'rgba(23, 21, 19, 0.08)';
+          heroCtx.lineWidth = 1;
+          heroCtx.stroke();
+        }
+
+        requestAnimationFrame(drawHeroCanvas);
+      }
+
+      resizeHeroCanvas();
+      requestAnimationFrame(drawHeroCanvas);
+
+      /* ================= WEB AUDIO API SPATIAL SYNTH ENGINE ================= */
+      function createSyntheticImpulse(ctx, seconds, decayCurve) {
+        const rate = ctx.sampleRate;
+        const length = Math.max(rate * 0.5, Math.floor(rate * seconds));
+        const impulse = ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          let lp = 0;
+          for (let i = 0; i < length; i++) {
+            const t = i / length;
+            const env = Math.pow(1 - t, decayCurve);
+            const white = (Math.random() * 2 - 1);
+            // Gentle one-pole lowpass for natural stone/earth absorption
+            lp = lp * 0.72 + white * 0.28;
+            data[i] = lp * env;
+          }
+        }
+        return impulse;
+      }
+
+      function createFilteredNoiseBuffer(ctx, seconds) {
+        const length = Math.floor(ctx.sampleRate * seconds);
+        const buffer = ctx.createBuffer(2, length, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const out = buffer.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + w * 0.029;
+            b1 = 0.985 * b1 + w * 0.032;
+            b2 = 0.950 * b2 + w * 0.048;
+            out[i] = (b0 + b1 + b2 + w * 0.015) * 0.35;
+          }
+        }
+        return buffer;
+      }
+
+      function ensureAudioContext() {
+        if (!state.audio.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const masterGain = ctx.createGain();
+          masterGain.gain.value = 0.0001;
+
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 256;
+          analyser.smoothingTimeConstant = 0.85;
+
+          masterGain.connect(analyser);
+          analyser.connect(ctx.destination);
+
+          state.audio.ctx = ctx;
+          state.audio.masterGain = masterGain;
+          state.audio.analyser = analyser;
+        }
+        if (state.audio.ctx.state === 'suspended') {
+          state.audio.ctx.resume();
+        }
+      }
+
+      function stopAudioEngine(keepPlayingFlag) {
+        if (state.audio.pulseTimer) {
+          clearInterval(state.audio.pulseTimer);
+          state.audio.pulseTimer = null;
+        }
+
+        const ctx = state.audio.ctx;
+        if (ctx && state.audio.masterGain) {
+          const now = ctx.currentTime;
+          state.audio.masterGain.gain.cancelScheduledValues(now);
+          state.audio.masterGain.gain.setTargetAtTime(0.0001, now, 0.08);
+        }
+
+        const oldNodes = state.audio.activeNodes.slice();
+        state.audio.activeNodes = [];
+        setTimeout(() => {
+          oldNodes.forEach(n => {
+            try { if (typeof n.stop === 'function') n.stop(); } catch (_) {}
+            try { if (typeof n.disconnect === 'function') n.disconnect(); } catch (_) {}
+          });
+        }, 280);
+
+        if (!keepPlayingFlag) {
+          state.audio.isPlaying = false;
+          state.audio.playingSessionId = null;
+          updateAudioUI();
+        }
+      }
+
+      function startSessionAudio(session) {
+        ensureAudioContext();
+        stopAudioEngine(true);
+
+        const ctx = state.audio.ctx;
+        const now = ctx.currentTime;
+        const profile = session.audioProfile;
+        const nodes = [];
+
+        // Pavilion-specific convolver reverb
+        const convolver = ctx.createConvolver();
+        const decayPower = profile.type.startsWith('cistern') ? 1.85 : profile.type === 'railhouse' ? 3.2 : 2.35;
+        convolver.buffer = createSyntheticImpulse(ctx, profile.reverbSec, decayPower);
+
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = profile.type.startsWith('cistern') ? 0.72 : profile.type === 'railhouse' ? 0.28 : 0.48;
+
+        const dryGain = ctx.createGain();
+        dryGain.gain.value = profile.type.startsWith('cistern') ? 0.35 : 0.65;
+
+        const mainFilter = ctx.createBiquadFilter();
+        mainFilter.type = 'lowpass';
+        mainFilter.frequency.setValueAtTime(profile.filterHz, now);
+        mainFilter.Q.value = profile.type === 'railhouse' ? 2.4 : 0.9;
+
+        // Subtle spatial LFO filter breath
+        const filterLfo = ctx.createOscillator();
+        const filterLfoGain = ctx.createGain();
+        filterLfo.frequency.value = profile.panSpeed * 0.7;
+        filterLfoGain.gain.value = profile.filterHz * 0.22;
+        filterLfo.connect(filterLfoGain);
+        filterLfoGain.connect(mainFilter.frequency);
+        filterLfo.start(now);
+
+        mainFilter.connect(dryGain);
+        mainFilter.connect(convolver);
+        convolver.connect(wetGain);
+        dryGain.connect(state.audio.masterGain);
+        wetGain.connect(state.audio.masterGain);
+
+        nodes.push(convolver, wetGain, dryGain, mainFilter, filterLfo, filterLfoGain);
+
+        // Harmonic voice bed tailored to room character
+        profile.ratios.forEach((ratio, idx) => {
+          const osc = ctx.createOscillator();
+          const voiceGain = ctx.createGain();
+          const panner = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+
+          if (profile.type === 'adobe') {
+            osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          } else if (profile.type === 'railhouse') {
+            osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+          } else if (profile.type === 'dawn') {
+            osc.type = 'sine';
+          } else {
+            osc.type = idx === 0 ? 'sine' : idx % 2 === 0 ? 'triangle' : 'sine';
+          }
+
+          // Subtle organic analog detune
+          const detuneCents = (idx - 2) * (profile.type === 'adobe' ? 2.2 : 4.5);
+          osc.frequency.setValueAtTime(profile.baseFreq * ratio, now);
+          osc.detune.setValueAtTime(detuneCents, now);
+
+          const baseAmp = (profile.type === 'dawn' ? 0.055 : 0.11) / (1 + idx * 0.58);
+          voiceGain.gain.setValueAtTime(baseAmp, now);
+
+          // Gentle breathing amplitude modulation per partial
+          const ampLfo = ctx.createOscillator();
+          const ampLfoDepth = ctx.createGain();
+          ampLfo.frequency.value = 0.07 + idx * 0.043;
+          ampLfoDepth.gain.value = baseAmp * 0.34;
+          ampLfo.connect(ampLfoDepth);
+          ampLfoDepth.connect(voiceGain.gain);
+          ampLfo.start(now);
+
+          if (panner) {
+            const panLfo = ctx.createOscillator();
+            const panDepth = ctx.createGain();
+            panLfo.frequency.value = profile.panSpeed * (0.65 + idx * 0.22);
+            panDepth.gain.value = 0.65;
+            panLfo.connect(panDepth);
+            panDepth.connect(panner.pan);
+            panLfo.start(now);
+
+            osc.connect(voiceGain);
+            voiceGain.connect(panner);
+            panner.connect(mainFilter);
+            nodes.push(panner, panLfo, panDepth);
+          } else {
+            osc.connect(voiceGain);
+            voiceGain.connect(mainFilter);
+          }
+
+          osc.start(now);
+          nodes.push(osc, voiceGain, ampLfo, ampLfoDepth);
+        });
+
+        // Atmospheric desert wind / tape floor layer for Salt Mesa, Presidio Dawn & Railhouse
+        if (profile.type.startsWith('mesa') || profile.type === 'dawn' || profile.type === 'railhouse') {
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = createFilteredNoiseBuffer(ctx, 4.0);
+          noiseSrc.loop = true;
+
+          const band = ctx.createBiquadFilter();
+          band.type = 'bandpass';
+          band.frequency.value = profile.type === 'dawn' ? 680 : profile.type === 'railhouse' ? 1800 : 420;
+          band.Q.value = profile.type === 'dawn' ? 1.8 : 2.6;
+
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.value = profile.type === 'dawn' ? 0.16 : profile.type === 'railhouse' ? 0.04 : 0.085;
+
+          noiseSrc.connect(band);
+          band.connect(noiseGain);
+          noiseGain.connect(mainFilter);
+          noiseSrc.start(now);
+          nodes.push(noiseSrc, band, noiseGain);
+        }
+
+        // Spatial rhythmic / percussive shimmer for Barbieri (arpeggio), Midori Takada (cistern mallet), Kangding Ray (quad pulse)
+        if (profile.type === 'mesa' || profile.type === 'cistern-mallet' || profile.type === 'railhouse') {
+          let step = 0;
+          const intervalMs = Math.round(1000 / Math.max(0.35, profile.pulseRate));
+          const notes = profile.ratios.map(r => profile.baseFreq * r * (profile.type === 'railhouse' ? 1 : 2));
+
+          const triggerPluck = () => {
+            if (!state.audio.isPlaying || !state.audio.ctx) return;
+            const t = ctx.currentTime;
+            const pOsc = ctx.createOscillator();
+            const pGain = ctx.createGain();
+            const pan = typeof ctx.createStereoPanner === 'function' ? ctx.createStereoPanner() : null;
+
+            pOsc.type = profile.type === 'railhouse' ? 'sawtooth' : 'sine';
+            const freq = notes[step % notes.length];
+            pOsc.frequency.setValueAtTime(freq, t);
+
+            const peak = profile.type === 'cistern-mallet' ? 0.13 : profile.type === 'railhouse' ? 0.095 : 0.065;
+            const release = profile.type === 'cistern-mallet' ? 1.4 : profile.type === 'railhouse' ? 0.32 : 0.55;
+
+            pGain.gain.setValueAtTime(0.0001, t);
+            pGain.gain.linearRampToValueAtTime(peak, t + 0.015);
+            pGain.gain.exponentialRampToValueAtTime(0.0001, t + release);
+
+            if (pan) {
+              // Spatial rotation around ring / quad corners
+              pan.pan.setValueAtTime(Math.sin(step * 0.9) * 0.85, t);
+              pOsc.connect(pGain);
+              pGain.connect(pan);
+              pan.connect(mainFilter);
+            } else {
+              pOsc.connect(pGain);
+              pGain.connect(mainFilter);
+            }
+
+            pOsc.start(t);
+            pOsc.stop(t + release + 0.08);
+            step++;
+          };
+
+          triggerPluck();
+          state.audio.pulseTimer = setInterval(triggerPluck, intervalMs);
+        }
+
+        state.audio.activeNodes = nodes;
+        state.audio.isPlaying = true;
+        state.audio.playingSessionId = session.id;
+
+        const targetGain = state.audio.isMuted ? 0.0001 : Math.max(0.0001, state.audio.volume * 0.52);
+        state.audio.masterGain.gain.cancelScheduledValues(now);
+        state.audio.masterGain.gain.setTargetAtTime(targetGain, now, 0.25);
+
+        updateAudioUI();
+      }
+
+      function applyAudioVolume() {
+        if (!state.audio.ctx || !state.audio.masterGain || !state.audio.isPlaying) return;
+        const now = state.audio.ctx.currentTime;
+        const target = state.audio.isMuted ? 0.0001 : Math.max(0.0001, state.audio.volume * 0.52);
+        state.audio.masterGain.gain.cancelScheduledValues(now);
+        state.audio.masterGain.gain.setTargetAtTime(target, now, 0.06);
+      }
+
+      /* ================= AUDIO VISUALIZER ================= */
+      const visCtx = visualizerCanvas.getContext('2d');
+      function resizeVisualizer() {
+        const rect = visualizerCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        visualizerCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        visualizerCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        visCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeVisualizer);
+      resizeVisualizer();
+
+      function renderVisualizer() {
+        const w = visualizerCanvas.parentElement.clientWidth;
+        const h = visualizerCanvas.parentElement.clientHeight;
+        visCtx.clearRect(0, 0, w, h);
+
+        // Center reference line
+        visCtx.strokeStyle = 'rgba(242, 236, 225, 0.12)';
+        visCtx.lineWidth = 1;
+        visCtx.beginPath();
+        visCtx.moveTo(0, h / 2);
+        visCtx.lineTo(w, h / 2);
+        visCtx.stroke();
+
+        if (state.audio.isPlaying && state.audio.analyser && !state.audio.isMuted) {
+          const analyser = state.audio.analyser;
+          const bufLen = analyser.fftSize;
+          const timeData = new Uint8Array(bufLen);
+          analyser.getByteTimeDomainData(timeData);
+
+          visCtx.beginPath();
+          visCtx.strokeStyle = '#D4724E';
+          visCtx.lineWidth = 1.6;
+          const slice = w / bufLen;
+          for (let i = 0; i < bufLen; i++) {
+            const v = (timeData[i] - 128) / 128;
+            const x = i * slice;
+            const y = h / 2 + v * (h * 0.88);
+            if (i === 0) visCtx.moveTo(x, y);
+            else visCtx.lineTo(x, y);
+          }
+          visCtx.stroke();
+        } else {
+          // Calm architectural standby harmonic curve
+          visCtx.beginPath();
+          visCtx.strokeStyle = 'rgba(169, 160, 147, 0.28)';
+          visCtx.lineWidth = 1;
+          for (let x = 0; x <= w; x += 4) {
+            const y = h / 2 + Math.sin((x / Math.max(w, 1)) * Math.PI * 4) * 5;
+            if (x === 0) visCtx.moveTo(x, y);
+            else visCtx.lineTo(x, y);
+          }
+          visCtx.stroke();
+        }
+
+        requestAnimationFrame(renderVisualizer);
+      }
+      requestAnimationFrame(renderVisualizer);
+
+      /* ================= PROGRAM RENDERING & SELECTION ================= */
+      function getSelectedSession() {
+        return SESSIONS.find(s => s.id === state.selectedSessionId) || SESSIONS[0];
+      }
+
+      function renderSessions() {
+        const filtered = SESSIONS.filter(s => {
+          const dayOk = state.dayFilter === 'ALL' || s.dayCode === state.dayFilter;
+          const pavOk = state.pavilionFilter === 'ALL' || s.pavilion === state.pavilionFilter;
+          return dayOk && pavOk;
+        });
+
+        if (filtered.length === 0) {
+          sessionListEl.innerHTML = `
+            <div class="session-empty">
+              No sessions match this Day + Pavilion combination.<br />
+              <button type="button" class="btn btn-outline-light btn-sm" id="resetFiltersBtn" style="margin-top:0.85rem;">Reset Filters</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('resetFiltersBtn');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              setDayFilter('ALL');
+              setPavilionFilter('ALL');
+            });
+          }
+          return;
+        }
+
+        // If current selected session is hidden by filter, keep inspector valid or highlight first match
+        if (!filtered.some(s => s.id === state.selectedSessionId)) {
+          state.selectedSessionId = filtered[0].id;
+          renderInspector();
+        }
+
+        sessionListEl.innerHTML = filtered.map(s => {
+          const isSelected = s.id === state.selectedSessionId;
+          const isPlayingThis = state.audio.isPlaying && state.audio.playingSessionId === s.id;
+          return `
+            <button type="button" class="session-row ${isSelected ? 'is-selected' : ''}" data-session-id="${s.id}" role="listitem" aria-current="${isSelected ? 'true' : 'false'}">
+              <div class="session-time-col">
+                <span class="session-day-tag">${s.dayLabel}</span>
+                <span>${s.time}</span>
+              </div>
+              <div class="session-main-col">
+                <div class="session-artist">${s.artist}</div>
+                <div class="session-meta-line">
+                  <span>${s.pavilion}</span>
+                  <span>·</span>
+                  <span>${s.array}</span>
+                </div>
+              </div>
+              <div class="session-indicator">
+                ${isPlayingThis
+                  ? '<span class="playing-bars" aria-hidden="true"><span></span><span></span><span></span></span><span>Live</span>'
+                  : (isSelected ? 'Inspecting' : 'Listen &rarr;')}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        sessionListEl.querySelectorAll('.session-row').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-session-id');
+            selectSession(id, false);
+          });
+        });
+      }
+
+      function renderInspector() {
+        const s = getSelectedSession();
+        inspDayTime.textContent = `${s.dayLabel.toUpperCase()} · ${s.time}`;
+        inspPavilion.textContent = s.pavilion.toUpperCase();
+        inspArtist.textContent = s.artist;
+        inspWork.textContent = s.work;
+        inspNotes.textContent = s.notes;
+        inspArray.textContent = s.array;
+        inspDecay.textContent = s.decay;
+        inspTuning.textContent = s.tuning;
+        inspEnv.textContent = s.env;
+        updateAudioUI();
+      }
+
+      function selectSession(id, autoPlay) {
+        const target = SESSIONS.find(s => s.id === id);
+        if (!target) return;
+        state.selectedSessionId = target.id;
+        renderInspector();
+        renderSessions();
+        if (autoPlay || state.audio.isPlaying) {
+          startSessionAudio(target);
+        }
+      }
+
+      function updateAudioUI() {
+        const selected = getSelectedSession();
+        const isPlayingSelected = state.audio.isPlaying && state.audio.playingSessionId === selected.id;
+        const playingSession = SESSIONS.find(s => s.id === state.audio.playingSessionId);
+
+        // Inspector Play/Stop button
+        audioPlayBtn.classList.toggle('is-active', isPlayingSelected);
+        audioPlayBtn.setAttribute('aria-pressed', String(isPlayingSelected));
+        if (isPlayingSelected) {
+          playBtnText.textContent = 'Stop Acoustic Preview';
+          playIcon.innerHTML = '<rect x="2" y="2" width="8" height="8"></rect>';
+        } else {
+          playBtnText.textContent = 'Play Acoustic Preview';
+          playIcon.innerHTML = '<polygon points="2,1 11,6 2,11"></polygon>';
+        }
+
+        // Status badge & visualizer caption
+        if (state.audio.isPlaying && playingSession) {
+          audioStatusBadge.classList.add('is-live');
+          audioStatusBadge.textContent = state.audio.isMuted ? 'Active · Muted' : 'Synthesizing Live';
+          visualizerCaption.textContent = `${playingSession.pavilion.toUpperCase()} · ${playingSession.tuning.toUpperCase()}`;
+        } else {
+          audioStatusBadge.classList.remove('is-live');
+          audioStatusBadge.textContent = 'Standby · Muted';
+          visualizerCaption.textContent = 'CLICK PLAY TO SYNTHESIZE PAVILION HARMONICS';
+        }
+
+        // Mute controls
+        audioMuteBtn.classList.toggle('is-muted', state.audio.isMuted);
+        audioMuteBtn.setAttribute('aria-pressed', String(state.audio.isMuted));
+        volIconOn.style.display = state.audio.isMuted ? 'none' : 'block';
+        volIconOff.style.display = state.audio.isMuted ? 'block' : 'none';
+        npMuteBtn.textContent = state.audio.isMuted ? 'Unmute' : 'Mute';
+
+        // Floating now-playing bar
+        if (state.audio.isPlaying && playingSession) {
+          nowPlayingBar.classList.add('is-visible');
+          npTitle.textContent = playingSession.artist;
+          npSub.textContent = `${playingSession.pavilion} · ${playingSession.decay}`;
+        } else {
+          nowPlayingBar.classList.remove('is-visible');
+        }
+
+        // Highlight active pavilion card if auditioning
+        document.querySelectorAll('[data-pavilion-card]').forEach(card => {
+          const pav = card.getAttribute('data-pavilion-card');
+          const active = state.audio.isPlaying && playingSession && playingSession.pavilion === pav;
+          card.classList.toggle('is-playing', Boolean(active));
+          const btn = card.querySelector('[data-audition-pavilion]');
+          if (btn) {
+            btn.textContent = active ? 'Stop Room Preview' : 'Audition Room Acoustics';
+          }
+        });
+
+        // Keep session list live badges synced
+        sessionListEl.querySelectorAll('.session-row').forEach(row => {
+          const id = row.getAttribute('data-session-id');
+          const indicator = row.querySelector('.session-indicator');
+          if (!indicator) return;
+          const isPlayingThis = state.audio.isPlaying && state.audio.playingSessionId === id;
+          const isSel = id === state.selectedSessionId;
+          indicator.innerHTML = isPlayingThis
+            ? '<span class="playing-bars" aria-hidden="true"><span></span><span></span><span></span></span><span>Live</span>'
+            : (isSel ? 'Inspecting' : 'Listen &rarr;');
+        });
+      }
+
+      /* ================= FILTER HANDLERS ================= */
+      function setDayFilter(day) {
+        state.dayFilter = day;
+        document.querySelectorAll('[data-day-filter]').forEach(btn => {
+          const active = btn.getAttribute('data-day-filter') === day;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderSessions();
+      }
+
+      function setPavilionFilter(pav) {
+        state.pavilionFilter = pav;
+        document.querySelectorAll('[data-pavilion-filter]').forEach(btn => {
+          const active = btn.getAttribute('data-pavilion-filter') === pav;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderSessions();
+      }
+
+      document.querySelectorAll('[data-day-filter]').forEach(btn => {
+        btn.addEventListener('click', () => setDayFilter(btn.getAttribute('data-day-filter')));
+      });
+
+      document.querySelectorAll('[data-pavilion-filter]').forEach(btn => {
+        btn.addEventListener('click', () => setPavilionFilter(btn.getAttribute('data-pavilion-filter')));
+      });
+
+      // Pavilion card buttons: Filter Program & Audition Acoustics
+      document.querySelectorAll('[data-filter-pavilion]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pav = btn.getAttribute('data-filter-pavilion');
+          setDayFilter('ALL');
+          setPavilionFilter(pav);
+          document.getElementById('program').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('[data-audition-pavilion]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pav = btn.getAttribute('data-audition-pavilion');
+          const playingSession = SESSIONS.find(s => s.id === state.audio.playingSessionId);
+          if (state.audio.isPlaying && playingSession && playingSession.pavilion === pav) {
+            stopAudioEngine(false);
+            return;
+          }
+          const match = SESSIONS.find(s => s.pavilion === pav);
+          if (match) {
+            state.audio.isMuted = false;
+            selectSession(match.id, true);
+          }
+        });
+      });
+
+      // Audio console controls
+      audioPlayBtn.addEventListener('click', () => {
+        const selected = getSelectedSession();
+        if (state.audio.isPlaying && state.audio.playingSessionId === selected.id) {
+          stopAudioEngine(false);
+        } else {
+          state.audio.isMuted = false;
+          startSessionAudio(selected);
+        }
+      });
+
+      function toggleMute() {
+        state.audio.isMuted = !state.audio.isMuted;
+        applyAudioVolume();
+        updateAudioUI();
+      }
+
+      audioMuteBtn.addEventListener('click', toggleMute);
+      npMuteBtn.addEventListener('click', toggleMute);
+      npStopBtn.addEventListener('click', () => stopAudioEngine(false));
+
+      audioVolume.addEventListener('input', () => {
+        const val = Number(audioVolume.value);
+        state.audio.volume = val / 100;
+        if (val === 0) {
+          state.audio.isMuted = true;
+        } else if (state.audio.isMuted) {
+          state.audio.isMuted = false;
+        }
+        volReadout.textContent = `${val}%`;
+        applyAudioVolume();
+        updateAudioUI();
+      });
+
+      /* ================= PASS SELECTOR & RESERVATION MODAL ================= */
+      const qbTierName = document.getElementById('qbTierName');
+      const qbQty = document.getElementById('qbQty');
+      const qbTotal = document.getElementById('qbTotal');
+      const qbDec = document.getElementById('qbDec');
+      const qbInc = document.getElementById('qbInc');
+
+      const modal = document.getElementById('reservationModal');
+      const modalTier = document.getElementById('modalTier');
+      const modalQty = document.getElementById('modalQty');
+      const modalSummaryLine = document.getElementById('modalSummaryLine');
+      const modalTotalAmount = document.getElementById('modalTotalAmount');
+      const reservationForm = document.getElementById('reservationForm');
+      const modalError = document.getElementById('modalError');
+      const confirmationBox = document.getElementById('confirmationBox');
+
+      function syncPassDisplays() {
+        const tier = PASS_TIERS[state.selectedTier];
+        const total = tier.price * state.quantity;
+
+        // Update cards
+        document.querySelectorAll('[data-tier]').forEach(card => {
+          card.classList.toggle('is-selected', card.getAttribute('data-tier') === state.selectedTier);
+        });
+
+        // Update quickbar
+        qbTierName.textContent = `${tier.name} ($${tier.price})`;
+        qbQty.textContent = String(state.quantity);
+        qbTotal.textContent = `$${total.toLocaleString()} USD`;
+
+        // Update modal
+        modalTier.value = state.selectedTier;
+        modalQty.value = String(state.quantity);
+        modalSummaryLine.textContent = `${state.quantity} × ${tier.name}`;
+        modalTotalAmount.textContent = `$${total.toLocaleString()}`;
+      }
+
+      document.querySelectorAll('[data-tier]').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          state.selectedTier = card.getAttribute('data-tier');
+          syncPassDisplays();
+        });
+      });
+
+      document.querySelectorAll('[data-select-tier]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTier = btn.getAttribute('data-select-tier');
+          syncPassDisplays();
+          openModal();
+        });
+      });
+
+      qbDec.addEventListener('click', () => {
+        if (state.quantity > 1) {
+          state.quantity--;
+          syncPassDisplays();
+        }
+      });
+
+      qbInc.addEventListener('click', () => {
+        if (state.quantity < 4) {
+          state.quantity++;
+          syncPassDisplays();
+        }
+      });
+
+      modalTier.addEventListener('change', () => {
+        state.selectedTier = modalTier.value;
+        syncPassDisplays();
+      });
+
+      modalQty.addEventListener('change', () => {
+        state.quantity = Number(modalQty.value);
+        syncPassDisplays();
+      });
+
+      function openModal() {
+        syncPassDisplays();
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        const firstInput = reservationForm.style.display === 'none'
+          ? document.getElementById('copyCodeBtn')
+          : document.getElementById('resName');
+        if (firstInput) setTimeout(() => firstInput.focus(), 40);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('headerReserveBtn').addEventListener('click', openModal);
+      document.getElementById('heroReserveBtn').addEventListener('click', openModal);
+      document.getElementById('openReservationBtn').addEventListener('click', openModal);
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('confDoneBtn').addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+
+      function generateReservationCode(tierCode) {
+        const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+        let suffix = '';
+        for (let i = 0; i < 4; i++) {
+          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return `MF26-${tierCode}-${suffix}`;
+      }
+
+      reservationForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        modalError.textContent = '';
+
+        const name = document.getElementById('resName').value.trim();
+        const email = document.getElementById('resEmail').value.trim();
+        const policy = document.getElementById('resPolicy').checked;
+
+        if (!name) {
+          modalError.textContent = 'Please enter the primary passholder name.';
+          document.getElementById('resName').focus();
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          modalError.textContent = 'Please provide a valid email address for allocation confirmation.';
+          document.getElementById('resEmail').focus();
+          return;
+        }
+        if (!policy) {
+          modalError.textContent = 'Please acknowledge the no-phone / no-flash listening policy to continue.';
+          document.getElementById('resPolicy').focus();
+          return;
+        }
+
+        const tier = PASS_TIERS[state.selectedTier];
+        const total = tier.price * state.quantity;
+        const code = generateReservationCode(tier.code);
+
+        document.getElementById('confCode').textContent = code;
+        document.getElementById('confName').textContent = name;
+        document.getElementById('confEmail').textContent = email;
+        document.getElementById('confTierQty').textContent = `${state.quantity} × ${tier.name}`;
+        document.getElementById('confTotal').textContent = `$${total.toLocaleString()} USD`;
+
+        reservationForm.style.display = 'none';
+        confirmationBox.classList.add('is-visible');
+      });
+
+      document.getElementById('confResetBtn').addEventListener('click', () => {
+        confirmationBox.classList.remove('is-visible');
+        reservationForm.style.display = 'grid';
+        reservationForm.reset();
+        syncPassDisplays();
+      });
+
+      function copyTextWithFeedback(text, btn, defaultLabel) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'Copied';
+            setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+          }).catch(() => {});
+        } else {
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+        }
+      }
+
+      document.getElementById('copyCodeBtn').addEventListener('click', function () {
+        const code = document.getElementById('confCode').textContent;
+        copyTextWithFeedback(code, this, 'Copy Reservation Code');
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', function () {
+        copyTextWithFeedback('desk@marfafield.org', this, 'Copy Email');
+      });
+
+      /* ================= INITIALIZE ================= */
+      renderSessions();
+      renderInspector();
+      syncPassDisplays();
+    })();
+  </script>
+</body>
+</html>

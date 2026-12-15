@@ -226,9 +226,51 @@ const desktop = await page.evaluate(() => {
     },
   };
 });
+// 2. Mid-scroll text-overlap check (catches crossfading absolute text bugs at intermediate scroll stops)
+let scrollTextOverlaps = 0;
+const midStops = [0.09, 0.14, 0.19, 0.31, 0.37, 0.43, 0.58, 0.63, 0.69, 0.83, 0.88];
+for (const ratio of midStops) {
+  await page.evaluate(async r => {
+    const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    window.scrollTo({ top: Math.round(maxY * r), behavior: 'instant' });
+    if (typeof window.__seek === 'function') window.__seek(r);
+    await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res)));
+  }, ratio);
+  await page.waitForTimeout(80);
+  const ov = await page.evaluate(() => {
+    const effOpacity = el => {
+      let op = 1, cur = el;
+      while (cur && cur.nodeType === 1) {
+        const s = getComputedStyle(cur);
+        if (s.display === 'none' || s.visibility === 'hidden') return 0;
+        op *= parseFloat(s.opacity);
+        cur = cur.parentElement;
+      }
+      return op;
+    };
+    const els = [...document.querySelectorAll('h1,h2,h3,p')].filter(el => {
+      const b = el.getBoundingClientRect();
+      return effOpacity(el) > 0.06 && b.width > 20 && b.height > 10 && b.bottom > 0 && b.top < window.innerHeight;
+    });
+    let count = 0;
+    for (let i = 0; i < els.length; i++) {
+      const a = els[i].getBoundingClientRect();
+      for (let j = i + 1; j < els.length; j++) {
+        if (els[i].contains(els[j]) || els[j].contains(els[i])) continue;
+        const b = els[j].getBoundingClientRect();
+        const xOv = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const yOv = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (xOv > 12 && yOv > 8) count++;
+      }
+    }
+    return count;
+  });
+  scrollTextOverlaps += ov;
+}
+desktop.floors.scrollTextOverlaps = scrollTextOverlaps;
 await page.close();
 
-// 2. Mobile 390x844 overflow check
+// 3. Mobile 390x844 overflow check
 const mpage = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await mpage.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
 await mpage.waitForTimeout(500);

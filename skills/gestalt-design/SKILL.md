@@ -55,16 +55,16 @@ Commit to 1 direction in 3 lines.
 
 ### 1. Continuous Scroll Storytelling & Spatial Continuity Engine
 Use native browser scroll — **NEVER hijack `wheel`/`touchmove` with `preventDefault()`** (it ruins trackpad/touch inertia). Instead, drive visual state smoothly from native scroll progress `p ∈ [0, 1]`:
-- **Sticky Theatrical Runway:** Wrap a multi-beat story chapter in a tall scroll runway (`height: 260vh–380vh` on desktop; shorter `180vh–240vh` or unwrapped vertical flow on `< 768px`) containing one `position: sticky; top: 0; height: 100svh;` viewport stage.
-  - **CRITICAL CSS RULE:** NEVER put `overflow: hidden` or `overflow-x: hidden` on `html`, `body`, or any ancestor of a sticky element — it silently breaks `position: sticky`! Always use **`overflow-x: clip`** instead.
-  - Use **`100svh`** (never `100dvh`) on sticky stages so mobile address-bar collapse never causes scroll jitter.
+- **Natural Vertical Reading Flow + Continuous Visual World (ZERO Text-On-Text Overlap):**
+  - **NEVER stack multiple text chapters on top of each other with `position: absolute` and crossfade their opacity, AND NEVER draw two different Canvas UIs at `globalAlpha: 0.5` on top of each other.** If a user stops scrolling halfway, double-exposed text or overlapping ghost frames look broken! Instead, keep **every chapter flowing naturally downward in normal vertical document flow** and animate **ONE physical geometry per stage** (e.g., a single 3D hardware stack smoothly opening from `0px` sealed to `96px` exploded as you scroll through its section, or a `clip-path` aperture smoothly expanding) so stopping at *any* pixel of scroll looks 100% solid, crisp, and intentional.
+  - Attach the continuous transformation to the **visual world & artifacts**:
+    - A single fixed full-viewport `<canvas>` atmosphere smoothly interpolating OKLCH background color, lighting direction, and subtle depth geometry across the entire scroll journey (no harsh horizontal stripe cuts!).
+    - Scroll-scrubbed centerpiece canvases/diagrams (e.g., an inline sticky or viewport-coupled 3D exploded hardware cutaway, clip-path aperture expansion `inset(8% 10% round 20px) → inset(0% 0% round 0px)`, subtle scroll-linked Z-depth/parallax) that transform continuously as the user scrolls naturally downward!
+  - **CRITICAL CSS RULE:** NEVER put `overflow: hidden` or `overflow-x: hidden` on `html`, `body`, or any ancestor of a sticky element — always use **`overflow-x: clip`**. Use **`100svh`** (never `100dvh`) on sticky stages.
 - **Smooth `rAF` Lerp Engine (sleeps at 0% CPU when idle):**
-  Map `scrollY` (passive listener) to `targetP`, lerp `currentP += (targetP - currentP) * 0.1` in `requestAnimationFrame` (stopping when `|targetP - currentP| < 0.0005`), and expose a deterministic test hook `window.__seek(p)` (or instant snap when `navigator.webdriver`) so automated keyframe renders capture exact scroll states cleanly.
-- **Continuous Transitions, Zero Hard Box Seams:**
-  - Interpolate ambient background & lighting smoothly in **OKLCH** (or via a single fixed full-viewport `<canvas>` backdrop) rather than hard alternating rectangular stripes.
-  - Morph **one persistent centerpiece** across beats using piecewise `smoothstep` / `bell` curves (e.g., Hero intact object → exploded internal cutaway → live zoomed signal/metric → settled finale), or use **clip-path aperture expansion** (`inset(10% 12% round 22px)` → `inset(0% 0% round 0px)`) and **pinned horizontal rails** (`translate3d(-p * maxX, 0, 0)` on desktop, unwrapped cleanly on mobile).
-  - **Ban `IntersectionObserver` fade-up slop:** Never hide every section at `opacity: 0; translateY(24px)` waiting to pop in. Motion should be continuously coupled to scroll progress or physical gestures.
-- **Accessibility & `prefers-reduced-motion`:** Under `@media (prefers-reduced-motion: reduce)`, collapse tall sticky runways (`height: auto`), set `position: relative`, show all narrative beats at `opacity: 1`, and render crisp static keyframe states.
+  Map `scrollY` (passive listener) to `targetP`, lerp `currentP += (targetP - currentP) * 0.12` in `requestAnimationFrame` (stopping when `|targetP - currentP| < 0.0005`), and expose `window.__seek(p)` for deterministic keyframe renders.
+- **Ban `IntersectionObserver` fade-up slop:** Never hide sections at `opacity: 0; translateY(24px)` waiting to pop in. Motion should be continuously coupled to scroll progress or physical gestures.
+- **Accessibility & `prefers-reduced-motion`:** Under `@media (prefers-reduced-motion: reduce)`, disable lerp/scroll transforms and render crisp static visuals with 100% readable vertical flow.
 
 ### 2. Background, Surface & Visual Centerpiece Craft
 - **The ground IS design:** Layer atmospheric backdrop (fixed Canvas light field, directional studio falloff, fine lithographic/film grain, subtle architectural perspective grids) + midground centerpiece + crisp foreground typography. Never dump text onto flat solid-color slabs.
@@ -83,9 +83,9 @@ Use native browser scroll — **NEVER hijack `wheel`/`touchmove` with `preventDe
 
 For continuous scroll designs, a single fold screenshot is NOT enough — you must inspect the scroll journey itself.
 1. **Render Scroll Keyframes:** Run `node scripts/render.mjs <page.html> <out-prefix> --scroll` (captures Desktop `1440×900` at **`0%, 25%, 50%, 75%, 100%`** scroll + Mobile `390×844` at **`0%, 50%, 100%`**, plus font/overflow/console/sticky diagnostics).
-2. **Lint:** Run `node scripts/slop-lint.mjs <page.html>` (checks 14 AI tells, contrast, touch targets, overflow, layout transitions, and `overflow: hidden` sticky killers). Target `0` unjustified tells and `0` floor errors.
+2. **Lint (including Mid-Scroll Overlap Check):** Run `node scripts/slop-lint.mjs <page.html>` (checks 14 AI tells, contrast, touch targets, overflow, layout transitions, `stickyBrokenByOverflowHidden`, AND `scrollTextOverlaps` at `12.5%, 37.5%, 62.5%, 87.5%` midpoints!). Target `0` unjustified tells and `0` floor errors — **`scrollTextOverlaps` MUST be `0`**.
 3. **Inspect with a creative director's eye (`read_file` on `p00`, `p25`, `p50`, `p75`, `p100` + mobile):**
-   - **Continuity check:** Does scrolling from `0% → 25% → 50% → 75% → 100%` feel like moving smoothly through **one living world**, or like disjointed stacked stripes?
+   - **Continuity & Mid-Scroll Pause check:** Does scrolling downward feel like moving smoothly through **one living world**, and if you stop scrolling halfway between any two chapters, is every headline cleanly separated with zero double-exposure overlap?
    - **Collision & contrast check:** At every keyframe, is text cleanly separated from the evolving centerpiece with high contrast (`≥ 4.5:1`), zero awkward overlaps, and clean framing inside `1440×900` and `390×844`?
    - **Stop-scroll & Chanel pass:** Push visual craft further if timid, and strip the weakest decorative element or redundant label.
 4. **Re-render & verify (minimum 2 passes):** Run `render.mjs --scroll` + `slop-lint.mjs` again and inspect updated frames.

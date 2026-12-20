@@ -306,15 +306,19 @@
     window.scrollTo(0, 0);
   }
 
-  // Place the marker relative to the uncropped pixels, including portrait captures.
+  // Fit ordinary captures in full. Tall, scrolling pages need enough width
+  // for text to remain legible, including in a two-column phone comparison.
   document.addEventListener('load', event => {
     const image = event.target;
-    if (image instanceof HTMLImageElement && image.parentElement?.classList.contains('picture')) {
-      image.classList.toggle('portrait', image.naturalWidth / image.naturalHeight < 0.7);
-      image.parentElement.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
-      const pane = image.closest('.pane');
-      if (pane) fitPane(pane);
-    }
+    if (!(image instanceof HTMLImageElement) || !image.naturalHeight) return;
+    const ratio = image.naturalWidth / image.naturalHeight;
+    image.classList.toggle('tall', ratio < 0.35);
+    if (!image.parentElement?.classList.contains('picture')) return;
+    image.classList.toggle('portrait', ratio < 0.7);
+    image.parentElement.style.setProperty('--native', image.naturalWidth + 'px');
+    image.parentElement.style.setProperty('--ratio', ratio);
+    const stage = image.closest('.pane,.stage');
+    if (stage) fitPane(stage);
   }, true);
   function marker(id) {
     const point = comment(id).point;
@@ -372,6 +376,13 @@
     const button = all('[data-swap-from]')[i];
     button?.focus({preventScroll:true});
   }
+  function viewportPoint(stage) {
+    const rect = stage.getBoundingClientRect();
+    const image = stage.querySelector('.picture').getBoundingClientRect();
+    if (!image.width || !image.height) return null;
+    return [(rect.x + stage.clientWidth / 2 - image.x) * 100 / image.width,
+      (rect.y + stage.clientHeight / 2 - image.y) * 100 / image.height].map(v => Math.min(100, Math.max(0, v)));
+  }
   function center(stage, point) {
     const rect = stage.getBoundingClientRect();
     const button = stage.querySelector('.picture');
@@ -427,9 +438,14 @@
     for (const {target} of entries) if (target.isConnected) fitPane(target);
   });
   function fitPane(stage) {
-    if (+$('scale').value <= 100) return;
-    const id = stage.closest('.column').dataset.id;
-    center(stage, comment(id).point);
+    const tall = stage.querySelector('img.tall');
+    if (stage.classList.contains('stage')) {
+      if (viewing && (tall || $('surface').classList.contains('magnified'))) {
+        center(stage, comment(viewing.id).point || (tall && viewerStart));
+      }
+    } else if (tall || +$('scale').value > 100) {
+      center(stage, comment(stage.closest('.column').dataset.id).point);
+    }
   }
   function updateScale() {
     $('amount').value = $('scale').value + '%';
@@ -441,7 +457,7 @@
   }
   $('stack').onclick = () => { $('comparison').classList.toggle('stacked'); stackLabel(); };
   function renderCompare() {
-    paneResize.disconnect();
+    all('.pane').forEach(stage => paneResize.unobserve(stage));
     const rows = [...chosen.keys()].map(lib.get);
     $('deskCount').textContent = rows.length;
     $('deskTools').hidden = !rows.length;
@@ -458,20 +474,20 @@
     all('.pane').forEach(stage => paneResize.observe(stage));
   }
 
-  let viewing;
+  let viewing, viewerStart;
   function pairSuggestion(item) {
     if (!browsing || !item.related || [...chosen.keys()].some(id => id !== item.id)) return '';
     const other = lib.get(item.related);
     return `<button class="pair" data-pair="${other.id}"><img src="${other.image}" alt=""><span>
       <strong>${t(other.name + ' · 함께 비교', 'Compare with ' + other.name)}</strong>${esc(label(other))}</span></button>`;
   }
-  function openViewer(item) {
+  function openViewer(item, pane) {
     viewing = item;
-    $('screenTitle').textContent = title(item);
+    viewerStart = pane?.querySelector('img.tall') ? viewportPoint(pane) : null;
+    $('screenTitle').textContent = $('screenTitle').title = title(item);
     $('detail').innerHTML = `<div class="stage">
       <div id="surface"><button class="picture" id="pinboard" aria-label="${t('원하는 위치 선택. 키보드는 Enter로 표시한 뒤 방향키로 이동', 'Choose a spot. Press Enter to mark, then use arrow keys.')}">
-      <img alt="${esc(title(item))}" src="${esc(item.image)}" draggable="false">${marker(item.id)}</button></div>
-      <button id="magnify" class="btn">200%</button></div>
+      <img alt="${esc(title(item))}" src="${esc(item.image)}" draggable="false">${marker(item.id)}</button></div></div>
       <div class="details">
         <div class="origin">${item.custom ? t('내 자료','My library') : 'UI-Patterns'} · ${item.platform === 'mobile' ? t('모바일','Mobile') : t('웹','Web')}</div>
         ${observation(item) ? `<p>${esc(observation(item))}</p>` : ''}
@@ -484,45 +500,64 @@
         ${notesField(item, true)}${pickButton(item, true)}${pairSuggestion(item)}
         ${item.custom ? `<button class="plain delete" data-delete="${item.id}">${t('내 자료에서 삭제', 'Delete from library')}</button>` : ''}
       </div>`;
-    $('magnify').onclick = () => {
-      const active = $('surface').classList.toggle('magnified');
-      $('magnify').textContent = active ? t('전체 보기','Fit') : '200%';
+    const magnify = $('magnify');
+    magnify.textContent = '200%';
+    magnify.setAttribute('aria-label', t('200%로 확대', 'Zoom to 200%'));
+    magnify.onclick = () => {
       const stage = $('surface').parentElement;
-      center(stage, comment(item.id).point);
+      const tall = !!stage.querySelector('img.tall');
+      const point = comment(item.id).point || (tall ? viewportPoint(stage) : null);
+      const active = $('surface').classList.toggle('magnified');
+      magnify.textContent = active ? (tall ? '100%' : t('전체 보기','Fit')) : '200%';
+      magnify.setAttribute('aria-label', active ? t('기본 크기로 보기', 'Reset zoom') : t('200%로 확대', 'Zoom to 200%'));
+      center(stage, point);
     };
     const pin = $('pinboard');
+    const stage = pin.closest('.stage');
+    const startPoint = () => comment(item.id).point || (pin.querySelector('img.tall') && viewportPoint(stage)) || [50, 50];
     pin.onclick = event => {
       const rect = pin.getBoundingClientRect();
       setPoint(event.detail ? [(event.clientX - rect.left) * 100 / rect.width, (event.clientY - rect.top) * 100 / rect.height]
-        : comment(item.id).point || [50, 50]);
+        : startPoint());
     };
     pin.onkeydown = event => {
       const d = {ArrowLeft:[-1,0], ArrowUp:[0,-1], ArrowRight:[1,0], ArrowDown:[0,1]}[event.key];
       if (d) {
         event.preventDefault();
-        setPoint((comment(item.id).point || [50,50]).map((v,i) => v + d[i]));
+        const rect = pin.getBoundingClientRect();
+        // Keep a key press short even on a capture many viewports tall.
+        const step = size => event.shiftKey ? 100 / size : size > 1600 ? 800 / size : 1;
+        setPoint(startPoint().map((v, i) => v + d[i] * step(i ? rect.height : rect.width)));
+        const spot = pin.querySelector('.marker').getBoundingClientRect();
+        const bounds = stage.getBoundingClientRect();
+        if (spot.left < bounds.left || spot.right > bounds.right || spot.top < bounds.top || spot.bottom > bounds.bottom) {
+          center(stage, comment(item.id).point);
+        }
       }
     };
     $('erase').onclick = () => { setPoint(null); pin.focus(); };
     updatePin();
     sync();
     $('viewer').showModal();
+    paneResize.observe(stage);
   }
   function setPoint(point) {
-    comment(viewing.id).point = point?.map(v => Math.min(100, Math.max(0, Math.round(v)))) || null;
+    comment(viewing.id).point = point?.map(v => Math.min(100, Math.max(0, Math.round(v * 1000) / 1000))) || null;
     $('pinboard').querySelector('.marker')?.remove();
     $('pinboard').insertAdjacentHTML('beforeend', marker(viewing.id));
     updatePin();
     save();
   }
   function updatePin() {
-    const point = comment(viewing.id).point;
+    const point = comment(viewing.id).point?.map(n => Math.round(n * 10) / 10);
     $('pointInfo').textContent = point
       ? t('왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%', 'Left ' + point[0] + '%, top ' + point[1] + '%')
       : t('이미지를 눌러 위치 표시', 'Click the image to mark a spot');
     $('erase').hidden = !point;
   }
   $('viewer').onclose = () => {
+    const stage = $('detail').querySelector('.stage');
+    if (stage) paneResize.unobserve(stage);
     if (!browsing) {
       const panel = all('.column').find(el => el.dataset.id === viewing?.id);
       if (panel) {
@@ -771,8 +806,10 @@
   $('compare').onclick = () => { setMenu(false); showCompare(); };
   $('back').onclick = () => showList(returnY);
   $('scale').oninput = () => {
+    const positions = all('.pane').map(stage => [stage, comment(stage.closest('.column').dataset.id).point ||
+      (stage.querySelector('img.tall') ? viewportPoint(stage) : null)]);
     updateScale();
-    all('.pane').forEach(stage => center(stage, comment(stage.closest('.column').dataset.id).point));
+    for (const [stage, point] of positions) center(stage, point);
   };
   $('write').onclick = $('openBrief').onclick = openBrief;
   $('clear').onclick = () => {
@@ -829,7 +866,7 @@
     if (d.remove) toggle(d.remove);
     if (d.swapFrom) openSwap(d.swapFrom);
     if (d.swapTo) swap(d.swapTo);
-    if (d.view) openViewer(lib.get(d.view));
+    if (d.view) openViewer(lib.get(d.view), button.closest('.column')?.querySelector('.pane'));
     if (d.attach) openImport(lib.get(d.attach));
     if (d.delete) deleteItem(lib.get(d.delete));
     if (d.size) {

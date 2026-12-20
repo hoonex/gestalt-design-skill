@@ -502,3 +502,77 @@ test('temporarily missing IndexedDB cannot erase personal notes when saving a pu
   assert.equal(await p.inputValue('[data-note^=user-]'), '원본과 함께 보관');
   assert.equal(await p.inputValue('[data-note=live-preview]'), '작업 계속');
 });
+test('long captures stay legible and preserve the exact marked row across zoom and rotation', async t => {
+  const p = await desk(t, 390, 844);
+  const png = await p.evaluate(() => {
+    const c = document.createElement('canvas');
+    c.width = 390;
+    c.height = 9985;
+    return c.toDataURL().split(',')[1];
+  });
+  await p.tap('#add');
+  await p.setInputFiles('#file', {name:'long.png', mimeType:'image/png', buffer:Buffer.from(png,'base64')});
+  await p.tap('#saveImport');
+  await p.waitForSelector('.shot img.tall');
+  await p.tap('#board .shot');
+  await p.waitForSelector('#pinboard img.tall');
+  await settle(p);
+  const stage = await p.locator('.stage').boundingBox();
+  const image = await p.locator('#pinboard').boundingBox();
+  assert.ok(image.width > 300 && image.height > stage.height * 12);
+  await p.locator('.stage').evaluate(el => el.scrollTop = 6719);
+  const x = Math.round(stage.x + 35);
+  const y = Math.round(stage.y + stage.height - 36);
+  await p.touchscreen.tap(x, y);
+  const spot = await p.locator('#viewer .marker').boundingBox();
+  assert.ok(Math.abs(spot.x + spot.width / 2 - x) <= 1);
+  assert.ok(Math.abs(spot.y + spot.height / 2 - y) <= 1);
+  const centered = async selector => {
+    await settle(p);
+    const offset = await p.locator(selector).evaluate(el => {
+      const r = el.getBoundingClientRect();
+      const m = el.querySelector('.marker').getBoundingClientRect();
+      return Math.abs(m.y + m.height / 2 - r.y - el.clientHeight / 2);
+    });
+    assert.ok(offset < 2, 'Vertical distance from marked point to viewport center was ' + offset);
+  };
+  await p.tap('#magnify');
+  await centered('.stage');
+  await p.setViewportSize({width:1152, height:760});
+  await centered('.stage');
+  await p.tap('#viewer .pick');
+  await p.tap('#viewer .close');
+  await p.tap('#compare');
+  await p.waitForSelector('.pane img.tall');
+  await centered('.pane');
+  await p.fill('#scale','275');
+  await centered('.pane');
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  await p.waitForSelector('.pane img.tall');
+  await centered('.pane');
+});
+test('a mark near a corner stays under the pointer and centers on zoom', async t => {
+  const p = await desk(t, 768, 1024, '#compare=canva-templates,miro-templates');
+  for (const width of [768, 320]) {
+    await p.setViewportSize({width, height:width === 768 ? 1024 : 568});
+    await p.locator('.column .picture').first().tap();
+    await p.locator('#pinboard img').evaluate(img => img.decode());
+    await settle(p);
+    const r = await p.locator('#pinboard').boundingBox();
+    const x = Math.round(r.x + r.width * 0.973), y = Math.round(r.y + r.height * 0.025);
+    await p.touchscreen.tap(x, y);
+    const spot = await p.locator('#viewer .marker').boundingBox();
+    assert.ok(Math.abs(spot.x + spot.width / 2 - x) < 1);
+    assert.ok(Math.abs(spot.y + spot.height / 2 - y) < 1);
+    await p.tap('#magnify');
+    await settle(p);
+    const stage = await p.locator('.stage').boundingBox();
+    const mark = await p.locator('#viewer .marker').boundingBox();
+    assert.ok(Math.abs(mark.x + mark.width / 2 - stage.x - stage.width / 2) < 2);
+    assert.ok(Math.abs(mark.y + mark.height / 2 - stage.y - stage.height / 2) < 2);
+    await p.tap('#erase');
+    await p.tap('#viewer .close');
+  }
+});

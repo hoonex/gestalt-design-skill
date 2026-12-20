@@ -32,7 +32,8 @@
   const prefs = store.settings();
   let en = prefs.en === true;
   let section = 'all', platform = 'all', large = prefs.large === true;
-  let browsing = true, returnY = 0;
+  let browsing = true, returnY = 0, screenSearch, phoneTiles = false;
+  const expandedSources = new Set();
   let widePhone = prefs.widePhone !== false, workName = '';
   const t = (ko, english) => en ? english : ko;
   const label = item => t(item.ko, item.en);
@@ -235,48 +236,111 @@
       <div class="caption"><button data-view="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(sub)}</span></button>${pickButton(item)}</div>
     </article>`;
   }
+  function captureLabel(count, open) {
+    return open ? t('저장 화면 접기', 'Hide screens') : t('저장 화면 ' + count + '장 보기', 'View saved screens (' + count + ')');
+  }
+  function captureGrid(captures) {
+    const phones = captures.every(item => item.platform === 'mobile');
+    return `<div class="tiles source-results${phones ? ' phones' : ''}">${captures.map(tile).join('')}</div>`;
+  }
+  function toggleCaptures(button) {
+    const id = button.dataset.captures;
+    const captures = lib.forSource(lib.get(id));
+    const row = button.closest('.site');
+    const open = !expandedSources.has(id);
+    if (open) {
+      expandedSources.add(id);
+      row.insertAdjacentHTML('beforeend', captureGrid(captures));
+      sync();
+    } else {
+      expandedSources.delete(id);
+      row.querySelector('.source-results')?.remove();
+    }
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = captureLabel(captures.length, open);
+  }
   function siteRow(item) {
     const url = new URL(item.url);
+    const captures = lib.forSource(item);
+    const open = captures.length > 0 && expandedSources.has(item.id);
+    const archive = captures.filter(s => !s.custom);
+    const summary = item.custom ? t('내 북마크', 'Bookmark') :
+      item.url !== item.root && archive.length && archive.length <= 5
+        ? archive.map(s => s.name).join(' · ') : label(item);
     return `<article class="site entry">
       <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
         <strong>${esc(item.name)}</strong><span>${esc(url.hostname + (url.pathname === '/' ? '' : url.pathname))}</span>
-      </a><p>${esc(item.custom ? t('내 북마크', 'Bookmark') : label(item))}</p>
+      </a><p>${esc(summary)}
+        ${captures.length ? `<button class="capture-toggle" aria-expanded="${open}" data-captures="${esc(item.id)}">${captureLabel(captures.length, open)}</button>` : ''}
+      </p>
       ${item.custom ? `<button class="plain" data-delete="${item.id}">${t('삭제', 'Delete')}</button>` :
         `<button class="plain" data-attach="${esc(item.url)}">${t('화면 추가', 'Add capture')}</button>`}
-      ${pickButton(item)}</article>`;
+      ${pickButton(item)}${open ? captureGrid(captures) : ''}</article>`;
   }
   function renderBoard() {
     navigation();
     const query = $('query').value.trim();
     const sites = lib.findSources(query);
     const directory = section === 'sources';
-    const rows = directory ? sites : lib.findScreens(query, section, platform);
+    const previous = directory && screenSearch?.query === query ? screenSearch : null;
+    const results = directory && !query ? [] : lib.findScreens(query,
+      directory ? previous?.section || 'all' : section, directory ? previous?.platform || 'all' : platform);
+    const rows = directory ? sites : results;
     $('total').textContent = rows.length;
     $('tools').hidden = directory;
     all('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === platform)));
-    const compact = matchMedia('(max-width: 590px)').matches && platform !== 'mobile';
+    const images = rows.filter(s => s.image);
+    const links = rows.filter(s => !s.image);
+    phoneTiles = platform === 'mobile' || (images.length > 0 && images.every(s => s.platform === 'mobile'));
+    const compact = matchMedia('(max-width: 590px)').matches && !phoneTiles;
     const wideView = compact ? widePhone : large;
     all('[data-size]').forEach(b => {
       const wide = b.dataset.size === 'large';
       b.setAttribute('aria-pressed', String(wide === wideView));
       b.innerHTML = icon(wide ? (compact ? 'single' : 'large') : (compact ? 'large' : 'grid'));
     });
-    const images = rows.filter(s => s.image);
-    const links = rows.filter(s => !s.image);
-    $('board').innerHTML = `<div class="tiles${(compact ? !wideView : wideView) ? ' large' : ''}${platform === 'mobile' ? ' phones' : ''}">${images.map(tile).join('')}</div>` +
+    $('board').innerHTML = `<div class="tiles${(compact ? !wideView : wideView) ? ' large' : ''}${phoneTiles ? ' phones' : ''}">${images.map(tile).join('')}</div>` +
       links.map(siteRow).join('');
-    if (!rows.length) {
+    if (!rows.length && query && sites.length && section === 'all' && platform === 'all') {
+      $('board').innerHTML = `<div class="related-heading"><p>${t('일치하는 화면이 없습니다. 관련 사이트에서 사례를 찾아보세요.',
+        'No matching screens. Try these related sites.')}</p>
+        <button class="plain" data-action="reset">${t('검색 지우기', 'Clear search')}</button></div>` +
+        sites.slice(0, 3).map(siteRow).join('');
+    } else if (!rows.length) {
       const mine = section === 'mine' && !query && platform === 'all';
       $('board').innerHTML = `<div class="empty"><p>${mine
         ? t('스크린샷을 끌어 놓거나 붙여넣어 보세요.', 'Drop or paste a screenshot here.')
         : t('일치하는 자료가 없습니다.', 'No matches found.')}</p>
         <button class="btn" data-action="${mine ? 'add' : 'reset'}">${mine ? t('화면 추가', 'Add screen') : t('필터 지우기', 'Clear filters')}</button></div>`;
     }
-    $('moreSources').innerHTML = !directory && query && sites.length
-      ? `<button class="plain" data-action="sources">${t('관련 사이트 ' + sites.length + '곳 보기', 'Show related sites (' + sites.length + ')')}</button>` : '';
+    let alternate = '';
+    if (query && directory) {
+      alternate = `<button class="plain" data-action="screens">${icon('large')}${
+        results.length ? t('화면 ' + results.length + '개 보기', 'Show screens (' + results.length + ')') : t('화면 목록으로', 'Back to screens')}</button>`;
+    } else if (query && sites.length) {
+      alternate = `<button class="plain" data-action="sources">${icon('link')}${
+        t('관련 사이트 ' + sites.length + '곳 보기', 'Show related sites (' + sites.length + ')')}</button>`;
+    }
+    $('moreSources').innerHTML = alternate;
     sync();
   }
+  function relatedSites() {
+    const query = $('query').value.trim();
+    screenSearch = {section, platform, query, y:window.scrollY};
+    go('sources', query);
+  }
+  function matchingScreens() {
+    const query = $('query').value.trim();
+    const previous = screenSearch?.query === query ? screenSearch : null;
+    section = previous?.section || 'all';
+    platform = previous?.platform || 'all';
+    screenSearch = undefined;
+    setMenu(false);
+    showList(previous?.y || 0);
+  }
   function go(next, query = '') {
+    if (next !== 'sources' || !query) screenSearch = undefined;
+    expandedSources.clear();
     section = next;
     platform = 'all';
     $('query').value = query;
@@ -893,6 +957,7 @@
     savePrefs();
   };
   $('query').oninput = () => {
+    expandedSources.clear();
     if (!browsing) showList(0);
     else { renderBoard(); window.scrollTo(0, 0); }
   };
@@ -966,7 +1031,9 @@
       $('pinboard').focus({preventScroll:true});
       return;
     }
-    if (d.section) go(d.section);
+    if (d.section === 'sources' && browsing && section !== 'sources') relatedSites();
+    else if (d.section === 'all' && browsing && section === 'sources') go('all', $('query').value.trim());
+    else if (d.section) go(d.section);
     if (d.pair) {
       chosen.set(viewing.id, true);
       chosen.set(d.pair, true);
@@ -975,6 +1042,7 @@
       save();
       showCompare();
     }
+    if (d.captures) toggleCaptures(button);
     if (d.pick) toggle(d.pick);
     if (d.remove) toggle(d.remove);
     if (d.swapFrom) openSwap(d.swapFrom);
@@ -983,13 +1051,14 @@
     if (d.attach) openImport(lib.get(d.attach));
     if (d.delete) deleteItem(lib.get(d.delete));
     if (d.size) {
-      if (matchMedia('(max-width: 590px)').matches && platform !== 'mobile') widePhone = d.size === 'large';
+      if (matchMedia('(max-width: 590px)').matches && !phoneTiles) widePhone = d.size === 'large';
       else large = d.size === 'large';
       renderBoard();
       savePrefs();
     }
     if (d.filter) { platform = d.filter; renderBoard(); }
-    if (d.action === 'sources') go('sources', $('query').value);
+    if (d.action === 'sources') relatedSites();
+    if (d.action === 'screens') matchingScreens();
     if (d.action === 'list') showList(returnY);
     if (d.action === 'reset') go(section);
     if (d.action === 'add') openImport();

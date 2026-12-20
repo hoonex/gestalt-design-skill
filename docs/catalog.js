@@ -393,6 +393,11 @@ window.gestaltCatalog = {
    "https://coss.com/ui",
    "https://refero.design"
   ],
+  "날짜": [
+   "https://ui-patterns.com/patterns/CalendarPicker",
+   "https://coss.com/ui",
+   "https://refero.design"
+  ],
   "시간표": [
    "https://ui-patterns.com/patterns/EventCalendar",
    "https://coss.com/ui",
@@ -438,12 +443,147 @@ window.gestaltCatalog = {
    "https://www.hyperui.dev",
    "https://www.tremor.so"
   ],
+  "알림": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "푸시알림": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "권한": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "푸시": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "동의": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "허용": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "notification": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "permission": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "push": [
+   "https://ui-patterns.com/patterns/PermissionPriming",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "반복": [
+   "https://ui-patterns.com/patterns/ReminderScheduler",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "리마인더": [
+   "https://ui-patterns.com/patterns/ReminderScheduler",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "reminder": [
+   "https://ui-patterns.com/patterns/ReminderScheduler",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "템플릿": [
+   "https://ui-patterns.com/patterns/TemplateGallery",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "템플레이트": [
+   "https://ui-patterns.com/patterns/TemplateGallery",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "template": [
+   "https://ui-patterns.com/patterns/TemplateGallery",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "온보딩": [
+   "https://ui-patterns.com/patterns/OnboardingChecklist",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "체크리스트": [
+   "https://ui-patterns.com/patterns/OnboardingChecklist",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "onboarding": [
+   "https://ui-patterns.com/patterns/OnboardingChecklist",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "checklist": [
+   "https://ui-patterns.com/patterns/OnboardingChecklist",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "시작안내": [
+   "https://ui-patterns.com/patterns/OnboardingCarousel",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "투어": [
+   "https://ui-patterns.com/patterns/OnboardingCarousel",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "tour": [
+   "https://ui-patterns.com/patterns/OnboardingCarousel",
+   "https://coss.com/ui",
+   "https://checklist.design"
+  ],
+  "빈상태": [
+   "https://ui-patterns.com/patterns/BlankSlate",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "빈화면": [
+   "https://ui-patterns.com/patterns/BlankSlate",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "빈목록": [
+   "https://ui-patterns.com/patterns/BlankSlate",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
+  "empty": [
+   "https://ui-patterns.com/patterns/BlankSlate",
+   "https://www.hyperui.dev",
+   "https://refero.design"
+  ],
   "모바일": [
    "https://sankoudesign.com/category/mobilefirst/",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "휴대폰": [
+   "https://sankoudesign.com/category/mobilefirst/",
+   "https://coss.com/ui",
+   "https://refero.design"
+  ],
+  "스마트폰": [
    "https://sankoudesign.com/category/mobilefirst/",
    "https://coss.com/ui",
    "https://refero.design"
@@ -516,7 +656,17 @@ window.gestaltCatalog = {
    "https://www.hyperui.dev",
    "https://checklist.design"
   ],
+  "signin": [
+   "https://ui-patterns.com/collections/login-forms",
+   "https://www.hyperui.dev",
+   "https://checklist.design"
+  ],
   "회원가입": [
+   "https://ui-patterns.com/patterns/AccountRegistration",
+   "https://www.hyperui.dev",
+   "https://checklist.design"
+  ],
+  "가입": [
    "https://ui-patterns.com/patterns/AccountRegistration",
    "https://www.hyperui.dev",
    "https://checklist.design"
@@ -547,6 +697,11 @@ window.gestaltCatalog = {
    "https://footer.design"
   ],
   "양식": [
+   "https://ui-patterns.com/patterns/InputFeedback",
+   "https://www.hyperui.dev",
+   "https://checklist.design"
+  ],
+  "설문": [
    "https://ui-patterns.com/patterns/InputFeedback",
    "https://www.hyperui.dev",
    "https://checklist.design"
@@ -591,12 +746,47 @@ window.gestaltCatalog = {
    "https://ui-patterns.com/patterns",
    "https://refero.design"
   ],
+  "주문": [
+   "https://sankoudesign.com/category/ec-onlineshop/",
+   "https://ui-patterns.com/patterns",
+   "https://refero.design"
+  ],
+  "checkout": [
+   "https://sankoudesign.com/category/ec-onlineshop/",
+   "https://ui-patterns.com/patterns",
+   "https://refero.design"
+  ],
+  "cart": [
+   "https://sankoudesign.com/category/ec-onlineshop/",
+   "https://ui-patterns.com/patterns",
+   "https://refero.design"
+  ],
+  "commerce": [
+   "https://sankoudesign.com/category/ec-onlineshop/",
+   "https://ui-patterns.com/patterns",
+   "https://refero.design"
+  ],
+  "order": [
+   "https://sankoudesign.com/category/ec-onlineshop/",
+   "https://ui-patterns.com/patterns",
+   "https://refero.design"
+  ],
   "검색": [
    "https://ui-patterns.com/patterns/TableFilter",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "search": [
+   "https://ui-patterns.com/patterns/TableFilter",
+   "https://coss.com/ui",
+   "https://refero.design"
+  ],
+  "자동완성": [
+   "https://ui-patterns.com/patterns/TableFilter",
+   "https://coss.com/ui",
+   "https://refero.design"
+  ],
+  "autocomplete": [
    "https://ui-patterns.com/patterns/TableFilter",
    "https://coss.com/ui",
    "https://refero.design"
@@ -616,8 +806,6 @@ window.gestaltCatalog = {
   "서체": [
    "https://httpster.net/type/magazine/",
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
-   "https://d3-graph-gallery.com",
-   "https://www.tremor.so",
    "https://fontshare.com",
    "https://uncut.wtf",
    "https://practicaltypography.com",
@@ -628,8 +816,6 @@ window.gestaltCatalog = {
   "타이포그래피": [
    "https://httpster.net/type/magazine/",
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
-   "https://d3-graph-gallery.com",
-   "https://www.tremor.so",
    "https://fontshare.com",
    "https://uncut.wtf",
    "https://practicaltypography.com",
@@ -640,8 +826,6 @@ window.gestaltCatalog = {
   "typography": [
    "https://httpster.net/type/magazine/",
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
-   "https://d3-graph-gallery.com",
-   "https://www.tremor.so",
    "https://fontshare.com",
    "https://uncut.wtf",
    "https://practicaltypography.com",
@@ -650,53 +834,48 @@ window.gestaltCatalog = {
    "https://typewolf.com"
   ],
   "한글": [
-   "https://httpster.net/style/non-standard-layout/",
-   "https://webdesignclip.com/category/design/",
    "https://noonnu.cc",
    "https://www.gdweb.co.kr",
    "https://fontshare.com",
-   "https://uncut.wtf",
-   "https://siteinspire.com"
+   "https://uncut.wtf"
   ],
   "글꼴": [
-   "https://httpster.net/style/non-standard-layout/",
-   "https://webdesignclip.com/category/design/",
    "https://noonnu.cc",
    "https://fontshare.com",
-   "https://uncut.wtf",
-   "https://siteinspire.com"
+   "https://uncut.wtf"
   ],
   "font": [
-   "https://httpster.net/style/non-standard-layout/",
-   "https://webdesignclip.com/category/design/",
    "https://noonnu.cc",
    "https://fontshare.com",
-   "https://uncut.wtf",
-   "https://siteinspire.com"
+   "https://uncut.wtf"
   ],
   "편집": [
-   "https://httpster.net/type/application-or-software/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
-  ],
-  "미리보기": [
-   "https://ui-patterns.com/patterns/LivePreview",
-   "https://httpster.net/type/application-or-software/",
+   "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
   "editor": [
-   "https://httpster.net/type/application-or-software/",
+   "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
   "에디터": [
-   "https://httpster.net/type/application-or-software/",
+   "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
   "인라인": [
-   "https://httpster.net/type/application-or-software/",
+   "https://httpster.net/type/product/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "수정": [
+   "https://httpster.net/type/product/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "inline": [
+   "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
@@ -710,19 +889,15 @@ window.gestaltCatalog = {
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
-  "아이콘": [
-   "https://httpster.net/style/non-standard-layout/",
-   "https://webdesignclip.com/category/design/",
-   "https://iconoir.com",
-   "https://useanimations.com",
-   "https://siteinspire.com"
+  "subtitle": [
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
   ],
-  "icon": [
-   "https://httpster.net/style/non-standard-layout/",
-   "https://webdesignclip.com/category/design/",
-   "https://iconoir.com",
-   "https://useanimations.com",
-   "https://siteinspire.com"
+  "caption": [
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
   ],
   "포트폴리오": [
    "https://sankoudesign.com/category/portfoliosite/",
@@ -735,6 +910,11 @@ window.gestaltCatalog = {
    "https://minimal.gallery"
   ],
   "portfolio": [
+   "https://sankoudesign.com/category/portfoliosite/",
+   "https://httpster.net/type/art-and-photography/",
+   "https://minimal.gallery"
+  ],
+  "photography": [
    "https://sankoudesign.com/category/portfoliosite/",
    "https://httpster.net/type/art-and-photography/",
    "https://minimal.gallery"
@@ -756,6 +936,22 @@ window.gestaltCatalog = {
    "https://motion-primitives.com"
   ],
   "애니메이션": [
+   "https://httpster.net/style/interactive/",
+   "https://sankoudesign.com/category/experience-interact-play/",
+   "https://animata.design",
+   "https://magicui.design",
+   "https://lottiefiles.com/free-animations",
+   "https://motion-primitives.com"
+  ],
+  "스크롤": [
+   "https://httpster.net/style/interactive/",
+   "https://sankoudesign.com/category/experience-interact-play/",
+   "https://animata.design",
+   "https://magicui.design",
+   "https://lottiefiles.com/free-animations",
+   "https://motion-primitives.com"
+  ],
+  "scroll": [
    "https://httpster.net/style/interactive/",
    "https://sankoudesign.com/category/experience-interact-play/",
    "https://animata.design",
@@ -787,6 +983,27 @@ window.gestaltCatalog = {
    "https://coss.com/ui",
    "https://designsystems.surf"
   ],
+  "실험적": [
+   "https://httpster.net/style/non-standard-layout/",
+   "https://webdesignclip.com/category/design/",
+   "https://brutalistwebsites.com",
+   "https://are.na",
+   "https://siteinspire.com"
+  ],
+  "비정형": [
+   "https://httpster.net/style/non-standard-layout/",
+   "https://webdesignclip.com/category/design/",
+   "https://brutalistwebsites.com",
+   "https://are.na",
+   "https://siteinspire.com"
+  ],
+  "experimental": [
+   "https://httpster.net/style/non-standard-layout/",
+   "https://webdesignclip.com/category/design/",
+   "https://brutalistwebsites.com",
+   "https://are.na",
+   "https://siteinspire.com"
+  ],
   "레트로": [
    "https://httpster.net/style/retro/",
    "https://fontsinuse.com/in/2/formats/7/signs",
@@ -804,7 +1021,27 @@ window.gestaltCatalog = {
    "https://www.hyperui.dev",
    "https://slidshift.com"
   ],
+  "보고서": [
+   "https://fontsinuse.com/in/2/formats/49/infographics-maps",
+   "https://www.hyperui.dev",
+   "https://slidshift.com"
+  ],
+  "프레젠테이션": [
+   "https://fontsinuse.com/in/2/formats/49/infographics-maps",
+   "https://www.hyperui.dev",
+   "https://slidshift.com"
+  ],
   "slides": [
+   "https://fontsinuse.com/in/2/formats/49/infographics-maps",
+   "https://www.hyperui.dev",
+   "https://slidshift.com"
+  ],
+  "presentation": [
+   "https://fontsinuse.com/in/2/formats/49/infographics-maps",
+   "https://www.hyperui.dev",
+   "https://slidshift.com"
+  ],
+  "report": [
    "https://fontsinuse.com/in/2/formats/49/infographics-maps",
    "https://www.hyperui.dev",
    "https://slidshift.com"
@@ -849,14 +1086,142 @@ window.gestaltCatalog = {
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
    "https://typewolf.com"
   ],
+  "아이콘": [
+   "https://iconoir.com",
+   "https://useanimations.com"
+  ],
+  "icon": [
+   "https://iconoir.com",
+   "https://useanimations.com"
+  ],
+  "색상": [
+   "https://realtimecolors.com"
+  ],
+  "팔레트": [
+   "https://realtimecolors.com"
+  ],
+  "palette": [
+   "https://realtimecolors.com"
+  ],
+  "contrast": [
+   "https://realtimecolors.com"
+  ],
+  "대비": [
+   "https://realtimecolors.com"
+  ],
+  "그래프": [
+   "https://d3-graph-gallery.com",
+   "https://www.tremor.so"
+  ],
+  "graph": [
+   "https://d3-graph-gallery.com",
+   "https://www.tremor.so"
+  ],
+  "dataviz": [
+   "https://d3-graph-gallery.com",
+   "https://www.tremor.so"
+  ],
+  "디자인시스템": [
+   "https://designsystems.surf",
+   "https://coss.com/ui"
+  ],
+  "designsystem": [
+   "https://designsystems.surf",
+   "https://coss.com/ui"
+  ],
+  "토큰": [
+   "https://designsystems.surf",
+   "https://coss.com/ui"
+  ],
+  "tokens": [
+   "https://designsystems.surf",
+   "https://coss.com/ui"
+  ],
+  "ux": [
+   "https://story.pxd.co.kr",
+   "https://checklist.design"
+  ],
+  "사용성": [
+   "https://story.pxd.co.kr",
+   "https://checklist.design"
+  ],
+  "리서치": [
+   "https://story.pxd.co.kr",
+   "https://checklist.design"
+  ],
+  "research": [
+   "https://story.pxd.co.kr",
+   "https://checklist.design"
+  ],
+  "한글서체": [
+   "https://httpster.net/type/magazine/",
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://noonnu.cc",
+   "https://www.gdweb.co.kr",
+   "https://fontshare.com",
+   "https://uncut.wtf",
+   "https://typewolf.com"
+  ],
+  "한국어": [
+   "https://httpster.net/type/magazine/",
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://noonnu.cc",
+   "https://www.gdweb.co.kr",
+   "https://fontshare.com",
+   "https://uncut.wtf",
+   "https://typewolf.com"
+  ],
+  "korean": [
+   "https://httpster.net/type/magazine/",
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://noonnu.cc",
+   "https://www.gdweb.co.kr",
+   "https://fontshare.com",
+   "https://uncut.wtf",
+   "https://typewolf.com"
+  ],
+  "그라데이션": [
+   "https://gradient.style",
+   "https://shadergradient.co"
+  ],
+  "gradient": [
+   "https://gradient.style",
+   "https://shadergradient.co"
+  ],
+  "호버": [
+   "https://hover.dev",
+   "https://motion-primitives.com"
+  ],
+  "hover": [
+   "https://hover.dev",
+   "https://motion-primitives.com"
+  ],
+  "배경": [
+   "https://fffuel.co",
+   "https://haikei.app",
+   "https://css-tricks.com"
+  ],
+  "질감": [
+   "https://fffuel.co",
+   "https://haikei.app",
+   "https://css-tricks.com"
+  ],
+  "texture": [
+   "https://fffuel.co",
+   "https://haikei.app",
+   "https://css-tricks.com"
+  ],
   "실행취소": [
    "https://ui-patterns.com/patterns/undo"
   ],
-  "취소": [
+  "되돌리기": [
    "https://ui-patterns.com/patterns/undo"
   ],
   "undo": [
    "https://ui-patterns.com/patterns/undo"
+  ],
+  "미리보기": [
+   "https://ui-patterns.com/patterns/LivePreview"
   ],
   "preview": [
    "https://ui-patterns.com/patterns/LivePreview"

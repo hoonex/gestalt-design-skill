@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtemp, rm} from 'node:fs/promises';
+import {mkdtemp, readFile, rm} from 'node:fs/promises';
+import {runInNewContext} from 'node:vm';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -91,4 +92,66 @@ test('existing image folders cannot be overwritten',async()=>{
     assert.equal(run.status,2);
     assert.match(run.stderr,/EEXIST/);
   } finally { await rm(dir,{recursive:true}) }
+});
+test('lookup distinguishes alerts, templates, onboarding and typography from graph references', () => {
+  for (const [brief, pattern] of [
+    ['모바일 알림 권한을 요청할 때','PermissionPriming'], ['notification opt-in','PermissionPriming'],
+    ['반복 알림 설정','ReminderScheduler'], ['template search','TemplateGallery'],
+    ['첫 사용 체크리스트','OnboardingChecklist'], ['시작 안내 투어','OnboardingCarousel'],
+    ['빈 화면','BlankSlate'], ['되돌리기','undo'], ['table filters','TableFilter']
+  ]) {
+    assert.equal(plan(brief).gallery.url, 'https://ui-patterns.com/patterns/' + pattern);
+  }
+  for (const brief of ['magazine typography','photography portfolio']) {
+    assert.ok(!plan(brief).alternatives.some(item => /d3-graph-gallery|tremor\.so/.test(item.url)));
+  }
+  assert.ok(plan('line graphs').alternatives.some(item => item.url.includes('d3-graph-gallery')));
+});
+
+async function deskLibrary() {
+  const context = {window:{}};
+  for (const file of ['catalog.js','reference-cases.js','library.js']) {
+    runInNewContext(await readFile(new URL('../docs/' + file, import.meta.url), 'utf8'), context);
+  }
+  return context.window.gestaltLibrary;
+}
+
+test('screen searches respect devices, matching tasks, named products and exact source links', async () => {
+  const library = await deskLibrary();
+  const ids = q => Array.from(library.findScreens(q), item => item.id);
+  for (const screen of library.screens) {
+    for (const q of [screen.id, screen.name, screen.ko, screen.en, screen.url, screen.original]) {
+      assert.ok(ids(q).slice(0,3).includes(screen.id), screen.id + ' · ' + q);
+    }
+  }
+  for (const q of ['모바일 알림 권한','mobile notification permission','푸시알림을 허용할 때']) {
+    assert.deepEqual(ids(q).sort(), ['duolingo-alerts','headspace-alerts','strava-alerts']);
+  }
+  for (const q of ['템플릿 검색', 'template search']) {
+    assert.deepEqual(ids(q).sort(), ['canva-templates','miro-templates']);
+  }
+  assert.deepEqual(ids('모바일 예약 시간 선택'), ['headspace-time']);
+  assert.deepEqual(ids('Headspace permission'), ['headspace-alerts']);
+  assert.deepEqual(ids('빈 화면'), ['amplitude-empty']);
+  assert.deepEqual(ids('실시간미리보기'), ['live-preview']);
+  assert.deepEqual(ids('table filters').sort(), ['table-filter-controls','table-filter-jobs','table-filter-list']);
+  assert.equal(ids('웹').length,23);
+  assert.equal(ids('모바일').length,7);
+  assert.equal(ids('design system').length,0);
+});
+
+test('all directory names and addresses remain searchable, including older saved destinations', async () => {
+  const lib = await deskLibrary();
+  for (const item of lib.entries) {
+    assert.equal(lib.findSources(item.name)[0].url, item.url);
+    assert.equal(lib.findSources(item.url)[0].url, item.url);
+  }
+  for (const url of ['https://httpster.net/style/non-standard-layout/', 'https://webdesignclip.com/category/design/']) {
+    assert.equal(lib.get(url).url, url);
+  }
+  for (const [q, path] of [['모바일 예약','CalendarPicker'],['mobile notifications','PermissionPriming'],
+    ['템플릿 검색','TemplateGallery'],['빈 화면','BlankSlate'],['시작 안내','OnboardingCarousel']]) {
+    assert.equal(lib.findSources(q)[0].url, 'https://ui-patterns.com/patterns/' + path);
+  }
+  assert.ok(!lib.findSources('타이포그래피').some(item => item.url.includes('d3-graph-gallery')));
 });

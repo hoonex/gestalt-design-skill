@@ -14,57 +14,125 @@ window.gestaltLibrary = (() => {
   }
   const get = id => screens.find(item => item.id === id) || sources.get(id);
   const lower = s => s.normalize('NFKC').trim().toLowerCase();
-  const terms = new Set([...Object.keys(preferred), ...screens.flatMap(s => s.keywords.split(' '))]);
+  const tokenize = s => lower(s).match(/[\p{L}\p{N}]+/gu) || [];
+  const platforms = new Map([
+    ...['mobile','phone','모바일','휴대폰','스마트폰'].map(key => [key, 'mobile']),
+    ...['web','desktop','pc','웹','데스크톱','데스크탑'].map(key => [key, 'web'])
+  ]);
+  const terms = new Set([...Object.keys(preferred), ...platforms.keys(),
+    ...screens.flatMap(s => tokenize([s.name, s.ko, s.en, s.keywords].join(' ')))]);
+  const korean = [...terms].filter(t => /^[가-힣]{2,}$/.test(t)).sort((a, b) => b.length - a.length);
+  const filler = new Set(['화면','페이지','앱','작업','방법','사용자','선택','선택한','만들기','디자인','ui','ux','app','screen','page','design','the','and','with','for','a','to','of','in','on']);
+  const forms = { '빈 상태':'빈상태',
+    '빈 목록':'빈목록', '빈 화면':'빈화면', '실행 취소':'실행취소', '자동 완성':'자동완성', '체크 리스트':'체크리스트',
+    '회원 가입':'회원가입', '디자인 시스템':'디자인시스템', '첫 사용':'온보딩', '시작 안내':'시작안내', '데스크탑':'데스크톱' };
   function words(value) {
-    const list = lower(value).match(/[\p{L}\p{N}]+(?:[.-][\p{L}\p{N}]+)*/gu) || [];
-    if (!list.length && value.trim()) return [lower(value)];
-    return [...new Set(list.flatMap(w => {
+    let input = lower(value).replace(/\s+/g, ' ')
+      .replace(/\b(?:sign|log)[ -]?in\b/g, 'login').replace(/\bsign[ -]?up\b/g, 'signup')
+      .replace(/\bdesign[ -]systems?\b/g, 'designsystem');
+    for (const [phrase, replacement] of Object.entries(forms)) input = input.replaceAll(phrase, replacement);
+    const list = input.match(/[\p{L}\p{N}]+(?:[.-][\p{L}\p{N}]+)*/gu) || [];
+    if (!list.length && input) return [input];
+    const result = list.flatMap(w => {
       if (w.length === 1 && list.length > 1 && !terms.has(w)) return [];
+      if (/^[a-z]+s$/.test(w) && terms.has(w.slice(0, -1))) return [w.slice(0, -1)];
       if (terms.has(w) || !/[가-힣]/.test(w)) return [w];
-      const parts = [...terms].filter(t => t.length >= 2 && w.includes(t));
+      // Prefer the longest known Korean word at each position. A suffix in a
+      // sentence should not turn a known topic into an unrelated substring.
+      const parts = [];
+      for (let i = 0; i < w.length;) {
+        const term = korean.find(t => w.startsWith(t, i));
+        if (term) parts.push(term);
+        i += term?.length || 1;
+      }
       return parts.length ? parts : [w];
-    }))];
+    });
+    const keys = [...new Set(result)];
+    const specific = keys.filter(w => !filler.has(w));
+    return specific.length ? specific : keys.length ? keys : input ? [input] : [];
   }
-
-  function contains(text, word) {
-    if (!/^[가-힣]/.test(word)) return text.includes(word);
-    return text.split(/[^가-힣]+/).some(token => token.startsWith(word));
+  const contains = (tokens, word) => tokens.some(token => token === word || (word.length >= 2 && token.startsWith(word)));
+  const index = new WeakMap();
+  function indexed(item) {
+    if (!index.has(item)) {
+      index.set(item, {
+        name: lower(item.name), names: tokenize(item.name),
+        labels: tokenize([item.ko, item.en, item.keywords].filter(Boolean).join(' ')),
+        description: tokenize([item.observeKo, item.observeEn].filter(Boolean).join(' ')),
+        url: lower(item.url || '')
+      });
+    }
+    return index.get(item);
   }
-
-  function findScreens(query, section, platform) {
-    const keys = words(query);
-    const rows = screens.flatMap(item => {
-      if (section === 'mine' ? !item.custom : section !== 'all' && !item.tags.includes(section)) return [];
-      if (platform !== 'all' && item.platform !== platform) return [];
-      const name = lower(item.name);
-      const label = lower([item.ko, item.en, item.keywords, item.custom && item.url, item.platform === 'mobile' ? 'mobile 모바일 휴대폰' : item.platform === 'web' ? 'web 웹' : ''].filter(Boolean).join(' '));
-      const context = lower([item.observeKo, item.observeEn].join(' '));
-      const score = keys.reduce((n, word) => n + (name.includes(word) ? 20 : contains(label, word) ? 8 :
-        word.length > 1 && contains(context, word) ? 2 : 0), 0);
-      return score || !keys.length ? [{ item, score }] : [];
-    }).sort((a, b) => b.score - a.score);
-    // A generic word in a caption should not outweigh an exact match in a brief.
-    return rows.filter(row => keys.length < 2 || rows[0].score < 8 || row.score >= 8).map(row => row.item);
+  function findScreens(query, section = 'all', platform = 'all') {
+    const input = lower(query);
+    const tokens = input.includes('://') ? [] : words(query);
+    const devices = new Set(tokens.map(k => platforms.get(k)).filter(Boolean));
+    const keys = tokens.filter(k => !platforms.has(k));
+    const rows = [];
+    for (const item of screens) {
+      if (section === 'mine' ? !item.custom : section !== 'all' && !item.tags.includes(section)) continue;
+      if (platform !== 'all' && item.platform !== platform) continue;
+      if (devices.size === 1 && !devices.has(item.platform)) continue;
+      const s = indexed(item);
+      const exact = input && (input === s.url || input === item.id || (item.original && input === lower(item.original)));
+      if (exact) { rows.push({item, score:100, exact:true}); continue; }
+      if (input.includes('://')) continue;
+      let score = 0, hits = 0;
+      for (const key of keys) {
+        const name = contains(s.names, key) || s.name === key;
+        const label = contains(s.labels, key);
+        const personal = item.custom && (s.name.includes(key) || s.url.includes(key));
+        if (name || label || personal) {
+          hits++;
+          score += name ? 20 : label ? 10 : 8;
+        } else if (key.length >= 2 && contains(s.description, key)) score += 2;
+        else if (keys.length === 1 && key.length >= 3 && s.name.includes(key)) score += 1;
+      }
+      if (score || !keys.length) rows.push({ item, score, hits });
+    }
+    if (rows.some(r => r.exact)) return rows.filter(r => r.exact).map(r => r.item);
+    // One common word must not swamp a match for the whole task. Allow a
+    // partial match for longer briefs, including unknown product names.
+    const most = rows.reduce((n, r) => Math.max(n, r.hits), 0);
+    return rows.filter(row => row.hits >= Math.ceil(most * 2 / 3))
+      .sort((a,b) => b.hits - a.hits || b.score - a.score).map(row => row.item);
   }
-
   function findSources(query) {
+    const input = lower(query);
+    const direct = input && [...sources.values()].find(s => lower(s.url) === input || lower(s.name) === input);
+    if (direct) return [direct];
     const keys = words(query);
     return entries.flatMap(entry => {
-      const name = lower(entry.name + ' ' + entry.url);
-      const description = lower(entry.ko + ' ' + entry.en);
-      let url = entry.url, best = Infinity, score = 0;
+      const s = indexed(entry);
+      let url = entry.url, best = 0, score = 0;
       for (const key of keys) {
-        if (name.includes(key)) score += 20;
-        if (contains(description, key)) score += 3;
+        if (s.name === key || s.url.replace(/^https?:\/\/(www\.)?/, '') === key) score += 32;
+        else if (contains(s.names, key) || (key.length > 2 && s.url.includes(key))) score += 6;
+        if (contains(s.labels, key)) score += 2;
         const options = Object.hasOwn(preferred, key) ? preferred[key] : [];
         const i = options.findIndex(link => sources.get(link)?.root === entry.url);
         if (i >= 0) {
-          score += 12 - i;
-          if (i < best) { url = options[i]; best = i; }
+          // A direct pattern link is more useful than a broad resource that
+          // happens to match both the platform and the requested interaction.
+          const platformHint = platforms.has(key) && keys.some(k => !platforms.has(k));
+          const weight = platformHint ? 3 - i : (options[i] !== entry.url ? 27 : 20) - i * 2;
+          score += Math.max(1, weight);
+          if (weight > best) { url = options[i]; best = weight; }
         }
       }
       return score || !keys.length ? [{ item: sources.get(url), score }] : [];
     }).sort((a, b) => b.score - a.score).map(row => row.item);
+  }
+
+  function forSource(source) {
+    if (!source?.link) return [];
+    const base = source.url.replace(/\/+$/, '');
+    return screens.filter(item => {
+      if (!item.image || !item.url) return false;
+      const target = item.url.split(/[?#]/)[0].replace(/\/+$/, '');
+      return target === base || target.startsWith(base + '/');
+    });
   }
 
   let database;
@@ -135,5 +203,5 @@ window.gestaltLibrary = (() => {
       return image.naturalWidth / image.naturalHeight < 0.7 ? 'mobile' : 'web';
     } finally { URL.revokeObjectURL(url); }
   }
-  return { screens, entries, get, findScreens, findSources, restore, onChange, add, remove, inspect };
+  return { screens, entries, get, findScreens, findSources, forSource, restore, onChange, add, remove, inspect };
 })();

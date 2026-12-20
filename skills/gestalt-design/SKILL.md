@@ -17,7 +17,7 @@ When the brief already gives a direction, develop it directly. When a consequent
 
 ## Use references as evidence
 
-Use supplied references first. In a [comparison desk](https://hoonex.github.io/gestalt-design-skill/) brief, “내 메모” or “My note” expresses the user's intent. “화면 설명” or “On screen” describes the example. A mark is measured from the left and top of the entire screenshot. Read it in context. A filename alone means the image still needs to be supplied if the decision depends on seeing it.
+Use supplied references first. In a [comparison desk](https://hoonex.github.io/gestalt-design-skill/) brief, “내 메모” or “My note” expresses the user's intent. “화면 설명” or “On screen” describes the example. Each mark is measured from the left and top of the entire screenshot. Match numbered notes to the same numbered spot on that screen. Read each detail in context. A filename alone means the image still needs to be supplied if the decision depends on seeing it.
 
 Open the saved [reference directory](references/reference-directory.md) or run `node scripts/refs.mjs --live --images SCRATCH_FOLDER "task words"` when a real example can answer an unresolved UI or visual question and web access is allowed. In a repair, the working neighbor may be the best reference. In an offline task, use local material and continue.
 

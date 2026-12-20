@@ -19,6 +19,10 @@ The 30 archived screenshots come from [UI-Patterns](https://ui-patterns.com/patt
 3. Add a note for the marked spot. Use **Add spot** to describe a second detail on the same screen. Select a number below either screenshot to switch notes. Uncheck **Include in brief** to leave that screen and all its notes out of the brief.
 4. Open **Working brief**. Describe the task, preview the checked references and copy the text or save Markdown. You can also start here and search with the task description.
 
+### Find a specific example
+
+Try **mobile notification permission** or **템플릿 검색**. **Show related sites** keeps your query and links directly to relevant listings when available. At a source with saved screenshots, **View saved screens** lets you compare the actual captures. Use **Add capture** to attach a screenshot to its source. The screen list and directory share your query, and returning to the same results keeps the selected platform.
+
 ### Keep projects separate
 
 Use **Comparisons** to create or reopen a named project. Its selection, notes and brief are separate. With three or more screens, use **Swap** to put the pair you want in the same row. **Undo** restores the previous order after swapping, removing or clearing screens.

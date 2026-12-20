@@ -40,7 +40,7 @@ test('missing file cannot pass the checker, renderer or historical lint', () => 
   run(2, 'scripts/slop-lint.mjs', missing);
 });
 
-for (const id of ['pickup', 'orbit', 'pulse']) {
+for (const id of ['key', 'match', 'hem', 'pickup', 'orbit', 'pulse']) {
   test(id + ' interaction and layout at both sizes with an inspectable report', () => {
     const out = join(temp, id);
     const spec = 'docs/work/' + id + '.json';

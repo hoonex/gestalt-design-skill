@@ -18,3 +18,11 @@ function localize(render) {
     update(event.data.gestaltLanguage);
   });
 }
+
+// A key event inside an iframe does not bubble to its parent.
+window.addEventListener('keydown', event => {
+  if (event.key==='Escape' && !event.defaultPrevented && !event.isComposing &&
+      parent!==window && !document.querySelector('dialog[open]')) {
+    parent.postMessage({gestaltBack:true}, '*');
+  }
+});

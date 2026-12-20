@@ -2,15 +2,17 @@
 
 [Try the three interfaces](https://hoonex.github.io/gestalt-design-skill/) · [한국어](i18n/ko/README.md) · [Read the skill](skills/gestalt-design/SKILL.md) · [Write a browser check](skills/gestalt-design/references/check.md)
 
-Gestalt helps a coding agent decide what a person should see together, what deserves attention and what should stay recognizable after an action. You choose what matters. The agent can explore the composition. A small browser program can enforce specific requirements across revisions.
+For a new interface, Gestalt asks the coding agent to inspect real UI examples before choosing a layout. The [directory of 60 sources](skills/gestalt-design/references/reference-directory.md) and a small lookup tool travel with the skill. Each decision should be traceable to what the agent actually saw and how it adapted that detail to your task.
+
+[![Night street with three working shop signs](previews/street.png)](https://hoonex.github.io/gestalt-design-skill/)
+
+Choose a shop to try its tool. Open **UI references** to see how the street navigation works. Each shop’s **Design notes** link to the exact cases, the implementation and the checks. These businesses are fictional. The demos also work from local files.
 
 <p>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#orbit"><img width="32%" alt="Orbit exhibition poster" src="previews/orbit.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#pulse"><img width="32%" alt="Pulse 8 drum machine" src="previews/pulse.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#pickup"><img width="32%" alt="Moran Florist pickup list" src="previews/pickup.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#key"><img width="32%" alt="Key tag design and engraving form" src="previews/key.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#match"><img width="32%" alt="Table tennis score and service" src="previews/match.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#hem"><img width="32%" alt="Dragging a denim hem against a tape measure" src="previews/hem.png"></a>
 </p>
-
-Try turning the sculpture, composing a bar or handing over the right bouquet. **Brief & tests** shows the request behind each piece, a design decision and the checks you can run. The demos contain fictional content and work from local files.
 
 ## Use it on your project
 
@@ -19,6 +21,19 @@ Try turning the sculpture, composing a bar or handing over the right bouquet. **
 > Use $gestalt-design to fix the last time slot being hidden at 360px. Keep the existing colors and controls. Verify keyboard selection and show that the selected date survives the fix.
 
 The first request leaves the visual approach open. The second limits the edit to a defect and its neighboring states. There is no required palette, page structure, scroll sequence or presentation format. For feedback alone, ask for a critique.
+
+## How references are used
+
+For open visual decisions, the skill starts with a specific uncertainty, looks at individual interfaces, and compares the result at the intended screen size. A focused repair can use a nearby working screen. If online research is unavailable or excluded, the agent should identify what it could verify locally.
+
+You can run the lookup separately from a checkout. Node.js 20+ is sufficient.
+
+```sh
+npm run refs -- "inventory table filters"
+npm run refs -- --live "mobile booking times" --images booking-refs
+```
+
+The first command is offline. The second reads public listings and saves available previews in a new directory. Nine sources support automatic extraction. The rest provide task-specific leads for manual inspection. Use `--list` for topics, `--topic` to correct a guess and `--offset 3` for more examples. Requests use public listing and image URLs. Brief keywords stay local. Inspect the screen before citing it and keep reference files out of the product.
 
 ## Install
 
@@ -48,13 +63,13 @@ npm ci
 npm run demo
 ```
 
-Open the reports in `gestalt-results/{orbit,pulse,pickup}/index.html`. Each has phone and desktop captures, step details and a JSON result. Inspect the images for composition and type. The program measures the conditions you give it. It cannot judge originality.
+Open the reports in `gestalt-results/{key,match,hem}/index.html`. Each has phone and desktop captures, step details and a JSON result. Inspect the images for composition and type. The program measures the conditions you give it. It cannot judge originality.
 
 | Example | What to try | Reusable scenario |
 | --- | --- | --- |
-| [Orbit](https://hoonex.github.io/gestalt-design-skill/#orbit) | Turn the sculpture, open visitor details, close with Escape | [Motion preference and focus](docs/work/orbit.json) with `--reduced-motion` |
-| [Pulse 8](https://hoonex.github.io/gestalt-design-skill/#pulse) | Tap a new beat, change tempo, clear and undo | [Pattern and playback state](docs/work/pulse.json) |
-| [Moran Florist](https://hoonex.github.io/gestalt-design-skill/#pickup) | Find Sumin Lee, collect order 427 and undo | [Selection and query retention](docs/work/pickup.json) |
+| [Daegwang Keys](https://hoonex.github.io/gestalt-design-skill/#key) | Edit a name and room number, change the motif and save a PNG | [Preserve the draft while switching options](docs/work/key.json) |
+| [Cheongun Table Tennis](https://hoonex.github.io/gestalt-design-skill/#match) | Tap a player’s side and undo a point | [Serve order and recovery](docs/work/match.json) |
+| [Mijin Alterations](https://hoonex.github.io/gestalt-design-skill/#hem) | Lift the hem and copy the finished length | [Measurements and input errors](docs/work/hem.json) |
 
 On a different project, choose a real action and a visible result. Keep the same spec through each revision. Put the command in your test workflow to enforce it even when the prompt changes.
 
@@ -69,6 +84,6 @@ Use trusted pages with isolated test data. Interactions are real. Reports and sc
 
 ## Version and credits
 
-Version 4 starts a new set of examples. [Earlier skills, translations, benchmarks and tools](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) remain available at the last v3 revision.
+Version 4.1 includes reference lookup and three interactive shops. The [4.0 gallery](https://github.com/hoonex/gestalt-design-skill/tree/daceb86c29b9bef6ed0d9ac2c6387f9dee1a1d86) remains available. [Earlier skills, translations, benchmarks and tools](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) remain available at the last v3 revision.
 
-[MIT](LICENSE) · Local typefaces under the SIL Open Font License, [Inter Tight](docs/fonts/inter-tight-LICENSE.txt) and [Pretendard](docs/fonts/pretendard-LICENSE.txt).
+[MIT](LICENSE) · Local typefaces under the SIL Open Font License, [Inter Tight](docs/fonts/inter-tight-LICENSE.txt), [Pretendard](docs/fonts/pretendard-LICENSE.txt), [Oleo Script](docs/fonts/oleoscript-OFL.txt), [Black Han Sans](docs/fonts/blackhansans-OFL.txt), [Anton](docs/fonts/anton-OFL.txt) and [Gowun Batang](docs/fonts/gowunbatang-OFL.txt). Storefront and product illustrations were generated for this demo. Third-party UI screenshots are linked at their original sites.

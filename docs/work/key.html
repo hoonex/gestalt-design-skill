@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대광열쇠 · 열쇠표 각인</title>
+<link rel="stylesheet" href="key.css">
+<script defer src="locale.js"></script>
+<script defer src="key.js"></script>
+</head>
+<body>
+<main>
+  <figure>
+    <img src="../media/fob.webp" width="1122" height="1402" alt="">
+    <canvas id="print" width="1122" height="1402" role="img"></canvas>
+  </figure>
+  <section>
+    <header>
+      <h1><svg viewBox="0 0 87 38" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M35 13A18 18 0 1 0 35 25H49V31H56V25H65V30H72V25H81L87 19 81 13ZM8 19a5 5 0 1 1 0 .01Z"/></svg><span data-en="DAEGWANG">대광열쇠</span></h1>
+      <p data-en="Key tag engraving">열쇠표 각인 의뢰서</p>
+    </header>
+    <div class="order">
+      <label><span data-en="Name">상호명</span><input id="shop" value="동해여관" maxlength="16" autocomplete="off" spellcheck="false" placeholder="동해여관"></label>
+      <label><span data-en="Room">호실</span><input id="number" value="305" maxlength="5" autocomplete="off" spellcheck="false" placeholder="305"></label>
+      <div class="pick"><span id="art" data-en="Motif">문양</span>
+        <div id="marks" role="group" aria-labelledby="art">
+          <button aria-label="일출" data-mark="sea" aria-pressed="true">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><path fill="currentColor" d="M23 45a37 37 0 0 1 74 0Z"/><path d="M6 53h108M19 62h82M35 71h50" stroke="currentColor" stroke-width="5"/></svg>
+          </button>
+          <button aria-label="소나무" data-mark="pine" aria-pressed="false">
+            <svg viewBox="0 0 120 80" fill="currentColor" aria-hidden="true"><path d="m38 8-18 25h8L12 51h11L6 70h64L53 51h11L48 33h8zM83 4 64 29h9L61 44l12 12H63l13 14h38L96 49h10L92 29h9Z"/></svg>
+          </button>
+          <button aria-label="꽃" data-mark="bloom" aria-pressed="false">
+            <svg viewBox="0 0 120 80" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M60 18C31-12 10 10 37 38 7 68 29 90 60 60 91 90 113 68 83 38 110 10 89-12 60 18M51 39a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="pick"><span id="color" data-en="Ink">잉크</span>
+        <div id="inks" role="group" aria-labelledby="color">
+          <button style="--ink:#fff4d5" aria-pressed="true"><i></i><span data-en="Ivory">상아</span></button>
+          <button style="--ink:#ffce67" aria-pressed="false"><i></i><span data-en="Gold">금색</span></button>
+          <button style="--ink:#e4eaf7" aria-pressed="false"><i></i><span data-en="Silver">은색</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="reset" data-en="Reset">처음으로</button>
+      <button id="save"><span data-en="Save PNG">시안 저장</span></button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+</body>
+</html>

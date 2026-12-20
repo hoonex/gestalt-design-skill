@@ -2,15 +2,17 @@
 
 [예제 직접 써 보기](https://hoonex.github.io/gestalt-design-skill/) · [English](../../README.md) · [스킬 원문](../../skills/gestalt-design/SKILL.md) · [검사 옵션](../../skills/gestalt-design/references/check.md)
 
-무엇을 한눈에 비교해야 하는지, 어디에 먼저 시선이 가야 하는지, 조작한 뒤에도 어떤 정보가 남아야 하는지부터 따져서 화면을 만듭니다. 배경색과 글꼴, 화면 배치는 프로젝트에 맞게 고릅니다. 꼭 지켜야 하는 동작이나 배치에는 브라우저 검사를 붙일 수 있습니다.
+새 화면을 만들 때 에이전트가 먼저 [UI 레퍼런스 60곳](../../skills/gestalt-design/references/reference-directory.md)에서 작업에 맞는 사례를 찾습니다. 개별 화면을 열어 배치와 조작 방식을 확인한 뒤 내 작업에서 무엇을 바꾸고 어떤 부분을 버릴지 정합니다.
+
+[![가게 세 곳의 간판을 누를 수 있는 게슈탈트 거리](../../previews/street.png)](https://hoonex.github.io/gestalt-design-skill/)
+
+첫 화면의 **UI 레퍼런스**에서 가게를 고르는 방식을 어떻게 정했는지 확인할 수 있습니다. 가게를 열고 **설계 노트**를 누르면 참고한 화면과 적용한 결정, 실제 테스트를 볼 수 있습니다. 세 가게는 모두 가상이며 로컬 파일로도 작동합니다.
 
 <p>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#orbit"><img width="32%" alt="궤도 전시 포스터" src="../../previews/orbit.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#pulse"><img width="32%" alt="펄스 8 리듬 머신" src="../../previews/pulse.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#pickup"><img width="32%" alt="모란 꽃집 픽업 관리" src="../../previews/pickup.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#key"><img width="32%" alt="대광열쇠 각인 도안" src="../../previews/key.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#match"><img width="32%" alt="청운탁구장 점수판" src="../../previews/match.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#hem"><img width="32%" alt="미진옷수선 기장 조절" src="../../previews/hem.png"></a>
 </p>
-
-각 화면을 직접 써 보세요. **요청과 검사**를 누르면 처음 요청한 내용과 화면을 그렇게 만든 이유, 실제 검사 조건을 볼 수 있습니다. 전시와 주문은 시연용이며 모든 예제는 로컬에서도 열립니다.
 
 ## 이렇게 요청해 보세요
 
@@ -19,6 +21,21 @@
 > $gestalt-design으로 360px에서 마지막 회차가 가려지는 문제만 고쳐 줘. 지금 색과 버튼 모양은 유지해. 키보드로 회차를 선택한 뒤에도 날짜가 남아 있는지 확인해 줘.
 
 처음 요청은 구성을 새로 정할 여지가 큽니다. 두 번째 요청은 문제가 생긴 곳과 그 주변 상태를 집중해서 확인합니다. 평가만 필요하면 수정을 맡기지 않고 검토만 요청할 수 있습니다.
+
+## 레퍼런스 탐색
+
+새 디자인을 요청하면 레퍼런스를 찾아 달라는 말을 덧붙일 필요가 없습니다. 기존 화면의 작은 오류를 고칠 때는 같은 제품에서 정상 작동하는 화면을 우선합니다. 웹을 쓸 수 없거나 요청에서 제외했다면 로컬 자료를 사용하고 확인하지 못한 부분을 밝힙니다.
+
+도구만 실행할 수도 있습니다. 저장소 폴더에서 Node.js 20 이상을 사용합니다. 패키지 설치는 필요 없습니다.
+
+```sh
+npm run refs -- "재고 관리 표 필터"
+npm run refs -- --live "모바일 예약 시간 선택" --images booking-refs
+```
+
+첫 명령은 인터넷을 쓰지 않고 후보를 고릅니다. 두 번째 명령은 공개 목록에서 개별 화면 주소를 찾고, 제공되는 미리보기를 새 폴더에 저장합니다. 자동 추출을 지원하는 곳은 9곳이며, 나머지는 작업에 맞춰 직접 살펴볼 링크로 제안합니다. 검색어는 로컬에서만 사용합니다. 저장한 자료는 검토용입니다.
+
+`--list`로 작업 종류를 살펴보고, 분류가 어긋나면 `--topic nav`처럼 직접 정할 수 있습니다. `--offset 3`을 붙이면 다음 후보를 봅니다. 후보 목록을 얻었다고 화면을 검토한 것은 아닙니다. 실제로 본 사례와 반영한 선택을 작업 기록이나 결과 설명에 남깁니다.
 
 ## 설치
 
@@ -53,9 +70,9 @@ npm run demo
 
 | 예제 | 직접 해 볼 일 | 검사 파일 |
 | --- | --- | --- |
-| [궤도](https://hoonex.github.io/gestalt-design-skill/#orbit) | 손으로 작품을 돌리고 관람 안내를 연 뒤 Esc로 닫기 | [동작 줄이기와 초점 복귀](../../docs/work/orbit.json) · `--reduced-motion` 사용 |
-| [펄스 8](https://hoonex.github.io/gestalt-design-skill/#pulse) | 킥을 추가하고 템포를 바꾼 뒤 패턴을 비우고 되돌리기 | [연주 상태와 패턴](../../docs/work/pulse.json) |
-| [모란 꽃집](https://hoonex.github.io/gestalt-design-skill/#pickup) | 이수민을 찾아 427번 주문만 수령 처리한 뒤 취소하기 | [주문 구별과 검색어 유지](../../docs/work/pickup.json) |
+| [대광열쇠](https://hoonex.github.io/gestalt-design-skill/#key) | 이름과 호실을 입력하고 문양을 바꾼 뒤 도안 저장 | [입력 보존과 초기화](../../docs/work/key.json) |
+| [청운탁구장](https://hoonex.github.io/gestalt-design-skill/#match) | 득점한 쪽을 누르고 마지막 점수 취소 | [서브 교대와 되돌리기](../../docs/work/match.json) |
+| [미진옷수선](https://hoonex.github.io/gestalt-design-skill/#hem) | 밑단을 끌어 올리고 완성 기장이 적힌 메모 복사 | [측정값과 입력 오류](../../docs/work/hem.json) |
 
 다른 프로젝트라면 바뀌면 안 되는 조건을 먼저 파일에 적습니다. 예를 들어 아래 검사는 예약 날짜를 선택한 뒤에도 검색어가 남는지 확인합니다. 선택자는 실제 화면에 맞게 고치세요.
 
@@ -77,4 +94,6 @@ npm run check -- http://localhost:5173 --spec ./checks.json --out gestalt-result
 
 실제 클릭과 입력이 일어나므로 테스트 데이터로 실행하세요. 캡처와 보고서에 화면 속 개인정보가 들어갈 수 있습니다. 완성도와 독창성은 직접 판단하세요. [도구별 한계](../../scripts/README.md)도 확인할 수 있습니다.
 
-[이전 스킬·번역·예제·도구](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) · [MIT](../../LICENSE) · [Inter Tight](../../docs/fonts/inter-tight-LICENSE.txt) · [Pretendard](../../docs/fonts/pretendard-LICENSE.txt)
+[이전 스킬·번역·예제·도구](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) · [MIT](../../LICENSE) · [Inter Tight](../../docs/fonts/inter-tight-LICENSE.txt) · [Pretendard](../../docs/fonts/pretendard-LICENSE.txt) · [Oleo Script](../../docs/fonts/oleoscript-OFL.txt) · [Black Han Sans](../../docs/fonts/blackhansans-OFL.txt) · [Anton](../../docs/fonts/anton-OFL.txt) · [Gowun Batang](../../docs/fonts/gowunbatang-OFL.txt)
+
+거리와 가게에 쓴 이미지는 이 예제를 위해 생성했습니다. 외부 UI 자료는 원본 링크로 연결했습니다.

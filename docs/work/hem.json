@@ -1,0 +1,11 @@
+{
+  "viewports": [[360,640],[1440,900]],
+  "steps": [
+    {"name":"처음 기장", "usable":["#length","#lift","#more","#less","#copy"],"text":[["#result","98.0 cm"]]},
+    {"name":"총장 측정", "fill":["#length","102.5"], "text":[["#result","98.5 cm"]]},
+    {"name":"반 센티 더", "click":"#more", "value":[["#lift","4.5"]], "text":[["#result","98.0 cm"]]},
+    {"name":"조절 취소", "click":"#less", "value":[["#lift","4"]], "text":[["#result","98.5 cm"]]},
+    {"name":"빈칸 처리", "fill":["#length",""], "inView":["#error"],"text":[["#result","—"]]},
+    {"name":"다시 입력", "fill":["#length","99.8"], "text":[["#result","95.8 cm"]],"hidden":["#error"],"usable":["#copy"]}
+  ]
+}

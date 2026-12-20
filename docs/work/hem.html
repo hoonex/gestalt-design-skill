@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미진옷수선</title>
+<link rel="stylesheet" href="hem.css">
+<script defer src="locale.js"></script>
+<script defer src="hem.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 108 49" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+      <ellipse cx="16" cy="13" rx="13" ry="8" stroke-width="3" transform="rotate(17 16 13)"/>
+      <ellipse cx="13" cy="37" rx="10" ry="8" stroke-width="3"/>
+      <path d="M24 17Q34 26 43 24L105 9Q99 17 76 20L32 27Q25 28 21 35M25 12L35 20 101 38Q94 42 76 36L32 24 19 21" fill="currentColor"/>
+      <circle cx="44" cy="24" r="1.4" stroke="white"/>
+    </svg>
+    <h1 data-en="Mijin Alterations">미진옷수선</h1>
+  </header>
+  <figure>
+    <div class="photo">
+      <img id="denim" src="../media/denim.webp" width="1254" height="1254" alt="" draggable="false">
+      <div id="scale" aria-hidden="true"></div>
+      <div class="original"><span data-en="Before">수선 전</span></div>
+      <div id="hem" aria-hidden="true"><span id="delta"></span></div>
+      <input type="range" id="lift" min="0" max="12" step="0.5" value="4" aria-label="줄일 길이" aria-describedby="hint">
+    </div>
+    <figcaption id="hint" data-en="Drag the hem or use the + and − buttons.">밑단을 위아래로 끌어 보세요.</figcaption>
+  </figure>
+  <section>
+    <h2 data-en="Shorten my jeans">청바지 기장 줄이기</h2>
+    <label class="row"><span data-en="Current length">지금 총장</span>
+      <span class="measure"><input type="number" inputmode="decimal" step="0.1" min="20" max="200" id="length" value="102" required aria-describedby="error"> cm</span>
+    </label>
+    <p id="error" role="alert" hidden data-en="Enter 20 to 200 cm, to one decimal place.">20~200cm 사이에서 소수 첫째 자리까지 입력하세요.</p>
+    <div class="row"><span data-en="Shorten by">줄일 길이</span>
+      <div class="stepper"><button id="less">−</button><output for="lift" id="by"></output><button id="more">+</button></div>
+    </div>
+    <div class="row result">
+      <span data-en="Finished length">수선 후 총장</span>
+      <output id="result" for="length lift"></output>
+    </div>
+    <p class="tip" data-en="Measure along the outside seam from the top of the waistband to the hem.">허리단 맨 위에서 밑단 끝까지 옆선을 따라 재세요.</p>
+    <button id="copy" data-en="Copy note for tailor">수선 메모 복사</button>
+    <p role="status" id="message"></p>
+    <textarea readonly id="note" hidden aria-label="수선 메모"></textarea>
+  </section>
+</main>
+</body>
+</html>

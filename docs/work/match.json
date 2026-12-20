@@ -1,0 +1,11 @@
+{
+  "viewports": [[360, 640], [1440, 900]],
+  "steps": [
+    {"name":"시작", "usable":["#blue.serving","#red","#restart"], "text":[["#a","0"],["#b","0"]]},
+    {"name":"한 점", "click":"#blue", "text":[["#a","1"],["#b","0"]], "usable":["#blue.serving","#undo"]},
+    {"name":"두 점 뒤 서브 교대", "click":"#red", "usable":["#red.serving"], "text":[["#b","1"]]},
+    {"name":"서브도 복원", "click":"#undo", "usable":["#blue.serving"], "text":[["#a","1"],["#b","0"]]},
+    {"name":"새 경기 확인", "click":"#restart","usable":["button[value=cancel]"]},
+    {"name":"진행 중인 경기 보존", "key":"Escape","hidden":["dialog"],"text":[["#a","1"]]}
+  ]
+}

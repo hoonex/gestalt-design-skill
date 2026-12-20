@@ -3,42 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="코딩 에이전트용 디자인 스킬 Gestalt. 세 개의 프로젝트를 직접 써 보고 요청과 브라우저 검사 조건을 확인하세요.">
-<title>Gestalt — 인터페이스 디자인 스킬</title>
+<meta name="theme-color" content="#0b0e12">
+<meta name="description" content="코딩 에이전트를 위한 디자인 스킬 Gestalt. 대광열쇠, 청운탁구장, 미진옷수선의 도구를 직접 써 보세요.">
+<title>Gestalt — 코딩 에이전트를 위한 디자인 스킬</title>
 <link rel="icon" href="mark.svg">
+<link rel="preload" href="media/street.webp" as="image">
 <link rel="stylesheet" href="gallery.css">
 <script defer src="gallery.js"></script>
 </head>
 <body>
 <header>
-  <h1><img alt="" src="mark.svg" width="36" height="36">Gestalt</h1>
-  <p data-ko="코딩 에이전트를 위한 디자인 스킬" data-en="A design skill for coding agents"></p>
+  <div class="identity">
+    <h1>Gestalt</h1>
+    <div class="intro">
+      <p data-ko="코딩 에이전트를 위한 디자인 스킬" data-en="A design skill for coding agents">코딩 에이전트를 위한 디자인 스킬</p>
+      <div class="links">
+        <button id="about" aria-haspopup="dialog" data-ko="사용법" data-en="How to use it">사용법</button>
+        <button id="references" aria-haspopup="dialog" data-ko="UI 레퍼런스" data-en="UI references">UI 레퍼런스</button>
+      </div>
+    </div>
+  </div>
+  <button id="back" hidden><span data-ko="거리로" data-en="Street"></span></button>
   <nav aria-label="Gestalt">
     <button id="lang" lang="en">EN</button>
     <a id="github" href="https://github.com/hoonex/gestalt-design-skill" aria-label="GitHub">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.38-3.91-1.38-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14l-.01 3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-      GitHub</a>
-    <button class="ink" id="install"><span data-ko="설치하기" data-en="Install"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 15v2h14v-2"/></svg></button>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.38-3.91-1.38-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14l-.01 3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      <span>GitHub</span>
+    </a>
+    <button id="brief" hidden aria-haspopup="dialog"><span data-ko="설계 노트" data-en="Design notes"></span></button>
+    <a id="open" hidden target="_blank" rel="noopener" href="work/key.html"><span data-ko="새 창" data-en="Open"></span></a>
+    <button class="install" id="install" aria-haspopup="dialog"><span data-ko="설치하기" data-en="Install">설치하기</span></button>
   </nav>
 </header>
 <main>
-  <iframe id="project" title="궤도 전시 포스터" src="work/orbit.html"></iframe>
-  <div class="shelf">
-    <div role="group" class="choices" aria-label="Projects">
-      <button data-id="orbit" aria-pressed="true"><span data-ko="전시 포스터" data-en="Exhibition"></span></button>
-      <button data-id="pulse" aria-pressed="false"><span data-ko="리듬 머신" data-en="Drum machine"></span></button>
-      <button data-id="pickup" aria-pressed="false"><span data-ko="픽업 관리" data-en="Pickups"></span></button>
-    </div>
-    <div class="more">
-      <button id="brief"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2H2v16h3m10 0h3V2h-3M6 7h8m-8 5h5"/></svg><span data-ko="요청과 검사" data-en="Brief & tests"></span></button>
-      <a id="open" target="_blank" rel="noopener" href="work/orbit.html"><span data-ko="새 창에서 열기" data-en="Open example"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
-    </div>
+  <div id="street" role="group" aria-label="가게 선택">
+    <a class="shop" data-id="key" href="work/key.html">
+      <span class="front"></span>
+      <span class="caption" data-ko="열쇠표 새기기" data-en="Engrave a key tag">열쇠표 새기기</span>
+    </a>
+    <a class="shop" data-id="match" href="work/match.html">
+      <span class="front"></span>
+      <span class="caption" data-ko="탁구 점수 세기" data-en="Keep score">탁구 점수 세기</span>
+    </a>
+    <a class="shop" data-id="hem" href="work/hem.html">
+      <span class="front"></span>
+      <span class="caption" data-ko="바지 기장 맞추기" data-en="Adjust a hem">바지 기장 맞추기</span>
+    </a>
   </div>
+  <div id="stage" hidden></div>
 </main>
 <dialog id="sheet" aria-labelledby="title">
   <form method="dialog"><button aria-label="닫기" id="close"><svg viewBox="0 0 20 20"><path d="m3 3 14 14M17 3 3 17"/></svg></button></form>
   <div id="content"></div>
 </dialog>
-<noscript>JavaScript를 켜면 예제를 전환할 수 있습니다. <a href="https://github.com/hoonex/gestalt-design-skill">GitHub에서 설치하기</a></noscript>
 </body>
 </html>

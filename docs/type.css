@@ -1,0 +1,18 @@
+@font-face{font-family:Display;src:url(fonts/latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Korean;src:url(fonts/korean.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body,button,input,select{font-family:Display,Korean,Arial,sans-serif}
+body{word-break:keep-all;overflow-wrap:anywhere}
+button,input,select{font-size:inherit;letter-spacing:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer;border:none;background:none;padding:0}
+button:disabled{cursor:default}
+a{color:inherit;text-underline-offset:.25em}
+svg{display:block}
+[hidden]{display:none!important}
+::selection{color:white;background:#535054}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+dialog{border:none;margin:auto;color:inherit;padding:0}
+dialog::backdrop{background:rgb(0 0 0 / .45)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,12 @@
+{
+  "viewports": [[360,640],[1440,900]],
+  "steps": [
+    {"name": "처음에는 정지", "usable": ["#play[aria-pressed=false]", "#kick2[aria-pressed=false]", "#hat2[aria-pressed=true]", "#tempo"], "value": [["#tempo", "108"]]},
+    {"name": "킥 추가", "click": "#kick2", "usable": ["#kick2[aria-pressed=true]", "#hat2[aria-pressed=true]"]},
+    {"name": "템포 변경", "fill": ["#tempo", "125"], "text": [["output", "125"]], "usable": ["#kick2[aria-pressed=true]"]},
+    {"name": "재생", "click": "#play", "text": [["#play", "정지"]], "inView": ["#count .now"]},
+    {"name": "정지", "click": "#play", "hidden": [".now"], "usable": ["#play[aria-pressed=false]"]},
+    {"name": "비우기", "click": "#clear", "hidden": [".row [aria-pressed=true]"], "usable": ["#undo"]},
+    {"name": "되돌리기", "click": "#undo", "value": [["#tempo", "125"]], "usable": ["#kick2[aria-pressed=true]", "#hat2[aria-pressed=true]", "#bell6[aria-pressed=true]"]}
+  ]
+}

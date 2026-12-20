@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse 8 · 리듬 머신</title>
+<link rel="stylesheet" href="../type.css">
+<link rel="stylesheet" href="pulse.css">
+<script defer src="locale.js"></script>
+<script defer src="pulse.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M0 16h7l4-13 7 26 5-18 4 10 3-5h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>Pulse 8</h1>
+    <p id="hint" role="status">패드를 눌러 나만의 리듬을 만드세요.</p>
+    <div class="grille" aria-hidden="true"></div>
+  </header>
+  <section id="pattern" aria-label="한 마디, 여덟 칸">
+    <div id="count" aria-hidden="true"></div>
+  </section>
+  <footer>
+    <button id="play" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2 18 10 4 18Z"/></svg><span>재생</span></button>
+    <label>
+      <span class="display"><output for="tempo">108</output> BPM</span>
+      <input id="tempo" type="range" min="60" max="180" value="108" aria-label="템포 (BPM)">
+    </label>
+    <div class="edit">
+      <button id="clear" title="패턴 비우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 12-12 7 7-11 11H8l-5-5ZM8 10l7 7M9 21h13"/></svg><span data-en="Clear">비우기</span></button>
+      <button id="undo" title="마지막 편집 되돌리기" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M4 10h11a6 6 0 0 1 0 12h-4"/></svg><span data-en="Undo">되돌리기</span></button>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,77 +1,80 @@
-# Gestalt Design Skill (v3 · 한국어)
+# 게슈탈트 디자인
 
-**AI 코딩 에이전트가 "AI 티 나는 템플릿"도, "칸 나눠 쌓아둔 정적 랜딩페이지"도 아닌, 애플·OpenAI·Awwwards 수준의 연속 스크롤 서사와 창의적 아트 디렉션을 구현하도록 이끄는 오픈소스 스킬입니다.**
+[예제 직접 써 보기](https://hoonex.github.io/gestalt-design-skill/) · [English](../../README.md) · [스킬 원문](../../skills/gestalt-design/SKILL.md) · [검사 옵션](../../skills/gestalt-design/references/check.md)
 
-100% 오픈소스 · 단일 `SKILL.md` (`~10 KB`, v1 55 KB 대비 1/5) · Playwright `--scroll` 5구간 키프레임 렌더러 + 2026 AI-Tell 린터 내장 · MIT 라이선스.
+무엇을 한눈에 비교해야 하는지, 어디에 먼저 시선이 가야 하는지, 조작한 뒤에도 어떤 정보가 남아야 하는지부터 따져서 화면을 만듭니다. 배경색과 글꼴, 화면 배치는 프로젝트에 맞게 고릅니다. 꼭 지켜야 하는 동작이나 배치에는 브라우저 검사를 붙일 수 있습니다.
 
-[English](../../README.md) · **한국어** · [SKILL.md 보기](../../skills/gestalt-design/SKILL.md)
+<p>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#orbit"><img width="32%" alt="궤도 전시 포스터" src="../../previews/orbit.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#pulse"><img width="32%" alt="펄스 8 리듬 머신" src="../../previews/pulse.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#pickup"><img width="32%" alt="모란 꽃집 픽업 관리" src="../../previews/pickup.png"></a>
+</p>
 
----
+각 화면을 직접 써 보세요. **요청과 검사**를 누르면 처음 요청한 내용과 화면을 그렇게 만든 이유, 실제 검사 조건을 볼 수 있습니다. 전시와 주문은 시연용이며 모든 예제는 로컬에서도 열립니다.
 
-![MARFA FIELD 통제 A/B 비교: 미적용(블라인드 4.4/10, AI-Tell 12점) vs gestalt-design v2 적용(블라인드 8.1/10, AI-Tell 0점), 유료 이미지 API 없이 100% 오픈소스 코드](../../assets/v2-marfa-comparison.png)
+## 이렇게 요청해 보세요
 
-## 왜 v2로 완전히 새로 썼는가
+> $gestalt-design으로 상영 시간표를 처음부터 다시 만들어 줘. 영화와 예매 기능은 유지해. 독립영화관에서 나눠주는 인쇄물 같은 분위기였으면 좋겠어. 휴대폰에서 같은 영화의 시간대를 비교할 수 있어야 해.
 
-Contra Labs의 **Frontier Design Benchmark**(2026.11)에서 Variant의 **Gestalt** 모델은 35개 실무·사용성 체크리스트 점수(83점)가 Claude(84점)와 거의 같았음에도, 디자이너 블라인드 투표에서 **89% 승률(1,928 Elo)**로 압도했습니다.
+> $gestalt-design으로 360px에서 마지막 회차가 가려지는 문제만 고쳐 줘. 지금 색과 버튼 모양은 유지해. 키보드로 회차를 선택한 뒤에도 날짜가 남아 있는지 확인해 줘.
 
-기존 v1(`skills/gestalt-ui-review/`, 55 KB + 레퍼런스 90 KB)에는 세 가지 구조적 한계가 있었습니다:
-1. **컨텍스트 비대화 (~35,000 토큰)**: 심리학 논문 인용과 6개 관료 문서 작성에 토큰을 소진해 정작 디자인 탄력이 죽음.
-2. **"그냥 깔끔함(Merely Clean)" / 안티-슬롭 교복 함정**: 보라색 그라데이션을 금지했더니 대신 크림 종이 + 헤어라인이라는 신종 AI 교복으로 수렴.
-3. **창의적 아트 디렉션 엔진 부재**: AI 티만 지워서는 스크롤을 멈추게 하는 스튜디오급 임팩트가 나오지 않음.
+처음 요청은 구성을 새로 정할 여지가 큽니다. 두 번째 요청은 문제가 생긴 곳과 그 주변 상태를 집중해서 확인합니다. 평가만 필요하면 수정을 맡기지 않고 검토만 요청할 수 있습니다.
 
-**v3.0 (`skills/gestalt-design/SKILL.md`)**는 단일 파일(**~10 KB**)로 압축하고, **단절된 칸 나누기 탈피 → 하나의 연속된 대기·배경(OKLCH 보간 / 고정 Canvas) + sticky 무대 위 오브제의 연속 변형(외관→3D 분해→실시간 텔레메트리→설치) + `--scroll` 5구간 키프레임 검증**으로 진화했습니다:
+## 설치
 
-1. **브리프 해체 & 군더더기 삭제** — 가짜 통계, 3단 기능 카드, 로고 월, 억지 FAQ 삭제 후 실제 카피 먼저 작성.
-2. **빅 비주얼 아이디어 도출** — 웹 밖의 매체(전시 포스터, 건축 모노그래프, 바이닐 슬리브, 기기 페이스플레이트)에서 조형 문법 차용.
-3. **완전히 다른 3가지 미학 세계 탐색** — 색만 바꾸는 변주 금지; 명암 극성·히어로 매체·스케일·리듬·시그니처 인터랙션 4개 축 이상 차별화.
-4. **적대적 비판 & Awwwards 북마크 테스트** — "깔끔하지만 기억에 안 남는 안"을 명시적으로 탈락시키고 1~2개 시그니처 무브에 힘 집중.
-5. **시각 주인공 & 100% 오픈소스 크래프트 구현** — 과감한 타이포 스케일(`5×~10×`), 고밀도 Canvas 2D / 정밀 SVG / Web Audio 등 살아있는 중심 오브제, 카드 없는 편집 원장.
-6. **렌더링 → 린트 → 픽셀 직접 검수 → 샤넬 패스** — `scripts/render.mjs`로 데스크톱(`1440×900`)·모바일(`390×844`) 캡처, `scripts/slop-lint.mjs`로 14종 AI 티·대비·터치 타깃·오버플로 검출, 최소 2회 시각 수정.
+[스킬 폴더](../../skills/gestalt-design)를 통째로 에이전트의 스킬 경로에 복사합니다. 스킬만 쓸 때는 별도 프로그램을 설치할 필요가 없습니다. [소개 사이트](https://hoonex.github.io/gestalt-design-skill/)의 **설치하기**에서 환경에 맞는 명령어를 복사할 수 있습니다.
 
----
+Windows에서 Codex에 처음 설치할 때는 Git이 설치된 상태에서 빈 폴더를 열고 PowerShell에서 실행하세요.
 
-## 설치 (15초)
-
-```bash
-git clone --depth 1 https://github.com/hoonex/gestalt-design-skill /tmp/gds
-mkdir -p .claude/skills
-cp -r /tmp/gds/skills/gestalt-design .claude/skills/
+```powershell
+& {
+  $ErrorActionPreference = "Stop"
+  $dir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME/.codex" }
+  if (Test-Path -LiteralPath "$dir/skills/gestalt-design") { throw "Already installed" }
+  git clone --depth 1 https://github.com/hoonex/gestalt-design-skill.git
+  if ($LASTEXITCODE) { throw "Clone failed" }
+  New-Item -ItemType Directory -Force "$dir/skills" | Out-Null
+  Copy-Item -Recurse gestalt-design-skill/skills/gestalt-design "$dir/skills/"
+}
 ```
 
-시각 렌더링 & AI-Tell 린터 실행(Node.js 18+ 및 Chrome/Edge 필요):
+설치 후 새 세션에서 `$gestalt-design`을 불러 보세요. 기존 설치를 바꾸려면 로컬 변경을 확인하고 스킬 경로 밖에 이전 폴더를 백업한 뒤 새 폴더로 교체하세요. 이전에 설치한 검토용 스킬이나 번역본이 있다면 지침이 겹치는지도 확인하세요.
 
-```bash
-npm install
-node scripts/render.mjs path/to/index.html shots/pass1
-node scripts/slop-lint.mjs path/to/index.html
+## 검사 프로그램만 쓰기
+
+저장소 폴더에서 Node.js 20 이상과 Chrome, Edge 또는 Playwright Chromium을 사용합니다. 지원하는 브라우저가 없다면 `npm ci`를 한 뒤 `npx playwright install chromium`을 실행하세요.
+
+```sh
+npm ci
+npm run demo
 ```
 
----
+`gestalt-results` 아래 각 예제 폴더의 `index.html`에서 휴대폰과 PC 화면, 검사 내용과 결과를 함께 볼 수 있습니다.
 
-## 통제 벤치마크 결과 (동일 모델 · 격리 에이전트 · 익명 블라인드 심사)
+| 예제 | 직접 해 볼 일 | 검사 파일 |
+| --- | --- | --- |
+| [궤도](https://hoonex.github.io/gestalt-design-skill/#orbit) | 손으로 작품을 돌리고 관람 안내를 연 뒤 Esc로 닫기 | [동작 줄이기와 초점 복귀](../../docs/work/orbit.json) · `--reduced-motion` 사용 |
+| [펄스 8](https://hoonex.github.io/gestalt-design-skill/#pulse) | 킥을 추가하고 템포를 바꾼 뒤 패턴을 비우고 되돌리기 | [연주 상태와 패턴](../../docs/work/pulse.json) |
+| [모란 꽃집](https://hoonex.github.io/gestalt-design-skill/#pickup) | 이수민을 찾아 427번 주문만 수령 처리한 뒤 취소하기 | [주문 구별과 검색어 유지](../../docs/work/pickup.json) |
 
-### 1. 영문 하이컨셉 — *MARFA FIELD* (사막 공간음향·건축 페스티벌)
-원본 파일: [`benchmark/marfa-field/`](../../benchmark/marfa-field/)
+다른 프로젝트라면 바뀌면 안 되는 조건을 먼저 파일에 적습니다. 예를 들어 아래 검사는 예약 날짜를 선택한 뒤에도 검색어가 남는지 확인합니다. 선택자는 실제 화면에 맞게 고치세요.
 
-| 지표 | 미적용 (Baseline) | **v2 스킬 적용 (`gestalt-design`)** |
-| :--- | ---: | ---: |
-| **블라인드 크리에이티브 디렉터 평점** | 4.4 / 10 | **8.1 / 10 (+84%)** |
-| 창의적 대담함 / 북마크 가치 | 3.5 / 10 | **8.0 / 10** |
-| 탈(脫)템플릿 독창성 | 3.0 / 10 | **8.5 / 10** |
-| `slop-lint` AI-Tell 점수 | 12점 (8종 · 모노 라벨 204개) | **0점 (0종)** |
-| 대비 불량 / 24px 미만 타깃 / 레이아웃 전환 | 20건 / 6건 / 11건 | **0건 / 0건 / 0건** |
+```json
+{
+  "viewports": [[360, 740], [1280, 800]],
+  "steps": [
+    { "name": "영화 찾기", "fill": ["#search", "바다"], "usable": ["#last-date"] },
+    { "name": "날짜 선택", "click": "#last-date", "value": [["#search", "바다"]], "text": [["#selection", "31일"]] }
+  ]
+}
+```
 
-### 2. 한국어 실무형 3-Arm — *을지로 목요인쇄소* (리소그래프 공방 + 실시간 오버프린트 견적기)
-원본 파일: [`benchmark/mokyo-press/`](../../benchmark/mokyo-press/)
+```sh
+npm run check -- http://localhost:5173 --spec ./checks.json --out gestalt-results/task
+```
 
-| 지표 | 미적용 (Baseline) | 구버전 v1 (55 KB) | **새 스킬 v2 (8.9 KB)** |
-| :--- | ---: | ---: | ---: |
-| **블라인드 시니어 디자이너 총점 (60점)** | 30 / 60 | 48 / 60 | **52 / 60 (1위)** |
-| 첫 화면 폴드 완결성 (PC+MO) | 5 / 10 | 6 / 10 (절단) | **9 / 10 (원-스크린 완결)** |
-| `slop-lint` AI-Tell 점수 | 9점 (6종) | 1점 (모노 31개) | **0점 (0종)** |
-| 대비 불량 / 24px 미만 타깃 | 22건 / 2건 | 0건 / 0건 | **0건 / 0건** |
-| 생성 문서 수 / 소요 시간 | 1개 (~2m 40s) | 7개 (~7m 30s) | **2개 (~4m 40s)** |
+이 명령을 프로젝트 테스트에 넣으면 다음 요청에 같은 설명을 반복하지 않아도 됩니다. 요구사항 파일을 생략하면 로딩, 스크립트 오류, 리소스 요청 실패와 가로 넘침을 검사합니다. 종료 코드 0은 통과, 1은 검사 실패, 2는 잘못된 입력이나 실행 중단입니다.
 
-## 솔직한 한계와 확장
+실제 클릭과 입력이 일어나므로 테스트 데이터로 실행하세요. 캡처와 보고서에 화면 속 개인정보가 들어갈 수 있습니다. 완성도와 독창성은 직접 판단하세요. [도구별 한계](../../scripts/README.md)도 확인할 수 있습니다.
 
-순수 코드 + v2 스킬 + Playwright 시각 루프만으로 최상위 부티크 스튜디오 / Gestalt AI의 **약 75~80% 수준**에 도달합니다. 남은 20%는 실제 35mm 사진·재질 텍스처 같은 물리적 물성이며, 오픈소스 로컬 이미지 생성 모델(FLUX / SDXL 등)이나 실제 브랜드 사진을 `design/BRIEF.md` 팔레트에 맞춰 병치하면 이 격차까지 대부분 메울 수 있습니다.
+[이전 스킬·번역·예제·도구](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) · [MIT](../../LICENSE) · [Inter Tight](../../docs/fonts/inter-tight-LICENSE.txt) · [Pretendard](../../docs/fonts/pretendard-LICENSE.txt)

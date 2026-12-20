@@ -1,0 +1,76 @@
+@import url("type.css");
+:root{--side:clamp(20px,3.15vw,66px);color:#101010;letter-spacing:-.025em}
+body{height:100vh;height:100svh;display:flex;flex-direction:column;font-size:15px;min-height:590px}
+header,nav,button,a,h1,.shelf,.choices,.more{display:flex;align-items:center}
+a{text-decoration:none}
+button,a{min-height:44px;gap:8px;font-weight:580}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+header,.shelf{padding:0 var(--side);flex:none}
+header{height:clamp(74px,9.6vh,112px);gap:2vw}
+h1{font-size:clamp(28px,2.3vw,44px);font-weight:680;letter-spacing:-.035em;gap:.3em;line-height:1}
+h1 img{width:1.07em;height:auto}
+header p{font-weight:490;color:#565656;font-size:clamp(14px,1.08vw,19px)}
+nav{gap:clamp(18px,2.4vw,50px);margin-left:auto}
+#github svg{stroke:none;width:21px;height:21px}
+#lang{min-width:36px;justify-content:center}
+.ink{background:#101010;color:white;padding:0 1.25em;border-radius:6px;gap:14px}
+.ink:hover{background:#363636;text-decoration:none}
+.ink:focus-visible{outline-color:#213bd6}
+main{display:flex;flex-direction:column;flex:1;min-height:0}
+iframe{display:block;flex:1;min-height:0;width:100%;border:0;background:#1837ea}
+.shelf{height:clamp(86px,12vh,136px);justify-content:space-between;gap:24px}
+.choices{align-self:stretch;gap:clamp(22px,3.4vw,76px);counter-reset:example}
+.choices button{position:relative;height:100%;font-size:clamp(16px,1.3vw,24px);font-weight:640;letter-spacing:-.035em;color:#727272;counter-increment:example}
+.choices button::before{content:"0" counter(example);font:510 .68em Display,sans-serif;color:inherit;letter-spacing:0;align-self:center;transform:translateY(-.24em)}
+.choices button[aria-pressed=true],.choices button:hover{color:black;text-decoration:none}
+.choices button[aria-pressed=true]::after{content:"";position:absolute;inset:0 0 auto;height:4px;background:black}
+.more{gap:2.4vw}
+#sheet{width:min(600px,94vw);max-width:94vw;max-height:92svh;overflow:auto;padding:clamp(24px,4vw,44px);border-radius:10px;background:white;line-height:1.58;font-size:16px}
+#close{position:absolute;top:14px;right:14px;justify-content:center;width:44px}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.055em;margin:.25em 30px .7em 0}
+h3{font-size:15px;margin:1.5em 0 .4em}
+#sheet p{color:#383838}
+#sheet .quote{font-size:1.15em;font-weight:560;line-height:1.5;color:#121212}
+#sheet ul{margin:0;padding-left:1.2em}
+#sheet li+li{margin-top:.4em}
+#sheet a{display:inline-flex;text-decoration:underline;margin-right:22px;margin-top:1em}
+#sheet .ink{margin-top:12px;font-size:15px}
+#sheet pre{padding:16px;margin:8px 0;color:#eee;background:#1d1d1d;font:13px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;border-radius:4px;max-height:30svh;overflow:auto}
+#sheet select{margin-top:1.2em;padding:8px 10px;width:100%;background:white;border:1px solid #777;border-radius:4px}
+#sheet .note{margin-top:1.2em;font-size:14px;color:#606060}
+@media(max-width:850px){
+ header p{display:none}
+ .shelf{height:auto;gap:0;flex-direction:column}
+ .choices{height:64px;justify-content:space-between}
+ .more{width:100%;justify-content:space-between;padding:3px 0 7px;border-top:1px solid #e5e5e5;font-size:14px}
+}
+@media(max-width:540px){
+ body{min-height:640px;font-size:14px}
+ header{height:64px}
+ h1{font-size:26px}
+ #github{font-size:0;gap:0;width:32px;justify-content:center}
+ #lang{font-size:13px}
+ nav{gap:10px}
+ .ink{min-height:38px;padding:0 12px;gap:8px}
+ .choices{height:58px;gap:6px}
+ .choices button{font-size:clamp(13px,3.9vw,17px);gap:5px}
+ .choices button::before{font-size:.64em}
+ .choices button[aria-pressed=true]::after{height:3px}
+ .more{font-size:13px}
+}
+@media(max-width:380px){:root{--side:14px}nav{gap:5px}#install svg{display:none}html[lang=en] .choices button::before{display:none}}
+@media(max-width:540px) and (max-height:639px) {
+ body{min-height:560px}
+ header{height:54px}
+ .choices{height:48px}
+ .more{padding:0}
+}
+@media(max-height:580px) and (min-width:560px){
+ body{min-height:480px}header{height:60px}.shelf{height:62px;flex-direction:row;gap:12px}
+ .choices{height:62px;gap:2.6vw}.more{width:auto;border:0;padding:0}
+ .choices button{font-size:14px}.more span{font-size:13px}.more svg{display:none}
+}
+@media(min-width:560px) and (max-width:700px) and (max-height:580px){
+ .choices button::before{display:none}.choices{gap:2vw}
+}

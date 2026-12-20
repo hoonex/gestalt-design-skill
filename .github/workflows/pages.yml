@@ -18,7 +18,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  examples:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Check gallery interactions and the design checker
+        run: |
+          export CHROME="$(command -v google-chrome)"
+          if [ -z "$CHROME" ]; then npx playwright install --with-deps chromium; fi
+          npm test
+
   deploy:
+    needs: examples
     runs-on: ubuntu-latest
     environment:
       name: github-pages

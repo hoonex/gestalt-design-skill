@@ -1,117 +1,74 @@
-# Gestalt Design Skill (v3)
+# Gestalt Design
 
-**Art-direct AI coding agents to build creative, unslopped, continuous-scroll web experiences (Apple, OpenAI, Stripe, Awwwards SOTD caliber) — not AI templates, and not disconnected stacked boxes.**
+[Try the three interfaces](https://hoonex.github.io/gestalt-design-skill/) · [한국어](i18n/ko/README.md) · [Read the skill](skills/gestalt-design/SKILL.md) · [Write a browser check](skills/gestalt-design/references/check.md)
 
-100% open-source · Single canonical `SKILL.md` (`~10 KB`, down from 55 KB in v1) · Bundled Playwright `--scroll` keyframe renderer + 2026 AI-tell linter · MIT licensed.
+Gestalt helps a coding agent decide what a person should see together, what deserves attention and what should stay recognizable after an action. You choose what matters. The agent can explore the composition. A small browser program can enforce specific requirements across revisions.
 
-[English](README.md) · [한국어](i18n/ko/README.md) · [Read SKILL.md](skills/gestalt-design/SKILL.md) · [Benchmarks](#benchmarks)
+<p>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#orbit"><img width="32%" alt="Orbit exhibition poster" src="previews/orbit.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#pulse"><img width="32%" alt="Pulse 8 drum machine" src="previews/pulse.png"></a>
+  <a href="https://hoonex.github.io/gestalt-design-skill/#pickup"><img width="32%" alt="Moran Florist pickup list" src="previews/pickup.png"></a>
+</p>
 
----
+Try turning the sculpture, composing a bar or handing over the right bouquet. **Brief & tests** shows the request behind each piece, a design decision and the checks you can run. The demos contain fictional content and work from local files.
 
-![MARFA FIELD controlled A/B comparison: without skill (blind score 4.4/10, 12 AI-tell score) vs with gestalt-design v2 (blind score 8.1/10, 0 AI-tell score), pure open-source HTML/CSS/Canvas/Web Audio.](assets/v2-marfa-comparison.png)
+## Use it on your project
 
-## Why v2 exists
+> Use $gestalt-design to rebuild the event calendar from scratch. Keep the booking API and every date. It should feel like an independent cinema’s printed listings. People need to compare start times for the same film on a phone.
 
-On Contra Labs' **Frontier Design Benchmark** (November 2026), Variant's **Gestalt** model scored almost identically to Claude on the 35-item usability & craft rubric (`83` vs `84`), yet won **89% of blind designer votes** (`1,928 Elo`). Cleanliness and checklists were never the gap — **creative direction, visual focal points, editorial pacing, and zero AI tells** were.
+> Use $gestalt-design to fix the last time slot being hidden at 360px. Keep the existing colors and controls. Verify keyboard selection and show that the selected date survives the fix.
 
-v1 of this repo (`skills/gestalt-ui-review/`, 55 KB + 90 KB references) suffered from three common traps:
-1. **Context bloat (~35,000 tokens):** Models burned context following academic psychology citations and 6 bureaucratic docs instead of designing.
-2. **The "Merely Clean" / Anti-Slop Uniform Trap:** Banning purple gradients accidentally steered outputs toward a new AI uniform (cream paper + hairline rules + timid editorial layouts).
-3. **No creative audacity engine:** Removing slop alone leaves a tidy, forgettable page.
+The first request leaves the visual approach open. The second limits the edit to a defect and its neighboring states. There is no required palette, page structure, scroll sequence or presentation format. For feedback alone, ask for a critique.
 
-**v3 (`skills/gestalt-design/SKILL.md`)** cuts the core skill down to a single **~10 KB** file and replaces disconnected stacked bands with a 6-phase continuous storytelling pipeline + Playwright scroll-keyframe verification loop:
+## Install
 
-1. **Story first, filler cut** — Communicate *what it is, why it exists, and real proof* before any interaction; strip habitual landing-page filler.
-2. **Design ONE continuous visual world** — Replace striped horizontal boxes with a continuous atmospheric substrate (fixed Canvas / OKLCH scroll-interpolated light) and a persistent visual object that evolves across scroll beats.
-3. **Explore 3 radically different spatial worlds** — Storyboard `p=0.0 → 0.33 → 0.66 → 1.0` scroll arcs across 4+ diverging axes.
-4. **Hostile critique & Stop-Scroll Test** — Explicitly fail stacked-box layouts, "merely clean" drafts, and gimmicky theme/padding button toolbars.
-5. **Build continuous craft (100% open-source)** — Sticky `100svh` theatrical runways (`overflow-x: clip`, never scroll-jacking), passive-scroll `rAF` lerp + `window.__seek(p)`, exploded 3D cutaways / live Canvas / earned physical gestures, and full `prefers-reduced-motion` static fallback.
-6. **Scroll-Keyframe Render → Lint → Eyes-on-Pixels → Chanel Pass** — Capture `0%, 25%, 50%, 75%, 100%` via `node scripts/render.mjs page.html out --scroll`, verify zero tells/contrast/sticky issues via `scripts/slop-lint.mjs`, inspect every keyframe PNG directly, refine, and re-render.
+Copy the entire [gestalt-design folder](skills/gestalt-design) into your agent’s skills directory. The skill can be used without installing browser tools. The [gallery](https://hoonex.github.io/gestalt-design-skill/) has copyable commands for PowerShell, macOS and Linux under **Install**.
 
----
+For a first Codex installation on macOS or Linux, run this from a fresh directory.
 
-## Install (15 seconds)
-
-### Claude Code / Antigravity / Codex / Cursor
-Copy `skills/gestalt-design/` (and `scripts/` for the render + lint loop) into your project or global skills directory:
-
-```bash
-git clone --depth 1 https://github.com/hoonex/gestalt-design-skill /tmp/gds
-mkdir -p .claude/skills
-cp -r /tmp/gds/skills/gestalt-design .claude/skills/
+```sh
+(
+  set -e
+  dir="${CODEX_HOME:-$HOME/.codex}/skills"
+  if test -e "$dir/gestalt-design" || test -L "$dir/gestalt-design"; then echo "Already installed" >&2; exit 1; fi
+  git clone --depth 1 https://github.com/hoonex/gestalt-design-skill.git
+  mkdir -p "$dir"
+  cp -R gestalt-design-skill/skills/gestalt-design "$dir/"
+)
 ```
 
-### Optional (strongly recommended): Visual Render & AI-Tell Linter
-Requires Node.js 18+ and Chrome/Edge (or Chromium via Playwright):
+Start a new session and invoke `$gestalt-design`. To upgrade, check your installed copy for local changes, keep a backup outside the skills directory and replace the whole folder. If you installed an older review or translated skill, check whether its instructions still apply to your project.
 
-```bash
-npm install
-node scripts/render.mjs path/to/index.html shots/pass1 --scroll
-node scripts/slop-lint.mjs path/to/index.html
+## Run the checker independently
+
+From a repository checkout, use Node.js 20+ with Chrome, Edge or Playwright Chromium. If no supported browser is installed, run `npx playwright install chromium` after `npm ci`.
+
+```sh
+npm ci
+npm run demo
 ```
 
-What `scripts/slop-lint.mjs` checks on the **rendered DOM** (desktop `1440×900` + mobile `390×844`):
-- **2026 Frontier AI tells:** tracked ALL-CAPS eyebrows above headings, single italic/serif accent words in headlines, `→`/`↗` arrows on buttons/links, decorative `01/02/03` section numbers, repeated 3+ card grids, blurred hero glow blobs, gratuitous monospace micro-labels, purple/indigo gradients, emoji UI icons, invented social proof (`10,000+`, `4.9/5`), and EN/KO buzzword copy.
-- **Anti-slop uniform guard:** flags reflexive cream+serif defaults when misapplied.
-- **Hard craft floors:** WCAG contrast (`4.5:1` body / `3:1` large), interactive targets `< 24px`, horizontal overflow at `1440px` and `390px`, and transitions on layout properties (`width`, `height`, `all`, etc.).
+Open the reports in `gestalt-results/{orbit,pulse,pickup}/index.html`. Each has phone and desktop captures, step details and a JSON result. Inspect the images for composition and type. The program measures the conditions you give it. It cannot judge originality.
 
----
+| Example | What to try | Reusable scenario |
+| --- | --- | --- |
+| [Orbit](https://hoonex.github.io/gestalt-design-skill/#orbit) | Turn the sculpture, open visitor details, close with Escape | [Motion preference and focus](docs/work/orbit.json) with `--reduced-motion` |
+| [Pulse 8](https://hoonex.github.io/gestalt-design-skill/#pulse) | Tap a new beat, change tempo, clear and undo | [Pattern and playback state](docs/work/pulse.json) |
+| [Moran Florist](https://hoonex.github.io/gestalt-design-skill/#pickup) | Find Sumin Lee, collect order 427 and undo | [Selection and query retention](docs/work/pickup.json) |
 
-## Benchmarks
+On a different project, choose a real action and a visible result. Keep the same spec through each revision. Put the command in your test workflow to enforce it even when the prompt changes.
 
-Both benchmarks ran on the **same model**, **same brief**, with **isolated fresh subagents** per arm, zero paid image APIs (100% open-source self-contained HTML/CSS/JS/Canvas/SVG), and **anonymized blind scoring** by a separate Senior Creative Director judge.
-
-### 1. High-Concept Creative Brief — *MARFA FIELD* (English, Spatial Sound & Architecture Festival)
-Files: [`benchmark/marfa-field/`](benchmark/marfa-field/) (`brief.md`, `baseline.html`, `with-v2-skill.html`, `BRIEF.md`)
-
-| Metric | Without skill (Baseline) | **With `gestalt-design` v2** |
-| :--- | ---: | ---: |
-| **Blind Creative Director score (10-pt avg)** | 4.4 / 10 | **8.1 / 10 (+84%)** |
-| Creative audacity / Bookmark factor | 3.5 / 10 | **8.0 / 10** |
-| Anti-template originality | 3.0 / 10 | **8.5 / 10** |
-| `slop-lint` AI-Tell score (count) | 12 (8 tells · 204 mono labels) | **0 (0 tells)** |
-| WCAG contrast fails / targets < 24px | 20 / 6 | **0 / 0** |
-| Layout-property transitions | 11 | **0** |
-| Display-to-body ratio | 8.20× (`Inter`) | **16.92× (`Big Shoulders Display`)** |
-
-### 2. Utility & Interactive Product Brief — *Mokyo Press* (Korean, Risograph Print Studio + Live Quote/Overprint Workbench)
-Files: [`benchmark/mokyo-press/`](benchmark/mokyo-press/) (`brief.md`, `baseline.html`, `v1-old-skill.html`, `v2-new-skill.html`, `BRIEF.md`)
-
-| Metric | Baseline | v1 (`gestalt-ui-review`, 55 KB) | **v2 (`gestalt-design`, 8.9 KB)** |
-| :--- | ---: | ---: | ---: |
-| **Blind Principal Designer score (60-pt)** | 30 / 60 | 48 / 60 | **52 / 60 (1st)** |
-| First-viewport fold quality (PC + MO) | 5 / 10 | 6 / 10 (clipped) | **9 / 10 (complete)** |
-| `slop-lint` AI-Tell score | 9 (6 tells) | 1 (31 mono labels) | **0 (0 tells)** |
-| WCAG contrast fails / targets < 24px | 22 / 2 | 0 / 0 | **0 / 0** |
-| Artifact overhead / build time | 1 file (~2m 40s) | 7 files (~7m 30s) | **2 files (~4m 40s)** |
-
----
-
-## Honest Limits (How to Close the Last 20% Open-Source)
-
-Blind jury evaluation places pure-code `gestalt-design` v2 at roughly **75–80% of top boutique human studios / Gestalt AI**. The remaining ~20% gap is physical **materiality** (authentic 35mm photography, real surface textures, art-directed product stills) that procedural Canvas/SVG alone cannot replace. Pairing this skill with an open-source image generator (e.g., FLUX / SDXL prompted directly from `design/BRIEF.md` palette & framing tokens) or real brand photography closes most of that remaining gap.
-
----
-
-## Repository Structure
-
-```text
-skills/
-  gestalt-design/
-    SKILL.md             # Primary v3.0 skill (~10 KB, single canonical source)
-  gestalt-ui-review/     # Legacy v1 skill (kept for backward compatibility)
-scripts/
-  render.mjs             # Playwright desktop (1440) + mobile (390) fold/full & --scroll 5-keyframe capture
-  slop-lint.mjs          # Deterministic 2026 AI-tell + a11y/layout-transition/sticky-trap linter
-  audit.mjs              # Legacy v1 static HTML auditor
-benchmark/
-  ghostty-continuous/    # v3.0 continuous scroll-storytelling showcase (0%→100% 3D cutaway arc)
-  ghostty/               # v2.1 Klein Cobalt poster + draggable X-Ray curtain showcase
-  marfa-field/           # v2 English high-concept A/B benchmark + blind eval
-  mokyo-press/           # v2 Korean 3-arm (Baseline vs v1 vs v2) benchmark
-recipes/                 # Optional micro-interaction & optical CSS recipes
+```sh
+npm run check -- ./page.html --out gestalt-results/layout
+npm run check -- http://localhost:5173 --spec ./checks.json --out gestalt-results/task
 ```
 
-## License
+A plain run checks loading, runtime errors, failed resources and horizontal overflow. A [spec](skills/gestalt-design/references/check.md) can exercise keys, input, clicks, scrolling, clipping, occlusion, relative distance, selection, focus and explicit styles. Exit codes are **0** for passed checks, **1** for observed failures and **2** for invalid input or an incomplete run.
 
-MIT — see [LICENSE](LICENSE).
+Use trusted pages with isolated test data. Interactions are real. Reports and screenshots can contain private content. More commands and limits are in [the tools guide](scripts/README.md).
+
+## Version and credits
+
+Version 4 starts a new set of examples. [Earlier skills, translations, benchmarks and tools](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) remain available at the last v3 revision.
+
+[MIT](LICENSE) · Local typefaces under the SIL Open Font License, [Inter Tight](docs/fonts/inter-tight-LICENSE.txt) and [Pretendard](docs/fonts/pretendard-LICENSE.txt).

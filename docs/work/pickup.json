@@ -1,0 +1,12 @@
+{
+  "viewports": [[360,640],[1440,900]],
+  "steps": [
+    {"name": "전체 주문", "usable": ["#search", "#order-421", "#order-427"], "text": [["#total", "대기 5건"]]},
+    {"name": "동명이인", "fill": ["#search", "이수민"], "text": [["#order-421", "다홍 튤립"],["#order-427", "노랑 데이지"]], "usable": ["#order-421", "#order-427"], "hidden": ["#order-430"], "closer": [["#order-421 .what", "#order-421 .who", "#order-427 .who"]]},
+    {"name": "두 번째 주문 선택", "click": "#order-427", "text": [["#ticket", "#427"],["#item", "노랑 데이지"],["#recipient", "이수민"]], "usable": ["#handoff"]},
+    {"name": "선택한 주문만 수령", "click": "#handoff", "text": [["#state", "수령 완료"],["#order-427 time", "수령 완료"],["#order-421 time", "11:00"],["#total", "대기 4건 · 완료 1건"]], "focused": "#handoff"},
+    {"name": "수령 취소", "click": "#handoff", "value": [["#search", "이수민"]], "text": [["#state", "수령 대기"],["#total", "대기 5건"],["#ticket", "#427"]], "usable": ["#order-427[aria-pressed=true]"]},
+    {"name": "검색 결과 없음", "fill": ["#search", "999"], "hidden": ["#handoff", ".order"], "usable": ["#all"]},
+    {"name": "전체 주문으로 복귀", "click": "#all", "focused": "#search", "value": [["#search", ""]], "usable": ["#order-421", "#order-427"]}
+  ]
+}

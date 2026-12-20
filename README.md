@@ -19,6 +19,14 @@ The 30 archived screenshots come from [UI-Patterns](https://ui-patterns.com/patt
 3. Add a note for each reference. Uncheck **Include in brief** to keep a screen for comparison only.
 4. Open **Working brief**. Describe the task, preview the checked references and copy the text or save Markdown. You can also start here and search with the task description.
 
+### Keep projects separate
+
+Use **Comparisons** to create or reopen a named project. Its selection, notes and brief are separate. With three or more screens, use **Swap** to put the pair you want in the same row. **Undo** restores the previous order after swapping, removing or clearing screens.
+
+To share a pair, include exactly two archive screenshots and choose **Manage**, then **Copy link to these two screens**. The link carries only their IDs. Editing a comparison opened from a link creates a separate project. If two tabs edit the same project, the tab with older data saves a copy.
+
+The library is shared across projects in the same browser. Removing a screen from a comparison keeps your notes. Deleting a personal file or bookmark from the library removes it and its notes from every comparison.
+
 Screenshots and bookmarks you add live in IndexedDB. Notes, selections and the draft use local storage in this browser. Clearing site data removes them. Local images are named in the brief, so attach those files separately if the agent needs them. The desk never uploads them, sends the brief to a model or calls the paid Gestalt API.
 
 Open [docs/index.html](docs/index.html) in a modern browser to use a local copy. The public site and local files have separate storage.

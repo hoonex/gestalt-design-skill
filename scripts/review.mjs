@@ -66,7 +66,7 @@ function inspectStyle() {
   const smallTargets = actions.filter(a => {
     const b = a.getBoundingClientRect();
     if (Math.min(b.width,b.height) >= 24) return false;
-    candidates.push({ element:identify(el), target:[Math.round(b.width),Math.round(b.height)] });
+    candidates.push({ element:identify(a), target:[Math.round(b.width),Math.round(b.height)] });
     return true;
   }).length;
 

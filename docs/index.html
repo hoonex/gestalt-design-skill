@@ -10,6 +10,7 @@
   <script defer src="catalog.js"></script>
   <script defer src="reference-cases.js"></script>
   <script defer src="library.js"></script>
+  <script defer src="workspaces.js"></script>
   <script defer src="studio.js"></script>
 </head>
 <body>
@@ -25,7 +26,7 @@
     </div>
     <div class="actions">
       <button class="btn" id="add" data-icon="plus" aria-label="화면 추가" data-label="Add screen"><span data-en="Add screen">화면 추가</span></button>
-      <button class="btn solid" id="compare" data-icon="compare"><span data-en="Compare">비교함</span><span class="counter" id="count">0</span></button>
+      <button class="btn solid" id="compare" data-icon="compare"><span id="activeName">비교함</span><span class="counter" id="count">0</span></button>
     </div>
   </header>
   <div id="shade" hidden></div>
@@ -34,6 +35,7 @@
     <h2 data-en="Patterns">사용 흐름</h2>
     <nav id="topics" aria-label="사용 흐름" data-label="Patterns"></nav>
     <div class="utilities">
+      <button id="switcher" data-icon="compare"><span data-en="Comparisons">비교함 관리</span></button>
       <button id="openBrief" data-icon="paper"><span data-en="Working brief">작업 요청문</span></button>
       <button id="language" data-icon="globe"><span data-en="한국어">English</span></button>
       <a href="https://github.com/hoonex/gestalt-design-skill" target="_blank" rel="noopener noreferrer" data-icon="github">GitHub</a>
@@ -69,7 +71,7 @@
 
     <section id="desk" hidden aria-labelledby="deskTitle">
       <div class="toolbar">
-        <div class="title"><h1 id="deskTitle" data-en="Compare">비교함</h1><span id="deskCount"></span></div>
+        <div class="title"><h1 id="deskTitle">비교함</h1><span id="deskCount"></span><button id="manage" class="plain" data-en="Manage">관리</button></div>
         <div class="actions">
           <button class="btn" id="back" data-en="Browse">목록으로</button>
           <button class="btn solid" id="write" data-icon="paper"><span data-en="Working brief">작업 요청문</span></button>
@@ -88,6 +90,41 @@
     <noscript>레퍼런스를 비교하려면 JavaScript를 켜 주세요.</noscript>
   </main>
 
+  <dialog id="workspaces" aria-labelledby="workTitle">
+    <div class="dialog-top">
+      <h2 id="workTitle" data-en="Comparisons">비교함 관리</h2>
+      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
+    </div>
+    <div class="work-body">
+      <form id="nameForm">
+        <label class="field"><span data-en="Current comparison">현재 비교함 이름</span>
+          <input id="workName" maxlength="60" autocomplete="off" required>
+        </label>
+        <button class="btn" data-en="Save">저장</button>
+      </form>
+      <p id="workHint" class="muted"></p>
+      <section id="sharePair" hidden>
+        <button class="plain" type="button" id="copyPair" data-icon="link"><span data-en="Copy link to these two screens">두 화면 비교 링크 복사</span></button>
+        <p class="muted" data-en="Only the two included archive screens are linked. Notes, marks and the brief stay private.">요청에 포함한 기본 화면 두 장만 연결합니다. 메모, 표시와 요청문은 여기에만 남습니다.</p>
+        <input id="pairAddress" hidden readonly aria-label="비교 주소" data-label="Link to comparison">
+      </section>
+      <div id="boardList"></div>
+      <form id="newForm">
+        <label class="field"><span data-en="New comparison">새 비교함</span>
+          <input id="newName" placeholder="작업 이름" data-placeholder="Project name" maxlength="60" autocomplete="off" required>
+        </label>
+        <button class="btn solid" data-en="Create">만들기</button>
+      </form>
+      <p id="workStatus" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="positions" aria-labelledby="positionTitle">
+    <div class="dialog-top">
+      <h2 id="positionTitle" data-en="Swap screens">화면 위치 바꾸기</h2>
+      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
+    </div>
+    <div id="swapList"></div>
+  </dialog>
   <dialog id="viewer" aria-labelledby="screenTitle">
     <div class="dialog-top">
       <h2 id="screenTitle"></h2>
@@ -148,6 +185,6 @@
       </div>
     </div>
   </dialog>
-  <div role="status" id="notice" hidden></div>
+  <div id="notice" hidden><span id="message" role="status"></span><button id="undo" hidden data-en="Undo">되돌리기</button></div>
 </body>
 </html>

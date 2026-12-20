@@ -90,19 +90,39 @@ window.gestaltLibrary = (() => {
   function display({ file, ...record }) {
     return { ...record, custom: true, tags: [], image: file && URL.createObjectURL(file) };
   }
+  // A notification only signals that IndexedDB changed. No draft, URL or file
+  // content needs to be sent to another tab.
+  let channel;
+  try { channel = new BroadcastChannel('gestalt-reference-desk.library'); } catch { /* Optional. */ }
+  function onChange(refresh) {
+    if (channel) channel.onmessage = refresh;
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  }
   async function restore() {
     const rows = await transact('readonly', store => store.getAll());
-    screens.unshift(...rows.sort((a, b) => b.created - a.created).map(display));
+    const old = new Map(screens.filter(s => s.custom).map(item => [item.id, item]));
+    const current = rows.sort((a, b) => b.created - a.created).map(row => {
+      const item = old.get(row.id) || display(row);
+      old.delete(row.id);
+      return item;
+    });
+    // Reuse Blob URLs in open viewers and retire just those that were removed.
+    for (const item of old.values()) if (item.image) URL.revokeObjectURL(item.image);
+    screens.splice(0, screens.length, ...current, ...screens.filter(s => !s.custom));
+    return new Set(old.keys());
   }
   async function add(records) {
     await transact('readwrite', store => { for (const row of records) store.add(row); });
     screens.unshift(...records.map(display));
+    channel?.postMessage('changed');
   }
   async function remove(item) {
     if (!item.custom || !screens.includes(item)) return;
     await transact('readwrite', store => store.delete(item.id));
     if (item.image) URL.revokeObjectURL(item.image);
-    screens.splice(screens.indexOf(item), 1);
+    const index = screens.indexOf(item);
+    if (index >= 0) screens.splice(index, 1);
+    channel?.postMessage('changed');
   }
 
   async function inspect(file) {
@@ -115,5 +135,5 @@ window.gestaltLibrary = (() => {
       return image.naturalWidth / image.naturalHeight < 0.7 ? 'mobile' : 'web';
     } finally { URL.revokeObjectURL(url); }
   }
-  return { screens, entries, get, findScreens, findSources, restore, add, remove, inspect };
+  return { screens, entries, get, findScreens, findSources, restore, onChange, add, remove, inspect };
 })();

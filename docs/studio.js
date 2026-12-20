@@ -27,14 +27,13 @@
   const icon = k => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
   all('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
 
-  const key = 'gestalt.desk.v1';
+  const store = window.gestaltWorkspaces;
   const fields = ['brief', 'keep', 'avoid'];
-  let saved = {};
-  try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* In-memory use. */ }
-  let en = saved.en === true;
-  let section = 'all', platform = 'all', large = saved.large === true;
+  const prefs = store.settings();
+  let en = prefs.en === true;
+  let section = 'all', platform = 'all', large = prefs.large === true;
   let browsing = true, returnY = 0;
-  let widePhone = saved.widePhone !== false;
+  let widePhone = prefs.widePhone !== false, workName = '';
   const t = (ko, english) => en ? english : ko;
   const label = item => t(item.ko, item.en);
   const observation = item => t(item.observeKo, item.observeEn);
@@ -45,23 +44,92 @@
     if (!notes.has(id)) notes.set(id, { note: '', point: null });
     return notes.get(id);
   };
-  let timer, warned;
-  function notice(text) {
-    $('notice').textContent = text;
-    $('notice').hidden = false;
+  let timer, warned, undo;
+  const defaultTitle = () => t('기본 비교함', 'Main comparison');
+  function dismissNotice() {
     clearTimeout(timer);
-    timer = setTimeout(() => { $('notice').hidden = true; }, 3100);
+    $('notice').hidden = true;
+    undo = null;
+  }
+  function notice(text, restore) {
+    dismissNotice();
+    undo = restore;
+    $('message').textContent = text;
+    $('undo').hidden = !restore;
+    $('notice').hidden = false;
+    timer = setTimeout(dismissNotice, restore ? 10000 : 4200);
+  }
+  $('undo').onclick = () => {
+    const restore = undo;
+    dismissNotice();
+    restore?.();
+  };
+  // Editing a comparison with unavailable IndexedDB must not discard the
+  // hidden selections or notes. Restore them in place once files are readable.
+  let unavailable = { chosen: [], notes: [] };
+  function withUnavailable(field, rows) {
+    for (const [index, pair] of unavailable[field]) rows.splice(index, 0, pair);
+    return rows;
   }
   function save() {
-    const data = {
-      en, large, widePhone, notes: [...notes].filter(([,v]) => v.note || v.point),
-      chosen: [...chosen], ...Object.fromEntries(fields.map(id => [id, $(id).value]))
-    };
-    try { localStorage.setItem(key, JSON.stringify(data)); }
-    catch {
-      if (!warned) notice(t('브라우저 저장이 꺼져 있습니다. 닫기 전에 요청문을 저장하세요.', 'Storage disabled. Save your brief before closing.'));
+    const result = store.save({
+      name: workName,
+      chosen: withUnavailable('chosen', [...chosen]),
+      notes: withUnavailable('notes', [...notes].filter(([,v]) => v.note || v.point)),
+      ...Object.fromEntries(fields.map(id => [id, $(id).value]))
+    }, (workName || defaultTitle()) + t(' (다른 탭 복사본)', ' (tab copy)'));
+    if (result.forked) {
+      workName = result.name;
+      workTitle();
+      notice(t('다른 탭에서 변경되어 이 탭의 작업을 별도 비교함에 보관했습니다.', 'Another tab changed this comparison. Your work is in a separate copy.'));
+    }
+    if (!result.persisted && !warned) {
+      notice(t('이 탭에만 유지됩니다. 닫기 전에 요청문을 저장하세요.', 'Storage unavailable. Export your brief before closing this tab.'));
       warned = true;
     }
+    workTitle();
+    clearPairURL();
+    return result;
+  }
+  function clearPairURL() {
+    if (new URLSearchParams(location.hash.slice(1)).has('compare')) history.replaceState(null, '', location.pathname + location.search);
+  }
+  function workTitle() {
+    const name = workName || t('비교함', 'Compare');
+    $('activeName').textContent = browsing ? name : t('비교함', 'Compare');
+    $('deskTitle').textContent = name;
+    $('deskTitle').title = name;
+    $('compare').title = name;
+    $('manage').textContent = store.unsaved ? t('저장', 'Save') : t('관리', 'Manage');
+  }
+  function savePrefs() {
+    store.setSettings({ en, large, widePhone });
+  }
+  function restoreDraft(data) {
+    dismissNotice();
+    chosen.clear();
+    notes.clear();
+    unavailable = { chosen: [], notes: [] };
+    for (const field of Object.keys(unavailable)) {
+      if (!Array.isArray(data[field])) continue;
+      unavailable[field] = [...data[field].entries()].filter(([,pair]) =>
+        Array.isArray(pair) && typeof pair[0] === 'string' && pair[0].startsWith('user-') && !lib.get(pair[0]));
+    }
+    workName = typeof data.name === 'string' ? data.name : '';
+    for (const id of fields) $(id).value = typeof data[id] === 'string' ? data[id] : '';
+    for (const pair of Array.isArray(data.chosen) ? data.chosen : []) {
+      if (Array.isArray(pair) && lib.get(pair[0])) chosen.set(pair[0], !!pair[1]);
+    }
+    for (const pair of Array.isArray(data.notes) ? data.notes : []) {
+      if (!Array.isArray(pair)) continue;
+      const [id, item] = pair;
+      if (lib.get(id) && typeof item?.note === 'string') {
+        const valid = Array.isArray(item.point) && item.point.length === 2 && item.point.every(n => Number.isFinite(n) && n >= 0 && n <= 100);
+        notes.set(id, { note: item.note, point: valid ? item.point : null });
+      }
+    }
+    workTitle();
+    sync();
   }
   function translate() {
     document.documentElement.lang = en ? 'en' : 'ko';
@@ -102,9 +170,35 @@
       button.closest('.entry')?.classList.toggle('selected', on);
     });
   }
+
+  function changeSelection(update, message) {
+    const before = new Map(chosen);
+    const wasComparing = !browsing;
+    const restore = () => {
+      const later = [...chosen].filter(([id]) => !before.has(id));
+      const flags = new Map(chosen);
+      chosen.clear();
+      for (const [id, included] of [...before, ...later]) {
+        if (lib.get(id)) chosen.set(id, flags.get(id) ?? included);
+      }
+      sync();
+      save();
+      if (wasComparing && browsing) showCurrent();
+      else if (!browsing) renderCompare();
+    };
+    update();
+    sync();
+    if (!browsing) renderCompare();
+    const result = save();
+    if (!result.forked && result.persisted) notice(message, restore);
+  }
+
   function toggle(id) {
-    if (chosen.has(id)) chosen.delete(id);
-    else chosen.set(id, true);
+    if (chosen.has(id)) {
+      changeSelection(() => chosen.delete(id), t('비교함에서 뺐습니다.', 'Removed from comparison.'));
+      return;
+    }
+    chosen.set(id, true);
     sync();
     if (!browsing) renderCompare();
     save();
@@ -188,6 +282,7 @@
   }
   function showList(y) {
     browsing = true;
+    workTitle();
     $('library').hidden = false;
     $('desk').hidden = true;
     document.body.classList.remove('comparing');
@@ -199,6 +294,7 @@
     if (!browsing) { showList(returnY); return; }
     returnY = window.scrollY;
     browsing = false;
+    workTitle();
     $('library').hidden = true;
     $('desk').hidden = false;
     $('compare').setAttribute('aria-pressed', 'true');
@@ -216,6 +312,8 @@
     if (image instanceof HTMLImageElement && image.parentElement?.classList.contains('picture')) {
       image.classList.toggle('portrait', image.naturalWidth / image.naturalHeight < 0.7);
       image.parentElement.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+      const pane = image.closest('.pane');
+      if (pane) fitPane(pane);
     }
   }, true);
   function marker(id) {
@@ -232,6 +330,7 @@
     const id = esc(item.id);
     return `<article class="column" data-id="${id}">
       <div class="column-top"><strong>${esc(item.name)}${item.image && !item.custom ? ' <span>' + esc(label(item)) + '</span>' : ''}</strong>
+        ${chosen.size > 2 ? `<button class="plain move" data-swap-from="${id}" aria-label="${esc(title(item))} ${t('위치 바꾸기','Swap screen')}">${t('교체','Swap')}</button>` : ''}
         ${item.url ? link(item.url, t('원본', 'Source')) : ''}
         <button class="square" data-remove="${id}" aria-label="${esc(pickLabel(item, true))}">${icon('x')}</button>
       </div>
@@ -244,22 +343,105 @@
         ${item.image ? `<button class="plain" data-view="${id}">${icon('pin')}${comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot')}</button>` : ''}
       </div>${notesField(item)}</article>`;
   }
+
+  let swapFrom;
+  function openSwap(id) {
+    swapFrom = id;
+    const name = title(lib.get(id));
+    $('positionTitle').textContent = t('위치 바꾸기', 'Swap screens');
+    $('swapList').innerHTML = `<p>${esc(name)}${t(' 대신 여기에 놓을 화면을 고르세요.', ' · Choose the screen to place here instead.')}</p>` +
+      [...chosen.keys()].filter(other => id !== other).map(other => {
+        const item = lib.get(other);
+        return `<button data-swap-to="${esc(other)}">
+          ${item.image ? `<img src="${esc(item.image)}" alt="">` : icon('link')}
+          <span>${esc(title(item))}</span></button>`;
+      }).join('');
+    $('positions').showModal();
+  }
+  function swap(to) {
+    $('positions').close();
+    if (!chosen.has(swapFrom) || !chosen.has(to) || swapFrom === to) return;
+    const rows = [...chosen];
+    const i = rows.findIndex(([id]) => id === swapFrom);
+    const j = rows.findIndex(([id]) => id === to);
+    [rows[i], rows[j]] = [rows[j], rows[i]];
+    changeSelection(() => {
+      chosen.clear();
+      for (const [id, included] of rows) chosen.set(id, included);
+    }, t('위치를 바꿨습니다.', 'Screens swapped.'));
+    const button = all('[data-swap-from]')[i];
+    button?.focus({preventScroll:true});
+  }
   function center(stage, point) {
     const rect = stage.getBoundingClientRect();
-    const image = stage.querySelector('.picture').getBoundingClientRect();
-    const [x, y] = point || [50, 50];
+    const button = stage.querySelector('.picture');
+    const { width, height } = button.getBoundingClientRect();
+    const [x, y] = point || (height > width ? [50, 0] : [50, 50]);
+    // Give an off-centre mark only the extra scroll range needed to center it.
+    const margin = (span, size, percent) => Math.max(11, span / 2 - size * percent / 100) + 'px';
+    const pad = point ? [margin(stage.clientHeight, height, y), margin(stage.clientWidth, width, 100 - x),
+      margin(stage.clientHeight, height, 100 - y), margin(stage.clientWidth, width, x)].join(' ') : '11px';
+    button.parentElement.style.setProperty('--edges', pad);
+    const image = button.getBoundingClientRect();
     stage.scrollBy(image.x - rect.x + image.width * x / 100 - stage.clientWidth / 2,
       image.y - rect.y + image.height * y / 100 - stage.clientHeight / 2);
+  }
+  // A mouse drag moves a zoomed image. A tap or click still opens or marks it.
+  // Leave touch scrolling to the browser, including pinch zoom.
+  let drag;
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    const image = event.target.closest('.picture');
+    const stage = image?.closest('.pane,.stage');
+    if (!stage || (stage.scrollWidth <= stage.clientWidth && stage.scrollHeight <= stage.clientHeight)) return;
+    drag = { image, stage, id:event.pointerId, x:event.clientX, y:event.clientY,
+      left:stage.scrollLeft, top:stage.scrollTop, moved:false };
+  });
+  document.addEventListener('dragstart', event => {
+    if (event.target.closest('.picture')) event.preventDefault();
+  });
+  document.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      drag.image.setPointerCapture(drag.id);
+      drag.image.classList.add('panning');
+    }
+    drag.stage.scrollTo(drag.left - dx, drag.top - dy);
+  });
+  function finishDrag(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    const { image, moved } = drag;
+    drag = undefined;
+    image.classList.remove('panning');
+    if (!moved || event.type !== 'pointerup') return;
+    const suppress = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+    image.addEventListener('click', suppress, {capture:true, once:true});
+    setTimeout(() => image.removeEventListener('click', suppress, true), 0);
+  }
+  document.addEventListener('pointerup', finishDrag);
+  document.addEventListener('pointercancel', finishDrag);
+  const paneResize = new ResizeObserver(entries => {
+    for (const {target} of entries) if (target.isConnected) fitPane(target);
+  });
+  function fitPane(stage) {
+    if (+$('scale').value <= 100) return;
+    const id = stage.closest('.column').dataset.id;
+    center(stage, comment(id).point);
   }
   function updateScale() {
     $('amount').value = $('scale').value + '%';
     $('comparison').style.setProperty('--zoom', $('scale').value / 100);
+    $('comparison').classList.toggle('zoomed', +$('scale').value > 100);
   }
   function stackLabel() {
     $('stack').textContent = $('comparison').classList.contains('stacked') ? t('나란히', 'Side by side') : t('한 줄씩', 'Stack');
   }
   $('stack').onclick = () => { $('comparison').classList.toggle('stacked'); stackLabel(); };
   function renderCompare() {
+    paneResize.disconnect();
     const rows = [...chosen.keys()].map(lib.get);
     $('deskCount').textContent = rows.length;
     $('deskTools').hidden = !rows.length;
@@ -273,6 +455,7 @@
       `<div class="empty">${icon('compare')}<p>${t('화면 아래의 ‘비교’를 누르면 여기에 모입니다.', 'Use Compare below a screen to bring it here.')}</p>
         <button class="btn" data-action="list">${t('화면 둘러보기', 'Browse screens')}</button></div>`;
     updateScale();
+    all('.pane').forEach(stage => paneResize.observe(stage));
   }
 
   let viewing;
@@ -346,6 +529,7 @@
         panel.querySelector('[data-note]').value = comment(viewing.id).note;
         panel.querySelector('.marker')?.remove();
         panel.querySelector('.picture').insertAdjacentHTML('beforeend', marker(viewing.id));
+        fitPane(panel.querySelector('.pane'));
         panel.querySelector('.options button').innerHTML = icon('pin') + (comment(viewing.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot'));
       }
     }
@@ -517,16 +701,46 @@
     } finally { $('saveImport').disabled = false; }
   };
   $('importer').onclose = () => { files = []; attachTo = null; $('importForm').reset(); };
+  function pruneLibrary(ids) {
+    const persisted = store.forget(ids);
+    let affected = false;
+    for (const field of Object.keys(unavailable)) {
+      unavailable[field] = unavailable[field].filter(([,pair]) => !ids.has(pair[0]));
+    }
+    for (const id of ids) {
+      if (chosen.delete(id)) affected = true;
+      notes.delete(id);
+    }
+    if (ids.has(viewing?.id)) $('viewer').close();
+    if (ids.has(attachTo?.id)) attachTo = null;
+    if (affected) {
+      $('positions').close();
+      if ($('briefDialog').open) updateBrief();
+      if (!browsing) renderCompare();
+    }
+    if (!persisted) notice(t('원본은 삭제했지만 일부 비교함을 저장하지 못했습니다.', 'File deleted. Some comparisons could not be saved.'));
+    return affected && persisted;
+  }
   async function deleteItem(item) {
-    if (!confirm(t('이 자료와 메모를 브라우저에서 삭제할까요?', 'Delete this reference and its note from this browser?'))) return;
+    if (!item?.custom) return;
+    const n = store.usage(item.id);
+    const warning = n ? t('비교함 ' + n + '곳에서도 이 자료와 메모가 사라집니다.', 'This also removes it and its notes from ' + n + ' comparison(s).') : '';
+    if (!confirm([t('“' + item.name + '”을 내 자료에서 삭제할까요?', 'Delete “' + item.name + '” from your library?'), warning].filter(Boolean).join('\n'))) return;
     try { await lib.remove(item); }
     catch { notice(t('삭제할 수 없습니다.', 'Unable to delete.')); return; }
-    chosen.delete(item.id);
-    notes.delete(item.id);
-    $('viewer').close();
-    save();
+    pruneLibrary(new Set([item.id]));
     renderBoard();
-    if (!browsing) renderCompare();
+  }
+  async function refreshLibrary() {
+    let removed;
+    try { removed = await lib.restore(); }
+    catch { return; }
+    if (removed.size && pruneLibrary(removed)) {
+      notice(t('다른 탭에서 삭제한 자료를 비교함에서도 뺐습니다.', 'A reference was deleted in another tab.'));
+    }
+    if ($('workspaces').open) renderBoardList();
+    if (browsing) renderBoard();
+    else navigation();
   }
   function setMenu(show) {
     $('menu').setAttribute('aria-expanded', String(show));
@@ -546,7 +760,8 @@
     translate();
     renderBoard();
     if (!browsing) renderCompare();
-    save();
+    workTitle();
+    savePrefs();
   };
   $('query').oninput = () => {
     if (!browsing) showList(0);
@@ -561,9 +776,7 @@
   };
   $('write').onclick = $('openBrief').onclick = openBrief;
   $('clear').onclick = () => {
-    chosen.clear();
-    sync();
-    save();
+    changeSelection(() => chosen.clear(), t('비교함을 비웠습니다.', 'Comparison cleared.'));
     showList(returnY);
   };
   all('dialog').forEach(dialog => {
@@ -577,7 +790,13 @@
   document.addEventListener('keydown', event => {
     if (document.querySelector('dialog[open]') || event.isComposing) return;
     if (event.key === 'Escape' && !$('shade').hidden) { setMenu(false); $('menu').focus(); }
-    if (event.target.matches('input,textarea') || event.metaKey || event.altKey || event.ctrlKey) return;
+    if (event.target.matches('input,textarea')) return;
+    if (undo && (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
+      event.preventDefault();
+      $('undo').click();
+      return;
+    }
+    if (event.metaKey || event.altKey || event.ctrlKey) return;
     if (event.key === '/') {
       event.preventDefault();
       if (!browsing) showList(returnY);
@@ -608,6 +827,8 @@
     }
     if (d.pick) toggle(d.pick);
     if (d.remove) toggle(d.remove);
+    if (d.swapFrom) openSwap(d.swapFrom);
+    if (d.swapTo) swap(d.swapTo);
     if (d.view) openViewer(lib.get(d.view));
     if (d.attach) openImport(lib.get(d.attach));
     if (d.delete) deleteItem(lib.get(d.delete));
@@ -615,7 +836,7 @@
       if (matchMedia('(max-width: 590px)').matches && platform !== 'mobile') widePhone = d.size === 'large';
       else large = d.size === 'large';
       renderBoard();
-      save();
+      savePrefs();
     }
     if (d.filter) { platform = d.filter; renderBoard(); }
     if (d.action === 'sources') go('sources', $('query').value);
@@ -624,35 +845,120 @@
     if (d.action === 'add') openImport();
   });
 
-  // Deep links can only reference the bundled screens. Preserve an existing
-  // comparison and its notes, and never put the draft or private images in a URL.
+
+  function showCurrent() {
+    $('scale').value = 100;
+    $('comparison').classList.remove('stacked');
+    if (browsing) showCompare();
+    else {
+      renderCompare();
+      window.scrollTo(0, 0);
+    }
+  }
+  function publicPairURL() {
+    const ids = [...chosen].filter(([,include]) => include).map(([id]) => id);
+    if (ids.length !== 2 || !ids.every(id => lib.screens.some(s => !s.custom && s.id === id))) return '';
+    return 'https://hoonex.github.io/gestalt-design-skill/#compare=' + ids.join(',');
+  }
+  $('copyPair').onclick = async () => {
+    const url = publicPairURL();
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      $('workStatus').textContent = t('두 화면의 링크를 복사했습니다.', 'Link copied.');
+    } catch {
+      $('pairAddress').hidden = false;
+      $('pairAddress').value = url;
+      $('pairAddress').select();
+      $('workStatus').textContent = t('선택한 링크를 복사하세요.', 'Copy the selected link.');
+    }
+  };
+  function renderWorkspaces() {
+    $('sharePair').hidden = !publicPairURL();
+    $('pairAddress').hidden = true;
+    $('workName').value = workName || defaultTitle();
+    $('workHint').textContent = store.unsaved
+      ? t('링크로 연 비교입니다. 수정하거나 저장하면 기존 작업과 따로 보관합니다.', 'This comparison will be saved separately when you edit or save it.')
+      : t('화면, 메모, 요청문을 작업별로 나눕니다. 내 자료는 함께 씁니다.', 'Each comparison has its own selection, notes and brief. The library is shared.');
+    renderBoardList();
+  }
+  function renderBoardList() {
+    const others = store.boards().filter(row => row.id !== store.id);
+    $('boardList').innerHTML = others.map(row => {
+      const name = esc(row.name || defaultTitle());
+      return `<div class="other-work"><button data-open-board="${row.id}">
+        <b>${name}</b><span>${row.count}${t('개',' selected')}</span></button>
+        ${row.id === store.main ? '' : `<button class="square" data-drop-board="${row.id}" aria-label="${name} ${t('비교함 삭제','Delete comparison')}">${icon('x')}</button>`}</div>`;
+    }).join('');
+  }
+  $('switcher').onclick = $('manage').onclick = () => {
+    setMenu(false);
+    $('newName').value = $('workStatus').textContent = '';
+    renderWorkspaces();
+    $('workspaces').showModal();
+  };
+  $('nameForm').onsubmit = event => {
+    event.preventDefault();
+    const next = $('workName').value.trim();
+    if (!next) return $('workName').focus();
+    workName = next;
+    $('workspaces').close();
+    const result = save();
+    if (result.persisted && !result.forked) notice(t('비교함을 저장했습니다.', 'Comparison saved.'));
+  };
+  $('newForm').onsubmit = event => {
+    event.preventDefault();
+    const next = $('newName').value.trim();
+    if (!next) return $('newName').focus();
+    $('workspaces').close();
+    store.start();
+    restoreDraft({name:next});
+    const result = save();
+    go('all');
+    if (result.persisted) notice(t(next + '에 담을 화면을 고르세요.', 'Select screens for ' + next + '.'));
+  };
+  $('boardList').onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const { openBoard, dropBoard } = button.dataset;
+    if (openBoard) {
+      const state = store.open(openBoard);
+      if (state) {
+        $('workspaces').close();
+        clearPairURL();
+        restoreDraft(state);
+        showCurrent();
+        return;
+      }
+      $('workStatus').textContent = t('다른 탭에서 이 비교함을 삭제했습니다.', 'This comparison was deleted in a different tab.');
+    }
+    if (dropBoard) {
+      const name = button.closest('.other-work').querySelector('b').textContent;
+      if (!confirm(t('“' + name + '”의 선택, 메모, 요청문을 삭제할까요? 내 자료의 원본은 남습니다.',
+        'Delete the selection, notes and brief for “' + name + '”? Original files stay in your library.'))) return;
+      $('workStatus').textContent = store.remove(dropBoard) ? '' : t('삭제하지 못했습니다.', 'Unable to delete.');
+    }
+    renderWorkspaces();
+  };
   function openSharedPair() {
     const ids = [...new Set(new URLSearchParams(location.hash.slice(1)).get('compare')?.split(','))];
-    if (ids.length !== 2 || !ids.every(id => lib.screens.some(s => !s.custom && s.id === id))) return;
-    const previous = new Map(chosen);
-    chosen.clear();
-    for (const id of ids) chosen.set(id, previous.get(id) ?? true);
-    for (const [id, value] of previous) chosen.set(id, value);
-    sync();
-    if (browsing) showCompare();
-    else { renderCompare(); window.scrollTo(0, 0); }
-    history.replaceState(null, '', location.pathname + location.search);
+    if (ids.length !== 2 || !ids.every(id => lib.screens.some(s => !s.custom && s.id === id))) return false;
+    all('dialog[open]').forEach(dialog => dialog.close());
+    setMenu(false);
+    store.start();
+    restoreDraft({ name: ids.map(id => lib.get(id).name).join(' · '), chosen: ids.map(id => [id,true]) });
+    showCurrent();
+    return true;
   }
   async function init() {
+    let failed = false;
+    lib.onChange(refreshLibrary);
     try { await lib.restore(); }
-    catch { notice(t('내 자료를 불러올 수 없습니다. 브라우저 저장 설정을 확인하세요.', 'Cannot open your library. Check browser storage settings.')); }
-    for (const id of fields) $(id).value = saved[id] || '';
-    for (const [id, include] of saved.chosen || []) if (lib.get(id)) chosen.set(id, !!include);
-    for (const [id, item] of saved.notes || []) {
-      if (lib.get(id) && typeof item.note === 'string') {
-        const valid = Array.isArray(item.point) && item.point.length === 2 && item.point.every(n => Number.isFinite(n) && n >= 0 && n <= 100);
-        notes.set(id, { note: item.note, point: valid ? item.point : null });
-      }
-    }
-    saved = null;
+    catch { failed = true; }
     translate();
     renderBoard();
-    openSharedPair();
+    if (!openSharedPair()) restoreDraft(store.open(store.id) || {});
+    if (failed) notice(t('내 자료를 불러올 수 없습니다. 브라우저 저장 설정을 확인하세요.', 'Cannot open your library. Check browser storage settings.'));
     window.addEventListener('hashchange', openSharedPair);
   }
   init();

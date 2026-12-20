@@ -8,7 +8,8 @@ before(async () => { browser = await launchBrowser(); });
 after(async () => { await browser?.close(); });
 
 async function desk(t, width = 1280, height = 800, hash = '') {
-  const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: true });
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: true });
+  const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -16,7 +17,7 @@ async function desk(t, width = 1280, height = 800, hash = '') {
     if (/^https?:/.test(req.url())) errors.push('Unexpected outbound request ' + req.url());
   });
   t.after(async () => {
-    await page.close();
+    await context.close();
     assert.deepEqual(errors, []);
   });
   // The test never reads or changes the system clipboard.
@@ -265,4 +266,239 @@ test('list, bookmarks, dialogs, and comparison fit tablet and phone widths', asy
     await fits();
     await p.click('#home');
   }
+});
+
+test('existing drafts survive linked comparisons, personal notes never enter example briefs', async t => {
+  const p = await desk(t);
+  await p.evaluate(() => localStorage.setItem('gestalt.desk.v1', JSON.stringify({
+    chosen: [['live-preview', true], ['google-dates', false]], brief:'고객사 작업', keep:'사내 용어',
+    notes: [['google-dates',{note:'내부용 일정',point:[80,30]}],['live-preview',{note:'계정',point:null}]]
+  })));
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await p.inputValue('[data-note=google-dates]'), '내부용 일정');
+  const link = pageURL('docs/index.html') + '#compare=google-dates,momondo-date';
+  await p.goto(link);
+  await p.waitForSelector('[data-included=momondo-date]');
+  assert.equal(await count(p, '.column'), 2);
+  assert.equal(await count(p, '.marker'), 0);
+  await p.click('#write');
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /고객사|사내|계정|내부용|Slack/);
+  await p.keyboard.press('Escape');
+  await p.fill('[data-note=google-dates]', '예시에서만 보이는 메모');
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await p.inputValue('[data-note=google-dates]'), '예시에서만 보이는 메모');
+  await p.click('#manage');
+  await p.click('[data-open-board="gestalt.desk.v1"]');
+  assert.equal(await p.inputValue('[data-note=google-dates]'), '내부용 일정');
+  assert.equal(await p.isChecked('[data-included=google-dates]'), false);
+  await p.click('#write');
+  assert.match(await p.inputValue('#requestOutput'), /고객사 작업/);
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /예시에서만/);
+});
+
+test('independently edited tabs keep both versions when they started on the same comparison', async t => {
+  const p = await desk(t);
+  await choose(p, 'live-preview');
+  await p.click('#compare');
+  const other = await p.context().newPage();
+  await other.goto(pageURL('docs/index.html'));
+  await ready(other);
+  await other.click('#compare');
+  await p.fill('[data-note=live-preview]', '먼저 쓴 탭');
+  await other.fill('[data-note=live-preview]', '둘째 탭');
+  assert.match(await text(other, '#deskTitle'), /복사본/);
+  await other.reload();
+  await ready(other);
+  await other.click('#compare');
+  assert.equal(await other.inputValue('[data-note=live-preview]'), '둘째 탭');
+  await other.close();
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await p.inputValue('[data-note=live-preview]'), '먼저 쓴 탭');
+  await p.click('#manage');
+  assert.equal(await count(p, '#boardList [data-open-board]'), 1);
+});
+
+test('comparisons can be created, renamed and reopened on a phone', async t => {
+  const p = await desk(t, 320, 568);
+  await p.tap('#menu');
+  await p.tap('#switcher');
+  await p.fill('#newName', '새 비교함');
+  await p.tap('#newForm button');
+  await choose(p, 'canva-templates');
+  await p.tap('#compare');
+  await p.tap('#manage');
+  await p.fill('#workName', '새 프로젝트 <data> ' + '긴이름'.repeat(12));
+  await p.tap('#nameForm button');
+  assert.equal(await count(p, '#deskTitle data'), 0);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 320);
+  await p.tap('#manage');
+  await p.tap('[data-open-board]');
+  assert.equal(await count(p, '.column'), 0);
+  await p.tap('#manage');
+  p.once('dialog', dialog => dialog.accept());
+  await p.tap('[data-drop-board]');
+  assert.equal(await count(p, '[data-open-board]'), 0);
+});
+
+test('swap, remove and undo preserve each screen’s mark, notes and inclusion state', async t => {
+  const p = await desk(t, 375, 812);
+  const order = () => p.locator('.column').evaluateAll(cols => cols.map(v => v.dataset.id));
+  const ids = ['canva-templates','strava-alerts','live-preview','miro-templates'];
+  for (const id of ids) await choose(p, id);
+  await p.tap('#compare');
+  await p.fill('[data-note=miro-templates]', '마지막 자료');
+  await p.uncheck('[data-included=miro-templates]');
+  await p.tap('.picture[data-view=miro-templates]');
+  await p.tap('#pinboard');
+  await p.keyboard.press('Escape');
+  await p.tap('[data-swap-from=strava-alerts]');
+  await p.tap('[data-swap-to=miro-templates]');
+  assert.deepEqual(await order(), [ids[0], ids[3], ids[2], ids[1]]);
+  assert.equal(await count(p, '.column:nth-child(2) .marker'), 1);
+  assert.equal(await p.inputValue('.column:nth-child(2) textarea'), '마지막 자료');
+  await p.tap('#undo');
+  assert.deepEqual(await order(), ids);
+  await p.tap('[data-remove=miro-templates]');
+  assert.equal(await count(p, '.column'), 3);
+  await p.tap('#undo');
+  assert.deepEqual(await order(), ids);
+  await p.tap('#clear');
+  assert.equal(await text(p, '#count'), '0');
+  await p.tap('#undo');
+  assert.deepEqual(await order(), ids);
+  assert.equal(await p.isChecked('[data-included=miro-templates]'), false);
+});
+
+test('zoomed images can be dragged without opening details or moving a mark', async t => {
+  const p = await desk(t);
+  await choose(p, 'strava-alerts');
+  await choose(p, 'live-preview');
+  await p.click('#compare');
+  await p.fill('#scale', '300');
+  const pane = p.locator('.pane').first();
+  async function pan(locator) {
+    const bounds = await locator.boundingBox();
+    await p.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * .7);
+    await p.mouse.down();
+    await p.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height * .3, {steps:5});
+    await p.mouse.up();
+  }
+  await pan(pane);
+  assert.ok(await pane.evaluate(el => el.scrollTop > 80));
+  assert.equal(await count(p, 'dialog[open]'), 0);
+  await p.click('[data-remove=live-preview]');
+  await settle(p);
+  const center = await pane.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return document.elementFromPoint(r.x + r.width/2, r.y + r.height/2).tagName;
+  });
+  assert.equal(center, 'IMG');
+  await p.locator('.picture').first().click();
+  await p.click('#magnify');
+  await pan(p.locator('.stage'));
+  assert.equal(await count(p, '#pinboard .marker'), 0);
+  await p.click('#pinboard');
+  assert.equal(await count(p, '#pinboard .marker'), 1);
+});
+
+test('the shared URL only contains two public screen IDs, even in local file mode', async t => {
+  const p = await desk(t);
+  await choose(p, 'miro-templates');
+  await choose(p, 'canva-templates');
+  await p.click('#add');
+  await p.fill('#customUrl','https://example.org/private-draft');
+  await p.click('#saveImport');
+  await p.click('.site .pick');
+  await p.click('#compare');
+  await p.fill('[data-note=miro-templates]', 'private');
+  await p.click('#manage');
+  assert.ok(await p.isHidden('#sharePair'));
+  await p.keyboard.press('Escape');
+  await p.uncheck('.column:last-child input');
+  await p.click('#manage');
+  await p.click('#copyPair');
+  assert.equal(await p.evaluate(() => window.copied), 'https://hoonex.github.io/gestalt-design-skill/#compare=miro-templates,canva-templates');
+});
+
+test('the shared library updates other tabs and cleans only the deleted file across drafts', async t => {
+  const p = await desk(t);
+  const other = await p.context().newPage();
+  other.setDefaultTimeout(5000);
+  await other.goto(pageURL('docs/index.html'));
+  await ready(other);
+  await other.click('#switcher');
+  await other.fill('#newName', '새 작업');
+  await other.click('#newForm button');
+  await p.click('#add');
+  await p.setInputFiles('#file', 'docs/reference-cases/live-filter.webp');
+  await p.click('#saveImport');
+  for (const tab of [p, other]) {
+    await tab.waitForSelector('#board .shot img[src^="blob:"]');
+    await tab.click('#board [data-id^=user-] .pick');
+    await tab.click('#home');
+    await choose(tab, 'live-preview');
+    await tab.click('#compare');
+    await tab.fill('[data-note^=user-]', tab === p ? '첫 비공개 메모' : '둘째 비공개 메모');
+    await tab.fill('[data-note=live-preview]', tab === p ? '남을 첫 메모' : '남을 둘째 메모');
+  }
+  await other.click('#write');
+  assert.match(await other.inputValue('#requestOutput'), /둘째 비공개 메모/);
+  await p.click('#comparison [data-id^=user-] .picture');
+  let warning;
+  p.once('dialog', async d => { warning = d.message(); await d.dismiss(); });
+  await p.click('.delete');
+  assert.match(warning, /비교함 2곳/);
+  assert.equal(await count(p, '.column'), 2);
+  p.once('dialog', d => d.accept());
+  await p.click('.delete');
+  await other.waitForFunction(() => !document.querySelector('#requestOutput').value.includes('비공개'));
+  await other.keyboard.press('Escape');
+  assert.equal(await count(other, '.column'), 1);
+  assert.equal(await other.inputValue('[data-note=live-preview]'), '남을 둘째 메모');
+  await other.fill('[data-note=live-preview]', '둘째 수정');
+  assert.equal(await text(other, '#deskTitle'), '새 작업');
+  await p.waitForSelector('#viewer', {state:'hidden'});
+  await p.fill('[data-note=live-preview]', '첫 수정');
+  const saved = await p.evaluate(() => Object.values(localStorage));
+  assert.doesNotMatch(saved.join(''), /비공개|user-|복사본/);
+  assert.equal(saved.filter(s => s.includes('수정')).length, 2);
+  await other.close();
+});
+
+test('temporarily missing IndexedDB cannot erase personal notes when saving a public selection', async t => {
+  const p = await desk(t);
+  await p.click('#add');
+  await p.setInputFiles('#file','docs/reference-cases/strava-alerts.webp');
+  await p.click('#saveImport');
+  await p.waitForSelector('#board .shot img[src^="blob:"]');
+  await p.click('#board .pick');
+  await p.click('#compare');
+  await p.fill('[data-note^=user-]', '원본과 함께 보관');
+  await p.addInitScript(() => {
+    if (sessionStorage.getItem('test-block-indexeddb')) {
+      Object.defineProperty(window, 'indexedDB', { get() { throw Error('Storage blocked'); } });
+    }
+  });
+  await p.evaluate(() => sessionStorage.setItem('test-block-indexeddb','1'));
+  await p.reload();
+  await ready(p);
+  assert.equal(await text(p, '#count'), '0');
+  await choose(p, 'live-preview');
+  await p.click('#compare');
+  await p.fill('[data-note=live-preview]', '작업 계속');
+  await p.click('#write');
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /원본과 함께 보관/);
+  await p.evaluate(() => sessionStorage.removeItem('test-block-indexeddb'));
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await count(p, '.column'), 2);
+  assert.equal(await p.inputValue('[data-note^=user-]'), '원본과 함께 보관');
+  assert.equal(await p.inputValue('[data-note=live-preview]'), '작업 계속');
 });

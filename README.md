@@ -16,7 +16,7 @@ The 30 archived screenshots come from [UI-Patterns](https://ui-patterns.com/patt
 
 1. Search by product or task. Open a screenshot to see a related comparison, or use **Compare** under any number of screens. Add your own with **Add screen**, drag and drop, or paste.
 2. Zoom the comparison together. Open a screen and click a detail to mark it. Long captures open at a readable width and scroll vertically. With the keyboard, focus the image, press Enter and move the mark with the arrow keys. Hold Shift to move one display pixel at a time.
-3. Add a note for each reference. Uncheck **Include in brief** to keep a screen for comparison only.
+3. Add a note for the marked spot. Use **Add spot** to describe a second detail on the same screen. Select a number below either screenshot to switch notes. Uncheck **Include in brief** to leave that screen and all its notes out of the brief.
 4. Open **Working brief**. Describe the task, preview the checked references and copy the text or save Markdown. You can also start here and search with the task description.
 
 ### Keep projects separate

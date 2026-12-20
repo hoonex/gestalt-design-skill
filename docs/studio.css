@@ -139,12 +139,32 @@ footer a{display:inline-flex;align-items:center;min-height:26px}
 .picture:has(.tall){--fit:min(calc(100cqw - 22px),max(320px,var(--native)))}
 :is(.zoom-frame,#surface):has(.tall):has(.marker){padding:var(--edges,11px)}
 .marker{position:absolute;transform:translate(-50%,-50%);height:22px;width:22px;background:#fff2;border:3px solid #144ef1;border-radius:50%;box-shadow:0 0 0 2px white,0 1px 5px #0008,inset 0 0 0 1px #fff;pointer-events:none}
-.marker:after{content:"";width:4px;height:4px;background:#144ef1;position:absolute;top:6px;left:6px;border-radius:50%}
+.marker.current{z-index:1}
+.marker.secondary{display:grid;place-items:center;pointer-events:auto;cursor:pointer;background:white;color:#23324d;border:1px solid #23324d;font:650 12px InterTight,sans-serif}
+.marker.secondary:hover{border-color:var(--blue);color:var(--blue)}
+.marker.secondary.overlaps{visibility:hidden}
+#pinboard.placing .marker.secondary{opacity:.6;pointer-events:none}
+.marker.current:after{content:"";width:4px;height:4px;background:#144ef1;position:absolute;top:6px;left:6px;border-radius:50%}
 .options{justify-content:space-between;margin:7px 0;font-size:14px}
 .options label{display:flex;gap:8px;align-items:center;min-height:36px;cursor:pointer}
 .options input{height:16px;width:16px;margin:0}
 .column:has(input:not(:checked)) .column-top strong{color:var(--sub)}
-#comparison .field>span{position:absolute;clip-path:inset(50%)}
+/* Both screenshots in a row share the header and note baselines. */
+@supports (grid-template-rows:subgrid) {
+  .column{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-self:stretch;align-items:start}
+  .column-top,.column>.notes-wrap{align-self:end}
+}
+.note-head{display:flex;align-items:center;gap:8px;min-width:0;min-height:36px}
+.note-head:not(:has(*)){display:none}
+.note-head strong{font-weight:600}
+.notes-wrap{min-width:0}
+.mark-choices{position:relative;max-width:100%;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;min-width:0}
+.mark-choices button{min-width:32px;height:32px;flex:none;color:var(--sub);border-radius:6px;font-variant-numeric:tabular-nums}
+.mark-choices button:hover{background:var(--soft)}
+.mark-choices button[aria-pressed=true]{color:var(--blue);background:var(--tint);font-weight:650}
+.mark-choices button:focus-visible{outline-offset:-2px}
+#addMark{flex:none;margin-left:auto;font-size:13px;color:var(--blue);gap:4px}
+#addMark svg{width:16px;height:16px}
 #comparison textarea{resize:none}
 
 dialog{margin:auto;padding:0;border:0;border-radius:15px;width:min(94vw,500px);max-width:none;max-height:92dvh;color:inherit;box-shadow:0 16px 70px #0a12242b;overscroll-behavior:contain}
@@ -165,7 +185,7 @@ dialog::backdrop{background:#11142594}
 .source-links{display:flex;gap:16px;margin-bottom:24px}
 .mark-help{gap:8px;padding:14px 0;border-top:1px solid var(--line);font-size:13px;color:#444b59;min-height:69px}
 .mark-help .plain{margin-left:auto;color:var(--blue);font-size:13px}
-.details .note{margin:0 0 24px}
+.details .note{margin:0 0 24px;min-height:min-content}
 .details textarea{min-height:110px}
 .pair{display:flex;gap:12px;border-top:1px solid var(--line);margin-top:24px;padding:20px 0 0;justify-content:flex-start;text-align:left}
 .pair img{display:block;width:72px;height:52px;object-fit:contain;background:var(--soft);border-radius:5px}
@@ -371,6 +391,8 @@ dialog::backdrop{background:#11142594}
 #notice:focus-within{outline:2px solid var(--blue)}
 #undo{pointer-events:auto;font-weight:650;min-height:32px;flex-shrink:0;color:#cbdbff}
 #undo:hover{text-decoration:underline}
+.details #notice{position:static;justify-content:space-between;gap:8px;padding:4px 11px;font-size:13px;max-width:none;width:100%;margin:8px 0 0;background:var(--soft);color:var(--ink)}
+.details #undo{color:var(--blue)}
 @media(max-width:700px){
   #activeName{max-width:24vw}
   #desk .title{flex:1;gap:6px}

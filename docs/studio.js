@@ -39,11 +39,8 @@
   const observation = item => t(item.observeKo, item.observeEn);
   const title = item => [item.name, item.custom || item.link ? '' : label(item)].filter(Boolean).join(' · ');
   const chosen = new Map();
-  const notes = new Map();
-  const comment = id => {
-    if (!notes.has(id)) notes.set(id, { note: '', point: null });
-    return notes.get(id);
-  };
+  const notes = window.gestaltNotes;
+  const comment = notes.current;
   let timer, warned, undo;
   const defaultTitle = () => t('기본 비교함', 'Main comparison');
   function dismissNotice() {
@@ -53,16 +50,25 @@
   }
   function notice(text, restore) {
     dismissNotice();
+    // Modal dialogs put the rest of the document out of reach for both
+    // pointers and keyboards. Keep Undo on the same layer as the action.
+    const host = document.querySelector('dialog[open]') || document.body;
+    const pick = restore && host === $('viewer') && host.querySelector('.details .pick');
+    if (pick) pick.after($('notice'));
+    else if ($('notice').parentElement !== host) host.append($('notice'));
     undo = restore;
     $('message').textContent = text;
     $('undo').hidden = !restore;
     $('notice').hidden = false;
+    if (pick) $('notice').scrollIntoView({block:'nearest'});
     timer = setTimeout(dismissNotice, restore ? 10000 : 4200);
   }
   $('undo').onclick = () => {
     const restore = undo;
+    const inViewer = $('viewer').open;
     dismissNotice();
     restore?.();
+    if (inViewer) $('viewer').querySelector('.pick')?.focus({preventScroll:true});
   };
   // Editing a comparison with unavailable IndexedDB must not discard the
   // hidden selections or notes. Restore them in place once files are readable.
@@ -75,7 +81,7 @@
     const result = store.save({
       name: workName,
       chosen: withUnavailable('chosen', [...chosen]),
-      notes: withUnavailable('notes', [...notes].filter(([,v]) => v.note || v.point)),
+      notes: withUnavailable('notes', notes.entries()),
       ...Object.fromEntries(fields.map(id => [id, $(id).value]))
     }, (workName || defaultTitle()) + t(' (다른 탭 복사본)', ' (tab copy)'));
     if (result.forked) {
@@ -123,10 +129,7 @@
     for (const pair of Array.isArray(data.notes) ? data.notes : []) {
       if (!Array.isArray(pair)) continue;
       const [id, item] = pair;
-      if (lib.get(id) && typeof item?.note === 'string') {
-        const valid = Array.isArray(item.point) && item.point.length === 2 && item.point.every(n => Number.isFinite(n) && n >= 0 && n <= 100);
-        notes.set(id, { note: item.note, point: valid ? item.point : null });
-      }
+      if (lib.get(id)) notes.load(id, item);
     }
     workTitle();
     sync();
@@ -321,14 +324,80 @@
     if (stage) fitPane(stage);
   }, true);
   function marker(id) {
-    const point = comment(id).point;
-    return point ? `<i class="marker" style="left:${point[0]}%;top:${point[1]}%"></i>` : '';
+    const { rows, active } = notes.group(id);
+    return rows.map(({point}, index) => {
+      if (!point) return '';
+      const other = index !== active;
+      return `<i class="marker${other ? ' secondary' : ' current'}" aria-hidden="true" data-index="${index}"
+        style="left:${point[0]}%;top:${point[1]}%">${other ? index + 1 : ''}</i>`;
+    }).join('');
+  }
+  function arrangeMarkers(image) {
+    // A small preview can put several marks on the same pixel. Keep the
+    // active spot readable. The numbered controls remain available for all.
+    const others = image.querySelectorAll('.marker.secondary');
+    if (!others.length) return;
+    const visible = [];
+    for (const pin of [image.querySelector('.marker.current'), ...others]) {
+      if (!pin) continue;
+      const { x, y } = pin.getBoundingClientRect();
+      const overlaps = visible.some(p => Math.hypot(x - p.x, y - p.y) < 26);
+      pin.classList.toggle('overlaps', overlaps);
+      if (!overlaps) visible.push({ x, y });
+    }
+  }
+  function updateMarkers(image, id) {
+    image.querySelectorAll('.marker').forEach(pin => pin.remove());
+    image.insertAdjacentHTML('beforeend', marker(id));
+    arrangeMarkers(image);
+  }
+  function markChoices(item) {
+    const { rows, active } = notes.group(item.id);
+    if (rows.length < 2) return '';
+    return `<div class="mark-choices" role="group" aria-label="${esc(title(item))} ${t('표시 위치', 'Marked spots')}">${
+      rows.map((row, index) => `<button data-mark="${index}" aria-pressed="${active === index}"
+        aria-label="${t((index + 1) + '번 메모', 'Note ' + (index + 1))}">${index + 1}</button>`).join('')
+    }</div>`;
   }
   function notesField(item, detail = false) {
-    const example = (!detail && observation(item)) || t('어느 부분을 참고할까요?', 'What would you use here?');
-    return `<label class="field note"><span>${t('참고할 점', 'Notes')}</span>
-      <textarea rows="2" data-note="${esc(item.id)}" aria-label="${esc(title(item))} ${t('메모','notes')}"
-      placeholder="${esc(example)}">${esc(comment(item.id).note)}</textarea></label>`;
+    const {rows, active} = notes.group(item.id);
+    const example = (!detail && rows.length === 1 && observation(item)) || t('어느 부분을 참고할까요?', 'What would you use here?');
+    const number = rows.length > 1 ? ' ' + (active + 1) : '';
+    return `<div class="notes-wrap field note">
+      <div class="note-head">${detail && rows.length === 1 ? `<strong>${t('참고할 점', 'Notes')}</strong>` : ''}${markChoices(item)}
+        ${detail ? `<button class="plain" id="addMark" ${comment(item.id).point ? '' : 'hidden'}>${icon('plus')}${t('위치 추가','Add spot')}</button>` : ''}
+      </div>
+      <textarea rows="2" data-note="${esc(item.id)}" aria-label="${esc(title(item))} ${t('메모','Note')}${number}"
+        placeholder="${esc(example)}">\n${esc(comment(item.id).note)}</textarea>
+    </div>`;
+  }
+  function showActiveMark(root) {
+    const button = root.querySelector('[data-mark][aria-pressed=true]');
+    if (button) {
+      const row = button.parentElement;
+      row.scrollLeft = button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2;
+    }
+    return button;
+  }
+  function refreshNotes(root, item) {
+    const detail = root === $('detail');
+    root.querySelector('.notes-wrap').outerHTML = notesField(item, detail);
+    const image = root.querySelector('.picture');
+    updateMarkers(image, item.id);
+    if (detail) updatePin();
+    else root.querySelector('.options button').innerHTML = icon('pin') + (comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot'));
+    if (comment(item.id).point) fitPane(image.closest('.stage,.pane'));
+    return showActiveMark(root);
+  }
+  function selectMark(source, index) {
+    const root = source.closest('#detail,.column');
+    const item = root === $('detail') ? viewing : lib.get(root.dataset.id);
+    const group = notes.group(item.id);
+    if (!group.rows[index] || group.active === index) return;
+    notes.select(item.id, index);
+    const selected = refreshNotes(root, item);
+    if (source.matches('[data-mark]')) (selected || root.querySelector('.picture')).focus({preventScroll:true});
+    save();
   }
   function comparison(item) {
     const id = esc(item.id);
@@ -387,6 +456,7 @@
     const rect = stage.getBoundingClientRect();
     const button = stage.querySelector('.picture');
     const { width, height } = button.getBoundingClientRect();
+    arrangeMarkers(button);
     const [x, y] = point || (height > width ? [50, 0] : [50, 50]);
     // Give an off-centre mark only the extra scroll range needed to center it.
     const margin = (span, size, percent) => Math.max(11, span / 2 - size * percent / 100) + 'px';
@@ -435,10 +505,18 @@
   document.addEventListener('pointerup', finishDrag);
   document.addEventListener('pointercancel', finishDrag);
   const paneResize = new ResizeObserver(entries => {
-    for (const {target} of entries) if (target.isConnected) fitPane(target);
+    for (const {target} of entries) {
+      if (!target.isConnected) continue;
+      fitPane(target);
+      showActiveMark(target.closest('#detail,.column'));
+    }
   });
   function fitPane(stage) {
     const tall = stage.querySelector('img.tall');
+    if (!tall && !stage.closest('.zoomed') && !stage.querySelector('.magnified')) {
+      arrangeMarkers(stage.querySelector('.picture'));
+      return;
+    }
     if (stage.classList.contains('stage')) {
       if (viewing && (tall || $('surface').classList.contains('magnified'))) {
         center(stage, comment(viewing.id).point || (tall && viewerStart));
@@ -472,6 +550,7 @@
         <button class="btn" data-action="list">${t('화면 둘러보기', 'Browse screens')}</button></div>`;
     updateScale();
     all('.pane').forEach(stage => paneResize.observe(stage));
+    all('.column .mark-choices').forEach(showActiveMark);
   }
 
   let viewing, viewerStart;
@@ -495,7 +574,7 @@
           ${item.url ? link(item.url, t('원본 페이지', 'Original page')) : ''}
           ${item.original ? link(item.original, t('원본 이미지', 'Original image')) : ''}
         </div>
-        <div class="mark-help">${icon('pin')}<span id="pointInfo"></span>
+        <div class="mark-help">${icon('pin')}<span id="pointInfo" role="status"></span>
           <button id="erase" class="plain">${t('지우기', 'Clear')}</button></div>
         ${notesField(item, true)}${pickButton(item, true)}${pairSuggestion(item)}
         ${item.custom ? `<button class="plain delete" data-delete="${item.id}">${t('내 자료에서 삭제', 'Delete from library')}</button>` : ''}
@@ -516,6 +595,7 @@
     const stage = pin.closest('.stage');
     const startPoint = () => comment(item.id).point || (pin.querySelector('img.tall') && viewportPoint(stage)) || [50, 50];
     pin.onclick = event => {
+      if (event.target.closest('.marker.secondary')) return;
       const rect = pin.getBoundingClientRect();
       setPoint(event.detail ? [(event.clientX - rect.left) * 100 / rect.width, (event.clientY - rect.top) * 100 / rect.height]
         : startPoint());
@@ -528,23 +608,31 @@
         // Keep a key press short even on a capture many viewports tall.
         const step = size => event.shiftKey ? 100 / size : size > 1600 ? 800 / size : 1;
         setPoint(startPoint().map((v, i) => v + d[i] * step(i ? rect.height : rect.width)));
-        const spot = pin.querySelector('.marker').getBoundingClientRect();
+        const spot = pin.querySelector('.marker.current').getBoundingClientRect();
         const bounds = stage.getBoundingClientRect();
         if (spot.left < bounds.left || spot.right > bounds.right || spot.top < bounds.top || spot.bottom > bounds.bottom) {
           center(stage, comment(item.id).point);
         }
       }
     };
-    $('erase').onclick = () => { setPoint(null); pin.focus(); };
+    $('erase').onclick = () => {
+      const { rows, active } = notes.group(item.id);
+      if (rows.length > 1 && comment(item.id).note.trim() &&
+          !confirm(t((active + 1) + '번 표시와 메모를 함께 삭제할까요?', 'Delete spot ' + (active + 1) + ' and its note?'))) return;
+      notes.remove(item.id);
+      refreshNotes($('detail'), item);
+      pin.focus({preventScroll:true});
+      save();
+    };
     updatePin();
     sync();
     $('viewer').showModal();
+    showActiveMark($('detail'));
     paneResize.observe(stage);
   }
   function setPoint(point) {
     comment(viewing.id).point = point?.map(v => Math.min(100, Math.max(0, Math.round(v * 1000) / 1000))) || null;
-    $('pinboard').querySelector('.marker')?.remove();
-    $('pinboard').insertAdjacentHTML('beforeend', marker(viewing.id));
+    updateMarkers($('pinboard'), viewing.id);
     updatePin();
     save();
   }
@@ -553,20 +641,21 @@
     $('pointInfo').textContent = point
       ? t('왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%', 'Left ' + point[0] + '%, top ' + point[1] + '%')
       : t('이미지를 눌러 위치 표시', 'Click the image to mark a spot');
-    $('erase').hidden = !point;
+    const many = notes.group(viewing.id).rows.length > 1;
+    $('erase').hidden = !point && !many;
+    $('erase').textContent = !many ? t('위치 지우기','Clear mark') :
+      point || comment(viewing.id).note.trim() ? t('삭제','Delete') : t('취소','Cancel');
+    $('addMark').hidden = !point;
+    $('pinboard').classList.toggle('placing', many && !point);
+    if (many) showActiveMark($('detail'));
   }
   $('viewer').onclose = () => {
     const stage = $('detail').querySelector('.stage');
     if (stage) paneResize.unobserve(stage);
+    if (viewing && lib.get(viewing.id)) notes.finish(viewing.id);
     if (!browsing) {
       const panel = all('.column').find(el => el.dataset.id === viewing?.id);
-      if (panel) {
-        panel.querySelector('[data-note]').value = comment(viewing.id).note;
-        panel.querySelector('.marker')?.remove();
-        panel.querySelector('.picture').insertAdjacentHTML('beforeend', marker(viewing.id));
-        fitPane(panel.querySelector('.pane'));
-        panel.querySelector('.options button').innerHTML = icon('pin') + (comment(viewing.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot'));
-      }
+      if (panel) refreshNotes(panel, viewing);
     }
     $('detail').replaceChildren();
     viewing = null;
@@ -583,15 +672,20 @@
       lines.push('', t('아래에서 고른 화면과 메모를 참고해 작업에 맞게 설계해 줘.',
         'Use these screens and my notes to inform the design for this task.'));
       for (const item of list) {
-        const { note, point } = comment(item.id);
+        const { rows } = notes.group(item.id);
         lines.push('', '- ' + title(item));
         if (item.url) lines.push('  ' + item.url);
         if (item.original) lines.push('  ' + t('화면 이미지', 'Screenshot') + ' · ' + item.original);
         if (item.fileName) lines.push('  ' + t('별도 첨부 이미지', 'Separate attachment') + ' · ' + item.fileName);
-        if (point) lines.push('  ' + t('표시 위치 · 왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%',
-          'Marked spot · ' + point[0] + '% from left, ' + point[1] + '% from top'));
-        if (note.trim()) lines.push('  ' + t('내 메모', 'My note') + ' · ' + note.trim().replaceAll('\n','\n  '));
-        else if (observation(item)) lines.push('  ' + t('화면 설명', 'On screen') + ' · ' + observation(item));
+        for (const [i, {note, point}] of rows.entries()) {
+          const number = rows.length > 1 ? ' ' + (i + 1) : '';
+          if (point) lines.push('  ' + t('표시 위치', 'Marked spot') + number + ' · ' +
+            t('왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%', point[0] + '% from left, ' + point[1] + '% from top'));
+          if (note.trim()) lines.push('  ' + t('내 메모', 'My note') + number + ' · ' + note.trim().replaceAll('\n','\n  '));
+        }
+        if (observation(item) && !rows.some(row => row.note.trim())) {
+          lines.push('  ' + t('화면 설명', 'On screen') + ' · ' + observation(item));
+        }
       }
     }
     const active = lines.length > 1;
@@ -720,7 +814,7 @@
             if (id !== attachTo.id) chosen.set(id, include);
             else for (const row of records) {
               chosen.set(row.id, include);
-              notes.set(row.id, { ...comment(id) });
+              notes.load(row.id, comment(id));
             }
           }
         } else for (const row of records) chosen.set(row.id, true);
@@ -816,6 +910,9 @@
     changeSelection(() => chosen.clear(), t('비교함을 비웠습니다.', 'Comparison cleared.'));
     showList(returnY);
   };
+  document.addEventListener('close', event => {
+    if (event.target.contains($('notice'))) document.body.append($('notice'));
+  }, true);
   all('dialog').forEach(dialog => {
     dialog.querySelector('.close').onclick = () => dialog.close();
     dialog.onclick = e => {
@@ -825,15 +922,17 @@
     };
   });
   document.addEventListener('keydown', event => {
-    if (document.querySelector('dialog[open]') || event.isComposing) return;
-    if (event.key === 'Escape' && !$('shade').hidden) { setMenu(false); $('menu').focus(); }
-    if (event.target.matches('input,textarea')) return;
-    if (undo && (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
+    if (event.isComposing) return;
+    const modal = document.querySelector('dialog[open]');
+    if (!modal && event.key === 'Escape' && !$('shade').hidden) { setMenu(false); $('menu').focus(); }
+    if (event.target.matches('input,textarea') || event.target.isContentEditable) return;
+    if (undo && (!modal || modal.contains($('undo'))) &&
+        (event.ctrlKey || event.metaKey) && !event.shiftKey && event.key.toLowerCase() === 'z') {
       event.preventDefault();
       $('undo').click();
       return;
     }
-    if (event.metaKey || event.altKey || event.ctrlKey) return;
+    if (modal || event.metaKey || event.altKey || event.ctrlKey) return;
     if (event.key === '/') {
       event.preventDefault();
       if (!browsing) showList(returnY);
@@ -843,16 +942,30 @@
   });
   document.addEventListener('input', event => {
     const field = event.target;
-    if (field.dataset.note) comment(field.dataset.note).note = field.value;
+    if (field.dataset.note) {
+      comment(field.dataset.note).note = field.value;
+      if (field.closest('#detail') && !comment(field.dataset.note).point) updatePin();
+    }
     else if (field.dataset.included) chosen.set(field.dataset.included, field.checked);
     else if (fields.includes(field.id)) updateBrief();
     else return;
     save();
   });
   document.addEventListener('click', event => {
+    const other = event.target.closest('.marker.secondary');
+    if (other) return selectMark(other, Number(other.dataset.index));
     const button = event.target.closest('button');
     if (!button) return;
     const d = button.dataset;
+    if (d.mark !== undefined) return selectMark(button, Number(d.mark));
+    if (button.id === 'addMark') {
+      notes.add(viewing.id);
+      refreshNotes($('detail'), viewing);
+      const stage = $('pinboard').closest('.stage');
+      if (stage.getBoundingClientRect().top < $('screenTitle').getBoundingClientRect().bottom) $('viewer').scrollTop = 0;
+      $('pinboard').focus({preventScroll:true});
+      return;
+    }
     if (d.section) go(d.section);
     if (d.pair) {
       chosen.set(viewing.id, true);

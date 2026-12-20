@@ -576,3 +576,138 @@ test('a mark near a corner stays under the pointer and centers on zoom', async t
     await p.tap('#viewer .close');
   }
 });
+test('each screen keeps its own numbered notes across swapping, zoom and refresh', async t => {
+  const p = await desk(t);
+  await choose(p, 'canva-templates');
+  await choose(p, 'miro-templates');
+  await choose(p, 'strava-alerts');
+  await p.click('#compare');
+  const mark = async (x, y, note) => {
+    const image = await p.locator('#pinboard').boundingBox();
+    await p.mouse.click(image.x + x * image.width, image.y + y * image.height);
+    await p.fill('#viewer textarea', note);
+  };
+  for (const [id, a, b] of [['canva-templates', '검색창 너비', '분류 간격'], ['miro-templates', '추천 검색어', '비공개 필터']]) {
+    await p.click(`.column[data-id=${id}] .picture`);
+    await p.locator('#pinboard img').evaluate(img => img.decode());
+    await mark(.34, .32, a);
+    await p.click('#addMark');
+    assert.equal(await p.inputValue('#viewer textarea'), '');
+    await mark(.77, .64, b);
+    await p.click('#viewer .marker.secondary');
+    assert.equal(await p.inputValue('#viewer textarea'), a);
+    await p.click('#viewer .close');
+  }
+  await p.click('.column[data-id=miro-templates] [data-mark="1"]');
+  await p.uncheck('[data-included=miro-templates]');
+  await p.click('[data-swap-from=canva-templates]');
+  await p.click('[data-swap-to=miro-templates]');
+  await p.fill('#scale','275');
+  await settle(p);
+  const marks = await p.locator('.pane:has(.marker)').evaluateAll(panes => panes.map(pane => {
+    const m = pane.querySelector('.marker.current').getBoundingClientRect();
+    const r = pane.getBoundingClientRect();
+    return [Math.abs(m.x + m.width/2 - r.x - pane.clientWidth/2), Math.abs(m.y + m.height/2 - r.y - pane.clientHeight/2)];
+  }));
+  assert.equal(marks.length, 2);
+  assert.ok(marks.flat().every(n => n < 2));
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await p.locator('.column').first().getAttribute('data-id'), 'miro-templates');
+  assert.equal(await p.inputValue('[data-note=miro-templates]'), '비공개 필터');
+  assert.equal(await p.inputValue('[data-note=canva-templates]'), '검색창 너비');
+  assert.equal(await count(p, '.pane .marker'), 4);
+  await p.click('#write');
+  const output = await p.inputValue('#requestOutput');
+  assert.match(output, /표시 위치 1 .+\n  내 메모 1 · 검색창 너비\n  표시 위치 2 .+\n  내 메모 2 · 분류 간격/);
+  assert.doesNotMatch(output, /추천 검색어|Miro|비공개 필터/);
+});
+
+test('close marks remain individually accessible and cancelling a new mark keeps the last note', async t => {
+  const p = await desk(t, 375, 812, '#compare=canva-templates,miro-templates');
+  await p.locator('.column .picture').first().tap();
+  await p.locator('#pinboard').focus();
+  await p.keyboard.press('Enter');
+  await p.fill('#viewer textarea','검색창');
+  await p.tap('#addMark');
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('ArrowRight');
+  await p.fill('#viewer textarea','검색어');
+  assert.equal(await count(p, '#viewer .marker:visible'), 1);
+  assert.equal(await count(p, '#viewer .mark-choices button'), 2);
+  await p.tap('#viewer [data-mark="0"]');
+  assert.equal(await p.inputValue('#viewer textarea'), '검색창');
+  await p.tap('#addMark');
+  await p.tap('#viewer .close');
+  await p.waitForSelector('.column .mark-choices');
+  assert.equal(await count(p, '.column .mark-choices button'), 2);
+  assert.equal(await p.inputValue('[data-note=canva-templates]'), '검색창');
+  const columns = await p.locator('.column').evaluateAll(items => items.map(item =>
+    ['.pane','textarea'].map(selector => item.querySelector(selector).getBoundingClientRect().y)));
+  assert.deepEqual(columns[0], columns[1]);
+  await p.click('.column [data-mark="1"]');
+  await p.locator('.column .options button').first().tap();
+  assert.equal(await p.inputValue('#viewer textarea'), '검색어');
+  p.once('dialog', d => d.dismiss());
+  await p.tap('#erase');
+  assert.equal(await p.inputValue('#viewer textarea'), '검색어');
+  p.once('dialog', d => d.accept());
+  await p.tap('#erase');
+  assert.equal(await p.inputValue('#viewer textarea'), '검색창');
+  await p.tap('#viewer .close');
+  await p.tap('#write');
+  assert.match(await p.inputValue('#requestOutput'), /내 메모 · 검색창/);
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /내 메모.*검색어/);
+});
+test('a narrow screen can select and edit the last of many notes without losing line breaks', async t => {
+  const p = await desk(t, 320, 568, '#compare=canva-templates,miro-templates');
+  await p.locator('.column .picture').first().tap();
+  const multiline = '\n\n  검색창 & <필터>\n  두 번째 줄\n';
+  for (let i = 0; i < 8; i++) {
+    if (i) await p.tap('#addMark');
+    await p.locator('#pinboard').focus();
+    await p.keyboard.press('Enter');
+    await p.fill('#viewer textarea',i === 7 ? multiline : '메모 ' + (i + 1));
+  }
+  const visible = selector => p.locator(selector + ' .mark-choices').evaluate(group => {
+    const active = group.querySelector('[aria-pressed=true]').getBoundingClientRect();
+    const box = group.getBoundingClientRect();
+    return active.left >= box.left - 1 && active.right <= box.right + 1 && box.right <= innerWidth;
+  });
+  assert.equal(await visible('#viewer'), true);
+  await p.tap('#viewer [data-mark="0"]');
+  await p.tap('#viewer [data-mark="7"]');
+  assert.equal(await p.inputValue('#viewer textarea'), multiline);
+  await p.tap('#viewer .close');
+  await p.reload();
+  await ready(p);
+  await p.tap('#compare');
+  assert.equal(await visible('#comparison'), true);
+  assert.equal(await p.inputValue('[data-note=canva-templates]'), multiline);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 320);
+});
+test('Undo remains usable in the viewer and leaves text undo to the editor', async t => {
+  const p = await desk(t, 320, 568);
+  await choose(p, 'canva-templates');
+  await p.tap('.shot[data-view=canva-templates]');
+  await p.tap('#viewer .pick');
+  const add = await p.locator('#viewer .pick').boundingBox();
+  const undo = await p.locator('#viewer #undo').boundingBox();
+  assert.ok(undo.y > add.y + add.height);
+  await p.tap('#undo');
+  assert.equal(await text(p, '#count'), '1');
+  await p.tap('#viewer .pick');
+  await p.locator('#viewer textarea').press('a');
+  await p.keyboard.press('Control+z');
+  assert.equal(await p.inputValue('#viewer textarea'), '');
+  assert.equal(await text(p, '#count'), '0');
+  await p.locator('#viewer .pick').focus();
+  await p.keyboard.press('Control+z');
+  assert.equal(await text(p, '#count'), '1');
+  await p.tap('#viewer .pick');
+  await p.tap('#viewer .close');
+  await p.tap('#undo');
+  assert.equal(await text(p, '#count'), '1');
+  assert.equal(await count(p, '#notice'), 1);
+});

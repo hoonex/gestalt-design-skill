@@ -2,59 +2,123 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0e12">
-<meta name="description" content="코딩 에이전트를 위한 디자인 스킬 Gestalt. 대광열쇠, 청운탁구장, 미진옷수선의 도구를 직접 써 보세요.">
-<title>Gestalt — 코딩 에이전트를 위한 디자인 스킬</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestalt Design Skill · 여우비</title>
+<meta name="description" content="한 가지 요청, 두 가지 화면. 소리를 섞으며 Gestalt Design 스킬과 UI 레퍼런스를 살펴보세요.">
 <link rel="icon" href="mark.svg">
-<link rel="preload" href="media/street.webp" as="image">
-<link rel="stylesheet" href="gallery.css">
-<script defer src="gallery.js"></script>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="valley.css">
+<link rel="stylesheet" href="mixer.css">
+<script defer src="sound.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="directory.js"></script>
+<script defer src="visuals.js"></script>
+<script defer src="studio.js"></script>
 </head>
 <body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9Q6 2.1 8.6 3.6L21 10.6Q23.4 12 21 13.4L8.6 20.4Q6 21.9 6 19.1Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5.4" stroke-linecap="butt" d="M7 4v16m10-16v16"/></symbol>
+ <symbol id="rain" viewBox="0 0 32 32"><path d="M7 19a5.8 5.8 0 0 1 .4-11.2 8 8 0 0 1 15.4 2 5.2 5.2 0 0 1 1.6 10.3M12 17l-3 8m9-7-4 11m9-6-1 3"/></symbol>
+ <symbol id="wind" viewBox="0 0 32 32"><path d="M3 11.7h13.8a4 4 0 1 0-4-4M6 17h19a4 4 0 1 0-3.8-5M2 22h15a3.5 3.5 0 1 1-3.5 3.5"/></symbol>
+ <symbol id="birds" viewBox="0 0 32 32"><path d="M3 26c6-5.4 8-14 11-18.2A6 6 0 0 1 25 9l4.7 2-4 2C25 25 14 26 9 24.6l-4 3M18 15c-2 4.5-6 5.5-10 5.5"/><circle fill="currentColor" stroke="none" cx="21" cy="9.3" r="1.3"/></symbol>
+ <symbol id="water" viewBox="0 0 32 32"><path d="M2 10q3.5-5 7 0t7 0 7 0 7 0M2 17q3.5-5 7 0t7 0 7 0 7 0M2 24q3.5-5 7 0t7 0 7 0 7 0"/></symbol>
+ <symbol id="land" viewBox="0 0 24 24"><path d="M1 19 10.5 4 20 19ZM14 9l3-3 6 10"/><circle cx="4" cy="5" r="1.5"/></symbol>
+ <symbol id="desk" viewBox="0 0 24 24"><path d="M4 2v3m0 5v12m8-20v11m0 5v4m8-20v6m0 5v9M1 6h6v4H1zm8 8h6v4H9zm8-5h6v4h-6z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.7 6.1M4 5v6h6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</svg>
 <header>
-  <div class="identity">
-    <h1>Gestalt</h1>
-    <div class="intro">
-      <p data-ko="코딩 에이전트를 위한 디자인 스킬" data-en="A design skill for coding agents">코딩 에이전트를 위한 디자인 스킬</p>
-      <div class="links">
-        <button id="about" aria-haspopup="dialog" data-ko="사용법" data-en="How to use it">사용법</button>
-        <button id="references" aria-haspopup="dialog" data-ko="UI 레퍼런스" data-en="UI references">UI 레퍼런스</button>
-      </div>
-    </div>
-  </div>
-  <button id="back" hidden><span data-ko="거리로" data-en="Street"></span></button>
-  <nav aria-label="Gestalt">
-    <button id="lang" lang="en">EN</button>
-    <a id="github" href="https://github.com/hoonex/gestalt-design-skill" aria-label="GitHub">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.23.7-3.91-1.38-3.91-1.38-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.03 1.77 2.71 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14l-.01 3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
-      <span>GitHub</span>
-    </a>
-    <button id="brief" hidden aria-haspopup="dialog"><span data-ko="설계 노트" data-en="Design notes"></span></button>
-    <a id="open" hidden target="_blank" rel="noopener" href="work/key.html"><span data-ko="새 창" data-en="Open"></span></a>
-    <button class="install" id="install" aria-haspopup="dialog"><span data-ko="설치하기" data-en="Install">설치하기</span></button>
-  </nav>
+ <button class="brand" data-modal="about"><img src="mark.svg" width="29" height="29" alt="">Gestalt <span>Design Skill</span></button>
+ <nav>
+   <button data-modal="about" data-en="About" class="optional">소개</button>
+   <button data-modal="directory" data-en="References">레퍼런스</button>
+   <a class="optional" href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+   <button id="language" lang="en">EN</button>
+   <button class="solid" data-modal="install" data-en="Install skill">스킬 설치</button>
+ </nav>
 </header>
 <main>
-  <div id="street" role="group" aria-label="가게 선택">
-    <a class="shop" data-id="key" href="work/key.html">
-      <span class="front"></span>
-      <span class="caption" data-ko="열쇠표 새기기" data-en="Engrave a key tag">열쇠표 새기기</span>
-    </a>
-    <a class="shop" data-id="match" href="work/match.html">
-      <span class="front"></span>
-      <span class="caption" data-ko="탁구 점수 세기" data-en="Keep score">탁구 점수 세기</span>
-    </a>
-    <a class="shop" data-id="hem" href="work/hem.html">
-      <span class="front"></span>
-      <span class="caption" data-ko="바지 기장 맞추기" data-en="Adjust a hem">바지 기장 맞추기</span>
-    </a>
-  </div>
-  <div id="stage" hidden></div>
+ <section id="valley" aria-label="여우비" data-label="Sunshower">
+   <div class="view">
+     <div class="art"></div>
+     <canvas id="weather" aria-hidden="true"></canvas>
+     <h1><img src="lettering.svg" alt="여우비"><span lang="en">Sunshower</span></h1>
+     <div id="places"></div>
+   </div>
+   <button class="listen transport"><svg><use href="#play"/></svg><span data-en="Listen">소리 듣기</span></button>
+   <button id="focus" aria-label="풍경만 보기" data-label="Hide controls"><svg><use href="#expand"/></svg></button>
+ </section>
+ <section id="mixer" aria-label="믹서" data-label="Mixer" hidden>
+   <div class="machine">
+     <section class="rack">
+       <div class="rack-top"><b>naru</b><span>Field Mixer</span><span class="model">FM–04</span></div>
+       <div id="channels"></div>
+     </section>
+     <section class="module">
+       <div class="speaker" aria-hidden="true"></div>
+       <div class="lcd"><div><span id="status">STANDBY</span><time>00:00</time></div><canvas id="scope" aria-hidden="true"></canvas></div>
+       <div class="keys">
+         <button id="reset" aria-label="음량 초기화" data-label="Reset levels"><svg><use href="#reset-icon"/></svg><span data-en="Reset">초기화</span></button>
+         <button class="transport"><svg><use href="#play"/></svg><span>재생</span></button>
+       </div>
+     </section>
+   </div>
+ </section>
+ <button id="exit" hidden data-en="Show controls">조작부 보기</button>
+ <p id="warning" role="status" hidden></p>
 </main>
-<dialog id="sheet" aria-labelledby="title">
-  <form method="dialog"><button aria-label="닫기" id="close"><svg viewBox="0 0 20 20"><path d="m3 3 14 14M17 3 3 17"/></svg></button></form>
-  <div id="content"></div>
+<footer>
+ <div class="brief"><svg viewBox="0 0 24 24"><path d="M5.6 3H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4v-4a3 3 0 0 1-2.5-3V6a3 3 0 0 1 3-3Z"/></svg><span data-en="Let me mix the sounds of a forest in the rain.">비 오는 숲의 소리를 직접 섞어 듣고 싶어.</span></div>
+ <div role="group" aria-label="같은 요청의 두 디자인" data-label="Two designs for the same brief" id="switch">
+   <button aria-pressed="true" aria-controls="valley"><svg><use href="#land"/></svg><span data-en="Landscape">풍경</span></button>
+   <button aria-pressed="false" aria-controls="mixer"><svg><use href="#desk"/></svg><span data-en="Mixer">믹서</span></button>
+ </div>
+ <button class="notes" data-modal="notes"><svg viewBox="0 0 24 24"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v15c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1ZM12 6v15"/></svg><span data-en="Design notes">작업 노트</span></button>
+</footer>
+<dialog id="about" aria-labelledby="about-title">
+ <h2 id="about-title">Gestalt Design Skill</h2>
+ <p data-en="A design skill for coding agents. Bring a brief, a screen you like or a detail that bothers you. The agent looks at real interfaces and works out what belongs in your project.">코딩 에이전트가 디자인을 결정할 때 쓰는 스킬입니다. 만들고 싶은 것, 마음에 든 화면, 지금 거슬리는 부분 중 편한 것부터 알려 주세요. 실제 UI와 작업 중인 화면을 보고 어울리는 방향을 찾습니다.</p>
+ <p data-en="Try mixing some sounds, then switch to the other view. These two studies share the same audio engine. Each gives you a different way to play it.">숲에서 소리를 섞다가 믹서로 바꿔 보세요. 같은 요청으로 만든 두 예제는 하나의 음원을 공유합니다. 어디에서 무엇을 만지느냐가 달라집니다.</p>
+ <p data-en="An independent open-source project by hoonex. Both examples run locally in your browser. They were built without calling the paid Gestalt model.">hoonex의 독립 오픈소스 프로젝트입니다. 두 예제는 유료 Gestalt 모델 호출 없이 제작했고 브라우저 안에서 실행됩니다.</p>
+ <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a>
+ <button class="solid" data-modal="install" data-en="Install skill">스킬 설치</button>
 </dialog>
+<dialog id="install" aria-labelledby="install-title">
+ <h2 id="install-title" data-en="Install the skill">스킬 설치</h2>
+ <p data-en="Run this command in your project with a recent version of Node.js. Choose the agent you want to use.">최신 Node.js가 설치된 환경에서 프로젝트 폴더를 열고 아래 명령을 실행하세요. 설치할 에이전트를 선택할 수 있습니다.</p>
+ <div class="command"><code>npx skills add hoonex/gestalt-design-skill --skill gestalt-design</code><button class="solid" data-copy="code" data-en="Copy">복사</button></div>
+ <h3 data-en="Start with your own project">이렇게 말해 보세요</h3>
+ <p data-en="“$gestalt-design Help me tell two connecting trains apart on this screen. Keep the existing route colors.”">“$gestalt-design 이 화면에서 환승할 열차가 헷갈려. 노선 색은 그대로 두고 고쳐줘.”</p>
+ <p data-en="The skill uses your current coding agent. No Gestalt API key is needed.">쓰고 계신 코딩 에이전트에서 작동합니다. Gestalt API 키는 필요 없어요.</p>
+ <a href="https://github.com/hoonex/gestalt-design-skill/tree/main/skills/gestalt-design" data-en="View files on GitHub">GitHub에서 파일 보기</a>
+</dialog>
+<dialog id="notes" aria-labelledby="notes-title">
+ <h2 id="notes-title" data-en="The same sounds in two places">같은 소리, 다른 조작법</h2>
+ <p data-en="“Let me mix the sounds of a forest in the rain.” Both views share the same rain, wind, water and birds. Start playback in either view.">“비 오는 숲의 소리를 직접 섞어 듣고 싶어.” 두 화면에서 같은 빗소리, 바람, 물소리, 새소리를 듣습니다. 어느 쪽에서 먼저 재생해도 됩니다.</p>
+ <h3 data-en="Find the source">풍경에서 찾기</h3>
+ <p data-en="Touch a sound to open its volume control. Rain changes the number of drops. Wind bends their path. On a phone the forest was repainted vertically so the fox and the four controls stay in view.">소리를 누르면 그 자리에서 크기를 조절할 수 있어요. 비를 키우면 빗줄기가 늘고 바람을 키우면 빗줄기가 기웁니다. 휴대폰에는 여우와 네 소리가 모두 들어오도록 숲을 세로로 다시 그렸습니다.</p>
+ <h3 data-en="Balance the channels">믹서에서 맞추기</h3>
+ <p data-en="Compare four levels at once. Move a fader, or press a sound key to mute it and restore its previous level. The display traces the actual signal.">네 소리의 크기를 한눈에 비교할 수 있어요. 손잡이를 밀어 조절하고 아래 버튼으로 한 소리만 껐다가 원래 크기로 되돌립니다. 표시창에는 실제 소리의 파형이 나타납니다.</p>
+ <h3 data-en="References">참고한 화면</h3>
+ <ul>
+  <li><a href="https://mynoise.net/NoiseMachines/rainNoiseGenerator.php">myNoise</a> <span data-en="compares a row of levels. Here the sources can also sit where you hear them.">에서 나란히 놓인 음량 조절기를 보고, 소리가 나는 곳에 흩어 놓는 배치도 시도했습니다.</span></li>
+  <li><a href="https://teenage.engineering/products/tx-6">TX–6</a> <span data-en="pairs a small shared display with individual faders. Our mixer gives each source its own mute key.">의 작은 표시창과 채널별 페이더를 참고하고 소리마다 끄는 버튼을 붙였습니다.</span></li>
+  <li><a href="https://coss.com/ui/docs/components/slider">coss ui</a> <span data-en="shows value feedback on a slider. Both views use native range inputs with keyboard control.">의 슬라이더 값 표시를 참고해 키보드로도 조절할 수 있게 했습니다.</span></li>
+ </ul>
+ <p class="fine" data-en="Original illustration made with OpenAI image generation. Sound synthesized with Web Audio.">그림은 OpenAI 이미지 생성 도구로 제작했습니다. 소리는 Web Audio로 합성합니다.</p>
+</dialog>
+<dialog id="directory" aria-labelledby="refs-title">
+ <h2 id="refs-title" data-en="UI references">UI 레퍼런스</h2>
+ <p data-en="Pick sources for your project. Add a note and copy the request into your coding agent.">참고할 곳을 고르고 요청을 적어 보세요. 선택한 주소를 함께 복사해 에이전트에 전달할 수 있습니다.</p>
+ <input type="search" id="query" aria-label="레퍼런스 검색" data-label="Search references" placeholder="예약, 모바일, 타이포 또는 사이트 이름" data-placeholder="Booking, mobile, type or site name">
+ <div id="count" role="status"></div>
+ <div id="results" role="region" aria-labelledby="refs-title"></div>
+ <div id="chosen"></div>
+ <textarea rows="2" id="brief" aria-label="요청" data-label="Brief" placeholder="어떤 화면을 만들까요? 참고할 부분도 적을 수 있어요." data-placeholder="What are you making? Add a note about what to borrow."></textarea>
+ <button class="solid" data-copy="brief" data-en="Copy request">요청 복사</button>
+</dialog>
+<noscript>JavaScript is required to use the sound mixer. <a href="https://github.com/hoonex/gestalt-design-skill">GitHub</a></noscript>
 </body>
 </html>

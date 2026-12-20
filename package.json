@@ -1,17 +1,19 @@
 {
   "name": "gestalt-design-skill",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "private": true,
   "type": "module",
-  "description": "Adaptive UI design skill and standalone browser checks for project-specific requirements",
-  "engines": { "node": ">=20" },
+  "description": "Art direction skill with portable reference discovery and browser checks",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "refs": "node skills/gestalt-design/scripts/refs.mjs",
     "check": "node skills/gestalt-design/scripts/check.mjs",
     "test": "node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/gallery.test.mjs",
-    "demo": "node scripts/demo.mjs",
-    "render": "node scripts/render.mjs",
-    "lint": "node scripts/review.mjs"
+    "render": "node scripts/render.mjs docs/index.html gestalt-results/gallery",
+    "lint": "node scripts/review.mjs",
+    "catalog": "node scripts/catalog.mjs"
   },
   "devDependencies": {
     "playwright": "^1.50.0"

@@ -19,13 +19,15 @@ const ui = 'coss.com';
 const hyper = 'hyperui.dev';
 const topics = {
   data: [/dashboard|analytics|admin|data table|inventory|\btable(s)?\b|filter\b|대시보드|관리자|재고|어드민|데이터|통계|차트|관리표|필터|매출/, shots('dashboard'), hyper, 'tables charts analytics-dashboard', 'tremor.so'],
+  audio: [/\baudio\b|mixer|volume|fader|slider|오디오|음량|믹서|소리|슬라이더|페이더/, httpster('type/application-or-software'), ui, 'slider toggle toggle-group', 'designsystems.surf'],
+  search: [/\bsearch\b|autocomplete|검색|자동\s?완성/, shots('TableFilter'), ui, 'autocomplete combobox input', 'refero.design'],
   chat: [/chat|agent|assistant|copilot|대화|챗|에이전트|채팅/, clip('app'), 'prompt-kit.com', 'prompt-input message chat-container', 'kokonutui.com'],
   nav: [/navigation|navbar|sidebar|menu|메뉴|내비|네비|사이드바|탐색/, 'navbar.gallery', patterns, 'navigationtabs breadcrumbs dropdownmenu', 'footer.design'],
   booking: [/booking|schedule|calendar|reservation|appointment|예약|예매|시간표|달력|캘린더|일정/, shots('CalendarPicker'), ui, 'calendar date-picker field', 'refero.design'],
   forms: [/sign[ -]?(up|in)|\bforms?\b|login|onboard|신청|가입|회원|로그인|양식|설문|온보딩/, shots('InputFeedback'), hyper, 'form-layouts inputs buttons', 'checklist.design'],
   sport: [/scoreboard|sport|tennis|match score|점수|경기|스포츠|탁구|스코어/, clip('sports'), patterns, 'undo keyboard-shortcuts inplaceeditor', 'fontsinuse.com'],
   fashion: [/fashion|apparel|garment|denim|jeans|tailor|hem\b|수선|의류|옷|청바지|데님|패션|밑단|기장/, clip('fashion'), ui, 'slider number-field field', 'muuuuu.org'],
-  editor: [/customiz|\beditor\b|configurator|engrave|preview|각인|새기|미리보기|편집(?!물)|커스텀|시안|옵션/, httpster('type/product'), patterns, 'livepreview undo inplaceeditor', 'coss.com'],
+  editor: [/customiz|\beditor\b|configurator|engrave|preview|subtitles?|captions?|각인|새기|미리보기|편집(?!물)|커스텀|시안|옵션|자막|검수/, httpster('type/product'), patterns, 'livepreview undo inplaceeditor', 'coss.com'],
   shop: [/commerce|store|shopping|checkout|cart|order|쇼핑|결제|주문|장바구니|스토어|상품|커머스/, sankou('ec-onlineshop'), patterns, 'productpage shoppingcart wizard', 'refero.design'],
   local: [/neighbo[u]?rhood|street|district|동네|거리|가게|상가|상점|지역|골목|마을|지도/, clip('local-info'), patterns, 'hotspot gallery homelink', 'gdweb.co.kr'],
   dining: [/cafe|restaurant|food|coffee|카페|음식|식당|레스토랑|베이커리|커피/, httpster('type/food-drink'), patterns, 'productpage shoppingcart calendarpicker', 'gdweb.co.kr'],
@@ -83,6 +85,10 @@ export function plan(brief, override) {
   if (topic==='forms' && /login|sign in|로그인/.test(words)) gallery='ui-patterns.com/collections/login-forms';
   if (topic==='shop' && /cart|checkout|장바구니|결제/.test(words)) targets='shoppingcart productpage wizard';
   if (topic==='editor' && /book|잡지|소식지|매거진/.test(words)) gallery=httpster('type/magazine');
+  if (topic==='editor' && /subtitle|caption|자막|검수/.test(words)) {
+    gallery=httpster('type/application-or-software');
+    targets='inplaceeditor inputfeedback undo';
+  }
   if (topic==='booking' && /시간|time|slot/.test(words)) targets='calendar radio-group date-picker';
   const alternatives = new Set();
   for (const [domain,item] of sources) {
@@ -234,8 +240,17 @@ async function main() {
       } catch (err) { item.imageError=err.message; }
     }
   }
-  console.log(JSON.stringify({topic,mode:'candidates',listings,alternatives,
-    next:'Inspect the actual cases. Record the URL, observed detail, adaptation and rendered check. Discard irrelevant results.'},null,2));
+  const result={topic,mode:'candidates',listings,alternatives};
+  const previews=listings.flatMap(list=>list.cases||[]).filter(item=>item.local);
+  if (previews.length>1) {
+    try {
+      const {sheet}=await import('./compare.mjs');
+      result.board=await sheet(previews.map(item=>item.local),values.images);
+      previews.forEach((item,i)=>item.number=i+1);
+    } catch(error) { result.boardError=error.message; }
+  }
+  if(values.images) await writeFile(join(values.images,'sources.json'),JSON.stringify(result,null,2),{flag:'wx'});
+  console.log(JSON.stringify(result,null,2));
   if (listings.every(item=>item.error)) process.exitCode=1;
 }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

@@ -1,89 +1,51 @@
-# Gestalt Design
+# Gestalt Design Skill
 
-[Try the three interfaces](https://hoonex.github.io/gestalt-design-skill/) · [한국어](i18n/ko/README.md) · [Read the skill](skills/gestalt-design/SKILL.md) · [Write a browser check](skills/gestalt-design/references/check.md)
+[소개 사이트](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [스킬 본문](skills/gestalt-design/SKILL.md)
 
-For a new interface, Gestalt asks the coding agent to inspect real UI examples before choosing a layout. The [directory of 60 sources](skills/gestalt-design/references/reference-directory.md) and a small lookup tool travel with the skill. Each decision should be traceable to what the agent actually saw and how it adapted that detail to your task.
+Gestalt Design Skill helps a coding agent make a visual decision for a particular brief. It can use a supplied screen, a saved UI reference or a detail that feels wrong. References are evidence for the work. They do not become a template.
 
-[![Night street with three working shop signs](previews/street.png)](https://hoonex.github.io/gestalt-design-skill/)
+The gallery shows one brief in two working interfaces. “비 오는 숲의 소리를 직접 섞어 듣고 싶어” becomes a landscape where sound sources live in the scene and a compact field mixer where the four levels can be compared. Both views share the same audio state.
 
-Choose a shop to try its tool. Open **UI references** to see how the street navigation works. Each shop’s **Design notes** link to the exact cases, the implementation and the checks. These businesses are fictional. The demos also work from local files.
-
-<p>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#key"><img width="32%" alt="Key tag design and engraving form" src="previews/key.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#match"><img width="32%" alt="Table tennis score and service" src="previews/match.png"></a>
-  <a href="https://hoonex.github.io/gestalt-design-skill/#hem"><img width="32%" alt="Dragging a denim hem against a tape measure" src="previews/hem.png"></a>
-</p>
+Open **레퍼런스** to search the saved UI directory. Add a note beside a source and copy a request with the selected URLs. The gallery is a local static page and does not call the paid Gestalt API.
 
 ## Use it on your project
 
-> Use $gestalt-design to rebuild the event calendar from scratch. Keep the booking API and every date. It should feel like an independent cinema’s printed listings. People need to compare start times for the same film on a phone.
+    $gestalt-design
+    이 화면에서 환승할 열차가 헷갈려. 기존 노선 색은 유지하고, 두 열차를 구별하는 방법을 찾아줘.
 
-> Use $gestalt-design to fix the last time slot being hidden at 360px. Keep the existing colors and controls. Verify keyboard selection and show that the selected date survives the fix.
+A new visual direction can start from a sentence, a screenshot or existing work. A small defect can stay within the existing system. The skill keeps those situations separate through judgment rather than a fixed page structure.
 
-The first request leaves the visual approach open. The second limits the edit to a defect and its neighboring states. There is no required palette, page structure, scroll sequence or presentation format. For feedback alone, ask for a critique.
+## References
 
-## How references are used
+The saved [UI reference directory](skills/gestalt-design/references/reference-directory.md) contains product flows, Korean and Japanese sites, controls, motion, typography and visual material. The lookup command ranks useful listings locally.
 
-For open visual decisions, the skill starts with a specific uncertainty, looks at individual interfaces, and compares the result at the intended screen size. A focused repair can use a nearby working screen. If online research is unavailable or excluded, the agent should identify what it could verify locally.
+    npm run refs -- "모바일 예약 시간 선택"
+    npm run refs -- --live --images reference-cases "자막 검수 인라인 편집"
 
-You can run the lookup separately from a checkout. Node.js 20+ is sufficient.
-
-```sh
-npm run refs -- "inventory table filters"
-npm run refs -- --live "mobile booking times" --images booking-refs
-```
-
-The first command is offline. The second reads public listings and saves available previews in a new directory. Nine sources support automatic extraction. The rest provide task-specific leads for manual inspection. Use `--list` for topics, `--topic` to correct a guess and `--offset 3` for more examples. Requests use public listing and image URLs. Brief keywords stay local. Inspect the screen before citing it and keep reference files out of the product.
+The live command fetches public listings and available previews into a new scratch folder. Inspect the individual case before using it. Keep reference captures out of the product and respect offline or source restrictions.
 
 ## Install
 
-Copy the entire [gestalt-design folder](skills/gestalt-design) into your agent’s skills directory. The skill can be used without installing browser tools. The [gallery](https://hoonex.github.io/gestalt-design-skill/) has copyable commands for PowerShell, macOS and Linux under **Install**.
+From a project folder with Node.js 20 or newer:
 
-For a first Codex installation on macOS or Linux, run this from a fresh directory.
+    npx skills add hoonex/gestalt-design-skill --skill gestalt-design
 
-```sh
-(
-  set -e
-  dir="${CODEX_HOME:-$HOME/.codex}/skills"
-  if test -e "$dir/gestalt-design" || test -L "$dir/gestalt-design"; then echo "Already installed" >&2; exit 1; fi
-  git clone --depth 1 https://github.com/hoonex/gestalt-design-skill.git
-  mkdir -p "$dir"
-  cp -R gestalt-design-skill/skills/gestalt-design "$dir/"
-)
-```
+The skill folder is self-contained. It does not need a Gestalt API key. The optional paid API is a separate workflow that requires the user's explicit request and credentials in their own environment.
 
-Start a new session and invoke `$gestalt-design`. To upgrade, check your installed copy for local changes, keep a backup outside the skills directory and replace the whole folder. If you installed an older review or translated skill, check whether its instructions still apply to your project.
+## Check a result
 
-## Run the checker independently
+Install the development dependency and run the browser checks:
 
-From a repository checkout, use Node.js 20+ with Chrome, Edge or Playwright Chromium. If no supported browser is installed, run `npx playwright install chromium` after `npm ci`.
+    npm ci
+    npm test
+    npm run render
 
-```sh
-npm ci
-npm run demo
-```
+npm test checks the portable browser checker, reference routing and the two gallery views. npm run render writes captures to gestalt-results/gallery. The checker can also run against another local page.
 
-Open the reports in `gestalt-results/{key,match,hem}/index.html`. Each has phone and desktop captures, step details and a JSON result. Inspect the images for composition and type. The program measures the conditions you give it. It cannot judge originality.
+    npm run check -- ./page.html --spec ./checks.json --out gestalt-results/task
 
-| Example | What to try | Reusable scenario |
-| --- | --- | --- |
-| [Daegwang Keys](https://hoonex.github.io/gestalt-design-skill/#key) | Edit a name and room number, change the motif and save a PNG | [Preserve the draft while switching options](docs/work/key.json) |
-| [Cheongun Table Tennis](https://hoonex.github.io/gestalt-design-skill/#match) | Tap a player’s side and undo a point | [Serve order and recovery](docs/work/match.json) |
-| [Mijin Alterations](https://hoonex.github.io/gestalt-design-skill/#hem) | Lift the hem and copy the finished length | [Measurements and input errors](docs/work/hem.json) |
+A check can prove loading, keyboard focus, geometry and state transitions. It cannot assign a taste score or guarantee originality. Read the rendered screen at the intended size.
 
-On a different project, choose a real action and a visible result. Keep the same spec through each revision. Put the command in your test workflow to enforce it even when the prompt changes.
+## License
 
-```sh
-npm run check -- ./page.html --out gestalt-results/layout
-npm run check -- http://localhost:5173 --spec ./checks.json --out gestalt-results/task
-```
-
-A plain run checks loading, runtime errors, failed resources and horizontal overflow. A [spec](skills/gestalt-design/references/check.md) can exercise keys, input, clicks, scrolling, clipping, occlusion, relative distance, selection, focus and explicit styles. Exit codes are **0** for passed checks, **1** for observed failures and **2** for invalid input or an incomplete run.
-
-Use trusted pages with isolated test data. Interactions are real. Reports and screenshots can contain private content. More commands and limits are in [the tools guide](scripts/README.md).
-
-## Version and credits
-
-Version 4.1 includes reference lookup and three interactive shops. The [4.0 gallery](https://github.com/hoonex/gestalt-design-skill/tree/daceb86c29b9bef6ed0d9ac2c6387f9dee1a1d86) remains available. [Earlier skills, translations, benchmarks and tools](https://github.com/hoonex/gestalt-design-skill/tree/fb6bef67193f104bc1911239e4f6df019e9f4fe3) remain available at the last v3 revision.
-
-[MIT](LICENSE) · Local typefaces under the SIL Open Font License, [Inter Tight](docs/fonts/inter-tight-LICENSE.txt), [Pretendard](docs/fonts/pretendard-LICENSE.txt), [Oleo Script](docs/fonts/oleoscript-OFL.txt), [Black Han Sans](docs/fonts/blackhansans-OFL.txt), [Anton](docs/fonts/anton-OFL.txt) and [Gowun Batang](docs/fonts/gowunbatang-OFL.txt). Storefront and product illustrations were generated for this demo. Third-party UI screenshots are linked at their original sites.
+[MIT](LICENSE). The gallery illustration was generated for this project. Local typefaces are Inter Tight and Pretendard under the licenses in docs/fonts/.

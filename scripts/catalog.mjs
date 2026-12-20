@@ -15,11 +15,11 @@ const entries = [...sources].map(([domain,{url,question}]) => {
 // Use the skill's specific public listings for task searches. All matching and
 // note taking on the site is local. No live requests until a visitor opens a link.
 const terms = [
-  '예약 booking reservation 예매 달력 calendar 캘린더', '시간표 일정 schedule', '필터 재고 관리표 filter inventory',
+  '예약 booking reservation 예매 달력 캘린더', '시간표 일정 schedule calendar', '필터 재고 관리표 filter inventory',
   '모바일 휴대폰 mobile phone', '대시보드 관리자 차트 dashboard admin', '채팅 대화 chat',
   '로그인 login', '회원가입 signup', '메뉴 내비게이션 navigation menu', '양식 form',
   '랜딩 홈페이지 landing', '쇼핑 shopping 결제 장바구니', '검색 search', '지도 상점 동네',
-  '서체 타이포그래피 typography', '한글 글꼴 font', '편집 미리보기 editor', '아이콘 icon',
+  '서체 타이포그래피 typography', '한글 글꼴 font', '편집 미리보기 editor 에디터 인라인 자막 검수', '아이콘 icon',
   '포트폴리오 사진 portfolio', '모션 animation 애니메이션', '슬라이더 음량 slider mixer',
   '레트로 retro', '발표 slides', '다크 dark', '제품 앱 app', '여백 포스터 magazine'
 ];

@@ -1,51 +1,57 @@
-# Gestalt Design Skill
+# Gestalt
 
-[소개 사이트](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [스킬 본문](skills/gestalt-design/SKILL.md)
+[Open the reference desk](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [Design skill](skills/gestalt-design/SKILL.md)
 
-Gestalt Design Skill helps a coding agent make a visual decision for a particular brief. It can use a supplied screen, a saved UI reference or a detail that feels wrong. References are evidence for the work. They do not become a template.
+Compare UI screenshots, mark the details you want to use and pass a short brief to a coding agent. The desk works on its own. The optional `$gestalt-design` skill reads the brief in your project.
 
-The gallery shows one brief in two working interfaces. “비 오는 숲의 소리를 직접 섞어 듣고 싶어” becomes a landscape where sound sources live in the scene and a compact field mixer where the four levels can be compared. Both views share the same audio state.
+## Try a comparison
 
-Open **레퍼런스** to search the saved UI directory. Add a note beside a source and copy a request with the selected URLs. The gallery is a local static page and does not call the paid Gestalt API.
+- [Canva and Miro](https://hoonex.github.io/gestalt-design-skill/#compare=canva-templates,miro-templates) put different starting points below a template search box.
+- [Strava and Headspace](https://hoonex.github.io/gestalt-design-skill/#compare=strava-alerts,headspace-alerts) ask about notifications on a phone.
+- [Google and Momondo](https://hoonex.github.io/gestalt-design-skill/#compare=google-dates,momondo-date) show different amounts of context around a date.
 
-## Use it on your project
+The 30 archived screenshots come from [UI-Patterns](https://ui-patterns.com/patterns). Each has an original link, an observation and a related screen. The separate [directory of 60 sites](skills/gestalt-design/references/reference-directory.md) helps you find more material. Search is local. A site link is a bookmark until you add a screenshot.
 
-    $gestalt-design
-    이 화면에서 환승할 열차가 헷갈려. 기존 노선 색은 유지하고, 두 열차를 구별하는 방법을 찾아줘.
+## Use the desk
 
-A new visual direction can start from a sentence, a screenshot or existing work. A small defect can stay within the existing system. The skill keeps those situations separate through judgment rather than a fixed page structure.
+1. Search by product or task. Open a screenshot to see a related comparison, or use **Compare** under any number of screens. Add your own with **Add screen**, drag and drop, or paste.
+2. Zoom the comparison together. Open a screen and click a detail to mark it. With the keyboard, focus the image, press Enter and move the mark with the arrow keys.
+3. Add a note for each reference. Uncheck **Include in brief** to keep a screen for comparison only.
+4. Open **Working brief**. Describe the task, preview the checked references and copy the text or save Markdown. You can also start here and search with the task description.
 
-## References
+Screenshots and bookmarks you add live in IndexedDB. Notes, selections and the draft use local storage in this browser. Clearing site data removes them. Local images are named in the brief, so attach those files separately if the agent needs them. The desk never uploads them, sends the brief to a model or calls the paid Gestalt API.
 
-The saved [UI reference directory](skills/gestalt-design/references/reference-directory.md) contains product flows, Korean and Japanese sites, controls, motion, typography and visual material. The lookup command ranks useful listings locally.
+Open [docs/index.html](docs/index.html) in a modern browser to use a local copy. The public site and local files have separate storage.
 
-    npm run refs -- "모바일 예약 시간 선택"
-    npm run refs -- --live --images reference-cases "자막 검수 인라인 편집"
+## Use the skill
 
-The live command fetches public listings and available previews into a new scratch folder. Inspect the individual case before using it. Keep reference captures out of the product and respect offline or source restrictions.
-
-## Install
-
-From a project folder with Node.js 20 or newer:
+Install from a project folder with Node.js 20 or newer.
 
     npx skills add hoonex/gestalt-design-skill --skill gestalt-design
 
-The skill folder is self-contained. It does not need a Gestalt API key. The optional paid API is a separate workflow that requires the user's explicit request and credentials in their own environment.
+Paste the exported brief, or start from a task in your own words.
 
-## Check a result
+    $gestalt-design
+    Make it easier to tell the two connecting trains apart. Keep the existing route colors.
 
-Install the development dependency and run the browser checks:
+The skill uses your brief, current product and chosen details to guide the design. It can also look up reference sites from the command line.
+
+    npm run refs -- "mobile booking time picker"
+    npm run refs -- --live --images reference-cases "subtitle editor"
+
+The live option fetches public listings and available previews into a fresh scratch folder. Inspect the original examples before drawing conclusions about behavior.
+
+## Develop and test
+
+From this repository run the following with a Playwright-compatible browser available.
 
     npm ci
     npm test
     npm run render
+    npm run lint
 
-npm test checks the portable browser checker, reference routing and the two gallery views. npm run render writes captures to gestalt-results/gallery. The checker can also run against another local page.
+The tests cover the desk, directory generation, reference lookup and browser checker. Rebuild the directory after editing its inputs with `npm run catalog`. See [local tools](scripts/README.md) for testing another project.
 
-    npm run check -- ./page.html --spec ./checks.json --out gestalt-results/task
+## Credits
 
-A check can prove loading, keyboard focus, geometry and state transitions. It cannot assign a taste score or guarantee originality. Read the rendered screen at the intended size.
-
-## License
-
-[MIT](LICENSE). The gallery illustration was generated for this project. Local typefaces are Inter Tight and Pretendard under the licenses in docs/fonts/.
+The code is [MIT](LICENSE). The [archived screen credits](docs/reference-cases/CREDITS.md) list the separate UI-Patterns license and source details. Inter Tight and Pretendard are distributed with their [font licenses](docs/fonts/).

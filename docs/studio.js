@@ -1,241 +1,659 @@
 'use strict';
 
 (() => {
-  const $ = selector => document.querySelector(selector);
+  const lib = window.gestaltLibrary;
+  const $ = id => document.getElementById(id);
   const all = selector => [...document.querySelectorAll(selector)];
-  let english = false;
-  const t = (ko, en) => english ? en : ko;
-  const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
-  const forest = new Forest();
-  const draw = visuals(forest);
-  const directory = setupDirectory(t);
-  const channels = new Map();
-  let active = null;
+  const esc = text => String(text).replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[ch]);
+  const paths = {
+    single: 'M3 5h18v14H3z',
+    menu: 'M3 5h18M3 12h18M3 19h18',
+    compare: 'M3 4h7v16H3zM14 4h7v16h-7z',
+    large: 'M3.5 3.5h6.7v6.7H3.5zM13.8 3.5h6.7v6.7h-6.7zM3.5 13.8h6.7v6.7H3.5zM13.8 13.8h6.7v6.7h-6.7z',
+    grid: 'M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM10 10h4v4h-4zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z',
+    folder: 'M2.5 7V5.5Q2.5 4 4 4H10l2 2.5h8q1.5 0 1.5 1.5v10.5Q21.5 20 20 20H4q-1.5 0-1.5-1.5zM3 10h18',
+    link: 'M10 13a5 5 0 0 0 7.2 0l3.1-3.1a5 5 0 0 0-7.1-7.1l-1.9 1.9M14 11a5 5 0 0 0-7.2 0l-3.1 3.1a5 5 0 0 0 7.1 7.1l1.9-1.9',
+    search: 'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5',
+    paper: 'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
+    copy: 'M8 8h12v13H8zM16 5V3H4v13h1',
+    globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.7 5 5.7 15 0 20-5.7-5-5.7-15 0-20Z',
+    github: 'M9 22v-3.3c-4 .9-4.3-2-5.8-2.6m12 6v-3.8q0-1.5-.9-2.1c3.6-.5 6.1-1.9 6.1-6.2q0-2.1-1.5-3.8.6-1.8-.1-3.8-1.7-.2-4 1.5-2.9-.8-5.9 0C7.5 2.8 6 2.2 5 2.4q-.7 2-.1 3.8Q3.4 8 3.4 10c0 4.3 2.5 5.7 6.2 6.2Q9 17 9 18.7',
+    image: 'M3 4h18v16H3ZM3 17l5-5 3 3 5-6 5 6M9 8.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0',
+    x: 'M5 5l14 14M19 5 5 19', plus: 'M4 12h16M12 4v16', check: 'M4 12l5 5L20 6',
+    pin: 'M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM12 2v5M12 17v5M2 12h5M17 12h5'
+  };
+  const icon = k => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+  all('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)));
 
-  function closeSpot(focus = false) {
-    if (!active) return;
-    active.button.setAttribute('aria-expanded','false');
-    active.panel.hidden = true;
-    if (focus) active.button.focus({preventScroll:true});
-    active = null;
+  const key = 'gestalt.desk.v1';
+  const fields = ['brief', 'keep', 'avoid'];
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* In-memory use. */ }
+  let en = saved.en === true;
+  let section = 'all', platform = 'all', large = saved.large === true;
+  let browsing = true, returnY = 0;
+  let widePhone = saved.widePhone !== false;
+  const t = (ko, english) => en ? english : ko;
+  const label = item => t(item.ko, item.en);
+  const observation = item => t(item.observeKo, item.observeEn);
+  const title = item => [item.name, item.custom || item.link ? '' : label(item)].filter(Boolean).join(' · ');
+  const chosen = new Map();
+  const notes = new Map();
+  const comment = id => {
+    if (!notes.has(id)) notes.set(id, { note: '', point: null });
+    return notes.get(id);
+  };
+  let timer, warned;
+  function notice(text) {
+    $('notice').textContent = text;
+    $('notice').hidden = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { $('notice').hidden = true; }, 3100);
   }
-
-  function positionSpot() {
-    if (!active) return;
-    const {panel, button} = active;
-    const box = button.getBoundingClientRect();
-    const bounds = $('#valley').getBoundingClientRect();
-    const edge = bounds.left + 10;
-    const x = Math.min(bounds.right - 10 - panel.offsetWidth,
-      Math.max(edge, box.x + box.width/2 - panel.offsetWidth/2));
-    panel.style.left = (x - box.x) + 'px';
-    panel.classList.toggle('above', box.bottom + panel.offsetHeight + 20 > bounds.bottom ||
-      box.y > bounds.top + bounds.height * .62);
-  }
-
-  function sync(id) {
-    const c = channels.get(id);
-    const v = forest.levels[id];
-    const name = t(c.ko,c.en);
-    for (const range of [c.range, c.fader]) {
-      range.value = v;
-      range.setAttribute('aria-label', name + t(' 음량', ' volume'));
-      range.setAttribute('aria-valuetext', v + '%');
+  function save() {
+    const data = {
+      en, large, widePhone, notes: [...notes].filter(([,v]) => v.note || v.point),
+      chosen: [...chosen], ...Object.fromEntries(fields.map(id => [id, $(id).value]))
+    };
+    try { localStorage.setItem(key, JSON.stringify(data)); }
+    catch {
+      if (!warned) notice(t('브라우저 저장이 꺼져 있습니다. 닫기 전에 요청문을 저장하세요.', 'Storage disabled. Save your brief before closing.'));
+      warned = true;
     }
-    for (const output of [c.panel.querySelector('output'), c.strip.querySelector('output')]) {
-      output.value = v;
-      output.textContent = v;
-    }
-    c.panel.querySelector('span').textContent = c.button.querySelector('span').textContent = name;
-    c.button.style.setProperty('--amount',v);
-    c.button.setAttribute('aria-label', name + ' ' + v + '%');
-    c.mute.querySelector('span').textContent = name;
-    c.mute.setAttribute('aria-pressed', String(v === 0));
-    c.mute.setAttribute('aria-label', name + t(' 음소거', ' mute'));
-    c.mute.title = v ? t('음소거','Mute') : t('이전 음량으로 복구','Restore level');
-    c.strip.classList.toggle('muted',v === 0);
-    c.strip.style.setProperty('--level',v + '%');
-  }
-
-  function setLevel(id, v) {
-    forest.set(id,v);
-    if (v > 0) channels.get(id).last = Number(v);
-    sync(id);
-    draw();
-  }
-
-  for (const [id,ko,en] of [['rain','비','Rain'],['wind','바람','Wind'],['birds','새','Birds'],['water','물','Water']]) {
-    const place = document.createElement('div');
-    place.className = 'place';
-    place.dataset.id = id;
-    place.innerHTML = '<button class="spot" aria-expanded="false" aria-controls="vol-'+id+'">' +
-      icon(id) + '<svg class="meter" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" pathLength="100"/></svg><span></span></button>' +
-      '<div class="popover" id="vol-'+id+'" hidden><label for="range-'+id+'"><span></span><output></output></label>' +
-      '<input id="range-'+id+'" type="range" min="0" max="100"></div>';
-    $('#places').append(place);
-
-    const strip = document.createElement('div');
-    strip.className = 'channel';
-    strip.dataset.id = id;
-    strip.innerHTML = '<output></output><div class="rail"><input type="range" min="0" max="100" aria-orientation="vertical"></div>' +
-      '<button class="mute">' + icon(id) + '<span></span></button>';
-    $('#channels').append(strip);
-    const button = place.querySelector('button');
-    const panel = place.querySelector('.popover');
-    const range = place.querySelector('input');
-    const fader = strip.querySelector('input');
-    const mute = strip.querySelector('button');
-    const c = {ko,en,button,panel,range,strip,fader,mute,last:forest.levels[id]};
-    channels.set(id,c);
-    button.addEventListener('click', e => {
-      const wasOpen = active === c;
-      closeSpot();
-      if (wasOpen) return;
-      active = c;
-      panel.hidden = false;
-      button.setAttribute('aria-expanded','true');
-      positionSpot();
-      if (!e.detail) range.focus({preventScroll:true});
-    });
-    for (const input of [range,fader]) {
-      input.addEventListener('input', () => setLevel(id,input.valueAsNumber));
-    }
-    mute.addEventListener('click', () => setLevel(id, forest.levels[id] ? 0 : c.last));
-  }
-
-  new ResizeObserver(positionSpot).observe($('#valley'));
-  for (const event of ['pointerdown','focusin']) {
-    document.addEventListener(event, e => {
-      if (active && !active.button.parentElement.contains(e.target)) closeSpot();
-    });
-  }
-  $('#reset').addEventListener('click', () => {
-    for (const [id,v] of Object.entries(Forest.defaults)) setLevel(id,v);
-  });
-
-  function transport() {
-    for (const b of all('.transport')) {
-      b.querySelector('use').setAttribute('href', forest.playing ? '#pause' : '#play');
-      b.querySelector('span').textContent = forest.playing ? t('일시정지','Pause') :
-        (b.classList.contains('listen') ? t('소리 듣기','Listen') : t('재생','Play'));
-    }
-    $('#status').textContent = forest.playing ? 'PLAYING' : forest.ctx ? 'PAUSED' : 'STANDBY';
-    $('#mixer').classList.toggle('playing',forest.playing);
-  }
-
-  let switching = false;
-  for (const b of all('.transport')) b.addEventListener('click',async () => {
-    if (switching) return;
-    switching = true;
-    $('#warning').hidden = true;
-    try {
-      await forest.toggle();
-      transport();
-      draw();
-    } catch {
-      $('#warning').textContent = t('오디오를 시작할 수 없어요. 브라우저의 소리 설정을 확인해 주세요.',
-        'Check your browser’s audio settings, then try again.');
-      $('#warning').hidden = false;
-    } finally {
-      switching = false;
-    }
-  });
-
-  function immerse(on) {
-    closeSpot();
-    document.body.classList.toggle('immersed',on);
-    $('#exit').hidden = !on;
-    $(on ? '#exit' : '#focus').focus({preventScroll:true});
-    draw();
-  }
-  $('#focus').addEventListener('click', () => immerse(true));
-  $('#exit').addEventListener('click', () => immerse(false));
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape' || $('dialog[open]')) return;
-    if (!$('#exit').hidden) immerse(false);
-    else closeSpot(true);
-  });
-
-  function view() {
-    closeSpot();
-    if (!$('#exit').hidden) immerse(false);
-    const mixer = location.hash === '#mixer';
-    $('#mixer').hidden = !mixer;
-    $('#valley').hidden = mixer;
-    for (const b of all('#switch button')) {
-      b.setAttribute('aria-pressed',String(!$('#' + b.getAttribute('aria-controls')).hidden));
-    }
-    draw();
-  }
-  for (const b of all('#switch button')) b.addEventListener('click', () => {
-    const hash = '#' + b.getAttribute('aria-controls');
-    if (location.hash !== hash) location.hash = hash;
-  });
-  window.addEventListener('hashchange',view);
-
-  for (const d of all('dialog')) {
-    const close = document.createElement('button');
-    close.className = 'dismiss';
-    close.setAttribute('aria-label','닫기');
-    close.dataset.label = 'Close';
-    close.innerHTML = icon('close');
-    close.onclick = () => d.close();
-    d.prepend(close);
-    d.addEventListener('click', e => {
-      const r = d.getBoundingClientRect();
-      if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
-    });
-  }
-  for (const trigger of all('[data-modal]')) trigger.addEventListener('click', () => {
-    $('dialog[open]')?.close();
-    const d = $('#' + trigger.dataset.modal);
-    d.showModal();
-    d.scrollTop = 0;
-    if (d.id === 'directory' && !matchMedia('(pointer:coarse)').matches) $('#query').focus();
-  });
-
-  const strings = [];
-  for (const [attribute,property] of [['en','textContent'],['label','ariaLabel'],['placeholder','placeholder']]) {
-    for (const el of all('[data-'+attribute+']')) strings.push([el,property,el[property],el.dataset[attribute]]);
   }
   function translate() {
-    document.documentElement.lang = t('ko','en');
-    document.title = 'Gestalt Design Skill · ' + t('여우비','Sunshower');
-    for (const [el,property,ko,en] of strings) el[property] = t(ko,en);
-    $('#language').textContent = t('EN','한국어');
-    $('#language').lang = t('en','ko');
-    for (const id of channels.keys()) sync(id);
-    transport();
-    directory.refresh();
+    document.documentElement.lang = en ? 'en' : 'ko';
+    document.title = t('Gestalt — UI 레퍼런스', 'Gestalt — UI references');
+    for (const [attribute, data] of [['textContent', 'en'], ['placeholder', 'placeholder'], ['aria-label', 'label']]) {
+      all('[data-' + data + ']').forEach(el => {
+        const attr = attribute === 'aria-label';
+        el.dataset.ko ??= attr ? el.getAttribute(attribute) : el[attribute];
+        const value = t(el.dataset.ko, el.dataset[data]);
+        if (attr) el.setAttribute(attribute, value);
+        else el[attribute] = value;
+      });
+    }
   }
-  $('#language').onclick = () => { english = !english; translate(); };
-
-  for (const b of all('[data-copy]')) {
-    let timer;
-    b.addEventListener('click', async () => {
-      const code = b.dataset.copy === 'code';
-      const text = code ? $('.command code').textContent : directory.request();
-      const dialog = b.closest('dialog');
-      dialog.querySelector('.manual')?.remove();
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText(text);
-        b.textContent = t('복사됨','Copied');
-        timer = setTimeout(() => b.textContent = code ? t('복사','Copy') : t('요청 복사','Copy request'),1400);
-      } catch {
-        const label = document.createElement('label');
-        label.className = 'manual';
-        label.textContent = t('아래 내용을 직접 복사해 주세요.','Select and copy the text below.');
-        const field = document.createElement('textarea');
-        field.value = text;
-        field.readOnly = true;
-        label.append(field);
-        dialog.append(label);
-        field.focus();
-        field.select();
-      }
+  function link(url, text) {
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  }
+  function pickLabel(item, picked) {
+    return title(item) + ' ' + (picked ? t('비교함에서 빼기', 'Remove from comparison') : t('비교함에 담기', 'Add to comparison'));
+  }
+  function pickButton(item, full = false) {
+    return `<button class="pick${full ? ' btn wide' : ''}" data-pick="${esc(item.id)}"></button>`;
+  }
+  function sync() {
+    $('count').textContent = chosen.size;
+    $('compare').classList.toggle('filled', !!chosen.size);
+    all('[data-pick]').forEach(button => {
+      const item = lib.get(button.dataset.pick);
+      if (!item) return;
+      const on = chosen.has(item.id);
+      const action = on ? t('담김', 'Added') : t('비교', 'Compare');
+      button.setAttribute('aria-pressed', String(on));
+      button.setAttribute('aria-label', pickLabel(item, on));
+      button.title = pickLabel(item, on);
+      button.innerHTML = icon(on ? 'check' : 'plus') + (button.classList.contains('wide')
+        ? (on ? t('비교함에서 빼기', 'Remove from comparison') : t('비교함에 담기', 'Add to comparison'))
+        : action);
+      button.closest('.entry')?.classList.toggle('selected', on);
     });
   }
-  translate();
-  view();
+  function toggle(id) {
+    if (chosen.has(id)) chosen.delete(id);
+    else chosen.set(id, true);
+    sync();
+    if (!browsing) renderCompare();
+    save();
+  }
+
+  function navigation() {
+    const nav = (id, name, count, glyph) => {
+      if (section === id) $('heading').textContent = name;
+      return `<button data-section="${id}" ${section === id && browsing ? 'aria-current="page"' : ''}>
+        ${glyph ? icon(glyph) : ''}${name}<small>${count}</small></button>`;
+    };
+    const items = lib.screens;
+    $('collections').innerHTML = nav('all', t('전체 화면', 'All screens'), items.length, 'large') +
+      nav('mine', t('내 자료', 'My library'), items.filter(i => i.custom).length, 'folder') +
+      nav('sources', t('사이트 목록', 'Sites'), lib.entries.length, 'link');
+    $('topics').innerHTML = [
+      ['browse', t('탐색과 필터', 'Search & filters')],
+      ['start', t('가입과 첫 사용', 'Getting started')],
+      ['edit', t('편집과 미리보기', 'Edit & preview')],
+      ['feedback', t('상태와 알림', 'Status & alerts')],
+      ['dates', t('날짜와 시간', 'Dates & times')]
+    ].map(([id, name]) => nav(id, name, items.filter(s => s.tags.includes(id)).length)).join('');
+  }
+
+  function tile(item) {
+    const sub = item.custom ? (item.url ? new URL(item.url).hostname : t('내 이미지', 'My image')) : label(item);
+    return `<article class="entry" data-id="${esc(item.id)}">
+      <button class="shot" data-view="${esc(item.id)}" aria-label="${esc(title(item))} ${t('크게 보기', 'View screen')}">
+        <img alt="${esc(title(item))}" src="${esc(item.image)}" decoding="async">
+      </button>
+      <div class="caption"><button data-view="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(sub)}</span></button>${pickButton(item)}</div>
+    </article>`;
+  }
+  function siteRow(item) {
+    const url = new URL(item.url);
+    return `<article class="site entry">
+      <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+        <strong>${esc(item.name)}</strong><span>${esc(url.hostname + (url.pathname === '/' ? '' : url.pathname))}</span>
+      </a><p>${esc(item.custom ? t('내 북마크', 'Bookmark') : label(item))}</p>
+      ${item.custom ? `<button class="plain" data-delete="${item.id}">${t('삭제', 'Delete')}</button>` :
+        `<button class="plain" data-attach="${esc(item.url)}">${t('화면 추가', 'Add capture')}</button>`}
+      ${pickButton(item)}</article>`;
+  }
+  function renderBoard() {
+    navigation();
+    const query = $('query').value.trim();
+    const sites = lib.findSources(query);
+    const directory = section === 'sources';
+    const rows = directory ? sites : lib.findScreens(query, section, platform);
+    $('total').textContent = rows.length;
+    $('tools').hidden = directory;
+    all('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === platform)));
+    const compact = matchMedia('(max-width: 590px)').matches && platform !== 'mobile';
+    const wideView = compact ? widePhone : large;
+    all('[data-size]').forEach(b => {
+      const wide = b.dataset.size === 'large';
+      b.setAttribute('aria-pressed', String(wide === wideView));
+      b.innerHTML = icon(wide ? (compact ? 'single' : 'large') : (compact ? 'large' : 'grid'));
+    });
+    const images = rows.filter(s => s.image);
+    const links = rows.filter(s => !s.image);
+    $('board').innerHTML = `<div class="tiles${(compact ? !wideView : wideView) ? ' large' : ''}${platform === 'mobile' ? ' phones' : ''}">${images.map(tile).join('')}</div>` +
+      links.map(siteRow).join('');
+    if (!rows.length) {
+      const mine = section === 'mine' && !query && platform === 'all';
+      $('board').innerHTML = `<div class="empty"><p>${mine
+        ? t('스크린샷을 끌어 놓거나 붙여넣어 보세요.', 'Drop or paste a screenshot here.')
+        : t('일치하는 자료가 없습니다.', 'No matches found.')}</p>
+        <button class="btn" data-action="${mine ? 'add' : 'reset'}">${mine ? t('화면 추가', 'Add screen') : t('필터 지우기', 'Clear filters')}</button></div>`;
+    }
+    $('moreSources').innerHTML = !directory && query && sites.length
+      ? `<button class="plain" data-action="sources">${t('관련 사이트 ' + sites.length + '곳 보기', 'Show related sites (' + sites.length + ')')}</button>` : '';
+    sync();
+  }
+  function go(next, query = '') {
+    section = next;
+    platform = 'all';
+    $('query').value = query;
+    setMenu(false);
+    showList(0);
+  }
+  function showList(y) {
+    browsing = true;
+    $('library').hidden = false;
+    $('desk').hidden = true;
+    document.body.classList.remove('comparing');
+    $('compare').setAttribute('aria-pressed', 'false');
+    renderBoard();
+    window.scrollTo(0, y);
+  }
+  function showCompare() {
+    if (!browsing) { showList(returnY); return; }
+    returnY = window.scrollY;
+    browsing = false;
+    $('library').hidden = true;
+    $('desk').hidden = false;
+    $('compare').setAttribute('aria-pressed', 'true');
+    document.body.classList.add('comparing');
+    $('scale').value = 100;
+    $('comparison').classList.remove('stacked');
+    navigation();
+    renderCompare();
+    window.scrollTo(0, 0);
+  }
+
+  // Place the marker relative to the uncropped pixels, including portrait captures.
+  document.addEventListener('load', event => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.parentElement?.classList.contains('picture')) {
+      image.classList.toggle('portrait', image.naturalWidth / image.naturalHeight < 0.7);
+      image.parentElement.style.setProperty('--ratio', image.naturalWidth / image.naturalHeight);
+    }
+  }, true);
+  function marker(id) {
+    const point = comment(id).point;
+    return point ? `<i class="marker" style="left:${point[0]}%;top:${point[1]}%"></i>` : '';
+  }
+  function notesField(item, detail = false) {
+    const example = (!detail && observation(item)) || t('어느 부분을 참고할까요?', 'What would you use here?');
+    return `<label class="field note"><span>${t('참고할 점', 'Notes')}</span>
+      <textarea rows="2" data-note="${esc(item.id)}" aria-label="${esc(title(item))} ${t('메모','notes')}"
+      placeholder="${esc(example)}">${esc(comment(item.id).note)}</textarea></label>`;
+  }
+  function comparison(item) {
+    const id = esc(item.id);
+    return `<article class="column" data-id="${id}">
+      <div class="column-top"><strong>${esc(item.name)}${item.image && !item.custom ? ' <span>' + esc(label(item)) + '</span>' : ''}</strong>
+        ${item.url ? link(item.url, t('원본', 'Source')) : ''}
+        <button class="square" data-remove="${id}" aria-label="${esc(pickLabel(item, true))}">${icon('x')}</button>
+      </div>
+      ${item.image ? `<div class="pane"><div class="zoom-frame"><button class="picture" data-view="${id}" aria-label="${esc(title(item))} ${t('크게 보고 위치 표시','Inspect and mark')}">
+        <img src="${esc(item.image)}" alt="${esc(title(item))}">${marker(item.id)}</button></div></div>` :
+        `<div class="bookmark">${icon('link')}${link(item.url, item.name)}<p>${esc(item.custom ? new URL(item.url).hostname : label(item))}</p>
+        <button class="btn" data-attach="${id}">${t('스크린샷 추가', 'Add screenshot')}</button></div>`}
+      <div class="options"><label><input type="checkbox" data-included="${id}" ${chosen.get(item.id) ? 'checked' : ''}>
+        ${t('요청에 포함', 'Include in brief')}</label>
+        ${item.image ? `<button class="plain" data-view="${id}">${icon('pin')}${comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot')}</button>` : ''}
+      </div>${notesField(item)}</article>`;
+  }
+  function center(stage, point) {
+    const rect = stage.getBoundingClientRect();
+    const image = stage.querySelector('.picture').getBoundingClientRect();
+    const [x, y] = point || [50, 50];
+    stage.scrollBy(image.x - rect.x + image.width * x / 100 - stage.clientWidth / 2,
+      image.y - rect.y + image.height * y / 100 - stage.clientHeight / 2);
+  }
+  function updateScale() {
+    $('amount').value = $('scale').value + '%';
+    $('comparison').style.setProperty('--zoom', $('scale').value / 100);
+  }
+  function stackLabel() {
+    $('stack').textContent = $('comparison').classList.contains('stacked') ? t('나란히', 'Side by side') : t('한 줄씩', 'Stack');
+  }
+  $('stack').onclick = () => { $('comparison').classList.toggle('stacked'); stackLabel(); };
+  function renderCompare() {
+    const rows = [...chosen.keys()].map(lib.get);
+    $('deskCount').textContent = rows.length;
+    $('deskTools').hidden = !rows.length;
+    $('stack').hidden = rows.length < 2;
+    stackLabel();
+    $('scale').closest('label').hidden = !rows.some(i => i.image);
+    $('hint').textContent = rows.length > 1
+      ? t('참고할 화면만 요청에 포함하세요.', 'Include just the screens you want to use.')
+      : t('목록에서 다른 화면을 더 담아 비교할 수 있어요.', 'Add another screen from the library to compare.');
+    $('comparison').innerHTML = rows.map(comparison).join('') ||
+      `<div class="empty">${icon('compare')}<p>${t('화면 아래의 ‘비교’를 누르면 여기에 모입니다.', 'Use Compare below a screen to bring it here.')}</p>
+        <button class="btn" data-action="list">${t('화면 둘러보기', 'Browse screens')}</button></div>`;
+    updateScale();
+  }
+
+  let viewing;
+  function pairSuggestion(item) {
+    if (!browsing || !item.related || [...chosen.keys()].some(id => id !== item.id)) return '';
+    const other = lib.get(item.related);
+    return `<button class="pair" data-pair="${other.id}"><img src="${other.image}" alt=""><span>
+      <strong>${t(other.name + ' · 함께 비교', 'Compare with ' + other.name)}</strong>${esc(label(other))}</span></button>`;
+  }
+  function openViewer(item) {
+    viewing = item;
+    $('screenTitle').textContent = title(item);
+    $('detail').innerHTML = `<div class="stage">
+      <div id="surface"><button class="picture" id="pinboard" aria-label="${t('원하는 위치 선택. 키보드는 Enter로 표시한 뒤 방향키로 이동', 'Choose a spot. Press Enter to mark, then use arrow keys.')}">
+      <img alt="${esc(title(item))}" src="${esc(item.image)}" draggable="false">${marker(item.id)}</button></div>
+      <button id="magnify" class="btn">200%</button></div>
+      <div class="details">
+        <div class="origin">${item.custom ? t('내 자료','My library') : 'UI-Patterns'} · ${item.platform === 'mobile' ? t('모바일','Mobile') : t('웹','Web')}</div>
+        ${observation(item) ? `<p>${esc(observation(item))}</p>` : ''}
+        <div class="source-links">
+          ${item.url ? link(item.url, t('원본 페이지', 'Original page')) : ''}
+          ${item.original ? link(item.original, t('원본 이미지', 'Original image')) : ''}
+        </div>
+        <div class="mark-help">${icon('pin')}<span id="pointInfo"></span>
+          <button id="erase" class="plain">${t('지우기', 'Clear')}</button></div>
+        ${notesField(item, true)}${pickButton(item, true)}${pairSuggestion(item)}
+        ${item.custom ? `<button class="plain delete" data-delete="${item.id}">${t('내 자료에서 삭제', 'Delete from library')}</button>` : ''}
+      </div>`;
+    $('magnify').onclick = () => {
+      const active = $('surface').classList.toggle('magnified');
+      $('magnify').textContent = active ? t('전체 보기','Fit') : '200%';
+      const stage = $('surface').parentElement;
+      center(stage, comment(item.id).point);
+    };
+    const pin = $('pinboard');
+    pin.onclick = event => {
+      const rect = pin.getBoundingClientRect();
+      setPoint(event.detail ? [(event.clientX - rect.left) * 100 / rect.width, (event.clientY - rect.top) * 100 / rect.height]
+        : comment(item.id).point || [50, 50]);
+    };
+    pin.onkeydown = event => {
+      const d = {ArrowLeft:[-1,0], ArrowUp:[0,-1], ArrowRight:[1,0], ArrowDown:[0,1]}[event.key];
+      if (d) {
+        event.preventDefault();
+        setPoint((comment(item.id).point || [50,50]).map((v,i) => v + d[i]));
+      }
+    };
+    $('erase').onclick = () => { setPoint(null); pin.focus(); };
+    updatePin();
+    sync();
+    $('viewer').showModal();
+  }
+  function setPoint(point) {
+    comment(viewing.id).point = point?.map(v => Math.min(100, Math.max(0, Math.round(v)))) || null;
+    $('pinboard').querySelector('.marker')?.remove();
+    $('pinboard').insertAdjacentHTML('beforeend', marker(viewing.id));
+    updatePin();
+    save();
+  }
+  function updatePin() {
+    const point = comment(viewing.id).point;
+    $('pointInfo').textContent = point
+      ? t('왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%', 'Left ' + point[0] + '%, top ' + point[1] + '%')
+      : t('이미지를 눌러 위치 표시', 'Click the image to mark a spot');
+    $('erase').hidden = !point;
+  }
+  $('viewer').onclose = () => {
+    if (!browsing) {
+      const panel = all('.column').find(el => el.dataset.id === viewing?.id);
+      if (panel) {
+        panel.querySelector('[data-note]').value = comment(viewing.id).note;
+        panel.querySelector('.marker')?.remove();
+        panel.querySelector('.picture').insertAdjacentHTML('beforeend', marker(viewing.id));
+        panel.querySelector('.options button').innerHTML = icon('pin') + (comment(viewing.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot'));
+      }
+    }
+    $('detail').replaceChildren();
+    viewing = null;
+  };
+  function updateBrief() {
+    const task = $('brief').value.trim();
+    const list = [...chosen].filter(([, included]) => included).map(([id]) => lib.get(id));
+    const lines = ['$gestalt-design'];
+    if (task) lines.push(task);
+    for (const id of ['keep', 'avoid']) {
+      if ($(id).value.trim()) lines.push('- ' + $(id).previousElementSibling.textContent + ' · ' + $(id).value.trim());
+    }
+    if (list.length) {
+      lines.push('', t('아래에서 고른 화면과 메모를 참고해 작업에 맞게 설계해 줘.',
+        'Use these screens and my notes to inform the design for this task.'));
+      for (const item of list) {
+        const { note, point } = comment(item.id);
+        lines.push('', '- ' + title(item));
+        if (item.url) lines.push('  ' + item.url);
+        if (item.original) lines.push('  ' + t('화면 이미지', 'Screenshot') + ' · ' + item.original);
+        if (item.fileName) lines.push('  ' + t('별도 첨부 이미지', 'Separate attachment') + ' · ' + item.fileName);
+        if (point) lines.push('  ' + t('표시 위치 · 왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%',
+          'Marked spot · ' + point[0] + '% from left, ' + point[1] + '% from top'));
+        if (note.trim()) lines.push('  ' + t('내 메모', 'My note') + ' · ' + note.trim().replaceAll('\n','\n  '));
+        else if (observation(item)) lines.push('  ' + t('화면 설명', 'On screen') + ' · ' + observation(item));
+      }
+    }
+    const active = lines.length > 1;
+    $('requestOutput').value = active ? lines.join('\n') : '';
+    $('included').textContent = t('비교함에서 ' + list.length + '개 포함. ', list.length + ' included from Compare. ') +
+      (list.some(i => i.fileName) ? t('내 이미지는 파일 이름만 들어갑니다. 요청할 때 파일을 함께 첨부하세요.', 'Local images are listed by name. Attach the files with your brief.') :
+        t('작업 내용과 메모는 이 브라우저에 저장됩니다.', 'Your draft and notes stay in this browser.'));
+    $('copyStatus').textContent = '';
+    $('find').disabled = !task;
+    $('download').disabled = $('copy').disabled = !active;
+  }
+  function openBrief() {
+    setMenu(false);
+    updateBrief();
+    $('briefDialog').showModal();
+  }
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('requestOutput').value);
+      $('copyStatus').textContent = t('복사했습니다.', 'Copied.');
+    } catch {
+      $('requestOutput').focus();
+      $('requestOutput').select();
+      $('copyStatus').textContent = t('선택한 내용을 복사해 주세요.', 'Copy the selected text.');
+    }
+  };
+  $('download').onclick = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([$('requestOutput').value], { type: 'text/markdown;charset=utf-8' }));
+    link.download = 'gestalt-brief.md';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  };
+  $('find').onclick = () => {
+    $('briefDialog').close();
+    go('all', $('brief').value.trim());
+  };
+  $('resetBrief').onclick = () => {
+    if (!confirm(t('요청문 입력란 세 개를 비울까요?', 'Clear all three brief fields?'))) return;
+    fields.forEach(id => { $(id).value = ''; });
+    updateBrief();
+    save();
+  };
+
+  let files = [], attachTo;
+  function showFiles(input) {
+    files = Array.from(input);
+    $('fileLabel').textContent = !files.length ? t('스크린샷 추가', 'Add screenshots')
+      : files.length === 1 ? files[0].name : t(files.length + '장 선택', files.length + ' images');
+    $('customName').disabled = files.length > 1;
+    $('importError').textContent = '';
+  }
+  function openImport(item, input = []) {
+    $('importForm').reset();
+    attachTo = !browsing && item?.url && chosen.has(item.id) ? item : null;
+    $('saveImport').textContent = browsing ? t('내 자료에 추가', 'Add to my library') :
+      attachTo ? t('이 위치에 화면 추가', 'Attach screenshot') : t('추가하고 비교', 'Add and compare');
+    $('customUrl').value = item?.url || '';
+    $('customName').value = item?.name || '';
+    showFiles(input);
+    $('importer').showModal();
+  }
+  $('file').onchange = () => showFiles($('file').files);
+  function receive(input) {
+    if ($('importer').open) showFiles(input);
+    else if (!document.querySelector('dialog[open]')) openImport(null, input);
+  }
+  document.addEventListener('paste', event => {
+    if (event.clipboardData.files.length) {
+      event.preventDefault();
+      receive(event.clipboardData.files);
+    }
+  });
+  document.addEventListener('dragover', event => {
+    if (event.dataTransfer.types.includes('Files')) event.preventDefault();
+  });
+  document.addEventListener('drop', event => {
+    if (event.dataTransfer.files.length) {
+      event.preventDefault();
+      receive(event.dataTransfer.files);
+    }
+  });
+  $('importForm').onsubmit = async event => {
+    event.preventDefault();
+    if (attachTo && !files.length) {
+      $('importError').textContent = t('이 링크와 함께 볼 파일을 선택하세요.', 'Choose a screenshot for this link.');
+      return;
+    }
+    const input = $('customUrl').value.trim();
+    let url = '';
+    if (input) {
+      try {
+        const parsed = new URL(input);
+        if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw Error();
+        url = parsed.href;
+      } catch {
+        $('importError').textContent = t('http 또는 https 주소를 입력하세요.', 'Use an HTTP or HTTPS URL.');
+        return;
+      }
+    } else if (!files.length) {
+      $('importError').textContent = t('파일이나 링크를 추가하세요.', 'Choose a file or enter a URL.');
+      return;
+    }
+    const name = files.length > 1 ? '' : $('customName').value.trim();
+    const records = [];
+    $('saveImport').disabled = true;
+    try {
+      const created = Date.now();
+      for (const file of files.length ? files : [null]) {
+        const platform = file ? await lib.inspect(file) : 'link';
+        records.push({
+          id: 'user-' + crypto.randomUUID(), platform, url, file, fileName: file?.name,
+          name: name || file?.name.replace(/\.[^.]+$/, '') || file?.name || new URL(url).hostname,
+          created: created - records.length
+        });
+      }
+      await lib.add(records);
+      $('importer').close();
+      if (browsing) go('mine');
+      else {
+        if (attachTo) {
+          // Keep the column in place when turning a saved link into a screenshot.
+          const order = [...chosen];
+          chosen.clear();
+          for (const [id, include] of order) {
+            if (id !== attachTo.id) chosen.set(id, include);
+            else for (const row of records) {
+              chosen.set(row.id, include);
+              notes.set(row.id, { ...comment(id) });
+            }
+          }
+        } else for (const row of records) chosen.set(row.id, true);
+        sync();
+        renderCompare();
+        save();
+        if (!attachTo) $('comparison').lastElementChild.scrollIntoView({ block: 'nearest' });
+      }
+    } catch {
+      $('importError').textContent = records.length < Math.max(1, files.length)
+        ? t('읽을 수 없는 이미지입니다. PNG, JPEG, WebP 또는 AVIF를 선택하세요.', 'Choose a readable PNG, JPEG, WebP or AVIF image.')
+        : t('브라우저 저장 공간과 권한을 확인하세요.', 'Check browser storage and permissions.');
+    } finally { $('saveImport').disabled = false; }
+  };
+  $('importer').onclose = () => { files = []; attachTo = null; $('importForm').reset(); };
+  async function deleteItem(item) {
+    if (!confirm(t('이 자료와 메모를 브라우저에서 삭제할까요?', 'Delete this reference and its note from this browser?'))) return;
+    try { await lib.remove(item); }
+    catch { notice(t('삭제할 수 없습니다.', 'Unable to delete.')); return; }
+    chosen.delete(item.id);
+    notes.delete(item.id);
+    $('viewer').close();
+    save();
+    renderBoard();
+    if (!browsing) renderCompare();
+  }
+  function setMenu(show) {
+    $('menu').setAttribute('aria-expanded', String(show));
+    document.body.classList.toggle('menu-open', show);
+    $('shade').hidden = !show;
+    document.querySelector('main').inert = show;
+    if (show) $('collections').firstElementChild.focus();
+  }
+  $('menu').onclick = () => setMenu($('shade').hidden);
+  $('shade').onclick = () => setMenu(false);
+  matchMedia('(max-width: 590px)').addEventListener('change', renderBoard);
+  matchMedia('(max-width: 860px)').addEventListener('change', () => setMenu(false));
+  $('home').onclick = () => go('all');
+  $('language').onclick = () => {
+    setMenu(false);
+    en = !en;
+    translate();
+    renderBoard();
+    if (!browsing) renderCompare();
+    save();
+  };
+  $('query').oninput = () => {
+    if (!browsing) showList(0);
+    else { renderBoard(); window.scrollTo(0, 0); }
+  };
+  $('add').onclick = () => { setMenu(false); openImport(); };
+  $('compare').onclick = () => { setMenu(false); showCompare(); };
+  $('back').onclick = () => showList(returnY);
+  $('scale').oninput = () => {
+    updateScale();
+    all('.pane').forEach(stage => center(stage, comment(stage.closest('.column').dataset.id).point));
+  };
+  $('write').onclick = $('openBrief').onclick = openBrief;
+  $('clear').onclick = () => {
+    chosen.clear();
+    sync();
+    save();
+    showList(returnY);
+  };
+  all('dialog').forEach(dialog => {
+    dialog.querySelector('.close').onclick = () => dialog.close();
+    dialog.onclick = e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    };
+  });
+  document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]') || event.isComposing) return;
+    if (event.key === 'Escape' && !$('shade').hidden) { setMenu(false); $('menu').focus(); }
+    if (event.target.matches('input,textarea') || event.metaKey || event.altKey || event.ctrlKey) return;
+    if (event.key === '/') {
+      event.preventDefault();
+      if (!browsing) showList(returnY);
+      setMenu(false);
+      $('query').focus();
+    } else if (event.key === 'Escape' && !browsing) showList(returnY);
+  });
+  document.addEventListener('input', event => {
+    const field = event.target;
+    if (field.dataset.note) comment(field.dataset.note).note = field.value;
+    else if (field.dataset.included) chosen.set(field.dataset.included, field.checked);
+    else if (fields.includes(field.id)) updateBrief();
+    else return;
+    save();
+  });
+  document.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const d = button.dataset;
+    if (d.section) go(d.section);
+    if (d.pair) {
+      chosen.set(viewing.id, true);
+      chosen.set(d.pair, true);
+      $('viewer').close();
+      sync();
+      save();
+      showCompare();
+    }
+    if (d.pick) toggle(d.pick);
+    if (d.remove) toggle(d.remove);
+    if (d.view) openViewer(lib.get(d.view));
+    if (d.attach) openImport(lib.get(d.attach));
+    if (d.delete) deleteItem(lib.get(d.delete));
+    if (d.size) {
+      if (matchMedia('(max-width: 590px)').matches && platform !== 'mobile') widePhone = d.size === 'large';
+      else large = d.size === 'large';
+      renderBoard();
+      save();
+    }
+    if (d.filter) { platform = d.filter; renderBoard(); }
+    if (d.action === 'sources') go('sources', $('query').value);
+    if (d.action === 'list') showList(returnY);
+    if (d.action === 'reset') go(section);
+    if (d.action === 'add') openImport();
+  });
+
+  // Deep links can only reference the bundled screens. Preserve an existing
+  // comparison and its notes, and never put the draft or private images in a URL.
+  function openSharedPair() {
+    const ids = [...new Set(new URLSearchParams(location.hash.slice(1)).get('compare')?.split(','))];
+    if (ids.length !== 2 || !ids.every(id => lib.screens.some(s => !s.custom && s.id === id))) return;
+    const previous = new Map(chosen);
+    chosen.clear();
+    for (const id of ids) chosen.set(id, previous.get(id) ?? true);
+    for (const [id, value] of previous) chosen.set(id, value);
+    sync();
+    if (browsing) showCompare();
+    else { renderCompare(); window.scrollTo(0, 0); }
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  async function init() {
+    try { await lib.restore(); }
+    catch { notice(t('내 자료를 불러올 수 없습니다. 브라우저 저장 설정을 확인하세요.', 'Cannot open your library. Check browser storage settings.')); }
+    for (const id of fields) $(id).value = saved[id] || '';
+    for (const [id, include] of saved.chosen || []) if (lib.get(id)) chosen.set(id, !!include);
+    for (const [id, item] of saved.notes || []) {
+      if (lib.get(id) && typeof item.note === 'string') {
+        const valid = Array.isArray(item.point) && item.point.length === 2 && item.point.every(n => Number.isFinite(n) && n >= 0 && n <= 100);
+        notes.set(id, { note: item.note, point: valid ? item.point : null });
+      }
+    }
+    saved = null;
+    translate();
+    renderBoard();
+    openSharedPair();
+    window.addEventListener('hashchange', openSharedPair);
+  }
+  init();
 })();

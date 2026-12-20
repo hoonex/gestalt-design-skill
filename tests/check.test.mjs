@@ -40,24 +40,24 @@ test('missing files and failed resources cannot pass the checker', () => {
   run(1, check, broken);
 });
 
-test('the new gallery loads without overflow or runtime errors', () => {
+test('the reference desk loads without overflow or runtime errors', () => {
   const report = run(0, check, 'docs/index.html');
   assert.equal(report.failed, 0);
   assert.equal(report.checks.length, 2);
   for (const row of report.checks) assert.equal(row.failures.length, 0);
 });
 
-test('the gallery interaction spec checks the same sound state in both views', () => {
-  const spec = fixture('gallery.json', JSON.stringify({
+test('the checker follows the same comparison and note across views', () => {
+  const spec = fixture('desk.json', JSON.stringify({
     viewports: [[390, 844], [1280, 720]],
     steps: [
-      { name: 'Load', usable: ['header [data-modal="install"]', '#language', 'header [data-modal="directory"]'] },
-      { name: 'Open mixer', click: '[aria-controls="mixer"]', inView: ['#mixer'], hidden: ['#valley'], usable: ['#reset'] },
-      { name: 'Set rain', fill: ['.channel[data-id="rain"] input', '20'], value: [['.channel[data-id="rain"] input', '20']] },
-      { name: 'Open landscape', click: '[aria-controls="valley"]', inView: ['#valley'], hidden: ['#mixer'] },
-      { name: 'Open rain control', click: '[data-id="rain"] .spot', inView: ['#range-rain'], usable: ['#range-rain'] },
-      { name: 'Keep level', value: [['#range-rain', '20']] },
-      { name: 'English', click: '#language', text: [['#language', '한국어']] }
+      { name: 'Load', usable: ['#query', '#add', '#compare'], text: [['#total', '30']] },
+      { name: 'Search', fill: ['#query', '예약'], text: [['#total', '3']] },
+      { name: 'Choose', click: '[data-id=google-dates] .pick', text: [['#count', '1']] },
+      { name: 'Compare', click: '#compare', inView: ['#deskTitle'], hidden: ['#library'] },
+      { name: 'Annotate', fill: ['[data-note=google-dates]', '기간 강조'], value: [['[data-note=google-dates]', '기간 강조']] },
+      { name: 'Return', click: '#back', value: [['#query', '예약']] },
+      { name: 'Inspect', click: '.shot[data-view=google-dates]', value: [['#viewer textarea', '기간 강조']] }
     ]
   }));
   const report = run(0, check, 'docs/index.html', '--spec', spec);

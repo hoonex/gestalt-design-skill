@@ -3,16 +3,16 @@
   "version": "5.0.0",
   "private": true,
   "type": "module",
-  "description": "Art direction skill with portable reference discovery and browser checks",
+  "description": "UI reference comparison desk and portable design skill",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "refs": "node skills/gestalt-design/scripts/refs.mjs",
     "check": "node skills/gestalt-design/scripts/check.mjs",
-    "test": "node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/gallery.test.mjs",
-    "render": "node scripts/render.mjs docs/index.html gestalt-results/gallery",
-    "lint": "node scripts/review.mjs",
+    "test": "node scripts/catalog.mjs --check && node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/desk.test.mjs",
+    "render": "node scripts/render.mjs docs/index.html gestalt-results/desk",
+    "lint": "node scripts/review.mjs docs/index.html",
     "catalog": "node scripts/catalog.mjs"
   },
   "devDependencies": {

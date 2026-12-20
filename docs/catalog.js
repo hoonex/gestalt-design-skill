@@ -364,37 +364,32 @@ window.gestaltCatalog = {
  ],
  "preferred": {
   "예약": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "booking": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "reservation": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "예매": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "달력": [
-   "https://ui-patterns.com/patterns/EventCalendar",
-   "https://coss.com/ui",
-   "https://refero.design"
-  ],
-  "calendar": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
   "캘린더": [
-   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://ui-patterns.com/patterns/CalendarPicker",
    "https://coss.com/ui",
    "https://refero.design"
   ],
@@ -409,6 +404,11 @@ window.gestaltCatalog = {
    "https://refero.design"
   ],
   "schedule": [
+   "https://ui-patterns.com/patterns/EventCalendar",
+   "https://coss.com/ui",
+   "https://refero.design"
+  ],
+  "calendar": [
    "https://ui-patterns.com/patterns/EventCalendar",
    "https://coss.com/ui",
    "https://refero.design"
@@ -675,18 +675,38 @@ window.gestaltCatalog = {
    "https://siteinspire.com"
   ],
   "편집": [
-   "https://httpster.net/type/product/",
+   "https://httpster.net/type/application-or-software/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
   "미리보기": [
    "https://ui-patterns.com/patterns/LivePreview",
-   "https://httpster.net/type/product/",
+   "https://httpster.net/type/application-or-software/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
   "editor": [
-   "https://httpster.net/type/product/",
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "에디터": [
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "인라인": [
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "자막": [
+   "https://httpster.net/type/application-or-software/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "검수": [
+   "https://httpster.net/type/application-or-software/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],

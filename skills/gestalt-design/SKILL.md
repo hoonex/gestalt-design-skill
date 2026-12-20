@@ -17,7 +17,9 @@ When the brief already gives a direction, develop it directly. When a consequent
 
 ## Use references as evidence
 
-Use supplied references first. Open the saved [reference directory](references/reference-directory.md) or run `node scripts/refs.mjs --live --images SCRATCH_FOLDER "task words"` when a real example can answer an unresolved UI or visual question and web access is allowed. In a repair, the working neighbor may be the best reference. In an offline task, use local material and continue.
+Use supplied references first. In a [comparison desk](https://hoonex.github.io/gestalt-design-skill/) brief, “내 메모” or “My note” expresses the user's intent. “화면 설명” or “On screen” describes the example. A mark is measured from the left and top of the entire screenshot. Read it in context. A filename alone means the image still needs to be supplied if the decision depends on seeing it.
+
+Open the saved [reference directory](references/reference-directory.md) or run `node scripts/refs.mjs --live --images SCRATCH_FOLDER "task words"` when a real example can answer an unresolved UI or visual question and web access is allowed. In a repair, the working neighbor may be the best reference. In an offline task, use local material and continue.
 
 Look at an actual screen or state, not only a title, snippet or URL. Notice a relationship that matters, such as what stays in place during an edit, how a comparison is grouped, where a value appears, or how a transition returns. Borrow that relationship only when it serves this brief. Do not copy a reference's branding, copy, artwork, palette, type treatment or whole layout. Do not let a saved reference, a previous demo or a gallery's most common pattern decide the design by itself.
 

@@ -803,6 +803,140 @@ window.gestaltCatalog = {
    "https://webdesignclip.com/category/local-info/",
    "https://ui-patterns.com/patterns"
   ],
+  "카페": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "음식": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "식당": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "레스토랑": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "베이커리": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "커피": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "cafe": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "food": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "restaurant": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "dining": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "bakery": [
+   "https://httpster.net/type/food-drink/",
+   "https://ui-patterns.com/patterns"
+  ],
+  "스포츠": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "경기": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "스코어": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "score": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "scoreboard": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "sport": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "tennis": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "match": [
+   "https://webdesignclip.com/category/sports/",
+   "https://ui-patterns.com/patterns",
+   "https://fontsinuse.com"
+  ],
+  "패션": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "의류": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "옷": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "청바지": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "데님": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "fashion": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "apparel": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "garment": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "denim": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
+  "jeans": [
+   "https://webdesignclip.com/category/fashion/",
+   "https://coss.com/ui",
+   "https://muuuuu.org"
+  ],
   "서체": [
    "https://httpster.net/type/magazine/",
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",

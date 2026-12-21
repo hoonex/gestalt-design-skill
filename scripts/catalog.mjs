@@ -21,6 +21,8 @@ const terms = [
   '모바일 휴대폰 스마트폰 mobile phone', '대시보드 관리자 차트 dashboard admin', '채팅 대화 chat',
   '로그인 login signin', '회원가입 가입 signup', '메뉴 내비게이션 navigation menu', '양식 설문 form',
   '랜딩 홈페이지 landing', '쇼핑 shopping 결제 장바구니 주문 checkout cart commerce order', '검색 search 자동완성 autocomplete', '지도 상점 동네',
+  '카페 음식 식당 레스토랑 베이커리 커피 cafe food restaurant dining bakery', '스포츠 경기 스코어 score scoreboard sport tennis match',
+  '패션 의류 옷 청바지 데님 fashion apparel garment denim jeans',
   '서체 타이포그래피 typography', '한글 글꼴 font', '편집 editor 에디터 인라인 수정 inline', '자막 검수 subtitle caption',
   '포트폴리오 사진 portfolio photography', '모션 animation 애니메이션 스크롤 scroll', '슬라이더 음량 slider mixer',
   '실험적 비정형 experimental', '레트로 retro', '발표 보고서 프레젠테이션 slides presentation report', '다크 dark', '제품 앱 app', '여백 포스터 magazine', '아이콘 icon', '색상 팔레트 palette contrast 대비', '그래프 graph dataviz',

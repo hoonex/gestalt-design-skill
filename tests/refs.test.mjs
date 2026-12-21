@@ -26,6 +26,8 @@ test('the copied skill can route Korean and English tasks from another working d
   assert.equal(plan('AI chat file upload').index.url,'https://www.prompt-kit.com');
   assert.equal(plan('상점가 간판').topic,'local');
   assert.equal(plan('magazine typography').topic,'editorial');
+  assert.equal(plan('cafe').topic,'dining');
+  assert.equal(plan('sports match').topic,'sport');
   assert.equal(plan('denim','nav').gallery.url,'https://www.navbar.gallery');
   assert.equal(plan('unknown').topic,'explore');
   const alternatives=plan('한글 글꼴과 배경 질감').alternatives.map(item=>item.url);

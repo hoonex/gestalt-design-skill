@@ -2,7 +2,7 @@
 
 [Open the reference desk](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [Design skill](skills/gestalt-design/SKILL.md)
 
-Compare UI screenshots, mark the details you want to use and pass a short brief to a coding agent. The desk works on its own. The optional `$gestalt-design` skill reads the brief in your project.
+Gestalt is a reference desk for design work. Find UI screenshots for the screen you are building, compare them, mark the details you want to use and pass a short brief to a coding agent. The desk works on its own. The optional `$gestalt-design` skill reads the brief in your project.
 
 ## Try a comparison
 

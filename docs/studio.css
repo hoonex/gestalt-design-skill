@@ -57,6 +57,14 @@ kbd{font:500 13px/20px InterTight,sans-serif;border-radius:5px;border:1px solid 
 #rail .utilities :is(button,a){color:var(--sub);font-size:14px;min-height:36px}
 main{margin-left:var(--rail);padding:0 var(--pad) 26px}
 main>section{max-width:2000px;margin:auto}
+.mission{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:18px 20px;margin-top:18px;border:1px solid #dfe4f2;border-radius:12px;background:linear-gradient(105deg,#f7f9ff 0%,#fff 72%)}
+.mission-copy{display:grid;gap:2px;min-width:0}
+.mission-kicker{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.08em}
+.mission-copy strong{font-size:19px;letter-spacing:-.03em}
+.mission-copy>span:last-child{color:var(--sub);font-size:13px}
+.mission-steps{display:flex;align-items:center;gap:7px;flex:none;margin:0;padding:0;list-style:none;color:var(--sub);font-size:13px;font-weight:600}
+.mission-steps li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.mission-steps li:not(:last-child)::after{content:"→";color:#9aa1b2;font-weight:500}
 .toolbar{justify-content:space-between;gap:16px;min-height:96px}
 h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .title{gap:11px;word-break:keep-all}
@@ -112,6 +120,8 @@ h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .related-heading p{margin:0;color:var(--sub);word-break:keep-all}
 .related-heading .plain{color:var(--blue);flex:none}
 @media (max-width:860px){
+  .mission{align-items:flex-start;flex-direction:column;gap:11px;margin-top:12px;padding:15px 16px}
+  .mission-steps{flex-wrap:wrap;row-gap:4px}
   #library .toolbar:has(#moreSources button){flex-wrap:wrap;gap:0 10px;padding-block:14px}
   #moreSources{order:3;flex-basis:100%}
   #moreSources button{min-height:35px}

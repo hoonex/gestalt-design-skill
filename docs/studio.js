@@ -137,7 +137,7 @@
   }
   function translate() {
     document.documentElement.lang = en ? 'en' : 'ko';
-    document.title = t('Gestalt — UI 레퍼런스', 'Gestalt — UI references');
+    document.title = t('Gestalt — 작업용 UI 레퍼런스 데스크', 'Gestalt — UI reference desk');
     for (const [attribute, data] of [['textContent', 'en'], ['placeholder', 'placeholder'], ['aria-label', 'label']]) {
       all('[data-' + data + ']').forEach(el => {
         const attr = attribute === 'aria-label';
@@ -215,9 +215,9 @@
         ${glyph ? icon(glyph) : ''}${name}<small>${count}</small></button>`;
     };
     const items = lib.screens;
-    $('collections').innerHTML = nav('all', t('전체 화면', 'All screens'), items.length, 'large') +
+    $('collections').innerHTML = nav('all', t('레퍼런스 화면', 'Reference screens'), items.length, 'large') +
       nav('mine', t('내 자료', 'My library'), items.filter(i => i.custom).length, 'folder') +
-      nav('sources', t('사이트 목록', 'Sites'), lib.entries.length, 'link');
+      nav('sources', t('출처 사이트', 'Source sites'), lib.entries.length, 'link');
     $('topics').innerHTML = [
       ['browse', t('탐색과 필터', 'Search & filters')],
       ['start', t('가입과 첫 사용', 'Getting started')],

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestalt — UI 레퍼런스</title>
-  <meta name="description" content="제품 화면과 내 스크린샷을 나란히 비교하고, 참고할 위치와 메모를 작업 요청문에 담으세요.">
+  <title>Gestalt — 작업용 UI 레퍼런스 데스크</title>
+  <meta name="description" content="작업에 쓸 UI 레퍼런스를 찾고 나란히 비교한 뒤, 표시와 메모를 개발 요청문으로 내보내세요.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="studio.css">
   <script defer src="catalog.js"></script>
@@ -33,7 +33,7 @@
   <div id="shade" hidden></div>
   <aside id="rail">
     <nav id="collections" aria-label="보관함" data-label="Library"></nav>
-    <h2 data-en="Patterns">사용 흐름</h2>
+    <h2 data-en="Browse patterns">패턴 찾아보기</h2>
     <nav id="topics" aria-label="사용 흐름" data-label="Patterns"></nav>
     <div class="utilities">
       <button id="switcher" data-icon="compare"><span data-en="Comparisons">비교함 관리</span></button>
@@ -45,6 +45,19 @@
 
   <main>
     <section id="library" aria-labelledby="heading">
+      <div class="mission" aria-label="Gestalt 사용 단계" data-label="Gestalt workflow">
+        <div class="mission-copy">
+          <span class="mission-kicker" data-en="REFERENCE DESK">작업용 레퍼런스 데스크</span>
+          <strong data-en="Find references for the screen you are building">만들 화면에 쓸 레퍼런스를 찾으세요</strong>
+          <span data-en="Search, compare, mark details and export a working brief">검색하고 비교한 뒤, 표시와 메모를 작업 요청문으로 내보냅니다.</span>
+        </div>
+        <ol class="mission-steps" aria-label="작업 단계" data-label="Workflow steps">
+          <li data-en="Search">검색</li>
+          <li data-en="Compare">비교</li>
+          <li data-en="Mark and note">표시·메모</li>
+          <li data-en="Export brief">요청문 내보내기</li>
+        </ol>
+      </div>
       <div class="toolbar">
         <div class="title">
           <h1 id="heading"></h1><span id="total" role="status"></span>

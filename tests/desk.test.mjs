@@ -154,6 +154,43 @@ test('opening a different pair isolates existing selections and only saves a new
   assert.equal(await p.inputValue('[data-note=live-preview]'), '사내 자료');
 });
 
+test('keyboard and mouse marks stay at the visible location when entering from a focused pair', async t => {
+  const p = await desk(t, 1440, 900);
+  await p.click('#comparePair');
+  await p.click('#detailZoom');
+  await p.click('.options [data-view=canva-templates]');
+  await p.waitForSelector('#surface.magnified');
+  await p.locator('#pinboard img').evaluate(img => img.decode());
+  await settle(p);
+  const stage = await p.locator('.stage').boundingBox();
+  const x = Math.round(stage.x + stage.width / 2);
+  const y = Math.round(stage.y + stage.height / 2);
+  const at = async (x, y) => {
+    await settle(p);
+    const pin = await p.locator('#pinboard .marker.current').boundingBox();
+    assert.ok(Math.abs(pin.x + pin.width / 2 - x) < 1.1);
+    assert.ok(Math.abs(pin.y + pin.height / 2 - y) < 1.1);
+  };
+  await p.mouse.click(x - 35, y + 20);
+  await at(x - 35, y + 20);
+  await p.click('#erase');
+  await p.focus('#pinboard');
+  await p.keyboard.press('Enter');
+  await at(x, y);
+  await p.keyboard.press('Shift+ArrowLeft');
+  await at(x - 1, y);
+  await p.keyboard.press('Escape');
+  await p.setViewportSize({width:320, height:568});
+  await p.click('.options [data-view=canva-templates]');
+  await p.click('#erase');
+  assert.equal(await p.locator('#viewer').evaluate(el => el.scrollTop), 0);
+  await p.locator('#viewer').evaluate(el => el.scrollTop = el.scrollHeight);
+  await p.keyboard.press('Escape');
+  await p.click('.options [data-view=miro-templates]');
+  await settle(p);
+  assert.equal(await p.locator('#viewer').evaluate(el => el.scrollTop), 0);
+});
+
 test('phone details show both controls, and only deliberate marks appear in a saved comparison', async t => {
   const p = await desk(t, 390, 844);
   assert.deepEqual(await screenIds(p, '#pairScreens article'), ['strava-alerts', 'headspace-alerts']);

@@ -528,6 +528,7 @@
   function updateMarkers(image, id) {
     image.querySelectorAll('.marker').forEach(pin => pin.remove());
     image.insertAdjacentHTML('beforeend', marker(id));
+    if (!image.querySelector('.marker')) image.parentElement.style.removeProperty('--edges');
     arrangeMarkers(image);
   }
   function markChoices(item) {
@@ -640,7 +641,9 @@
     const [x, y] = point || (height > width ? [50, 0] : [50, 50]);
     // Give an off-centre mark only the extra scroll range needed to center it.
     const margin = (span, size, percent) => Math.max(11, span / 2 - size * percent / 100) + 'px';
-    const pad = point ? [margin(stage.clientHeight, height, y), margin(stage.clientWidth, width, 100 - x),
+    // A suggested focus is just a scroll target. Precomputing marker padding
+    // for it would shift the image as soon as the first real mark is placed.
+    const pad = point && button.querySelector('.marker') ? [margin(stage.clientHeight, height, y), margin(stage.clientWidth, width, 100 - x),
       margin(stage.clientHeight, height, 100 - y), margin(stage.clientWidth, width, x)].join(' ') : '11px';
     button.parentElement.style.setProperty('--edges', pad);
     const image = button.getBoundingClientRect();
@@ -815,7 +818,8 @@
     };
     const pin = $('pinboard');
     const stage = pin.closest('.stage');
-    const startPoint = () => comment(item.id).point || (pin.querySelector('img.tall') && viewportPoint(stage)) || [50, 50];
+    const startPoint = () => comment(item.id).point ||
+      ((pin.querySelector('img.tall') || $('surface').classList.contains('magnified')) && viewportPoint(stage)) || [50, 50];
     pin.onclick = event => {
       if (event.target.closest('.marker.secondary')) return;
       const rect = pin.getBoundingClientRect();
@@ -843,6 +847,7 @@
           !confirm(t((active + 1) + '번 표시와 메모를 함께 삭제할까요?', 'Delete spot ' + (active + 1) + ' and its note?'))) return;
       notes.remove(item.id);
       refreshNotes($('detail'), item);
+      $('viewer').scrollTop = 0;
       pin.focus({preventScroll:true});
       save();
     };
@@ -850,6 +855,8 @@
     sync();
     $('viewer').showModal();
     if (fromDetail) magnify.click();
+    // A reused phone dialog can retain the previous screenshot's scroll offset.
+    $('viewer').scrollTop = 0;
     showActiveMark($('detail'));
     paneResize.observe(stage);
   }

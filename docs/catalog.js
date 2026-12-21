@@ -967,6 +967,46 @@ window.gestaltCatalog = {
    "https://fontpair.co",
    "https://typewolf.com"
   ],
+  "잡지": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "기사": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "저널": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "편집": [
+   "https://httpster.net/type/product/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "editorial": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "magazine": [
+   "https://httpster.net/type/magazine/",
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
+  ],
+  "article": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
+  "journal": [
+   "https://httpster.net/type/magazine/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
   "한글": [
    "https://noonnu.cc",
    "https://www.gdweb.co.kr",
@@ -982,11 +1022,6 @@ window.gestaltCatalog = {
    "https://noonnu.cc",
    "https://fontshare.com",
    "https://uncut.wtf"
-  ],
-  "편집": [
-   "https://httpster.net/type/product/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
   ],
   "editor": [
    "https://httpster.net/type/product/",
@@ -1215,11 +1250,6 @@ window.gestaltCatalog = {
    "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
    "https://typewolf.com"
   ],
-  "magazine": [
-   "https://httpster.net/type/magazine/",
-   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
-   "https://typewolf.com"
-  ],
   "아이콘": [
    "https://iconoir.com",
    "https://useanimations.com"
@@ -1313,6 +1343,14 @@ window.gestaltCatalog = {
    "https://fontshare.com",
    "https://uncut.wtf",
    "https://typewolf.com"
+  ],
+  "일본": [
+   "https://muuuuu.org",
+   "https://sankoudesign.com"
+  ],
+  "japan": [
+   "https://muuuuu.org",
+   "https://sankoudesign.com"
   ],
   "그라데이션": [
    "https://gradient.style",

@@ -150,6 +150,7 @@ test('screen searches respect devices, matching tasks, named products and exact 
   assert.equal(ids('웹').length,23);
   assert.equal(ids('모바일').length,7);
   assert.equal(ids('design system').length,0);
+  assert.ok(!library.findSources('mobile booking time picker').some(item => item.url === 'https://realtimecolors.com'));
 });
 
 test('all directory names and addresses remain searchable, including older saved destinations', async () => {

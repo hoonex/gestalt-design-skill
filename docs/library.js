@@ -80,7 +80,7 @@ window.gestaltLibrary = (() => {
         name: lower(item.name), names: tokenize(item.name),
         labels: tokenize([item.ko, item.en, item.keywords].filter(Boolean).join(' ')),
         description: tokenize([item.observeKo, item.observeEn].filter(Boolean).join(' ')),
-        url: lower(item.url || '')
+        url: lower(item.url || ''), urlTokens: tokenize(item.url || '')
       });
     }
     return index.get(item);
@@ -132,7 +132,7 @@ window.gestaltLibrary = (() => {
       let url = entry.url, best = 0, score = 0;
       for (const key of keys) {
         if (s.name === key || s.url.replace(/^https?:\/\/(www\.)?/, '') === key) score += 32;
-        else if (contains(s.names, key) || (key.length > 2 && s.url.includes(key))) score += 6;
+        else if (contains(s.names, key) || contains(s.urlTokens, key)) score += 6;
         if (contains(s.labels, key)) score += 2;
         const options = Object.hasOwn(preferred, key) ? preferred[key] : [];
         const i = options.findIndex(link => sources.get(link)?.root === entry.url);

@@ -204,6 +204,10 @@ footer a{display:inline-flex;align-items:center;min-height:26px}
 .note-head:not(:has(*)){display:none}
 .note-head strong{font-weight:600}
 .notes-wrap{min-width:0}
+.note-fields{display:grid;gap:8px}
+.note-entry{gap:5px;font-size:13px;font-weight:600}
+.note-entry>span{color:var(--sub)}
+.note-entry input,.note-entry textarea{font-size:14px}
 .mark-choices{position:relative;max-width:100%;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:thin;min-width:0}
 .mark-choices button{min-width:32px;height:32px;flex:none;color:var(--sub);border-radius:6px;font-variant-numeric:tabular-nums}
 .mark-choices button:hover{background:var(--soft)}

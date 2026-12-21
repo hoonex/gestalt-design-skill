@@ -355,6 +355,19 @@ test('comparison keeps the marked point and exports only approved choices', asyn
   assert.equal(await text(p, '#count'), '0');
 });
 
+test('each screen has a visible avoid field that survives saving and export', async t => {
+  const p = await desk(t, 1000, 800, '#compare=canva-templates,miro-templates');
+  await p.fill('[data-note=canva-templates]', '검색 분류는 참고');
+  await p.fill('[data-avoid=canva-templates]', '화면 아래로 너무 멀리 밀림');
+  await p.tap('#write');
+  assert.match(await p.inputValue('#requestOutput'), /피할 점 · 화면 아래로 너무 멀리 밀림/);
+  await p.tap('#briefDialog .close');
+  await p.reload();
+  await ready(p);
+  await p.tap('#compare');
+  assert.equal(await p.inputValue('[data-avoid=canva-templates]'), '화면 아래로 너무 멀리 밀림');
+});
+
 test('local screenshots are saved as files, survive refresh, and can be deleted', async t => {
   const p = await desk(t, 390, 844);
   await p.tap('#add');

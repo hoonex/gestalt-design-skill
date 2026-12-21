@@ -4,8 +4,8 @@
 // location in saved drafts so older single-mark comparisons remain readable.
 window.gestaltNotes = (() => {
   const groups = new Map();
-  const blank = () => ({ note: '', point: null });
-  const used = row => !!(row.note || row.point);
+  const blank = () => ({ note: '', avoid: '', point: null });
+  const used = row => !!(row.note || row.avoid || row.point);
   function group(id) {
     if (!groups.has(id)) groups.set(id, { rows: [blank()], active: 0 });
     return groups.get(id);
@@ -15,10 +15,14 @@ window.gestaltNotes = (() => {
     return rows[active];
   }
   function normalize(item) {
-    if (typeof item?.note !== 'string') return null;
+    if (typeof item?.note !== 'string' && typeof item?.avoid !== 'string') return null;
     const valid = Array.isArray(item.point) && item.point.length === 2 &&
       item.point.every(n => Number.isFinite(n) && n >= 0 && n <= 100);
-    return { note: item.note, point: valid ? [...item.point] : null };
+    return {
+      note: typeof item.note === 'string' ? item.note : '',
+      avoid: typeof item.avoid === 'string' ? item.avoid : '',
+      point: valid ? [...item.point] : null
+    };
   }
   function load(id, saved) {
     const rows = [saved, ...(Array.isArray(saved?.more) ? saved.more : [])].map(normalize).filter(row => row && used(row));

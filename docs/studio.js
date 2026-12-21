@@ -571,14 +571,23 @@
   }
   function notesField(item, detail = false) {
     const {rows, active} = notes.group(item.id);
-    const example = t('참고할 부분을 메모하세요', 'Note what you would use here');
+    const example = t('좋았던 점이나 참고할 부분', 'What you would use here');
+    const avoidExample = t('별로였던 점이나 피할 점', 'What you would avoid');
     const number = rows.length > 1 ? ' ' + (active + 1) : '';
     return `<div class="notes-wrap field note">
-      <div class="note-head">${detail && rows.length === 1 ? `<strong>${t('참고할 점', 'Notes')}</strong>` : ''}${markChoices(item)}
+      <div class="note-head">${detail && rows.length === 1 ? `<strong>${t('내 판단', 'My take')}</strong>` : ''}${markChoices(item)}
         ${detail ? `<button class="plain" id="addMark" ${comment(item.id).point ? '' : 'hidden'}>${icon('plus')}${t('위치 추가','Add spot')}</button>` : ''}
       </div>
-      <textarea rows="2" data-note="${esc(item.id)}" aria-label="${esc(title(item))} ${t('메모','Note')}${number}"
-        placeholder="${esc(example)}">\n${esc(comment(item.id).note)}</textarea>
+      <div class="note-fields">
+        <label class="field note-entry"><span>${t('참고할 점','Keep')}</span>
+          <textarea rows="2" data-note="${esc(item.id)}" aria-label="${esc(title(item))} ${t('메모','Note')}${number}"
+            placeholder="${esc(example)}">\n${esc(comment(item.id).note)}</textarea>
+        </label>
+        <label class="field note-entry"><span>${t('피할 점','Avoid')}</span>
+          <input data-avoid="${esc(item.id)}" aria-label="${esc(title(item))} ${t('피할 점','Avoid')}${number}"
+            placeholder="${esc(avoidExample)}" value="${esc(comment(item.id).avoid)}">
+        </label>
+      </div>
     </div>`;
   }
   function showActiveMark(root) {
@@ -983,8 +992,8 @@
     };
     $('erase').onclick = () => {
       const { rows, active } = notes.group(item.id);
-      if (rows.length > 1 && comment(item.id).note.trim() &&
-          !confirm(t((active + 1) + '번 표시와 메모를 함께 삭제할까요?', 'Delete spot ' + (active + 1) + ' and its note?'))) return;
+      if (rows.length > 1 && (comment(item.id).note.trim() || comment(item.id).avoid.trim()) &&
+          !confirm(t((active + 1) + '번 표시와 메모를 함께 삭제할까요?', 'Delete spot ' + (active + 1) + ' and its notes?'))) return;
       notes.remove(item.id);
       refreshNotes($('detail'), item);
       $('viewer').scrollTop = 0;
@@ -1015,7 +1024,7 @@
     const many = notes.group(viewing.id).rows.length > 1;
     $('erase').hidden = !point && !many;
     $('erase').textContent = !many ? t('위치 지우기','Clear mark') :
-      point || comment(viewing.id).note.trim() ? t('삭제','Delete') : t('취소','Cancel');
+      point || comment(viewing.id).note.trim() || comment(viewing.id).avoid.trim() ? t('삭제','Delete') : t('취소','Cancel');
     $('addMark').hidden = !point;
     $('pinboard').classList.toggle('placing', many && !point);
     if (many) showActiveMark($('detail'));
@@ -1048,13 +1057,14 @@
         if (item.url) lines.push('  ' + item.url);
         if (item.original) lines.push('  ' + t('화면 이미지', 'Screenshot') + ' · ' + item.original);
         if (item.fileName) lines.push('  ' + t('별도 첨부 이미지', 'Separate attachment') + ' · ' + item.fileName);
-        for (const [i, {note, point}] of rows.entries()) {
+        for (const [i, {note, avoid, point}] of rows.entries()) {
           const number = rows.length > 1 ? ' ' + (i + 1) : '';
           if (point) lines.push('  ' + t('표시 위치', 'Marked spot') + number + ' · ' +
             t('왼쪽에서 ' + point[0] + '%, 위에서 ' + point[1] + '%', point[0] + '% from left, ' + point[1] + '% from top'));
           if (note.trim()) lines.push('  ' + t('내 메모', 'My note') + number + ' · ' + note.trim().replaceAll('\n','\n  '));
+          if (avoid.trim()) lines.push('  ' + t('피할 점', 'Avoid') + number + ' · ' + avoid.trim().replaceAll('\n','\n  '));
         }
-        if (observation(item) && !rows.some(row => row.note.trim())) {
+        if (observation(item) && !rows.some(row => row.note.trim() || row.avoid.trim())) {
           lines.push('  ' + t('화면 설명', 'On screen') + ' · ' + observation(item));
         }
       }
@@ -1374,6 +1384,7 @@
       comment(field.dataset.note).note = field.value;
       if (field.closest('#detail') && !comment(field.dataset.note).point) updatePin();
     }
+    else if (field.dataset.avoid) comment(field.dataset.avoid).avoid = field.value;
     else if (field.dataset.included) {
       chosen.set(field.dataset.included, field.checked);
       if (field.checked) excluded.delete(field.dataset.included);

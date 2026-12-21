@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="studio.css">
   <script defer src="catalog.js"></script>
   <script defer src="reference-cases.js"></script>
+  <script defer src="comparisons.js"></script>
   <script defer src="library.js"></script>
   <script defer src="workspaces.js"></script>
   <script defer src="notes.js"></script>
@@ -80,6 +81,7 @@
       </div>
       <div id="deskTools">
         <span id="hint"></span>
+        <button id="findMatch" class="plain" data-icon="search" aria-haspopup="dialog" hidden><span data-en="Find a screen to compare">비교할 화면 찾기</span></button>
         <div class="actions">
           <button class="plain" id="detailZoom" aria-controls="comparison" aria-pressed="false" hidden></button>
           <label class="zoom"><span data-en="Zoom">확대</span><input id="scale" type="range" min="100" max="300" step="25" value="100"><output id="amount" for="scale">100%</output></label>
@@ -126,6 +128,22 @@
       <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
     </div>
     <div id="swapList"></div>
+  </dialog>
+  <dialog id="match" aria-labelledby="matchTitle" aria-describedby="matchAnchor">
+    <div class="dialog-top">
+      <h2 id="matchTitle"></h2>
+      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
+    </div>
+    <div id="matchAnchor"></div>
+    <div class="match-search">
+      <label class="search" data-icon="search">
+        <span class="sr-only" data-en="Search comparison candidates">비교 후보 검색</span>
+        <input id="matchQuery" type="search" autocomplete="off" placeholder="기능이나 제품 검색" data-placeholder="Search features or products" aria-controls="matches">
+      </label>
+      <button class="btn" id="onlyMine" aria-pressed="false" aria-controls="matches" data-en="My library" hidden>내 자료</button>
+    </div>
+    <p id="matchCount" role="status"></p>
+    <div id="matches"></div>
   </dialog>
   <dialog id="viewer" aria-labelledby="screenTitle">
     <div class="dialog-top">

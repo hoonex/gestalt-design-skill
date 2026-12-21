@@ -638,6 +638,128 @@ test('swap, remove and undo preserve each screen’s mark, notes and inclusion s
   assert.equal(await p.isChecked('[data-included=miro-templates]'), false);
 });
 
+test('a personal draft can find a second screen without leaving the comparison or leaking an excluded note', async t => {
+  const p = await desk(t, 390, 844);
+  await p.tap('#add');
+  await p.setInputFiles('#file', 'docs/reference-cases/live-preview.webp');
+  await p.fill('#customName', '내 시안 <초안>');
+  await p.tap('#saveImport');
+  await p.tap('#board [data-id^=user-] .pick');
+  await p.fill('#query', '템플릿 검색');
+  await p.tap('[data-action=widen]');
+  assert.equal(await p.inputValue('#query'), '템플릿 검색');
+  assert.equal(await text(p, '#total'), '2');
+  await p.tap('#compare');
+  await p.fill('.column textarea', '유지할 배치');
+  await p.uncheck('.column input');
+  await p.tap('.column .picture');
+  await p.tap('#pinboard');
+  await p.tap('#viewer .close');
+  const [original] = await screenIds(p, '.column');
+  await p.tap('#findMatch');
+  assert.equal(await p.inputValue('#matchQuery'), '템플릿 검색');
+  assert.equal(await text(p, '#matchAnchor strong'), '내 시안 <초안>');
+  assert.equal(await count(p, '#matches button'), 2);
+  await p.tap('[data-match=miro-templates]');
+  assert.deepEqual(await screenIds(p, '.column'), [original, 'miro-templates']);
+  assert.equal(await count(p, '.column:first-child .marker'), 1);
+  await p.tap('#undo');
+  assert.deepEqual(await screenIds(p, '.column'), [original]);
+  await p.tap('#findMatch');
+  await p.tap('[data-match=canva-templates]');
+  await p.fill('[data-note=canva-templates]', '제외한 메모');
+  await p.uncheck('[data-included=canva-templates]');
+  await p.tap('[data-replace=canva-templates]');
+  await p.tap('[data-match=miro-templates]');
+  await p.tap('#write');
+  const output = await p.inputValue('#requestOutput');
+  assert.match(output, /Miro/);
+  assert.doesNotMatch(output, /Canva|내 시안|유지할|제외한|live-preview\.webp|blob:/);
+  await p.tap('#briefDialog .close');
+  await p.reload();
+  await ready(p);
+  await p.tap('#compare');
+  await p.tap('[data-replace=miro-templates]');
+  assert.match(await text(p, '[data-match=canva-templates] em'), /제외/);
+  await p.tap('[data-match=canva-templates]');
+  assert.deepEqual(await screenIds(p, '.column'), [original, 'canva-templates']);
+  assert.equal(await p.inputValue('.column:first-child textarea'), '유지할 배치');
+  assert.equal(await count(p, '.column:first-child .marker'), 1);
+  assert.equal(await p.inputValue('[data-note=canva-templates]'), '제외한 메모');
+  assert.equal(await text(p, '#exportCount'), '0');
+  await p.tap('#manage');
+  assert.ok(await p.isHidden('#sharePair'));
+});
+
+test('replacing one side keeps manual zoom and the other pane’s scroll position through undo', async t => {
+  const p = await desk(t, 1440, 900, '#compare=canva-templates,miro-templates');
+  const pane = p.locator('.column:first-child .pane');
+  const position = () => pane.evaluate(el => [el.scrollLeft, el.scrollTop]);
+  await p.locator('#scale').fill('250');
+  await settle(p);
+  await pane.evaluate(el => el.scrollTo(180, 350));
+  const before = await position();
+  assert.deepEqual(before, [180,350]);
+  await p.click('[data-replace=miro-templates]');
+  await p.fill('#matchQuery', 'Slack');
+  await p.keyboard.press('ArrowDown');
+  assert.equal(await p.getAttribute(':focus', 'data-match'), 'live-preview');
+  await p.keyboard.press('Enter');
+  await settle(p);
+  assert.deepEqual(await position(), before);
+  assert.equal(await text(p, '#deskTitle'), 'Canva · Slack');
+  assert.equal(await p.evaluate(() => location.hash), '');
+  assert.equal(await p.getAttribute(':focus', 'data-replace'), 'live-preview');
+  await p.keyboard.press('Control+z');
+  await settle(p);
+  assert.equal(await text(p, '#deskTitle'), 'Canva · Miro');
+  assert.deepEqual(await position(), before);
+  await p.click('#manage');
+  await p.fill('#workName','A named comparison');
+  await p.click('#nameForm button');
+  await p.click('[data-replace=canva-templates]');
+  await p.fill('#matchQuery', 'no-such-feature');
+  await p.click('[data-action=all-matches]');
+  await p.fill('#matchQuery', 'live-preview');
+  await p.keyboard.press('Enter');
+  assert.deepEqual(await screenIds(p, '.column'), ['live-preview', 'miro-templates']);
+  assert.equal(await text(p, '#deskTitle'), 'A named comparison');
+});
+
+test('the chooser reflects removal of a candidate or the fixed screen in a second tab', async t => {
+  const p = await desk(t, 320, 610);
+  await p.tap('#add');
+  await p.setInputFiles('#file', ['docs/reference-cases/live-filter.webp','docs/reference-cases/live-preview.webp']);
+  await p.tap('#saveImport');
+  await p.waitForSelector('#board [data-id^=user-] .pick');
+  const [first, second] = await screenIds(p, '#board .entry');
+  await choose(p, first);
+  await p.tap('#compare');
+  await p.tap('#findMatch');
+  await p.tap('#onlyMine');
+  assert.equal(await count(p, '[data-match]'), 1);
+  assert.equal(await p.getAttribute('[data-match]', 'data-match'), second);
+  const other = await p.context().newPage();
+  other.setDefaultTimeout(5000);
+  await other.goto(pageURL('docs/index.html'));
+  await ready(other);
+  for (const id of [second,first]) {
+    await other.click(`#board .shot[data-view="${id}"]`);
+    other.once('dialog', d => d.accept());
+    await other.click('#viewer .delete');
+    await p.waitForSelector(`[data-match="${id}"]`,{state:'detached'});
+    if (id === second) {
+      assert.ok(await p.isVisible('#match'));
+      assert.ok(await p.isHidden('#onlyMine'));
+      assert.equal(await count(p, '[data-match]'), 30);
+    }
+  }
+  await p.waitForSelector('#comparison .empty');
+  assert.ok(await p.isHidden('#match'));
+  assert.equal(await text(p, '#count'), '0');
+  assert.equal(await text(p, '#deskCount'), '0');
+});
+
 test('zoomed images can be dragged without opening details or moving a mark', async t => {
   const p = await desk(t);
   await choose(p, 'strava-alerts');

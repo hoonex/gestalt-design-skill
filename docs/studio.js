@@ -43,12 +43,16 @@
   let preferredPair, preferredQuery, visiblePair, previewOrigin;
   const density = document.querySelector('.density');
   const expandedSources = new Set();
-  let widePhone = prefs.widePhone !== false, workName = '';
+  let widePhone = prefs.widePhone !== false, workName = '', autoName = false;
   const t = (ko, english) => en ? english : ko;
   const label = item => t(item.ko, item.en);
   const observation = item => t(item.observeKo, item.observeEn);
   const title = item => [item.name, item.custom || item.link ? '' : label(item)].filter(Boolean).join(' · ');
   const chosen = new Map();
+  // Excluding a reference is a decision about the screen, even when it
+  // briefly leaves the comparison while trying another one in its place.
+  const excluded = new Set();
+  const pick = id => chosen.set(id, !excluded.has(id));
   const notes = window.gestaltNotes;
   const comment = notes.current;
   let timer, warned, undo;
@@ -89,16 +93,19 @@
   }
   function draft() {
     return {
-      name: workName,
+      name: workName, autoName,
       chosen: withUnavailable('chosen', [...chosen]),
+      excluded: [...excluded].filter(id => !chosen.has(id)),
       notes: withUnavailable('notes', notes.entries()),
       ...Object.fromEntries(fields.map(id => [id, $(id).value]))
     };
   }
   function save() {
     previewOrigin = undefined;
+    if (autoName) workName = selectionName();
     const result = store.save(draft(), (workName || defaultTitle()) + t(' (다른 탭 복사본)', ' (tab copy)'));
     if (result.forked) {
+      autoName = false;
       workName = result.name;
       workTitle();
       notice(t('다른 탭에서 변경되어 이 탭의 작업을 별도 비교함에 보관했습니다.', 'Another tab changed this comparison. Your work is in a separate copy.'));
@@ -122,6 +129,13 @@
     $('compare').title = name;
     $('manage').textContent = store.unsaved ? t('저장', 'Save') : t('관리', 'Manage');
   }
+  function selectionName() {
+    const names = [...chosen.keys()].slice(0,2).map(id => {
+      const item = lib.get(id);
+      return item.custom ? t('내 자료', 'My library') : item.name;
+    });
+    return names.join(' · ') + (chosen.size > 2 ? ' +' + (chosen.size - 2) : '');
+  }
   function savePrefs() {
     store.setSettings({ en, large, widePhone });
   }
@@ -129,6 +143,10 @@
     previewOrigin = undefined;
     dismissNotice();
     chosen.clear();
+    excluded.clear();
+    for (const id of Array.isArray(data.excluded) ? data.excluded : []) {
+      if (typeof id === 'string' && (lib.get(id) || id.startsWith('user-'))) excluded.add(id);
+    }
     notes.clear();
     unavailable = { chosen: [], notes: [] };
     for (const field of Object.keys(unavailable)) {
@@ -136,16 +154,20 @@
       unavailable[field] = [...data[field].entries()].filter(([,pair]) =>
         Array.isArray(pair) && typeof pair[0] === 'string' && pair[0].startsWith('user-') && !lib.get(pair[0]));
     }
+    autoName = data.autoName === true;
     workName = typeof data.name === 'string' ? data.name : '';
     for (const id of fields) $(id).value = typeof data[id] === 'string' ? data[id] : '';
     for (const pair of Array.isArray(data.chosen) ? data.chosen : []) {
-      if (Array.isArray(pair) && lib.get(pair[0])) chosen.set(pair[0], !!pair[1]);
+      if (!Array.isArray(pair) || !lib.get(pair[0])) continue;
+      chosen.set(pair[0], !!pair[1]);
+      if (!pair[1]) excluded.add(pair[0]);
     }
     for (const pair of Array.isArray(data.notes) ? data.notes : []) {
       if (!Array.isArray(pair)) continue;
       const [id, item] = pair;
       if (lib.get(id)) notes.load(id, item);
     }
+    if (autoName) workName = selectionName();
     workTitle();
     sync();
   }
@@ -204,8 +226,13 @@
   function changeSelection(update, message) {
     const before = new Map(chosen);
     const wasComparing = !browsing;
+    const views = comparisonViews();
+    update();
+    const added = new Set([...chosen.keys()].filter(id => !before.has(id)));
     const restore = () => {
-      const later = [...chosen].filter(([id]) => !before.has(id));
+      const current = comparisonViews();
+      for (const [id, point] of current) views.set(id, point);
+      const later = [...chosen].filter(([id]) => !before.has(id) && !added.has(id));
       const flags = new Map(chosen);
       chosen.clear();
       for (const [id, included] of [...before, ...later]) {
@@ -214,11 +241,10 @@
       sync();
       save();
       if (wasComparing && browsing) showCurrent();
-      else if (!browsing) renderCompare();
+      else if (!browsing) renderCompare(views);
     };
-    update();
     sync();
-    if (!browsing) renderCompare();
+    if (!browsing) renderCompare(views);
     const result = save();
     if (!result.forked && result.persisted) notice(message, restore);
   }
@@ -228,7 +254,7 @@
       changeSelection(() => chosen.delete(id), t('비교함에서 뺐습니다.', 'Removed from comparison.'));
       return;
     }
-    chosen.set(id, true);
+    pick(id);
     sync();
     if (!browsing) renderCompare();
     save();
@@ -297,7 +323,7 @@
       previewOrigin = previous;
     } else {
       if (chosen.size < 2) {
-        for (const id of ids) if (!chosen.has(id)) chosen.set(id, true);
+        for (const id of ids) if (!chosen.has(id)) pick(id);
         sync();
         save();
       }
@@ -417,9 +443,13 @@
         sites.slice(0, 3).map(siteRow).join('');
     } else if (!rows.length) {
       const mine = section === 'mine' && !query && platform === 'all';
+      const outside = query && !directory && (section !== 'all' || platform !== 'all')
+        ? lib.findScreens(query).length : 0;
       $('board').innerHTML = `<div class="empty"><p>${mine
         ? t('스크린샷을 끌어 놓거나 붙여넣어 보세요.', 'Drop or paste a screenshot here.')
+        : outside ? t('현재 범위에는 일치하는 화면이 없습니다.', 'No matches in this view.')
         : t('일치하는 자료가 없습니다.', 'No matches found.')}</p>
+        ${outside ? `<button class="btn solid" data-action="widen">${t('전체에서 결과 ' + outside + '개 보기', 'Show all ' + outside + ' matches')}</button>` : ''}
         <button class="btn" data-action="${mine ? 'add' : 'reset'}">${mine ? t('화면 추가', 'Add screen') : t('필터 지우기', 'Clear filters')}</button></div>`;
     }
     let alternate = '';
@@ -584,7 +614,8 @@
     const id = esc(item.id);
     return `<article class="column" data-id="${id}">
       <div class="column-top"><strong>${esc(item.name)}${item.image && !item.custom ? ' <span>' + esc(label(item)) + '</span>' : ''}</strong>
-        ${chosen.size > 2 ? `<button class="plain move" data-swap-from="${id}" aria-label="${esc(title(item))} ${t('위치 바꾸기','Swap screen')}">${t('교체','Swap')}</button>` : ''}
+        ${chosen.size === 2 ? `<button class="plain move" data-replace="${id}" aria-haspopup="dialog" aria-label="${esc(title(item))} ${t('다른 화면으로 교체','Replace screen')}">${t('교체','Replace')}</button>` : ''}
+        ${chosen.size > 2 ? `<button class="plain move" data-swap-from="${id}" aria-label="${esc(title(item))} ${t('위치 바꾸기','Swap screen')}">${t('이동','Swap')}</button>` : ''}
         ${item.url ? link(item.url, t('원본', 'Source')) : ''}
         <button class="square" data-remove="${id}" aria-label="${esc(pickLabel(item, true))}">${icon('x')}</button>
       </div>
@@ -596,6 +627,93 @@
         ${t('내보내기 포함', 'Include in export')}</label>
         ${item.image ? `<button class="plain" data-view="${id}">${icon('pin')}${comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot')}</button>` : ''}
       </div>${notesField(item)}</article>`;
+  }
+
+  let replacing, anchor;
+  function matchThumb(item) {
+    return item.image ? `<img loading="lazy" src="${esc(item.image)}" alt="">` : icon('link');
+  }
+  function openMatches(id) {
+    replacing = id;
+    anchor = lib.get([...chosen.keys()].find(key => key !== id));
+    if (!anchor) return;
+    $('matchTitle').textContent = id ? t('다른 화면으로 교체', 'Replace screen') : t('비교할 화면 찾기', 'Find a screen to compare');
+    $('matchAnchor').innerHTML = matchThumb(anchor) + `<span>${t('기준 화면', 'Compare with')}<strong>${esc(title(anchor))}</strong></span>`;
+    $('onlyMine').setAttribute('aria-pressed', 'false');
+    const query = $('query').value.trim();
+    $('matchQuery').value = query && lib.findScreens(query).some(row => !chosen.has(row.id)) ? query : '';
+    renderMatches();
+    $('match').showModal();
+    // Leave the list visible on touch screens instead of raising a keyboard.
+    if (matchMedia('(pointer:fine)').matches) $('matchQuery').select();
+  }
+  function renderMatches() {
+    const query = $('matchQuery').value.trim();
+    const mine = $('onlyMine');
+    mine.hidden = !lib.screens.some(item => item.custom && !chosen.has(item.id));
+    if (mine.hidden) mine.setAttribute('aria-pressed', 'false');
+    const scope = mine.getAttribute('aria-pressed') === 'true' ? 'mine' : 'all';
+    const rows = lib.findScreens(query, scope).filter(item => !chosen.has(item.id));
+    if (!query) {
+      // Keep the other half of a known example first. Don't override search
+      // relevance or infer what is shown in a private file from its pixels.
+      const pair = pairs.find(example => example.screens.some(s => s.id === anchor.id));
+      const rank = item => (pair?.screens.some(s => s.id === item.id) ? 8 : 0) +
+        (item.id === anchor.related ? 4 : 0) + (item.tags.some(tag => anchor.tags?.includes(tag)) ? 2 : 0) +
+        (item.platform === anchor.platform ? 1 : 0);
+      rows.sort((a,b) => rank(b) - rank(a));
+    }
+    $('matchCount').textContent = rows.length
+      ? t('비교 후보 ' + rows.length + '개', rows.length + (rows.length === 1 ? ' candidate' : ' candidates'))
+      : t('추가로 고를 수 있는 화면이 없습니다.', 'No other matches.');
+    $('matches').innerHTML = rows.map(item => {
+      const detail = item.custom ? t('내 자료', 'My library') + ' · ' + (item.fileName || new URL(item.url).hostname) : observation(item);
+      return `<button data-match="${esc(item.id)}">${matchThumb(item)}<span><strong>${esc(title(item))}</strong>
+        ${esc(detail)}${excluded.has(item.id) ? `<em>${t('내보내기 제외','Excluded from export')}</em>` : ''}</span></button>`;
+    }).join('') || `<button class="btn" data-action="all-matches">${t('모든 후보 보기', 'Show all candidates')}</button>`;
+    $('matches').scrollTop = 0;
+  }
+  $('findMatch').onclick = () => openMatches();
+  $('matchQuery').oninput = renderMatches;
+  $('match').onkeydown = event => {
+    if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+    const rows = all('#matches button');
+    const search = $('matchQuery');
+    const index = rows.indexOf(event.target);
+    if (event.target !== search && index === -1) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      (rows[index + (event.key === 'ArrowDown' ? 1 : -1)] || search).focus();
+    } else if (event.key === 'Enter' && event.target === search) {
+      event.preventDefault();
+      if (rows.length === 1 && rows[0].dataset.match) rows[0].click();
+      else rows[0]?.focus();
+    }
+  };
+  $('onlyMine').onclick = () => {
+    const mine = $('onlyMine');
+    mine.setAttribute('aria-pressed', String(mine.getAttribute('aria-pressed') !== 'true'));
+    renderMatches();
+  };
+  $('match').onclose = () => {
+    if ($('match').open) return;
+    $('matches').replaceChildren();
+    $('matchAnchor').replaceChildren();
+    $('matchQuery').value = '';
+    anchor = replacing = undefined;
+  };
+  function chooseMatch(id) {
+    if (!lib.get(id) || chosen.has(id) || !chosen.has(anchor?.id)) return;
+    const entries = [...chosen];
+    const index = replacing ? entries.findIndex(([key]) => key === replacing) : entries.length;
+    if (index < 0) return;
+    entries[index] = [id, !excluded.has(id)];
+    $('match').close();
+    changeSelection(() => {
+      chosen.clear();
+      for (const [key, included] of entries) chosen.set(key, included);
+    }, replacing ? t('화면을 교체했습니다.', 'Screen replaced.') : t('비교할 화면을 담았습니다.', 'Screen added.'));
+    all('[data-replace]')[index]?.focus({preventScroll:true});
   }
 
   let swapFrom;
@@ -632,6 +750,19 @@
     if (!image.width || !image.height) return null;
     return [(rect.x + stage.clientWidth / 2 - image.x) * 100 / image.width,
       (rect.y + stage.clientHeight / 2 - image.y) * 100 / image.height].map(v => Math.min(100, Math.max(0, v)));
+  }
+  // Preserve the inspected part of an unchanged pane while replacing its
+  // neighbour. The pane can change width, so remember image percentages.
+  const initialViews = new WeakMap();
+  function comparisonViews() {
+    const views = new Map();
+    if (browsing || detailTargets.size) return views;
+    for (const stage of all('.pane')) {
+      if (+$('scale').value === 100 && !stage.querySelector('img.tall')) continue;
+      const point = viewportPoint(stage);
+      if (point) views.set(stage.closest('.column').dataset.id, point);
+    }
+    return views;
   }
   function center(stage, point) {
     const rect = stage.getBoundingClientRect();
@@ -727,7 +858,12 @@
       }
     } else if (tall || +$('scale').value > 100) {
       const id = stage.closest('.column').dataset.id;
-      center(stage, detailTargets.get(id) || comment(id).point);
+      center(stage, detailTargets.get(id) || initialViews.get(stage) || comment(id).point);
+      // A cached image can report a natural size before its load handler
+      // applies the aspect ratio. Wait through the initial resize delivery.
+      if (initialViews.has(stage) && stage.querySelector('.picture').style.getPropertyValue('--ratio')) {
+        requestAnimationFrame(() => requestAnimationFrame(() => initialViews.delete(stage)));
+      }
     }
   }
   function updateScale() {
@@ -739,7 +875,7 @@
     $('stack').textContent = $('comparison').classList.contains('stacked') ? t('나란히', 'Side by side') : t('한 줄씩', 'Stack');
   }
   $('stack').onclick = () => { $('comparison').classList.toggle('stacked'); stackLabel(); };
-  function renderCompare() {
+  function renderCompare(views) {
     all('.pane').forEach(stage => paneResize.unobserve(stage));
     const rows = [...chosen.keys()].map(lib.get);
     const nextPair = selectedPair(pairs);
@@ -752,9 +888,9 @@
     $('stack').hidden = rows.length < 2;
     stackLabel();
     $('scale').closest('label').hidden = !rows.some(i => i.image);
-    $('hint').textContent = rows.length > 1
-      ? t('선택한 화면과 메모만 내보냅니다.', 'Only checked screens and their notes are exported.')
-      : t('목록에서 다른 화면을 더 담아 비교할 수 있어요.', 'Add another screen from the library to compare.');
+    $('findMatch').hidden = rows.length !== 1;
+    $('hint').hidden = rows.length < 2;
+    $('hint').textContent = t('선택한 화면과 메모만 내보냅니다.', 'Only checked screens and their notes are exported.');
     $('comparison').innerHTML = rows.map(comparison).join('') ||
       `<div class="empty">${icon('compare')}<p>${t('비교할 화면을 골라 담으세요.', 'Choose screens to compare.')}</p>
         <button class="btn" data-action="list">${t('화면 둘러보기', 'Browse screens')}</button></div>`;
@@ -763,7 +899,11 @@
     if (deskPair) for (const s of deskPair.screens) {
       $('comparison').querySelector(`[data-id="${s.id}"]`).style.setProperty('--span', s.span);
     }
-    all('.pane').forEach(stage => paneResize.observe(stage));
+    all('.pane').forEach(stage => {
+      const point = views?.get(stage.closest('.column').dataset.id);
+      if (point) initialViews.set(stage, point);
+      paneResize.observe(stage);
+    });
     all('.column .mark-choices').forEach(showActiveMark);
   }
   function updateExportCount() {
@@ -1078,6 +1218,7 @@
             if (id !== attachTo.id) chosen.set(id, include);
             else for (const row of records) {
               chosen.set(row.id, include);
+              if (!include) excluded.add(row.id);
               notes.load(row.id, comment(id));
             }
           }
@@ -1107,11 +1248,15 @@
     for (const id of ids) {
       if (chosen.delete(id)) affected = true;
       notes.delete(id);
+      excluded.delete(id);
     }
     if (ids.has(viewing?.id)) $('viewer').close();
     if (ids.has(attachTo?.id)) attachTo = null;
     if (affected) {
       $('positions').close();
+      $('match').close();
+      sync();
+      if (autoName) { workName = selectionName(); workTitle(); }
       if ($('briefDialog').open) updateBrief();
       if (!browsing) renderCompare();
     }
@@ -1136,6 +1281,7 @@
       notice(t('다른 탭에서 삭제한 자료를 비교함에서도 뺐습니다.', 'A reference was deleted in another tab.'));
     }
     if ($('workspaces').open) renderBoardList();
+    if ($('match').open) renderMatches();
     if (browsing) renderBoard();
     else navigation();
   }
@@ -1230,6 +1376,8 @@
     }
     else if (field.dataset.included) {
       chosen.set(field.dataset.included, field.checked);
+      if (field.checked) excluded.delete(field.dataset.included);
+      else excluded.add(field.dataset.included);
       updateExportCount();
     }
     else if (fields.includes(field.id)) updateBrief();
@@ -1257,8 +1405,8 @@
     else if (d.section === 'all' && browsing && section === 'sources') go('all', $('query').value.trim());
     else if (d.section) go(d.section);
     if (d.pair) {
-      if (!chosen.has(viewing.id)) chosen.set(viewing.id, true);
-      chosen.set(d.pair, true);
+      if (!chosen.has(viewing.id)) pick(viewing.id);
+      pick(d.pair);
       $('viewer').close();
       sync();
       save();
@@ -1269,6 +1417,8 @@
     if (d.remove) toggle(d.remove);
     if (d.swapFrom) openSwap(d.swapFrom);
     if (d.swapTo) swap(d.swapTo);
+    if (d.replace) openMatches(d.replace);
+    if (d.match) chooseMatch(d.match);
     if (d.view) openViewer(lib.get(d.view), button.closest('.column')?.querySelector('.pane'));
     if (d.attach) openImport(lib.get(d.attach));
     if (d.delete) deleteItem(lib.get(d.delete));
@@ -1283,6 +1433,13 @@
     if (d.action === 'screens') matchingScreens();
     if (d.action === 'list') showList(returnY);
     if (d.action === 'reset') go(section);
+    if (d.action === 'widen') go('all', $('query').value.trim());
+    if (d.action === 'all-matches') {
+      $('matchQuery').value = '';
+      $('onlyMine').setAttribute('aria-pressed', 'false');
+      renderMatches();
+      $('matchQuery').focus();
+    }
     if (d.action === 'add') openImport();
   });
 
@@ -1343,6 +1500,7 @@
     const next = $('workName').value.trim();
     if (!next) return $('workName').focus();
     workName = next;
+    autoName = false;
     $('workspaces').close();
     const result = save();
     if (result.persisted && !result.forked) notice(t('비교함을 저장했습니다.', 'Comparison saved.'));
@@ -1383,7 +1541,7 @@
   };
   function startPair(ids) {
     store.start();
-    restoreDraft({ name: ids.map(id => lib.get(id).name).join(' · '), chosen: ids.map(id => [id,true]) });
+    restoreDraft({ autoName:true, chosen: ids.map(id => [id,true]) });
     showCurrent();
   }
   function openSharedPair() {

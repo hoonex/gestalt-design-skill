@@ -66,7 +66,7 @@ From this repository run the following with a Playwright-compatible browser avai
     npm run render
     npm run lint
 
-The tests cover the desk, directory generation, reference lookup and browser checker. Rebuild the directory after editing its inputs with `npm run catalog`. See [local tools](scripts/README.md) for testing another project.
+The tests cover the desk, directory generation, reference lookup and browser checker. Rebuild the directory after editing its inputs with `npm run catalog`, and rebuild the featured comparison data with `npm run comparisons`. See [local tools](scripts/README.md) for testing another project.
 
 ## Credits
 

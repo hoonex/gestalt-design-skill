@@ -499,13 +499,57 @@ dialog::backdrop{background:#11142594}
 #swapList button:hover{background:var(--soft)}
 #swapList img{display:block;object-fit:contain;width:78px;height:56px;background:var(--soft);border-radius:4px}
 #swapList svg{margin:auto}
+#findMatch{background:var(--tint);color:var(--blue);padding-inline:12px}
+#findMatch:hover{background:#dee7ff}
+#match{width:min(94vw,650px);height:min(92dvh,740px);overflow:hidden}
+#match[open]{display:flex;flex-direction:column}
+#matchAnchor,.match-search{display:flex;gap:12px;align-items:center;padding:0 24px}
+#matchAnchor{margin:16px 0;color:var(--sub);font-size:13px}
+#matchAnchor img{width:62px;height:46px;object-fit:contain;border-radius:4px;background:var(--soft)}
+#matchAnchor span{min-width:0}
+#matchAnchor strong,#matches strong{display:block;color:var(--ink);font-size:16px;font-weight:650;letter-spacing:-.02em}
+#matchAnchor strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#match .search{display:flex;max-width:none;grid-area:auto}
+#onlyMine[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue)}
+#matchCount{margin:14px 24px 5px;font-size:13px;color:var(--sub)}
+#matches{padding:0 18px 14px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#matches [data-match]{display:grid;grid-template-columns:145px minmax(0,1fr);gap:16px;align-items:center;padding:12px 6px;width:100%;border-top:1px solid var(--line);text-align:left}
+#matches button:hover{background:var(--soft)}
+#matches button:focus-visible{outline-offset:-3px}
+#matches img{width:100%;height:96px;object-fit:contain;background:var(--soft);border-radius:6px}
+#matches svg{margin:auto}
+#matches span{color:var(--sub);font-size:14px;word-break:keep-all;overflow-wrap:anywhere}
+#matches strong{margin:0 0 4px}
+#matches em{display:block;margin-top:4px;font-style:normal;font-size:13px;font-weight:600}
+#matches .btn{display:flex;margin:20px auto}
 .column-top .move{font-size:13px;color:var(--blue)}
 .column-top .move:hover{text-decoration:underline}
+@media(max-width:860px){
+  #deskTools:has(#findMatch:not([hidden])){flex-wrap:wrap;gap:6px}
+  #deskTools:has(#findMatch:not([hidden])) .actions{width:auto;flex:1;justify-content:flex-end}
+}
 @media(max-width:700px){
-  .column-top .move{grid-area:2/2;min-height:29px;justify-self:center}
+  #deskTools:has(#findMatch:not([hidden])) .actions{justify-content:space-between}
+  #deskTools:has(#findMatch:not([hidden])) #clear{margin-left:0}
+  #findMatch{padding-inline:9px}
+  #matchAnchor,.match-search{padding-inline:16px;gap:10px}
+  #matchAnchor{margin:12px 0}
+  #matchCount{margin:12px 16px 4px}
+  #matches{padding-inline:10px;scrollbar-gutter:auto}
+  #matches [data-match]{grid-template-columns:34% minmax(0,1fr);gap:12px}
+  #matchAnchor strong,#matches strong{font-size:15px}
+  #matches span{font-size:13px}
+  .column-top .move{grid-area:2/2;min-height:30px;min-width:32px;width:auto;justify-self:end}
   .column-top:has(.move) strong{grid-area:1/1}
   .column-top:has(.move) a{grid-area:2/1}
   .column-top:has(.move) .square{grid-area:1/2}
+}
+@media(max-height:470px){
+  #matchAnchor{margin:4px 0 8px}
+  #matchAnchor img,#matchAnchor svg{display:none}
+  #matchAnchor strong{display:inline;margin-left:8px}
+  #matchAnchor span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #matchCount{margin-block:6px 2px}
 }
 .zoomed .picture,#surface.magnified #pinboard,.picture:has(.tall),#pinboard:has(.tall){cursor:grab;user-select:none}
 .zoomed .picture.panning,#surface.magnified #pinboard.panning,.picture.panning:has(.tall),#pinboard.panning:has(.tall){cursor:grabbing}

@@ -84,6 +84,7 @@ window.gestaltWorkspaces = (() => {
     if (forked) {
       start();
       data.name = conflictName;
+      data.autoName = false;
     }
     const raw = JSON.stringify({ ...data, updated: Date.now() });
     const persisted = write(id, raw);
@@ -102,9 +103,9 @@ window.gestaltWorkspaces = (() => {
   function without(raw, removed) {
     const draft = parse(raw);
     let changed = false;
-    for (const field of ['chosen', 'notes']) {
+    for (const field of ['chosen', 'notes', 'excluded']) {
       if (!Array.isArray(draft[field])) continue;
-      const next = draft[field].filter(row => !removed.has(row?.[0]));
+      const next = draft[field].filter(row => !removed.has(field === 'excluded' ? row : row?.[0]));
       if (next.length === draft[field].length) continue;
       draft[field] = next;
       changed = true;

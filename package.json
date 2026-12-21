@@ -10,7 +10,8 @@
   "scripts": {
     "refs": "node skills/gestalt-design/scripts/refs.mjs",
     "check": "node skills/gestalt-design/scripts/check.mjs",
-    "test": "node scripts/catalog.mjs --check && node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/desk.test.mjs",
+    "comparisons": "node scripts/comparisons.mjs",
+    "test": "node scripts/catalog.mjs --check && node scripts/comparisons.mjs --check && node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/desk.test.mjs",
     "render": "node scripts/render.mjs docs/index.html gestalt-results/desk",
     "lint": "node scripts/review.mjs docs/index.html",
     "catalog": "node scripts/catalog.mjs"

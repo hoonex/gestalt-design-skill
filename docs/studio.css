@@ -30,6 +30,9 @@ svg{width:18px;height:18px;display:block;flex:none;stroke:currentColor;fill:none
 .btn.solid{background:var(--ink);color:white;box-shadow:none}
 .btn.solid:hover:not(:disabled){background:#373940}
 .counter{padding:0 5px;min-width:20px;line-height:20px;font-size:12px;font-weight:600;background:#ffffff26;border-radius:5px}
+#compare:not(.filled,[aria-pressed=true]){background:var(--soft);color:var(--ink)}
+#compare:not(.filled,[aria-pressed=true]) .counter{background:#e3e5e9;color:#474a51}
+#compare:not(.filled,[aria-pressed=true]):hover{background:#e9eaee}
 #compare.filled{background:var(--blue)}
 #compare.filled:hover{background:#1742b8}
 #compare[aria-pressed=true]{background:#eaf0ff;color:#1b46c7}
@@ -53,22 +56,17 @@ kbd{font:500 13px/20px InterTight,sans-serif;border-radius:5px;border:1px solid 
 #rail small{font-size:12px;font-weight:500;color:var(--sub);font-variant-numeric:tabular-nums;margin-left:auto}
 #rail h2{color:var(--sub);font-size:12px;font-weight:550;margin:28px 13px 10px;padding-top:24px;border-top:1px solid var(--line)}
 #rail #topics button{min-height:37px;font-size:14px}
+#rail #sources{border-top:1px solid var(--line);margin:22px 0 0;padding-top:15px}
 .utilities{margin-top:auto;padding-top:40px}
 #rail .utilities :is(button,a){color:var(--sub);font-size:14px;min-height:36px}
 main{margin-left:var(--rail);padding:0 var(--pad) 26px}
 main>section{max-width:2000px;margin:auto}
-.mission{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:18px 20px;margin-top:18px;border:1px solid #dfe4f2;border-radius:12px;background:linear-gradient(105deg,#f7f9ff 0%,#fff 72%)}
-.mission-copy{display:grid;gap:2px;min-width:0}
-.mission-kicker{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.08em}
-.mission-copy strong{font-size:19px;letter-spacing:-.03em}
-.mission-copy>span:last-child{color:var(--sub);font-size:13px}
-.mission-steps{display:flex;align-items:center;gap:7px;flex:none;margin:0;padding:0;list-style:none;color:var(--sub);font-size:13px;font-weight:600}
-.mission-steps li{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.mission-steps li:not(:last-child)::after{content:"→";color:#9aa1b2;font-weight:500}
-.toolbar{justify-content:space-between;gap:16px;min-height:96px}
+.toolbar{justify-content:space-between;gap:16px;min-height:86px}
 h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .title{gap:11px;word-break:keep-all}
 .title span{font-size:17px;color:var(--sub);font-weight:480;letter-spacing:-.025em}
+#total{font-size:15px;white-space:nowrap}
+#total::after{content:attr(data-unit)}
 #tools{gap:21px}
 .filters{gap:4px}
 .filters button,.density button{color:var(--sub);font-size:14px;font-weight:520;min-height:34px;border-radius:7px;padding:0 13px}
@@ -100,6 +98,26 @@ h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .pick.wide{height:42px;font-size:15px;background:var(--ink);color:white;box-shadow:none}
 .pick.wide[aria-pressed=true]{background:var(--blue)}
 .pick.wide:hover{background:#313645}
+.example-bar,.examples-nav{display:flex;align-items:center;gap:24px}
+.example-bar{justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:21px}
+.example-bar h2,.more-title h2{font-size:20px;letter-spacing:-.035em;font-weight:660}
+.examples-nav{min-width:0;position:relative;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.examples-nav button{min-height:48px;font-size:15px;font-weight:550;white-space:nowrap;color:var(--sub);border-bottom:2px solid transparent}
+.examples-nav button[aria-pressed=true]{border-color:currentColor;color:var(--ink);font-weight:700}
+.examples-nav button:hover{color:var(--blue)}
+.examples-nav button:focus-visible{outline-offset:-3px}
+#comparePair{background:var(--blue);color:white;box-shadow:none;min-height:36px;margin-bottom:9px;flex:none}
+#comparePair:hover{background:#183cae}
+#pairScreens{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pairScreens .shot{aspect-ratio:1.52;padding:4%}
+#pairScreens.phones .shot{aspect-ratio:auto;height:clamp(300px,49vh,565px);padding:18px}
+#pairScreens .caption strong{font-size:19px}
+#pairScreens .caption button:first-child{display:block}
+#pairScreens .entry p{color:#474b53;font-size:15px;word-break:keep-all;text-wrap:pretty}
+.more-title{display:flex;align-items:center;justify-content:space-between;margin:34px 0 17px;padding-top:20px;border-top:1px solid var(--line)}
+.more-title .density{padding-left:0}
+.more-title .density::before{display:none}
+.more-title span{font-size:15px;color:var(--sub);font-weight:500;margin-left:4px}
 .site{display:grid;grid-template-columns:minmax(135px,1fr) minmax(145px,1.4fr) auto auto;gap:24px;align-items:center;padding:16px 4px;border-top:1px solid var(--line)}
 .tiles:not(:empty)+.site{margin-top:32px}
 .site>a{display:grid;text-decoration:none;overflow-wrap:anywhere}
@@ -120,8 +138,6 @@ h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .related-heading p{margin:0;color:var(--sub);word-break:keep-all}
 .related-heading .plain{color:var(--blue);flex:none}
 @media (max-width:860px){
-  .mission{align-items:flex-start;flex-direction:column;gap:11px;margin-top:12px;padding:15px 16px}
-  .mission-steps{flex-wrap:wrap;row-gap:4px}
   #library .toolbar:has(#moreSources button){flex-wrap:wrap;gap:0 10px;padding-block:14px}
   #moreSources{order:3;flex-basis:100%}
   #moreSources button{min-height:35px}
@@ -131,6 +147,7 @@ h1{font-weight:705;font-size:26px;letter-spacing:-.045em;line-height:1.18}
 .empty svg{width:40px;height:40px}
 footer{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12px}
 footer a{display:inline-flex;align-items:center;min-height:26px}
+#library:not(:has([data-archive])) footer{display:none}
 /* The comparison and detail views use the image bounds for saved positions. */
 .comparing main{margin-left:0}
 .comparing #rail{display:none}
@@ -138,6 +155,9 @@ footer a{display:inline-flex;align-items:center;min-height:26px}
 #desk .toolbar{min-height:82px}
 #deskTools{justify-content:space-between;gap:14px;color:var(--sub);font-size:14px;margin:0 0 12px}
 #deskTools .actions{gap:24px}
+#detailZoom{color:var(--blue);font-size:14px;min-width:65px;padding-inline:10px;background:var(--tint)}
+#detailZoom:hover{background:#dee7ff}
+#deskTitle:focus{outline:none}
 .zoom{gap:10px}
 .zoom input{width:120px;cursor:pointer}
 .zoom output{min-width:42px;font-variant-numeric:tabular-nums}
@@ -156,7 +176,7 @@ footer a{display:inline-flex;align-items:center;min-height:26px}
 .bookmark>a{font-size:23px;font-weight:620}
 .bookmark p{font-size:14px;color:var(--sub);max-width:320px}
 .zoom-frame,#surface{display:grid;place-content:center;grid-template-columns:max-content;min-width:100%;min-height:100%;width:max-content;height:max-content;padding:11px}
-.zoomed .zoom-frame:has(.marker),#surface.magnified:has(.marker){padding:var(--edges,11px)}
+.zoomed:not(.focused) .zoom-frame:has(.marker),#surface.magnified:has(.marker){padding:var(--edges,11px)}
 .picture{display:block;position:relative;cursor:zoom-in;box-shadow:0 0 0 1px #151f3212,0 3px 16px #141d3012;
   --fit:min(calc(100cqw - 22px), calc((100cqh - 22px) * var(--ratio,1)));
   width:calc(var(--fit) * var(--zoom,1));aspect-ratio:var(--ratio,1)}
@@ -310,6 +330,19 @@ dialog::backdrop{background:#11142594}
   .density{padding-left:6px;gap:0}
   .density button{width:30px}
   .tiles{gap:24px 13px}
+  .example-bar{margin-bottom:14px;gap:14px}
+  .examples-nav{gap:18px;scrollbar-width:none}
+  .examples-nav button{min-height:43px;font-size:14px}
+  #comparePair{font-size:13px;padding:0 11px;min-height:35px;margin-bottom:7px}
+  #pairScreens .shot{padding:4%;border-radius:8px}
+  #pairScreens.phones .shot{height:clamp(246px,min(88vw,45vh),399px);padding:9px}
+  #pairScreens .caption{align-items:center}
+  #pairScreens .caption strong{font-size:16px}
+  #pairScreens .caption .pick{font-size:0;padding:0;width:33px;gap:0}
+  #pairScreens .caption .pick svg{width:19px;height:19px}
+  #pairScreens .entry p{font-size:13.5px;line-height:1.45}
+  .example-bar h2,.more-title h2{font-size:17px}
+  .more-title{margin:23px 0 12px;padding-top:13px}
   .tiles.phones:not(.large){grid-template-columns:repeat(2,minmax(0,1fr))}
   .caption{margin-top:6px;gap:4px}
   .caption strong,.caption span{overflow:hidden;display:block;white-space:nowrap;text-overflow:ellipsis;margin:0}
@@ -321,6 +354,10 @@ dialog::backdrop{background:#11142594}
   #desk .toolbar{min-height:64px}
   #deskTools{gap:5px}
   #deskTools .actions{gap:12px}
+  #deskTools:has(#detailZoom:not([hidden])) .actions{gap:clamp(5px,2vw,12px)}
+  #detailZoom{padding-inline:7px;min-width:52px}
+  #deskTools:has(#detailZoom:not([hidden])) .zoom{min-width:0}
+  .zoom input{min-width:40px}
   #stack{display:inline-flex}
   .zoom{gap:5px}
   .zoom input{width:clamp(52px,21vw,105px)}
@@ -347,6 +384,15 @@ dialog::backdrop{background:#11142594}
   #comparison textarea{font-size:14px;padding:9px;height:116px}
   .stacked .column-top,.column:only-child .column-top{display:flex;gap:8px}
   .stacked textarea,.column:only-child textarea{height:80px!important}
+  /* A phone can show two full-width details at once. Cropping the viewport
+     keeps the native image coordinates intact for marks and panning. */
+  #comparison.focused{grid-template-columns:minmax(0,1fr);row-gap:16px}
+  #comparison.focused .column-top{display:flex;gap:8px;margin:0 0 2px}
+  #comparison.focused .column-top strong span{display:inline;margin-left:6px}
+  #comparison.focused .pane{height:clamp(130px,42vw,255px)}
+  #comparison.focused .picture{width:calc((100cqw - 22px) * 100 / var(--span,100))}
+  #comparison.focused textarea{height:60px!important}
+  #deskTools:has(#detailZoom[aria-pressed=true]) :is(.zoom,#stack){display:none}
 }
 @media(max-width:590px){
   .tiles:not(.phones){grid-template-columns:minmax(0,1fr)}
@@ -375,6 +421,11 @@ dialog::backdrop{background:#11142594}
   #tools .square{width:29px}
   #desk .actions .btn{font-size:13px;padding:0 10px}
   #desk .actions .btn svg{display:none}
+  #desk #write{gap:5px}
+  #library .toolbar{gap:5px}
+  #library .title h1{font-size:19px}
+  #total{font-size:13px}
+  #deskTools .plain{font-size:13px}
   .site .plain{font-size:12px}
   .site .pick{padding:0 2px}
   .site{gap:6px}
@@ -390,6 +441,13 @@ dialog::backdrop{background:#11142594}
   #deskTools button{font-size:13px}
   .filters button{padding-inline:6px}
   .title h1{font-size:19px}
+  #library .toolbar{min-height:62px}
+  #deskTools .plain{font-size:12px}
+  #deskTools:has(#detailZoom:not([hidden])) .zoom input{width:15vw}
+  .options{font-size:12px}
+  .options button{font-size:12px}
+  #pairScreens .caption strong{font-size:14px}
+  #pairScreens .entry p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.shot img{transition:none}}
 /* Comparison names can be long, particularly when based on a pair of products. */

@@ -92,7 +92,7 @@ window.gestaltCases = [
     en: "Today’s tasks",
     tags: ["start","feedback"],
     platform: "mobile",
-    keywords: "헤드스페이스 온보딩 할일 체크리스트 습관 진행률 onboarding checklist tasks",
+    keywords: "헤드스페이스 온보딩 할일 목록 체크리스트 습관 진행률 onboarding checklist tasks list",
     observeKo: "오늘의 첫 활동에는 그림과 재생 버튼을 주고, 이어서 할 일은 소요 시간과 함께 줄로 정리했다.",
     observeEn: "The first activity has artwork and a play control. Later tasks appear as rows with durations.",
     url: "https://ui-patterns.com/patterns/OnboardingChecklist#screenshot-19473",
@@ -106,7 +106,7 @@ window.gestaltCases = [
     en: "Setup checklist",
     tags: ["start","feedback"],
     platform: "mobile",
-    keywords: "스트라바 온보딩 할일 체크리스트 진행률 onboarding checklist tasks progress",
+    keywords: "스트라바 온보딩 할일 목록 체크리스트 진행률 onboarding checklist tasks list progress",
     observeKo: "완료한 개수를 목록 위에 적고 각 행에는 다음에 할 동작과 이유를 한 줄씩 적었다.",
     observeEn: "The checklist shows a completion count, with an action and a short reason on each row.",
     url: "https://ui-patterns.com/patterns/OnboardingChecklist#screenshot-19416",
@@ -135,8 +135,8 @@ window.gestaltCases = [
     tags: ["browse"],
     platform: "web",
     keywords: "미로 갤러리 추천 검색 탐색 search gallery",
-    observeKo: "검색창 아래의 인기 검색어와 추천 결과가 이어져, 직접 입력하지 않아도 예시를 살펴볼 수 있다.",
-    observeEn: "Popular queries below the search box lead into a row of featured templates.",
+    observeKo: "검색창 아래에 분야별 템플릿 수를 표시하고, 그 아래에 커뮤니티에서 고른 예시를 보여 준다.",
+    observeEn: "Each category below the search box shows its template count. Featured community examples follow.",
     url: "https://ui-patterns.com/patterns/TemplateGallery#screenshot-19207",
     original: "https://ui-patterns.com/uploads/image/file/4351/full_miro-template-gallery.webp"
   },
@@ -304,7 +304,7 @@ window.gestaltCases = [
     platform: "web",
     keywords: "구글 예약 달력 일정 날짜 시간 캘린더 booking calendar date",
     observeKo: "세 달을 가로로 펼쳐 선택한 기간을 색으로 잇고, 오른쪽에 시작일과 종료일을 숫자로 표시했다.",
-    observeEn: "A highlighted range spans three months with exact start and end dates on the right.",
+    observeEn: "Three months sit side by side. The selected range is highlighted, with exact start and end dates on the right.",
     url: "https://ui-patterns.com/patterns/CalendarPicker#screenshot-1498",
     original: "https://ui-patterns.com/uploads/image/file/1225/full_2179.webp"
   },
@@ -316,7 +316,7 @@ window.gestaltCases = [
     en: "Flight dates",
     tags: ["dates","browse"],
     platform: "web",
-    keywords: "모몬도 예약 예매 달력 일정 항공권 날짜 시간 캘린더 booking calendar date",
+    keywords: "모몬도 예약 예매 달력 일정 항공권 날짜 기간 시간 캘린더 booking calendar date range",
     observeKo: "출발일과 귀국일을 위아래로 놓고, 사용 중인 입력란 바로 아래에 한 달을 펼쳤다.",
     observeEn: "The departure and return fields stack above a single month attached to the active field.",
     url: "https://ui-patterns.com/patterns/CalendarPicker#screenshot-1495",
@@ -421,3 +421,65 @@ window.gestaltCases = [
     original: "https://ui-patterns.com/uploads/image/file/4410/web_mailchimp-home-checklist.webp"
   }
 ].map(item => ({ ...item, image: "reference-cases/" + item.id + ".webp" }));
+
+// Each pair looks at one design choice. The two captions describe the archived
+// images. Focus is [x, y] in percentages. Span is the percentage of the original
+// width needed to see the control in a narrow pane. Neither is a user mark.
+window.gestaltPairs = [
+  {
+    ko: "템플릿 검색", en: "Template search", zoom: 225,
+    screens: [
+      { id: "canva-templates", focus: [23, 59], span: 44, ko: "용도별로 완성 예시를 작게 보여 줍니다.", en: "A thumbnail shows what each format looks like." },
+      { id: "miro-templates", focus: [17, 45], span: 32, ko: "분야 이름 옆에 템플릿 개수를 보여 줍니다.", en: "A count shows how many templates each category has." }
+    ]
+  },
+  {
+    ko: "알림 권한", en: "Notifications", zoom: 175,
+    screens: [
+      { id: "strava-alerts", focus: [50, 91], span: 100, ko: "권한 설정으로 가는 버튼 하나를 둡니다.", en: "One button leads to permission settings." },
+      { id: "headspace-alerts", focus: [50, 89], span: 100, ko: "허용 버튼 아래에 ‘나중에’를 둡니다.", en: "“Not right now” sits below the opt-in button." }
+    ]
+  },
+  {
+    ko: "회원가입", en: "Sign-up", zoom: 175,
+    screens: [
+      { id: "canva-login", focus: [25, 35], span: 55, ko: "가입 방법을 같은 폭의 버튼으로 나열합니다.", en: "Equal-width buttons list the ways to sign up." },
+      { id: "mailchimp-join", focus: [50, 28], span: 94, ko: "이메일 입력란과 Google 가입을 두 열로 나눕니다.", en: "Email fields and Google sign-up sit in separate columns." }
+    ]
+  },
+  {
+    ko: "날짜 선택", en: "Date ranges", zoom: 175,
+    screens: [
+      { id: "google-dates", focus: [37, 58], span: 71, ko: "세 달을 펼치고 선택한 기간을 색으로 잇습니다.", en: "A highlight connects the dates in a three-month view." },
+      { id: "momondo-date", focus: [54, 38], span: 77, ko: "날짜 입력란 바로 아래에 한 달을 펼칩니다.", en: "A single month opens beneath the active date field." }
+    ]
+  },
+  {
+    ko: "미리보기", en: "Previews", zoom: 200,
+    screens: [
+      { id: "live-preview", focus: [83, 43], span: 34, ko: "입력한 팀 이름이 오른쪽 사이드바에 보입니다.", en: "The sidebar previews the team name entered on the left." },
+      { id: "figma-start", focus: [76, 45], span: 46, ko: "선택한 시작 방식의 예시가 오른쪽에 보입니다.", en: "The right pane illustrates the selected starting option." }
+    ]
+  },
+  {
+    ko: "인라인 편집", en: "Inline editing", zoom: 200,
+    screens: [
+      { id: "docs-edit", focus: [56, 44], span: 50, ko: "선택한 문장 위에 편집 메뉴를 띄웁니다.", en: "An edit menu opens over the selected text." },
+      { id: "inplace-editor", focus: [32, 36], span: 67, ko: "제목이 있던 자리에 입력란을 엽니다.", en: "The title itself becomes an editable field." }
+    ]
+  },
+  {
+    ko: "필터 배치", en: "Filters", zoom: 200,
+    screens: [
+      { id: "live-filter", focus: [15, 37], span: 37, ko: "결과 왼쪽에 필터를 세로로 모읍니다.", en: "Filters run down the left of the results." },
+      { id: "table-filter-controls", focus: [36, 15], span: 73, ko: "결과 위 한 줄에 필터를 모읍니다.", en: "A single row of filters sits above the results." }
+    ]
+  },
+  {
+    ko: "할 일 목록", en: "Task lists", zoom: 175,
+    screens: [
+      { id: "headspace-today", focus: [50, 38], span: 100, ko: "첫 활동에 그림과 재생 버튼을 붙입니다.", en: "An illustration and play button highlight the first activity." },
+      { id: "strava-tasks", focus: [50, 54], span: 100, ko: "목록 위에 완료한 개수를 표시합니다.", en: "A count above the list tracks completed tasks." }
+    ]
+  }
+];

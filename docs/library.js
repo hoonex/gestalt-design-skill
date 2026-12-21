@@ -38,7 +38,7 @@ window.gestaltLibrary = (() => {
   const filler = new Set(['화면','페이지','앱','작업','방법','사용자','선택','선택한','만들기','디자인','ui','ux','app','screen','page','design','the','and','with','for','a','to','of','in','on']);
   const forms = { '빈 상태':'빈상태',
     '빈 목록':'빈목록', '빈 화면':'빈화면', '실행 취소':'실행취소', '자동 완성':'자동완성', '체크 리스트':'체크리스트',
-    '회원 가입':'회원가입', '디자인 시스템':'디자인시스템', '첫 사용':'온보딩', '시작 안내':'시작안내', '데스크탑':'데스크톱' };
+    '회원 가입':'회원가입', '할 일':'할일', '디자인 시스템':'디자인시스템', '첫 사용':'온보딩', '시작 안내':'시작안내', '데스크탑':'데스크톱' };
   // A task phrase often contains context words that are useful to a person but
   // too broad for a screenshot lookup. Keep the phrase in the UI while using
   // the interaction terms that distinguish the matching examples.

@@ -1,23 +1,25 @@
 # Gestalt
 
-[Open the reference desk](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [Design skill](skills/gestalt-design/SKILL.md)
+[Compare UI references](https://hoonex.github.io/gestalt-design-skill/) · [한국어 안내](i18n/ko/README.md) · [Design skill](skills/gestalt-design/SKILL.md)
 
-Gestalt is a reference desk for design work. Find UI screenshots for the screen you are building, compare them, mark the details you want to use and pass a short brief to a coding agent. The desk works on its own. The optional `$gestalt-design` skill reads the brief in your project.
+Gestalt lets you compare how two products handle the same feature and choose the details to use in your own design. Pick a feature, open both screens and mark what you want to keep. You can export the selected screens and notes as a brief. The optional `$gestalt-design` skill can use that brief in your project.
 
 ## Try a comparison
 
-- [Canva and Miro](https://hoonex.github.io/gestalt-design-skill/#compare=canva-templates,miro-templates) put different starting points below a template search box.
+- [Canva and Miro](https://hoonex.github.io/gestalt-design-skill/#compare=canva-templates,miro-templates) show thumbnails and template counts, respectively, below the search box.
 - [Strava and Headspace](https://hoonex.github.io/gestalt-design-skill/#compare=strava-alerts,headspace-alerts) ask about notifications on a phone.
 - [Google and Momondo](https://hoonex.github.io/gestalt-design-skill/#compare=google-dates,momondo-date) show different amounts of context around a date.
 
 The 30 archived screenshots come from [UI-Patterns](https://ui-patterns.com/patterns). Each has an original link, an observation and a related screen. The separate [directory of 60 sites](skills/gestalt-design/references/reference-directory.md) helps you find more material. Search is local. A site link is a bookmark until you add a screenshot.
 
-## Use the desk
+## Compare and select
 
-1. Search by product or task. Open a screenshot to see a related comparison, or use **Compare** under any number of screens. Add your own with **Add screen**, drag and drop, or paste.
-2. Zoom the comparison together. Open a screen and click a detail to mark it. Long captures open at a readable width and scroll vertically. With the keyboard, focus the image, press Enter and move the mark with the arrow keys. Hold Shift to move one display pixel at a time.
-3. Add a note for the marked spot. Use **Add spot** to describe a second detail on the same screen. Select a number below either screenshot to switch notes. Uncheck **Include in brief** to leave that screen and all its notes out of the brief.
-4. Open **Working brief**. Describe the task, preview the checked references and copy the text or save Markdown. You can also start here and search with the task description.
+1. Pick one of eight features and choose **Compare both**. To build your own comparison, search for an app or task and use **Add** below each screen. You can also paste or drop screenshots, or use **Add screen**. When **My library** shows exactly two screenshots, you can open both together.
+2. For a featured pair, **Focus** zooms in on the corresponding controls. On a phone the details stack so both get the full width. **Fit** restores both screens. This changes the view without adding marks.
+3. Open a screen, mark a spot and write a note. Use **Add spot** for a second detail. Select a number below the screenshot to switch notes. Long screenshots scroll vertically. To mark with the keyboard, focus the image, press Enter and move with the arrow keys. Hold Shift to move one display pixel at a time.
+4. Uncheck **Include in export** to keep a screen and its notes private to the comparison. **Export** opens a preview of the selected references. Describe your task, then copy the brief or save Markdown. From an empty comparison, **Working brief** lets you search using a task description.
+
+If you already have other screens selected, **New pair** previews the two examples separately. Return to the list without editing to resume the original comparison. Editing or saving the pair creates a separate comparison.
 
 ### Find a specific example
 

@@ -7,7 +7,7 @@ let browser;
 before(async () => { browser = await launchBrowser(); });
 after(async () => { await browser?.close(); });
 
-async function desk(t, width = 1280, height = 800, hash = '') {
+async function desk(t, width = 1280, height = 800, hash = '', captures) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: true });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
@@ -15,6 +15,7 @@ async function desk(t, width = 1280, height = 800, hash = '') {
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', req => {
     if (/^https?:/.test(req.url())) errors.push('Unexpected outbound request ' + req.url());
+    if (req.url().endsWith('.webp')) captures?.add(req.url().split('/').pop());
   });
   t.after(async () => {
     await context.close();
@@ -35,10 +36,193 @@ async function ready(page) {
 const text = (p, selector) => p.locator(selector).textContent();
 const choose = (p, id) => p.click(`#board [data-id="${id}"] .pick`);
 const count = (p, selector) => p.locator(selector).count();
+const screenIds = (p, selector) => p.locator(selector).evaluateAll(rows => rows.map(r => r.dataset.id));
+
+test('the first view compares a feature without duplicating or inventing search matches', async t => {
+  const p = await desk(t);
+  assert.equal(await text(p, '#heading'), 'UI 레퍼런스 비교');
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['canva-templates', 'miro-templates']);
+  assert.match(await text(p, '#pairScreens [data-id=miro-templates] p'), /개수/);
+  await p.focus('[data-example=canva-templates]');
+  await p.keyboard.press('ArrowRight');
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['strava-alerts', 'headspace-alerts']);
+  assert.equal(await p.getAttribute(':focus', 'data-example'), 'strava-alerts');
+  const ids = await screenIds(p, '#board .entry');
+  assert.equal(ids.length, 30);
+  assert.equal(new Set(ids).size, 30);
+  assert.equal(await text(p, '#count'), '0');
+  await p.click('[data-filter=web]');
+  assert.equal(await count(p, '#board .shot'), 23);
+  assert.equal(await count(p, '[data-example=strava-alerts]'), 0);
+  await p.fill('#query', 'Canva');
+  assert.equal(await count(p, '#comparePair'), 0);
+  assert.ok((await screenIds(p, '#board .entry')).every(id => id.startsWith('canva-')));
+  await p.fill('#query', '템플릿 검색');
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['canva-templates', 'miro-templates']);
+  await p.click('#comparePair');
+  assert.deepEqual(await screenIds(p, '#comparison .column'), ['canva-templates', 'miro-templates']);
+  await p.keyboard.press('Escape');
+  assert.equal(await p.getAttribute(':focus', 'id'), 'comparePair');
+  assert.equal(await p.inputValue('#query'), '템플릿 검색');
+  assert.equal(await p.getAttribute('[data-filter=web]', 'aria-pressed'), 'true');
+});
+
+test('each bilingual feature search opens exactly its two stated examples and focuses the actual controls', async t => {
+  const p = await desk(t, 933, 620);
+  const pairs = await p.evaluate(() => window.gestaltPairs);
+  assert.ok(pairs.length >= 8);
+  for (const {ko, en, screens} of pairs) {
+    const ids = screens.map(item => item.id);
+    assert.equal(new Set(ids).size, 2);
+    for (const q of [ko, en]) {
+      await p.fill('#query', q);
+      assert.deepEqual(await screenIds(p, '#pairScreens article'), ids, q);
+    }
+    await p.click('#comparePair');
+    await p.click('#detailZoom');
+    await settle(p);
+    for (const {id, focus:[x,y]} of screens) {
+      const col = p.locator(`.column[data-id="${id}"]`);
+      const box = await col.locator('img').boundingBox();
+      const view = await col.locator('.pane').boundingBox();
+      const dx = box.x + x * box.width / 100 - view.x;
+      const dy = box.y + y * box.height / 100 - view.y;
+      assert.ok(dx > 0 && dx < view.width && dy > 0 && dy < view.height, id);
+    }
+    assert.equal(await count(p, '.marker'), 0);
+    await p.click('#back');
+  }
+});
+
+test('a pair from My library retains local names and never offers a public link', async t => {
+  const p = await desk(t, 360, 740);
+  await p.tap('#add');
+  await p.setInputFiles('#file', ['docs/reference-cases/google-dates.webp', 'docs/reference-cases/headspace-time.webp']);
+  await p.tap('#saveImport');
+  await p.waitForSelector('#pairScreens img[src^="blob:"]');
+  const ids = await screenIds(p, '#pairScreens article');
+  assert.equal(ids.length, 2);
+  assert.ok(ids.every(id => id.startsWith('user-')));
+  await p.tap('#comparePair');
+  assert.deepEqual(await screenIds(p, '.column'), ids);
+  assert.equal(await p.isVisible('#detailZoom'), false);
+  await p.fill(`[data-note="${ids[1]}"]`, '공유하지 않을 메모');
+  await p.tap('#manage');
+  assert.equal(await p.isVisible('#copyPair'), false);
+  await p.tap('#workspaces .close');
+  await p.uncheck(`[data-included="${ids[1]}"]`);
+  await p.tap('#write');
+  const output = await p.inputValue('#requestOutput');
+  assert.match(output, /google-dates\.webp/);
+  assert.doesNotMatch(output, /headspace-time|공유하지|file:|blob:|data:/);
+});
+
+test('opening a different pair isolates existing selections and only saves a new comparison after an edit', async t => {
+  const p = await desk(t);
+  await choose(p, 'live-preview');
+  await p.click('#compare');
+  await p.fill('[data-note=live-preview]', '사내 자료');
+  await p.click('#write');
+  await p.fill('#brief', '작업 중인 요청');
+  await p.keyboard.press('Escape');
+  await p.click('#back');
+  const original = await p.evaluate(() => localStorage.getItem('gestalt.desk.v1'));
+  assert.equal(await text(p, '#comparePair'), '따로 비교');
+  await p.click('#comparePair');
+  await p.click('#detailZoom');
+  await p.click('#write');
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /사내|작업 중인|Slack|표시 위치/);
+  await p.keyboard.press('Escape');
+  await p.click('#back');
+  assert.equal(await p.evaluate(() => window.gestaltWorkspaces.boards().length), 1);
+  assert.deepEqual(await screenIds(p, '#board .entry.selected'), ['live-preview']);
+  await p.click('#comparePair');
+  await p.fill('[data-note=canva-templates]', '새 카테고리');
+  await p.uncheck('[data-included=miro-templates]');
+  assert.equal(await text(p, '#exportCount'), '1');
+  await p.click('#back');
+  await p.click('#comparePair');
+  assert.equal(await p.isChecked('[data-included=miro-templates]'), false);
+  await p.click('#write');
+  assert.match(await p.inputValue('#requestOutput'), /새 카테고리/);
+  assert.doesNotMatch(await p.inputValue('#requestOutput'), /Miro|사내|작업 중인/);
+  await p.keyboard.press('Escape');
+  assert.equal(await p.evaluate(() => window.gestaltWorkspaces.boards().length), 2);
+  assert.equal(await p.evaluate(() => localStorage.getItem('gestalt.desk.v1')), original);
+  await p.click('#manage');
+  await p.click('[data-open-board="gestalt.desk.v1"]');
+  assert.equal(await p.inputValue('[data-note=live-preview]'), '사내 자료');
+});
+
+test('phone details show both controls, and only deliberate marks appear in a saved comparison', async t => {
+  const p = await desk(t, 390, 844);
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['strava-alerts', 'headspace-alerts']);
+  await p.tap('.shot[data-view=headspace-alerts]');
+  assert.ok(await p.isVisible('#viewer [data-pair=strava-alerts]'));
+  await p.tap('#viewer .close');
+  await p.tap('#comparePair');
+  await p.tap('#detailZoom');
+  const panes = p.locator('.pane');
+  const a = await panes.first().boundingBox(), b = await panes.last().boundingBox();
+  assert.equal(a.x, b.x);
+  assert.ok(a.width > 335 && b.y > a.y + a.height && b.y + b.height < 844);
+  assert.equal(await count(p, '.marker'), 0);
+  await p.tap('.options [data-view=strava-alerts]');
+  assert.ok(await p.isVisible('#surface.magnified'));
+  const r = await p.locator('.stage').boundingBox();
+  await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height * .68);
+  await p.fill('#viewer textarea', '권한을 설정하는 버튼');
+  await p.tap('#viewer .close');
+  await p.waitForSelector('.column .marker');
+  const position = () => p.locator('.column .marker').getAttribute('style');
+  const mark = await position();
+  await p.tap('#detailZoom');
+  assert.equal(await text(p, '#amount'), '100%');
+  assert.ok((await panes.first().boundingBox()).x < (await panes.last().boundingBox()).x);
+  await p.tap('#detailZoom');
+  await p.setViewportSize({width:1024, height:768});
+  await settle(p);
+  assert.equal(await position(), mark);
+  await p.reload();
+  await ready(p);
+  await p.click('#compare');
+  assert.equal(await count(p, '.column .marker'), 1);
+  assert.equal(await position(), mark);
+  assert.equal(await p.inputValue('[data-note=strava-alerts]'), '권한을 설정하는 버튼');
+  assert.equal(await p.inputValue('[data-note=headspace-alerts]'), '');
+});
+
+test('returning from a preview restores a shared, unsaved comparison even on a narrow English screen', async t => {
+  const p = await desk(t, 320, 620, '#compare=docs-edit,inplace-editor');
+  await p.tap('#back');
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['docs-edit', 'inplace-editor']);
+  await p.tap('#menu');
+  await p.tap('#language');
+  await p.focus('[data-example][aria-pressed=true]');
+  await p.keyboard.press('End');
+  await p.tap('#comparePair');
+  await p.tap('#back');
+  const selected = await p.locator('[data-example][aria-pressed=true]').boundingBox();
+  const strip = await p.locator('.examples-nav').boundingBox();
+  assert.ok(selected.x >= strip.x - 1 && selected.x + selected.width <= strip.x + strip.width + 1);
+  await p.tap('#compare');
+  assert.deepEqual(await screenIds(p, '.column'), ['docs-edit', 'inplace-editor']);
+  assert.equal(await p.evaluate(() => window.gestaltWorkspaces.unsaved), true);
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 320);
+  assert.equal(await p.evaluate(() => window.gestaltWorkspaces.boards().length), 1);
+  await p.fill('[data-note=docs-edit]', '원문 유지');
+  await p.reload();
+  await ready(p);
+  assert.deepEqual(await screenIds(p, '#pairScreens article'), ['docs-edit', 'inplace-editor']);
+  await p.tap('#comparePair');
+  assert.equal(await p.inputValue('[data-note=docs-edit]'), '원문 유지');
+});
 
 test('screens load locally, point to specific captures and offer a different related case', async t => {
   const p = await desk(t);
   const entries = await p.evaluate(async () => {
+    // Also verify offscreen files which normal browsing only requests on scroll.
+    for (const img of document.images) img.loading = 'eager';
     await Promise.all([...document.images].map(img => img.decode()));
     return window.gestaltCases;
   });
@@ -65,7 +249,8 @@ test('screens load locally, point to specific captures and offer a different rel
 
 test('a Korean brief searches screens and routes the 60 sites to relevant pages', async t => {
   const p = await desk(t);
-  await p.click('#openBrief');
+  await p.click('#compare');
+  await p.click('#write');
   await p.fill('#brief', '두 날짜의 예약 시간을 비교하고 싶어.');
   await p.click('#find');
   assert.equal(await count(p, '.shot'), 3);
@@ -257,7 +442,10 @@ test('pasted files can be annotated and never trigger network requests', async t
 });
 
 test('a shared pair opens side by side and keeps the mobile mark visible when zoomed', async t => {
-  const p = await desk(t, 390, 844, '#compare=strava-alerts,headspace-alerts');
+  const files = new Set();
+  const p = await desk(t, 390, 844, '#compare=strava-alerts,headspace-alerts', files);
+  await p.locator('.column img').evaluateAll(images => Promise.all(images.map(i => i.decode())));
+  assert.deepEqual([...files].sort(), ['headspace-alerts.webp','strava-alerts.webp']);
   const columns = p.locator('.column');
   assert.equal(await columns.count(), 2);
   assert.ok((await columns.first().boundingBox()).x < (await columns.last().boundingBox()).x);

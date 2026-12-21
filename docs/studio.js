@@ -33,6 +33,15 @@
   let en = prefs.en === true;
   let section = 'all', platform = 'all', large = prefs.large === true;
   let browsing = true, returnY = 0, screenSearch, phoneTiles = false;
+  const pairs = [...(window.gestaltPairs || [])];
+  // Start with two legible phone screens on a narrow display. Once a person
+  // has picked a feature, keep it in view through rotation and zoom.
+  if (matchMedia('(max-width: 590px)').matches) {
+    pairs.sort((a,b) => Number(lib.get(b.screens[0].id).platform === 'mobile') -
+      Number(lib.get(a.screens[0].id).platform === 'mobile'));
+  }
+  let preferredPair, preferredQuery, visiblePair, previewOrigin;
+  const density = document.querySelector('.density');
   const expandedSources = new Set();
   let widePhone = prefs.widePhone !== false, workName = '';
   const t = (ko, english) => en ? english : ko;
@@ -78,13 +87,17 @@
     for (const [index, pair] of unavailable[field]) rows.splice(index, 0, pair);
     return rows;
   }
-  function save() {
-    const result = store.save({
+  function draft() {
+    return {
       name: workName,
       chosen: withUnavailable('chosen', [...chosen]),
       notes: withUnavailable('notes', notes.entries()),
       ...Object.fromEntries(fields.map(id => [id, $(id).value]))
-    }, (workName || defaultTitle()) + t(' (다른 탭 복사본)', ' (tab copy)'));
+    };
+  }
+  function save() {
+    previewOrigin = undefined;
+    const result = store.save(draft(), (workName || defaultTitle()) + t(' (다른 탭 복사본)', ' (tab copy)'));
     if (result.forked) {
       workName = result.name;
       workTitle();
@@ -113,6 +126,7 @@
     store.setSettings({ en, large, widePhone });
   }
   function restoreDraft(data) {
+    previewOrigin = undefined;
     dismissNotice();
     chosen.clear();
     notes.clear();
@@ -137,7 +151,7 @@
   }
   function translate() {
     document.documentElement.lang = en ? 'en' : 'ko';
-    document.title = t('Gestalt — 작업용 UI 레퍼런스 데스크', 'Gestalt — UI reference desk');
+    document.title = t('Gestalt — UI 레퍼런스 비교', 'Gestalt — Compare UI references');
     for (const [attribute, data] of [['textContent', 'en'], ['placeholder', 'placeholder'], ['aria-label', 'label']]) {
       all('[data-' + data + ']').forEach(el => {
         const attr = attribute === 'aria-label';
@@ -160,14 +174,26 @@
   function sync() {
     $('count').textContent = chosen.size;
     $('compare').classList.toggle('filled', !!chosen.size);
+    if (browsing && $('comparePair')) {
+      const separate = needsSeparatePair();
+      const button = $('comparePair');
+      const names = visiblePair.screens.map(s => lib.get(s.id)?.name).join(' · ');
+      const action = separate ? t('따로 비교', 'New pair') : t('두 화면 비교', 'Compare both');
+      button.textContent = action;
+      button.setAttribute('aria-label', names + ' ' + action);
+      button.title = separate ? t('현재 비교함을 그대로 두고 두 화면만 엽니다.', 'Open just these two screens and keep your current comparison.') : names;
+      revealExample();
+    }
     all('[data-pick]').forEach(button => {
       const item = lib.get(button.dataset.pick);
       if (!item) return;
       const on = chosen.has(item.id);
-      const action = on ? t('담김', 'Added') : t('비교', 'Compare');
+      const name = pickLabel(item, on);
+      if (button.getAttribute('aria-label') === name) return;
+      const action = on ? t('담김', 'Added') : t('담기', 'Add');
       button.setAttribute('aria-pressed', String(on));
-      button.setAttribute('aria-label', pickLabel(item, on));
-      button.title = pickLabel(item, on);
+      button.setAttribute('aria-label', name);
+      button.title = name;
       button.innerHTML = icon(on ? 'check' : 'plus') + (button.classList.contains('wide')
         ? (on ? t('비교함에서 빼기', 'Remove from comparison') : t('비교함에 담기', 'Add to comparison'))
         : action);
@@ -215,9 +241,9 @@
         ${glyph ? icon(glyph) : ''}${name}<small>${count}</small></button>`;
     };
     const items = lib.screens;
-    $('collections').innerHTML = nav('all', t('레퍼런스 화면', 'Reference screens'), items.length, 'large') +
-      nav('mine', t('내 자료', 'My library'), items.filter(i => i.custom).length, 'folder') +
-      nav('sources', t('출처 사이트', 'Source sites'), lib.entries.length, 'link');
+    $('collections').innerHTML = nav('all', t('전체 화면', 'All screens'), items.length, 'large') +
+      nav('mine', t('내 자료', 'My library'), items.filter(i => i.custom).length, 'folder');
+    $('sources').innerHTML = nav('sources', t('출처 사이트', 'Source sites'), lib.entries.length, 'link');
     $('topics').innerHTML = [
       ['browse', t('탐색과 필터', 'Search & filters')],
       ['start', t('가입과 첫 사용', 'Getting started')],
@@ -227,21 +253,80 @@
     ].map(([id, name]) => nav(id, name, items.filter(s => s.tags.includes(id)).length)).join('');
   }
 
-  function tile(item) {
+  function tile(item, caption = '') {
     const sub = item.custom ? (item.url ? new URL(item.url).hostname : t('내 이미지', 'My image')) : label(item);
-    return `<article class="entry" data-id="${esc(item.id)}">
+    return `<article class="entry" data-id="${esc(item.id)}"${item.custom ? '' : ' data-archive'}>
       <button class="shot" data-view="${esc(item.id)}" aria-label="${esc(title(item))} ${t('크게 보기', 'View screen')}">
-        <img alt="${esc(title(item))}" src="${esc(item.image)}" decoding="async">
+        <img alt="${esc(title(item))}" src="${esc(item.image)}"
+          ${caption && browsing ? 'fetchpriority="high" decoding="sync"' : 'loading="lazy" decoding="async"'}>
       </button>
-      <div class="caption"><button data-view="${esc(item.id)}"><strong>${esc(item.name)}</strong><span>${esc(sub)}</span></button>${pickButton(item)}</div>
+      <div class="caption"><button data-view="${esc(item.id)}"><strong>${esc(item.name)}</strong>${caption ? '' : '<span>' + esc(sub) + '</span>'}</button>${pickButton(item)}</div>
+      ${caption ? '<p>' + esc(caption) + '</p>' : ''}
     </article>`;
   }
+  function pairPreview(available) {
+    const options = available.map(pair => `<button data-example="${pair.screens[0].id}"
+      aria-controls="pairScreens" aria-pressed="${pair === visiblePair}">${esc(label(pair))}</button>`).join('');
+    const phones = visiblePair.screens.every(s => lib.get(s.id).platform === 'mobile');
+    return `<section class="examples" aria-label="${t('두 화면 비교', 'Compare two screens')}">
+      <div class="example-bar">
+        ${available.length > 1
+          ? `<div class="examples-nav" role="group" aria-label="${t('비교할 기능','Choose a feature')}">${options}</div>`
+          : `<h2>${esc(label(visiblePair))}</h2>`}
+        <button class="btn" id="comparePair"></button>
+      </div>
+      <div id="pairScreens" class="tiles${phones ? ' phones' : ''}" aria-live="polite" aria-atomic="true">
+        ${visiblePair.screens.map(s => tile(lib.get(s.id), label(s) || '')).join('')}
+      </div>
+    </section>`;
+  }
+  function needsSeparatePair() {
+    return !!unavailable.chosen.length || [...chosen.keys()].some(id => !visiblePair.screens.some(s => s.id === id));
+  }
+  function selectedPair(options) {
+    if (chosen.size !== 2) return;
+    return options.find(pair => pair.screens.every(s => chosen.has(s.id)));
+  }
+  function comparePair() {
+    const ids = visiblePair.screens.map(s => s.id);
+    if (needsSeparatePair()) {
+      // Merely looking at a second pair should never replace, merge into or
+      // duplicate an existing project. Save a new one only on an actual edit.
+      const previous = { id:store.id, unsaved:store.unsaved && draft() };
+      startPair(ids);
+      previewOrigin = previous;
+    } else {
+      if (chosen.size < 2) {
+        for (const id of ids) if (!chosen.has(id)) chosen.set(id, true);
+        sync();
+        save();
+      }
+      showCompare();
+    }
+    $('deskTitle').focus({preventScroll:true});
+  }
+  function revealExample() {
+    const active = document.querySelector('[data-example][aria-pressed=true]');
+    if (!active || !browsing) return;
+    const nav = active.parentElement;
+    const x = active.offsetLeft;
+    if (x < nav.scrollLeft || x + active.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+      nav.scrollLeft = x - (nav.clientWidth - active.offsetWidth) / 2;
+    }
+  }
+  function selectExample(button) {
+    preferredPair = pairs.find(pair => pair.screens[0].id === button.dataset.example);
+    preferredQuery = $('query').value.trim();
+    renderBoard();
+    document.querySelector('[data-example][aria-pressed=true]')?.focus({preventScroll:true});
+  }
+  window.addEventListener('resize', revealExample);
   function captureLabel(count, open) {
     return open ? t('저장 화면 접기', 'Hide screens') : t('저장 화면 ' + count + '장 보기', 'View saved screens (' + count + ')');
   }
   function captureGrid(captures) {
     const phones = captures.every(item => item.platform === 'mobile');
-    return `<div class="tiles source-results${phones ? ' phones' : ''}">${captures.map(tile).join('')}</div>`;
+    return `<div class="tiles source-results${phones ? ' phones' : ''}">${captures.map(item => tile(item)).join('')}</div>`;
   }
   function toggleCaptures(button) {
     const id = button.dataset.captures;
@@ -287,6 +372,12 @@
       directory ? previous?.section || 'all' : section, directory ? previous?.platform || 'all' : platform);
     const rows = directory ? sites : results;
     $('total').textContent = rows.length;
+    const home = section === 'all' && !query;
+    if (home) $('heading').textContent = t('UI 레퍼런스 비교', 'Compare UI references');
+    else if (section === 'all') $('heading').textContent = t('검색 결과', 'Search results');
+    $('total').dataset.unit = home
+      ? rows.every(row => row.image) ? t('장', ' screens') : t('개', ' items')
+      : '';
     $('tools').hidden = directory;
     all('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === platform)));
     const images = rows.filter(s => s.image);
@@ -299,8 +390,26 @@
       b.setAttribute('aria-pressed', String(wide === wideView));
       b.innerHTML = icon(wide ? (compact ? 'single' : 'large') : (compact ? 'large' : 'grid'));
     });
-    $('board').innerHTML = `<div class="tiles${(compact ? !wideView : wideView) ? ' large' : ''}${phoneTiles ? ' phones' : ''}">${images.map(tile).join('')}</div>` +
+    // A suggested pair is part of the filtered results. Never inject unrelated
+    // examples, hide a personal match, or repeat either screen in the grid.
+    const ids = new Set(images.map(s => s.id));
+    const available = pairs.filter(pair => pair.screens.every(s => ids.has(s.id)));
+    const exact = query && available.find(pair => [pair.ko, pair.en].some(name => name.toLowerCase() === query.toLowerCase()));
+    // On return or reload, put a saved or linked comparison back in view.
+    // An explicit tab choice and an exact search always take priority.
+    const preferred = preferredQuery === query && available.includes(preferredPair) && preferredPair;
+    visiblePair = preferred || exact || selectedPair(available) || available[0];
+    if (section === 'mine' && images.length === 2 && !links.length) {
+      visiblePair = {ko:'내 스크린샷', en:'My screenshots', screens: images.map(({id}) => ({id}))};
+    }
+    const remaining = visiblePair ? images.filter(item => !visiblePair.screens.some(s => s.id === item.id)) : images;
+    const more = visiblePair && remaining.length + links.length
+      ? `<div class="more-title"><h2>${t('다른 화면', 'More screens')} <span>${remaining.length + links.length}</span></h2></div>` : '';
+    $('board').innerHTML = (visiblePair ? pairPreview(available) : '') + more +
+      `<div class="tiles${(compact ? !wideView : wideView) ? ' large' : ''}${phoneTiles ? ' phones' : ''}">${remaining.map(item => tile(item)).join('')}</div>` +
       links.map(siteRow).join('');
+    (document.querySelector('.more-title') || $('tools')).append(density);
+    density.hidden = !remaining.length;
     if (!rows.length && query && sites.length && section === 'all' && platform === 'all') {
       $('board').innerHTML = `<div class="related-heading"><p>${t('일치하는 화면이 없습니다. 관련 사이트에서 사례를 찾아보세요.',
         'No matching screens. Try these related sites.')}</p>
@@ -348,6 +457,11 @@
     showList(0);
   }
   function showList(y) {
+    if (previewOrigin?.unsaved) {
+      store.start();
+      restoreDraft(previewOrigin.unsaved);
+    } else if (previewOrigin) restoreDraft(store.open(previewOrigin.id) || store.open(store.main));
+    const restoreFocus = !browsing && $('desk').contains(document.activeElement);
     browsing = true;
     workTitle();
     $('library').hidden = false;
@@ -356,6 +470,7 @@
     $('compare').setAttribute('aria-pressed', 'false');
     renderBoard();
     window.scrollTo(0, y);
+    if (restoreFocus) ($('comparePair') || $('compare')).focus({preventScroll:true});
   }
   function showCompare() {
     if (!browsing) { showList(returnY); return; }
@@ -425,7 +540,7 @@
   }
   function notesField(item, detail = false) {
     const {rows, active} = notes.group(item.id);
-    const example = (!detail && rows.length === 1 && observation(item)) || t('어느 부분을 참고할까요?', 'What would you use here?');
+    const example = t('참고할 부분을 메모하세요', 'Note what you would use here');
     const number = rows.length > 1 ? ' ' + (active + 1) : '';
     return `<div class="notes-wrap field note">
       <div class="note-head">${detail && rows.length === 1 ? `<strong>${t('참고할 점', 'Notes')}</strong>` : ''}${markChoices(item)}
@@ -447,6 +562,7 @@
     const detail = root === $('detail');
     root.querySelector('.notes-wrap').outerHTML = notesField(item, detail);
     const image = root.querySelector('.picture');
+    if (detailTargets.has(item.id) && comment(item.id).point) detailTargets.set(item.id, comment(item.id).point);
     updateMarkers(image, item.id);
     if (detail) updatePin();
     else root.querySelector('.options button').innerHTML = icon('pin') + (comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot'));
@@ -476,7 +592,7 @@
         `<div class="bookmark">${icon('link')}${link(item.url, item.name)}<p>${esc(item.custom ? new URL(item.url).hostname : label(item))}</p>
         <button class="btn" data-attach="${id}">${t('스크린샷 추가', 'Add screenshot')}</button></div>`}
       <div class="options"><label><input type="checkbox" data-included="${id}" ${chosen.get(item.id) ? 'checked' : ''}>
-        ${t('요청에 포함', 'Include in brief')}</label>
+        ${t('내보내기 포함', 'Include in export')}</label>
         ${item.image ? `<button class="plain" data-view="${id}">${icon('pin')}${comment(item.id).point ? t('위치 수정','Edit mark') : t('위치 표시','Mark spot')}</button>` : ''}
       </div>${notesField(item)}</article>`;
   }
@@ -575,6 +691,27 @@
       showActiveMark(target.closest('#detail,.column'));
     }
   });
+  // The comparison can align equivalent controls without writing a marker to
+  // either screen. Resolve by ID so a different order still shows the right spot.
+  let deskPair;
+  const detailTargets = new Map();
+  function detailMode(on) {
+    if (!on) detailTargets.clear();
+    else if (!detailTargets.size) for (const s of deskPair.screens) detailTargets.set(s.id, s.focus);
+    $('comparison').classList.toggle('focused', on);
+    $('detailZoom').setAttribute('aria-pressed', String(on));
+    $('detailZoom').textContent = on ? t('전체 보기', 'Fit') : t('부분 확대', 'Focus');
+    $('detailZoom').title = on ? t('두 화면 전체 보기', 'Fit both screens') :
+      t('두 화면에서 같은 기능을 하는 부분을 확대합니다.', 'Zoom in on the same feature in both screens.');
+  }
+  $('detailZoom').onclick = () => {
+    if (!deskPair) return;
+    const on = !detailTargets.size;
+    detailMode(on);
+    $('scale').value = on ? deskPair.zoom : 100;
+    updateScale();
+    all('.pane').forEach(fitPane);
+  };
   function fitPane(stage) {
     const tall = stage.querySelector('img.tall');
     if (!tall && !stage.closest('.zoomed') && !stage.querySelector('.magnified')) {
@@ -583,10 +720,11 @@
     }
     if (stage.classList.contains('stage')) {
       if (viewing && (tall || $('surface').classList.contains('magnified'))) {
-        center(stage, comment(viewing.id).point || (tall && viewerStart));
+        center(stage, comment(viewing.id).point || viewerStart);
       }
     } else if (tall || +$('scale').value > 100) {
-      center(stage, comment(stage.closest('.column').dataset.id).point);
+      const id = stage.closest('.column').dataset.id;
+      center(stage, detailTargets.get(id) || comment(id).point);
     }
   }
   function updateScale() {
@@ -601,32 +739,52 @@
   function renderCompare() {
     all('.pane').forEach(stage => paneResize.unobserve(stage));
     const rows = [...chosen.keys()].map(lib.get);
+    const nextPair = selectedPair(pairs);
+    if (deskPair !== nextPair && detailTargets.size) $('scale').value = 100;
+    deskPair = nextPair;
+    $('detailZoom').hidden = !deskPair;
+    detailMode(!!deskPair && +$('scale').value > 100 && !!detailTargets.size);
     $('deskCount').textContent = rows.length;
     $('deskTools').hidden = !rows.length;
     $('stack').hidden = rows.length < 2;
     stackLabel();
     $('scale').closest('label').hidden = !rows.some(i => i.image);
     $('hint').textContent = rows.length > 1
-      ? t('참고할 화면만 요청에 포함하세요.', 'Include just the screens you want to use.')
+      ? t('선택한 화면과 메모만 내보냅니다.', 'Only checked screens and their notes are exported.')
       : t('목록에서 다른 화면을 더 담아 비교할 수 있어요.', 'Add another screen from the library to compare.');
     $('comparison').innerHTML = rows.map(comparison).join('') ||
-      `<div class="empty">${icon('compare')}<p>${t('화면 아래의 ‘비교’를 누르면 여기에 모입니다.', 'Use Compare below a screen to bring it here.')}</p>
+      `<div class="empty">${icon('compare')}<p>${t('비교할 화면을 골라 담으세요.', 'Choose screens to compare.')}</p>
         <button class="btn" data-action="list">${t('화면 둘러보기', 'Browse screens')}</button></div>`;
+    updateExportCount();
     updateScale();
+    if (deskPair) for (const s of deskPair.screens) {
+      $('comparison').querySelector(`[data-id="${s.id}"]`).style.setProperty('--span', s.span);
+    }
     all('.pane').forEach(stage => paneResize.observe(stage));
     all('.column .mark-choices').forEach(showActiveMark);
+  }
+  function updateExportCount() {
+    const count = [...chosen.values()].filter(Boolean).length;
+    $('exportCount').textContent = count;
+    $('exportCount').hidden = !chosen.size;
+    const action = chosen.size ? t('내보내기', 'Export') : t('작업 요청문', 'Working brief');
+    $('exportAction').textContent = action;
+    $('write').setAttribute('aria-label', chosen.size
+      ? t('선택한 화면 ' + count + '개 내보내기', 'Export selected screens (' + count + ')') : action);
   }
 
   let viewing, viewerStart;
   function pairSuggestion(item) {
-    if (!browsing || !item.related || [...chosen.keys()].some(id => id !== item.id)) return '';
-    const other = lib.get(item.related);
+    if (!browsing || !item.related || unavailable.chosen.length || [...chosen.keys()].some(id => id !== item.id)) return '';
+    const example = visiblePair?.screens.some(s => s.id === item.id) && visiblePair.screens.find(s => s.id !== item.id);
+    const other = lib.get(example ? example.id : item.related);
     return `<button class="pair" data-pair="${other.id}"><img src="${other.image}" alt=""><span>
       <strong>${t(other.name + ' · 함께 비교', 'Compare with ' + other.name)}</strong>${esc(label(other))}</span></button>`;
   }
   function openViewer(item, pane) {
     viewing = item;
-    viewerStart = pane?.querySelector('img.tall') ? viewportPoint(pane) : null;
+    const fromDetail = pane && detailTargets.has(item.id);
+    viewerStart = fromDetail || pane?.querySelector('img.tall') ? viewportPoint(pane) : null;
     $('screenTitle').textContent = $('screenTitle').title = title(item);
     $('detail').innerHTML = `<div class="stage">
       <div id="surface"><button class="picture" id="pinboard" aria-label="${t('원하는 위치 선택. 키보드는 Enter로 표시한 뒤 방향키로 이동', 'Choose a spot. Press Enter to mark, then use arrow keys.')}">
@@ -649,7 +807,7 @@
     magnify.onclick = () => {
       const stage = $('surface').parentElement;
       const tall = !!stage.querySelector('img.tall');
-      const point = comment(item.id).point || (tall ? viewportPoint(stage) : null);
+      const point = comment(item.id).point || (tall ? viewportPoint(stage) : viewerStart);
       const active = $('surface').classList.toggle('magnified');
       magnify.textContent = active ? (tall ? '100%' : t('전체 보기','Fit')) : '200%';
       magnify.setAttribute('aria-label', active ? t('기본 크기로 보기', 'Reset zoom') : t('200%로 확대', 'Zoom to 200%'));
@@ -691,11 +849,13 @@
     updatePin();
     sync();
     $('viewer').showModal();
+    if (fromDetail) magnify.click();
     showActiveMark($('detail'));
     paneResize.observe(stage);
   }
   function setPoint(point) {
     comment(viewing.id).point = point?.map(v => Math.min(100, Math.max(0, Math.round(v * 1000) / 1000))) || null;
+    if (detailTargets.has(viewing.id)) detailTargets.set(viewing.id, comment(viewing.id).point);
     updateMarkers($('pinboard'), viewing.id);
     updatePin();
     save();
@@ -1002,12 +1162,15 @@
   $('compare').onclick = () => { setMenu(false); showCompare(); };
   $('back').onclick = () => showList(returnY);
   $('scale').oninput = () => {
-    const positions = all('.pane').map(stage => [stage, comment(stage.closest('.column').dataset.id).point ||
-      (stage.querySelector('img.tall') ? viewportPoint(stage) : null)]);
+    const positions = all('.pane').map(stage => {
+      const id = stage.closest('.column').dataset.id;
+      return [stage, comment(id).point || detailTargets.get(id) || (stage.querySelector('img.tall') ? viewportPoint(stage) : null)];
+    });
+    detailMode(false);
     updateScale();
     for (const [stage, point] of positions) center(stage, point);
   };
-  $('write').onclick = $('openBrief').onclick = openBrief;
+  $('write').onclick = openBrief;
   $('clear').onclick = () => {
     changeSelection(() => chosen.clear(), t('비교함을 비웠습니다.', 'Comparison cleared.'));
     showList(returnY);
@@ -1026,6 +1189,16 @@
   document.addEventListener('keydown', event => {
     if (event.isComposing) return;
     const modal = document.querySelector('dialog[open]');
+    if (event.target.matches('[data-example]') && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      const options = all('[data-example]');
+      const index = options.indexOf(event.target);
+      const next = {ArrowLeft:index - 1, ArrowRight:index + 1, Home:0, End:options.length - 1}[event.key];
+      if (next !== undefined) {
+        event.preventDefault();
+        selectExample(options[(next + options.length) % options.length]);
+        return;
+      }
+    }
     if (!modal && event.key === 'Escape' && !$('shade').hidden) { setMenu(false); $('menu').focus(); }
     if (event.target.matches('input,textarea') || event.target.isContentEditable) return;
     if (undo && (!modal || modal.contains($('undo'))) &&
@@ -1048,7 +1221,10 @@
       comment(field.dataset.note).note = field.value;
       if (field.closest('#detail') && !comment(field.dataset.note).point) updatePin();
     }
-    else if (field.dataset.included) chosen.set(field.dataset.included, field.checked);
+    else if (field.dataset.included) {
+      chosen.set(field.dataset.included, field.checked);
+      updateExportCount();
+    }
     else if (fields.includes(field.id)) updateBrief();
     else return;
     save();
@@ -1059,6 +1235,8 @@
     const button = event.target.closest('button');
     if (!button) return;
     const d = button.dataset;
+    if (d.example) return selectExample(button);
+    if (button.id === 'comparePair') return comparePair();
     if (d.mark !== undefined) return selectMark(button, Number(d.mark));
     if (button.id === 'addMark') {
       notes.add(viewing.id);
@@ -1072,7 +1250,7 @@
     else if (d.section === 'all' && browsing && section === 'sources') go('all', $('query').value.trim());
     else if (d.section) go(d.section);
     if (d.pair) {
-      chosen.set(viewing.id, true);
+      if (!chosen.has(viewing.id)) chosen.set(viewing.id, true);
       chosen.set(d.pair, true);
       $('viewer').close();
       sync();
@@ -1134,7 +1312,7 @@
     $('pairAddress').hidden = true;
     $('workName').value = workName || defaultTitle();
     $('workHint').textContent = store.unsaved
-      ? t('링크로 연 비교입니다. 수정하거나 저장하면 기존 작업과 따로 보관합니다.', 'This comparison will be saved separately when you edit or save it.')
+      ? t('수정하거나 저장하면 기존 작업과 따로 보관합니다.', 'This comparison will be saved separately when you edit or save it.')
       : t('화면, 메모, 요청문을 작업별로 나눕니다. 내 자료는 함께 씁니다.', 'Each comparison has its own selection, notes and brief. The library is shared.');
     renderBoardList();
   }
@@ -1196,14 +1374,18 @@
     }
     renderWorkspaces();
   };
+  function startPair(ids) {
+    store.start();
+    restoreDraft({ name: ids.map(id => lib.get(id).name).join(' · '), chosen: ids.map(id => [id,true]) });
+    showCurrent();
+  }
   function openSharedPair() {
     const ids = [...new Set(new URLSearchParams(location.hash.slice(1)).get('compare')?.split(','))];
     if (ids.length !== 2 || !ids.every(id => lib.screens.some(s => !s.custom && s.id === id))) return false;
     all('dialog[open]').forEach(dialog => dialog.close());
     setMenu(false);
-    store.start();
-    restoreDraft({ name: ids.map(id => lib.get(id).name).join(' · '), chosen: ids.map(id => [id,true]) });
-    showCurrent();
+    preferredPair = undefined;
+    startPair(ids);
     return true;
   }
   async function init() {
@@ -1212,8 +1394,8 @@
     try { await lib.restore(); }
     catch { failed = true; }
     translate();
-    renderBoard();
     if (!openSharedPair()) restoreDraft(store.open(store.id) || {});
+    renderBoard();
     if (failed) notice(t('내 자료를 불러올 수 없습니다. 브라우저 저장 설정을 확인하세요.', 'Cannot open your library. Check browser storage settings.'));
     window.addEventListener('hashchange', openSharedPair);
   }

@@ -969,28 +969,23 @@ window.gestaltCatalog = {
   ],
   "잡지": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "기사": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "저널": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
-  ],
-  "편집": [
-   "https://httpster.net/type/product/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "editorial": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "magazine": [
    "https://httpster.net/type/magazine/",
@@ -999,13 +994,13 @@ window.gestaltCatalog = {
   ],
   "article": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "journal": [
    "https://httpster.net/type/magazine/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
+   "https://fontsinuse.com/in/2/formats/11/magazines-periodicals",
+   "https://typewolf.com"
   ],
   "한글": [
    "https://noonnu.cc",
@@ -1023,6 +1018,11 @@ window.gestaltCatalog = {
    "https://fontshare.com",
    "https://uncut.wtf"
   ],
+  "편집": [
+   "https://httpster.net/type/product/",
+   "https://ui-patterns.com/patterns",
+   "https://coss.com/ui"
+  ],
   "editor": [
    "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
@@ -1033,19 +1033,21 @@ window.gestaltCatalog = {
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
-  "인라인": [
-   "https://httpster.net/type/product/",
-   "https://ui-patterns.com/patterns",
-   "https://coss.com/ui"
-  ],
   "수정": [
    "https://httpster.net/type/product/",
    "https://ui-patterns.com/patterns",
    "https://coss.com/ui"
   ],
+  "인라인": [
+   "https://ui-patterns.com/patterns/InplaceEditor",
+   "https://coss.com/ui"
+  ],
   "inline": [
-   "https://httpster.net/type/product/",
-   "https://ui-patterns.com/patterns",
+   "https://ui-patterns.com/patterns/InplaceEditor",
+   "https://coss.com/ui"
+  ],
+  "inplace": [
+   "https://ui-patterns.com/patterns/InplaceEditor",
    "https://coss.com/ui"
   ],
   "자막": [

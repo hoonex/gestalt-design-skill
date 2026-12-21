@@ -185,6 +185,15 @@ test('a refs desk manifest keeps downloaded previews paired with their case link
   await p.waitForSelector('#board .shot img[src^="blob:"]');
   assert.equal(await count(p, '#board .shot'), 2);
   assert.deepEqual(await p.locator('#board .caption strong').allTextContents(), ['Live filter case', 'Preview case']);
+  await p.fill('#query', 'Live filter case');
+  assert.equal(await count(p, '#board .shot'), 1);
+  await p.fill('#query', 'live-filter.webp');
+  assert.equal(await count(p, '#board .shot'), 1);
+  await p.fill('#query', 'https://example.org/cases/live-filter');
+  assert.equal(await count(p, '#board .shot'), 1);
+  await p.fill('#query', 'https://example.org/cases/live-filter-extra');
+  assert.equal(await count(p, '#board .shot'), 0);
+  await p.fill('#query', '');
   const picks = p.locator('#board [data-id^=user-] .pick');
   await picks.nth(0).click();
   await picks.nth(1).click();

@@ -23,7 +23,7 @@ const terms = [
   '랜딩 홈페이지 landing', '쇼핑 shopping 결제 장바구니 주문 checkout cart commerce order', '검색 search 자동완성 autocomplete', '지도 상점 동네',
   '카페 음식 식당 레스토랑 베이커리 커피 cafe food restaurant dining bakery', '스포츠 경기 스코어 score scoreboard sport tennis match',
   '패션 의류 옷 청바지 데님 fashion apparel garment denim jeans',
-  '서체 타이포그래피 typography', '잡지 기사 저널 편집 editorial magazine article journal', '한글 글꼴 font', '편집 editor 에디터 인라인 수정 inline', '자막 검수 subtitle caption',
+  '서체 타이포그래피 typography', '잡지 기사 저널 editorial magazine article journal', '한글 글꼴 font', '편집 editor 에디터 수정', '인라인 inline inplace', '자막 검수 subtitle caption',
   '포트폴리오 사진 portfolio photography', '모션 animation 애니메이션 스크롤 scroll', '슬라이더 음량 slider mixer',
   '실험적 비정형 experimental', '레트로 retro', '발표 보고서 프레젠테이션 slides presentation report', '다크 dark', '제품 앱 app', '여백 포스터 magazine', '아이콘 icon', '색상 팔레트 palette contrast 대비', '그래프 graph dataviz',
   '디자인시스템 designsystem 토큰 tokens', 'ux 사용성 리서치 research', '한글서체 한국어 korean', '일본 japan', '그라데이션 gradient', '호버 hover', '배경 질감 texture'

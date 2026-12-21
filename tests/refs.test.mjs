@@ -106,6 +106,9 @@ test('lookup distinguishes alerts, templates, onboarding and typography from gra
     assert.equal(plan(brief).gallery.url, 'https://ui-patterns.com/patterns/' + pattern);
   }
   assert.equal(plan('inline editing').topic, 'editor');
+  for (const query of ['인라인 편집', 'inline editing', 'in-place edit']) {
+    assert.equal(plan(query).gallery.url, 'https://ui-patterns.com/patterns/InplaceEditor');
+  }
   for (const brief of ['magazine typography','photography portfolio']) {
     assert.ok(!plan(brief).alternatives.some(item => /d3-graph-gallery|tremor\.so/.test(item.url)));
   }
@@ -172,4 +175,50 @@ test('all directory names and addresses remain searchable, including older saved
     assert.equal(lib.findSources(q)[0].url, 'https://ui-patterns.com/patterns/' + path);
   }
   assert.ok(!lib.findSources('타이포그래피').some(item => item.url.includes('d3-graph-gallery')));
+});
+
+test('personal screens stay searchable by title, file name and the task at their source', async () => {
+  const lib = await deskLibrary();
+  const records = [
+    ['새앱 알림 권한','mobile','알림창.png','https://my.example.org'],
+    ['빈 검색 결과','web','none.png'],
+    ['인라인 편집','web','work_619.png'],
+    ['Notification opt-in','mobile','demo.avif'],
+    ['Spotlight','mobile','3.webp','https://ui-patterns.com/patterns/PermissionPriming#screenshot-731'],
+    ['음량 조절기','web','mixer-control.avif','https://coss.com/ui/docs/components/slider'],
+    ['다른 작업','web','my_file.png'],
+    ['표 필터','web','목록.webp','https://ui-patterns.com/patterns/TableFilter#screenshot-555']
+  ];
+  lib.screens.unshift(...records.map(([name, platform, fileName, url], i) =>
+    ({ id:'user-'+i, name, platform, fileName, url, custom:true, tags:[], image:'blob:test' })));
+  const names = (q, section='mine') => Array.from(lib.findScreens(q, section), item => item.name);
+  for (const [name,,file] of records) {
+    assert.ok(names(name).includes(name), name);
+    assert.deepEqual(names(file), [name], file);
+  }
+  for (const query of ['모바일 알림 권한', 'mobile notification permission']) {
+    assert.deepEqual(names(query).sort(), ['새앱 알림 권한', 'Notification opt-in', 'Spotlight'].sort());
+  }
+  assert.ok(names('인라인 편집', 'all').includes('인라인 편집'));
+  assert.deepEqual(names('empty search results'), ['빈 검색 결과']);
+  assert.deepEqual(names('슬라이더'), ['음량 조절기']);
+  assert.deepEqual(names('autocomplete search'), []);
+  assert.deepEqual(names('work_619'), ['인라인 편집']);
+  assert.equal(lib.findSources('인라인 편집')[0].url, 'https://ui-patterns.com/patterns/InplaceEditor');
+});
+
+test('a directory address finds captures by path without crossing hosts or sibling paths', async () => {
+  const lib = await deskLibrary();
+  const pattern = 'https://ui-patterns.com/patterns/PermissionPriming';
+  for (const q of [pattern, pattern + '/', 'ui-patterns.com/patterns/PermissionPriming']) {
+    assert.equal(lib.findScreens(q).length, 3, q);
+    assert.equal(lib.findSources(q)[0].url, pattern);
+  }
+  const exact = lib.get('headspace-alerts').url;
+  assert.equal(lib.findSources(exact)[0].url, pattern);
+  assert.equal(lib.findScreens(exact).length, 1);
+  assert.equal(lib.findScreens('ui-patterns.com').length, 30);
+  assert.equal(lib.findScreens(pattern + 'Extra').length, 0);
+  assert.equal(lib.findScreens('https://ui-patterns.com.other.example/').length, 0);
+  assert.equal(lib.findSources('coss.com/ui')[0].url, 'https://coss.com/ui');
 });

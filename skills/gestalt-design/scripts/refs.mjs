@@ -32,7 +32,7 @@ const topics = {
   forms: [/sign[ -]?(up|in)|\bforms?\b|log[ -]?in|신청|가입|회원|로그인|양식|설문/, shots('InputFeedback'), hyper, 'form-layouts inputs buttons', 'checklist.design'],
   sport: [/scoreboard|sport|tennis|match score|점수|경기|스포츠|탁구|스코어/, clip('sports'), patterns, 'undo keyboard-shortcuts inplaceeditor', 'fontsinuse.com'],
   fashion: [/fashion|apparel|garment|denim|jeans|tailor|hem\b|수선|의류|옷|청바지|데님|패션|밑단|기장/, clip('fashion'), ui, 'slider number-field field', 'muuuuu.org'],
-  editor: [/customiz|\beditor\b|\binline\s+edit(?:ing)?\b|\binplace\b|configurator|engrave|preview|subtitles?|captions?|각인|새기|미리보기|편집(?!물)|커스텀|시안|옵션|자막|검수/, httpster('type/product'), patterns, 'livepreview undo inplaceeditor', 'coss.com'],
+  editor: [/customiz|\beditor\b|\bin[ -]?(?:line|place)\b|configurator|engrave|preview|subtitles?|captions?|각인|새기|미리보기|편집(?!물)|인라인|커스텀|시안|옵션|자막|검수/, httpster('type/product'), patterns, 'livepreview undo inplaceeditor', 'coss.com'],
   shop: [/commerce|store|shopping|checkout|cart|order|쇼핑|결제|주문|장바구니|스토어|상품|커머스/, sankou('ec-onlineshop'), patterns, 'productpage shoppingcart wizard', 'refero.design'],
   local: [/neighbo[u]?rhood|street|district|동네|거리|가게|상가|상점|지역|골목|마을|지도/, clip('local-info'), patterns, 'hotspot gallery homelink', 'gdweb.co.kr'],
   dining: [/cafe|restaurant|food|coffee|카페|음식|식당|레스토랑|베이커리|커피/, httpster('type/food-drink'), patterns, 'productpage shoppingcart calendarpicker', 'gdweb.co.kr'],
@@ -98,6 +98,10 @@ export function plan(brief, override) {
   if (topic==='editor' && /subtitle|caption|자막|검수/.test(words)) {
     gallery=httpster('type/application-or-software');
     targets='inplaceeditor inputfeedback undo';
+  } else if (topic==='editor' && /\bin[ -]?(?:line|place)\b|인라인/.test(words)) {
+    gallery=shots('InplaceEditor');
+    index=ui;
+    targets='input field textarea';
   }
   if (topic==='booking' && /시간|time|slot/.test(words)) targets='calendar radio-group date-picker';
   const alternatives = new Set();

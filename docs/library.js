@@ -15,6 +15,19 @@ window.gestaltLibrary = (() => {
   const get = id => screens.find(item => item.id === id) || sources.get(id);
   const lower = s => s.normalize('NFKC').trim().toLowerCase();
   const tokenize = s => lower(s).match(/[\p{L}\p{N}]+/gu) || [];
+  const address = url => lower(url || '').replace(/^(?:https?:\/\/)?(?:www\.)?/, '').replace(/\/+$/, '');
+  const page = url => address((url || '').split(/[?#]/)[0]);
+  const under = (target, base) => target === base || target.startsWith(base + '/');
+  const destinations = new Map([...sources.values()].map(item => [page(item.url), item]));
+  // Only specific listings carry task vocabulary. A directory home page or a
+  // secondary recommendation doesn't tell us what a personal screenshot shows.
+  const listingTerms = new Map();
+  for (const [term, [url]] of Object.entries(preferred)) {
+    if (!url || sources.get(url)?.root === url || ['autocomplete', '자동완성'].includes(term)) continue;
+    const key = page(url);
+    if (!listingTerms.has(key)) listingTerms.set(key, []);
+    listingTerms.get(key).push(term);
+  }
   const platforms = new Map([
     ...['mobile','phone','모바일','휴대폰','스마트폰'].map(key => [key, 'mobile']),
     ...['web','desktop','pc','웹','데스크톱','데스크탑'].map(key => [key, 'web'])
@@ -30,9 +43,9 @@ window.gestaltLibrary = (() => {
   // too broad for a screenshot lookup. Keep the phrase in the UI while using
   // the interaction terms that distinguish the matching examples.
   const intents = [
-    { re: /(?:empty|blank)\s+(?:search\s+)?results?|빈\s*(?:검색\s*)?(?:결과|목록|화면|상태)|(?:검색\s*)?(?:결과|목록|화면|상태)\s*(?:이|가)?\s*없/, keys: ['empty'], required: ['empty'], drop: ['search', 'result', 'results'] },
-    { re: /(?:notification|notifications|알림).*(?:permission|permissions|opt[ -]?in|allow|허용|권한|설정)|(?:permission|permissions|opt[ -]?in|allow|허용|권한).*(?:notification|notifications|알림)/, keys: ['notification', 'permission'], required: ['permission'], drop: ['setting', 'settings', '설정'] },
-    { re: /(?:inline\s+editing|inline\s+edit|인라인\s*편집)/, keys: ['inline', 'edit'], required: ['inline', 'edit'], drop: ['editing'] },
+    { re: /(?:empty|blank)\s+(?:search\s+)?results?|빈\s*(?:검색\s*)?(?:결과|목록|화면|상태)|(?:검색\s*)?(?:결과|목록|화면|상태)\s*(?:이|가)?\s*없/, keys: ['empty'], required: ['empty'], drop: ['search', 'result', 'results','검색','결과','빈상태','빈화면','빈목록'] },
+    { re: /(?:notification|notifications|알림).*(?:permission|permissions|opt[ -]?in|allow|허용|권한|설정)|(?:permission|permissions|opt[ -]?in|allow|허용|권한).*(?:notification|notifications|알림)/, keys: ['notification', 'permission'], required: ['permission'], drop: ['setting', 'settings', '설정','알림','권한','허용','opt-in'] },
+    { re: /(?:in[ -]?(?:line|place)\s+edit|인라인\s*(?:편집|수정))/, keys: ['inline', 'edit'], required: ['inline', 'edit'], drop: ['editing','인라인','편집','수정','in-place','inplace'] },
     { re: /(?:autocomplete|auto\s+complete|자동\s*완성|검색어\s*자동)/, keys: ['autocomplete', 'search'], required: ['autocomplete'], drop: [] }
   ];
   function intentFor(input) {
@@ -76,9 +89,15 @@ window.gestaltLibrary = (() => {
   const index = new WeakMap();
   function indexed(item) {
     if (!index.has(item)) {
+      const file = lower(item.fileName || '');
+      const stem = file.replace(/\.[^.]+$/, '');
+      const personal = item.custom ? [
+        ...tokenize(stem), ...(listingTerms.get(page(item.url)) || []),
+        ...(intentFor(lower(item.name))?.keys || []), ...(intentFor(stem.replace(/[_-]/g,' '))?.keys || [])
+      ] : [];
       index.set(item, {
-        name: lower(item.name), names: tokenize(item.name),
-        labels: tokenize([item.ko, item.en, item.keywords].filter(Boolean).join(' ')),
+        name: lower(item.name), names: tokenize(item.name), file, stem,
+        labels: [...tokenize([item.ko, item.en, item.keywords].filter(Boolean).join(' ')), ...personal],
         description: tokenize([item.observeKo, item.observeEn].filter(Boolean).join(' ')),
         url: lower(item.url || ''), urlTokens: tokenize(item.url || '')
       });
@@ -87,7 +106,9 @@ window.gestaltLibrary = (() => {
   }
   function findScreens(query, section = 'all', platform = 'all') {
     const input = lower(query);
-    const tokens = input.includes('://') ? [] : queryKeys(query);
+    const base = page(input);
+    const byAddress = input.includes('://') || destinations.has(base);
+    const tokens = byAddress ? [] : queryKeys(query);
     const intent = intentFor(input);
     const required = intent?.required || [];
     const devices = new Set(tokens.map(k => platforms.get(k)).filter(Boolean));
@@ -96,16 +117,26 @@ window.gestaltLibrary = (() => {
     for (const item of screens) {
       if (section === 'mine' ? !item.custom : section !== 'all' && !item.tags.includes(section)) continue;
       if (platform !== 'all' && item.platform !== platform) continue;
-      if (devices.size === 1 && !devices.has(item.platform)) continue;
       const s = indexed(item);
-      const exact = input && (input === s.url || input === item.id || (item.original && input === lower(item.original)));
+      const exact = input && (input === s.url || input === item.id || input === s.file || input === s.stem ||
+        (item.original && input === lower(item.original)));
       if (exact) { rows.push({item, score:100, exact:true}); continue; }
-      if (input.includes('://')) continue;
+      if (byAddress) {
+        if (item.url && (/[?#]/.test(input) ? address(item.url) === address(input) : under(page(item.url), base))) {
+          rows.push({item, score:1, hits:1});
+        }
+        continue;
+      }
+      if (devices.size === 1 && !devices.has(item.platform)) continue;
+      if (item.custom && input && s.name === input) {
+        rows.push({item, score:100, hits:keys.length, exact:true});
+        continue;
+      }
       let score = 0, hits = 0, strong = 0;
       for (const key of keys) {
         const name = contains(s.names, key) || s.name === key;
         const label = contains(s.labels, key);
-        const personal = item.custom && (s.name.includes(key) || s.url.includes(key));
+        const personal = item.custom && (s.name.includes(key) || s.stem.includes(key) || contains(s.urlTokens, key));
         if (name || label || personal) {
           hits++;
           if (required.includes(key) && (name || label)) strong++;
@@ -124,7 +155,7 @@ window.gestaltLibrary = (() => {
   }
   function findSources(query) {
     const input = lower(query);
-    const direct = input && [...sources.values()].find(s => lower(s.url) === input || lower(s.name) === input);
+    const direct = input && (destinations.get(page(input)) || sources.get(entries.find(s => lower(s.name) === input)?.url));
     if (direct) return [direct];
     const keys = queryKeys(query);
     return entries.flatMap(entry => {
@@ -151,12 +182,8 @@ window.gestaltLibrary = (() => {
 
   function forSource(source) {
     if (!source?.link) return [];
-    const base = source.url.replace(/\/+$/, '');
-    return screens.filter(item => {
-      if (!item.image || !item.url) return false;
-      const target = item.url.split(/[?#]/)[0].replace(/\/+$/, '');
-      return target === base || target.startsWith(base + '/');
-    });
+    const base = page(source.url);
+    return screens.filter(item => item.image && item.url && under(page(item.url), base));
   }
 
   let database;

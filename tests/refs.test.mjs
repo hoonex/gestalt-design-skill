@@ -141,6 +141,7 @@ test('screen searches respect devices, matching tasks, named products and exact 
   for (const q of ['인라인 편집', 'inline editing']) {
     assert.deepEqual(ids(q).sort(), ['docs-edit', 'inplace-editor']);
   }
+  assert.deepEqual(ids('onboarding checklist').sort(), ['headspace-today', 'mailchimp-tasks', 'strava-tasks', 'trello-board']);
   assert.deepEqual(ids('autocomplete search'), []);
   assert.deepEqual(ids('모바일 예약 시간 선택'), ['headspace-time']);
   assert.deepEqual(ids('Headspace permission'), ['headspace-alerts']);

@@ -164,6 +164,35 @@ test('local screenshots are saved as files, survive refresh, and can be deleted'
   await p.tap('[data-section=mine]');
   assert.equal(await count(p, '.shot'), 1);
 });
+
+test('a refs desk manifest keeps downloaded previews paired with their case links', async t => {
+  const p = await desk(t);
+  const manifest = {
+    version: 1,
+    captures: [
+      { name: 'Live filter case', url: 'https://example.org/cases/live-filter', file: 'live-filter.webp' },
+      { name: 'Preview case', url: 'https://example.org/cases/live-preview', file: 'live-preview.webp' }
+    ]
+  };
+  await p.click('#add');
+  await p.setInputFiles('#file', [
+    { name: 'gestalt-desk.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(manifest)) },
+    { name: 'sources.json', mimeType: 'application/json', buffer: Buffer.from('{}') },
+    { name: 'live-filter.webp', mimeType: 'image/webp', buffer: await readFile('docs/reference-cases/live-filter.webp') },
+    { name: 'live-preview.webp', mimeType: 'image/webp', buffer: await readFile('docs/reference-cases/live-preview.webp') }
+  ]);
+  await p.click('#saveImport');
+  await p.waitForSelector('#board .shot img[src^="blob:"]');
+  assert.equal(await count(p, '#board .shot'), 2);
+  assert.deepEqual(await p.locator('#board .caption strong').allTextContents(), ['Live filter case', 'Preview case']);
+  const picks = p.locator('#board [data-id^=user-] .pick');
+  await picks.nth(0).click();
+  await picks.nth(1).click();
+  await p.click('#compare');
+  assert.deepEqual(await p.locator('.column a').evaluateAll(items => items.map(item => item.href)), [
+    'https://example.org/cases/live-filter', 'https://example.org/cases/live-preview'
+  ]);
+});
 test('new links are local, unsafe URLs and invalid images cannot be saved', async t => {
   const p = await desk(t);
   await p.click('#add');

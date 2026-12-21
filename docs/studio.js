@@ -794,12 +794,20 @@
     save();
   };
 
-  let files = [], attachTo;
+  let files = [], manifestFile, attachTo;
   function showFiles(input) {
-    files = Array.from(input);
-    $('fileLabel').textContent = !files.length ? t('스크린샷 추가', 'Add screenshots')
-      : files.length === 1 ? files[0].name : t(files.length + '장 선택', files.length + ' images');
-    $('customName').disabled = files.length > 1;
+    const picked = Array.from(input);
+    const jsonFiles = picked.filter(file => file.type === 'application/json' || file.name.toLowerCase().endsWith('.json'));
+    manifestFile = jsonFiles.find(file => file.name.toLowerCase() === 'gestalt-desk.json') || jsonFiles[0];
+    files = picked.filter(file => file !== manifestFile && /^image\/(png|jpeg|webp|avif)$/.test(file.type));
+    if (manifestFile) {
+      $('fileLabel').textContent = t(manifestFile.name + ' · 이미지 ' + files.length + '장',
+        manifestFile.name + ' · ' + files.length + ' image' + (files.length === 1 ? '' : 's'));
+    } else {
+      $('fileLabel').textContent = !files.length ? t('스크린샷 추가', 'Add screenshots')
+        : files.length === 1 ? files[0].name : t(files.length + '장 선택', files.length + ' images');
+    }
+    $('customName').disabled = Boolean(manifestFile) || files.length > 1;
     $('importError').textContent = '';
   }
   function openImport(item, input = []) {
@@ -834,7 +842,7 @@
   });
   $('importForm').onsubmit = async event => {
     event.preventDefault();
-    if (attachTo && !files.length) {
+    if (attachTo && !files.length && !manifestFile) {
       $('importError').textContent = t('이 링크와 함께 볼 파일을 선택하세요.', 'Choose a screenshot for this link.');
       return;
     }
@@ -849,22 +857,47 @@
         $('importError').textContent = t('http 또는 https 주소를 입력하세요.', 'Use an HTTP or HTTPS URL.');
         return;
       }
-    } else if (!files.length) {
+    } else if (!files.length && !manifestFile) {
       $('importError').textContent = t('파일이나 링크를 추가하세요.', 'Choose a file or enter a URL.');
       return;
     }
-    const name = files.length > 1 ? '' : $('customName').value.trim();
     const records = [];
     $('saveImport').disabled = true;
     try {
       const created = Date.now();
-      for (const file of files.length ? files : [null]) {
-        const platform = file ? await lib.inspect(file) : 'link';
-        records.push({
-          id: 'user-' + crypto.randomUUID(), platform, url, file, fileName: file?.name,
-          name: name || file?.name.replace(/\.[^.]+$/, '') || file?.name || new URL(url).hostname,
-          created: created - records.length
-        });
+      if (manifestFile) {
+        let manifest;
+        try { manifest = JSON.parse(await manifestFile.text()); } catch { throw Error('manifest-format'); }
+        if (manifest?.version !== 1 || !Array.isArray(manifest.captures) || !manifest.captures.length) throw Error('manifest-format');
+        const byName = new Map(files.map(file => [file.name, file]));
+        for (const capture of manifest.captures) {
+          if (!capture || typeof capture.file !== 'string' || typeof capture.url !== 'string') throw Error('manifest-format');
+          const file = byName.get(capture.file);
+          if (!file) throw Error('manifest-files');
+          let parsed;
+          try {
+            parsed = new URL(capture.url);
+            if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) throw Error();
+          } catch { throw Error('manifest-format'); }
+          records.push({
+            id: 'user-' + crypto.randomUUID(), platform: await lib.inspect(file), url: parsed.href,
+            file, fileName: file.name,
+            name: String(capture.name || file.name.replace(/\.[^.]+$/, '')).slice(0, 100),
+            created: created - records.length
+          });
+        }
+        // A manifest is a batch import, so it starts a fresh set of columns.
+        attachTo = null;
+      } else {
+        const name = files.length > 1 ? '' : $('customName').value.trim();
+        for (const file of files.length ? files : [null]) {
+          const platform = file ? await lib.inspect(file) : 'link';
+          records.push({
+            id: 'user-' + crypto.randomUUID(), platform, url, file, fileName: file?.name,
+            name: name || file?.name.replace(/\.[^.]+$/, '') || file?.name || new URL(url).hostname,
+            created: created - records.length
+          });
+        }
       }
       await lib.add(records);
       $('importer').close();
@@ -887,13 +920,17 @@
         save();
         if (!attachTo) $('comparison').lastElementChild.scrollIntoView({ block: 'nearest' });
       }
-    } catch {
-      $('importError').textContent = records.length < Math.max(1, files.length)
+    } catch (error) {
+      $('importError').textContent = error.message === 'manifest-files'
+        ? t('매니페스트에 적힌 이미지도 함께 선택하세요.', 'Choose the images listed by the manifest too.')
+        : error.message === 'manifest-format'
+          ? t('Gestalt 데스크 매니페스트 형식을 읽을 수 없습니다.', 'This is not a valid Gestalt desk manifest.')
+          : records.length < Math.max(1, files.length)
         ? t('읽을 수 없는 이미지입니다. PNG, JPEG, WebP 또는 AVIF를 선택하세요.', 'Choose a readable PNG, JPEG, WebP or AVIF image.')
         : t('브라우저 저장 공간과 권한을 확인하세요.', 'Check browser storage and permissions.');
     } finally { $('saveImport').disabled = false; }
   };
-  $('importer').onclose = () => { files = []; attachTo = null; $('importForm').reset(); };
+  $('importer').onclose = () => { files = []; manifestFile = null; attachTo = null; $('importForm').reset(); };
   function pruneLibrary(ids) {
     const persisted = store.forget(ids);
     let affected = false;

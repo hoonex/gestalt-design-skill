@@ -53,6 +53,8 @@ The skill uses your brief, current product and chosen details to guide the desig
 
 The live option fetches public listings and available previews into a fresh scratch folder. Inspect the original examples before drawing conclusions about behavior.
 
+When you use `--live --images`, the folder also contains `gestalt-desk.json`. In the desk, choose that manifest together with the downloaded images under **Add screen**. Their names, specific case links and previews are added to **My library**, or to the current comparison when the dialog is open there.
+
 ## Develop and test
 
 From this repository run the following with a Playwright-compatible browser available.

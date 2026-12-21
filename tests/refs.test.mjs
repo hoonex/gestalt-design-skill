@@ -96,12 +96,14 @@ test('existing image folders cannot be overwritten',async()=>{
 test('lookup distinguishes alerts, templates, onboarding and typography from graph references', () => {
   for (const [brief, pattern] of [
     ['모바일 알림 권한을 요청할 때','PermissionPriming'], ['notification opt-in','PermissionPriming'],
+    ['알림 설정','PermissionPriming'],
     ['반복 알림 설정','ReminderScheduler'], ['template search','TemplateGallery'],
     ['첫 사용 체크리스트','OnboardingChecklist'], ['시작 안내 투어','OnboardingCarousel'],
-    ['빈 화면','BlankSlate'], ['되돌리기','undo'], ['table filters','TableFilter']
+    ['빈 화면','BlankSlate'], ['empty search results','BlankSlate'], ['되돌리기','undo'], ['table filters','TableFilter']
   ]) {
     assert.equal(plan(brief).gallery.url, 'https://ui-patterns.com/patterns/' + pattern);
   }
+  assert.equal(plan('inline editing').topic, 'editor');
   for (const brief of ['magazine typography','photography portfolio']) {
     assert.ok(!plan(brief).alternatives.some(item => /d3-graph-gallery|tremor\.so/.test(item.url)));
   }
@@ -127,9 +129,19 @@ test('screen searches respect devices, matching tasks, named products and exact 
   for (const q of ['모바일 알림 권한','mobile notification permission','푸시알림을 허용할 때']) {
     assert.deepEqual(ids(q).sort(), ['duolingo-alerts','headspace-alerts','strava-alerts']);
   }
+  for (const q of ['알림 설정', 'notification settings']) {
+    assert.deepEqual(ids(q).sort(), ['duolingo-alerts','headspace-alerts','strava-alerts']);
+  }
   for (const q of ['템플릿 검색', 'template search']) {
     assert.deepEqual(ids(q).sort(), ['canva-templates','miro-templates']);
   }
+  for (const q of ['빈 검색 결과', 'empty search results']) {
+    assert.deepEqual(ids(q), ['amplitude-empty']);
+  }
+  for (const q of ['인라인 편집', 'inline editing']) {
+    assert.deepEqual(ids(q).sort(), ['docs-edit', 'inplace-editor']);
+  }
+  assert.deepEqual(ids('autocomplete search'), []);
   assert.deepEqual(ids('모바일 예약 시간 선택'), ['headspace-time']);
   assert.deepEqual(ids('Headspace permission'), ['headspace-alerts']);
   assert.deepEqual(ids('빈 화면'), ['amplitude-empty']);

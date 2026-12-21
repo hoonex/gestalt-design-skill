@@ -26,6 +26,27 @@ window.gestaltLibrary = (() => {
   const forms = { '빈 상태':'빈상태',
     '빈 목록':'빈목록', '빈 화면':'빈화면', '실행 취소':'실행취소', '자동 완성':'자동완성', '체크 리스트':'체크리스트',
     '회원 가입':'회원가입', '디자인 시스템':'디자인시스템', '첫 사용':'온보딩', '시작 안내':'시작안내', '데스크탑':'데스크톱' };
+  // A task phrase often contains context words that are useful to a person but
+  // too broad for a screenshot lookup. Keep the phrase in the UI while using
+  // the interaction terms that distinguish the matching examples.
+  const intents = [
+    { re: /(?:empty|blank)\s+(?:search\s+)?results?|빈\s*(?:검색\s*)?(?:결과|목록|화면|상태)|(?:검색\s*)?(?:결과|목록|화면|상태)\s*(?:이|가)?\s*없/, keys: ['empty'], required: ['empty'], drop: ['search', 'result', 'results'] },
+    { re: /(?:notification|notifications|알림).*(?:permission|permissions|opt[ -]?in|allow|허용|권한|설정)|(?:permission|permissions|opt[ -]?in|allow|허용|권한).*(?:notification|notifications|알림)/, keys: ['notification', 'permission'], required: ['permission'], drop: ['setting', 'settings', '설정'] },
+    { re: /(?:inline\s+editing|inline\s+edit|인라인\s*편집)/, keys: ['inline', 'edit'], required: ['inline', 'edit'], drop: ['editing'] },
+    { re: /(?:autocomplete|auto\s+complete|자동\s*완성|검색어\s*자동)/, keys: ['autocomplete', 'search'], required: ['autocomplete'], drop: [] }
+  ];
+  function intentFor(input) {
+    return intents.find(item => item.re.test(input) &&
+      !(item.required?.includes('permission') && /반복|reminder|schedule|일정/.test(input)));
+  }
+  function queryKeys(query) {
+    const input = lower(query);
+    const profile = intentFor(input);
+    const keys = words(query);
+    if (!profile) return keys;
+    const kept = keys.filter(key => !profile.drop.includes(key));
+    return [...new Set([...profile.keys, ...kept])];
+  }
   function words(value) {
     let input = lower(value).replace(/\s+/g, ' ')
       .replace(/\b(?:sign|log)[ -]?in\b/g, 'login').replace(/\bsign[ -]?up\b/g, 'signup')
@@ -66,7 +87,9 @@ window.gestaltLibrary = (() => {
   }
   function findScreens(query, section = 'all', platform = 'all') {
     const input = lower(query);
-    const tokens = input.includes('://') ? [] : words(query);
+    const tokens = input.includes('://') ? [] : queryKeys(query);
+    const intent = intentFor(input);
+    const required = intent?.required || [];
     const devices = new Set(tokens.map(k => platforms.get(k)).filter(Boolean));
     const keys = tokens.filter(k => !platforms.has(k));
     const rows = [];
@@ -78,18 +101,19 @@ window.gestaltLibrary = (() => {
       const exact = input && (input === s.url || input === item.id || (item.original && input === lower(item.original)));
       if (exact) { rows.push({item, score:100, exact:true}); continue; }
       if (input.includes('://')) continue;
-      let score = 0, hits = 0;
+      let score = 0, hits = 0, strong = 0;
       for (const key of keys) {
         const name = contains(s.names, key) || s.name === key;
         const label = contains(s.labels, key);
         const personal = item.custom && (s.name.includes(key) || s.url.includes(key));
         if (name || label || personal) {
           hits++;
+          if (required.includes(key) && (name || label)) strong++;
           score += name ? 20 : label ? 10 : 8;
         } else if (key.length >= 2 && contains(s.description, key)) score += 2;
         else if (keys.length === 1 && key.length >= 3 && s.name.includes(key)) score += 1;
       }
-      if (score || !keys.length) rows.push({ item, score, hits });
+      if ((score || !keys.length) && (!required.length || strong)) rows.push({ item, score, hits, strong });
     }
     if (rows.some(r => r.exact)) return rows.filter(r => r.exact).map(r => r.item);
     // One common word must not swamp a match for the whole task. Allow a
@@ -102,7 +126,7 @@ window.gestaltLibrary = (() => {
     const input = lower(query);
     const direct = input && [...sources.values()].find(s => lower(s.url) === input || lower(s.name) === input);
     if (direct) return [direct];
-    const keys = words(query);
+    const keys = queryKeys(query);
     return entries.flatMap(entry => {
       const s = indexed(entry);
       let url = entry.url, best = 0, score = 0;

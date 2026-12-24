@@ -3,209 +3,294 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestalt — UI 레퍼런스 비교</title>
-  <meta name="description" content="같은 기능을 다른 앱에서 어떻게 설계했는지 나란히 비교하세요. 내 화면에 쓸 부분을 표시하고 선택한 화면과 메모를 저장할 수 있습니다.">
+  <title>Gestalt — 6 Big-Tech Layout &amp; Spacing Systems for AI</title>
+  <meta name="description" content="Apple HIG, Material Design 3, Fluent 2, IBM Carbon, Atlassian, Ant Design. 6대 공식 레이아웃·간격 시스템을 AI 스킬과 인터랙티브 스펙으로 바로 적용하세요.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="catalog.js"></script>
-  <script defer src="reference-cases.js"></script>
-  <script defer src="comparisons.js"></script>
-  <script defer src="library.js"></script>
-  <script defer src="workspaces.js"></script>
-  <script defer src="notes.js"></script>
-  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <button id="menu" class="square" data-icon="menu" aria-controls="rail" aria-expanded="false" aria-label="메뉴" data-label="Menu"></button>
-      <button id="home"><img src="mark.svg" width="29" height="29" alt="">Gestalt</button>
-    </div>
-    <div class="search">
-      <i data-icon="search"></i>
-      <input id="query" type="search" autocomplete="off" placeholder="앱 이름이나 기능 검색" data-placeholder="Search apps and features" aria-label="레퍼런스 검색" data-label="Search references">
-      <kbd>/</kbd>
-    </div>
-    <div class="actions">
-      <button class="btn" id="add" data-icon="plus" aria-label="화면 추가" data-label="Add screen"><span data-en="Add screen">화면 추가</span></button>
-      <button class="btn solid" id="compare" data-icon="compare"><span id="activeName">비교함</span><span class="counter" id="count">0</span></button>
+  <a class="skip-link" href="#main" data-ko="본문으로 건너뛰기" data-en="Skip to main content">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Gestalt Home">
+        <img src="mark.svg" width="28" height="28" alt="">
+        <span class="brand-name">Gestalt</span>
+        <span class="brand-tag" data-ko="6대 레이아웃 스펙" data-en="6 Layout Systems">6대 레이아웃 스펙</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#systems" data-ko="6대 시스템" data-en="6 Systems">6대 시스템</a>
+        <a href="#compare" data-ko="한눈에 비교" data-en="Matrix">한눈에 비교</a>
+        <a href="#laws" data-ko="공간 법칙" data-en="Spatial Laws">공간 법칙</a>
+        <a href="#builder" data-ko="AI 프롬프트" data-en="Prompt Builder">AI 프롬프트</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="btn btn-ghost" type="button" aria-label="Switch language">EN</button>
+        <a class="btn btn-outline" href="https://github.com/hoonex/gestalt-design-skill" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </header>
-  <div id="shade" hidden></div>
-  <aside id="rail">
-    <nav id="collections" aria-label="보관함" data-label="Library"></nav>
-    <h2 data-en="Patterns">기능별로 찾기</h2>
-    <nav id="topics" aria-label="사용 흐름" data-label="Patterns"></nav>
-    <nav id="sources" aria-label="출처" data-label="Sources"></nav>
-    <div class="utilities">
-      <button id="switcher" data-icon="compare"><span data-en="Comparisons">비교함 관리</span></button>
-      <button id="language" data-icon="globe"><span data-en="한국어">English</span></button>
-      <a href="https://github.com/hoonex/gestalt-design-skill" target="_blank" rel="noopener noreferrer" data-icon="github">GitHub</a>
-    </div>
-  </aside>
 
-  <main>
-    <section id="library" aria-labelledby="heading">
-      <div class="toolbar">
-        <div class="title">
-          <h1 id="heading"></h1><span id="total" role="status"></span>
-        </div>
-        <div id="moreSources"></div>
-        <div id="tools">
-          <div class="filters" role="group" aria-label="플랫폼" data-label="Platform">
-            <button data-filter="all" data-en="All">전체</button>
-            <button data-filter="web" data-en="Web">웹</button>
-            <button data-filter="mobile" data-en="Mobile">모바일</button>
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-ko="AI 에이전트를 위한 공식 레이아웃·간격 아키텍처" data-en="OFFICIAL LAYOUT & SPACING ARCHITECTURE FOR AI AGENTS">AI 에이전트를 위한 공식 레이아웃·간격 아키텍처</p>
+          <h1 id="heroTitle" data-ko="AI에게 “좀 더 고급스럽게”라고 말하지 마세요." data-en="Stop telling AI to “make it look more premium.”">AI에게 “좀 더 고급스럽게”라고 말하지 마세요.</h1>
+          <p class="hero-lead" data-ko="Apple, Google, Microsoft, IBM, Atlassian, Ant Design의 공식 레이아웃·그리드·간격 체계를 하나의 스킬에 압축했습니다. AI가 스킬을 읽는 순간 6대 시스템의 실제 수치와 공간 법칙을 이해하고 바로 코드에 적용합니다." data-en="The official layout, grid, breakpoint, and spacing specifications from Apple, Google, Microsoft, IBM, Atlassian, and Ant Design — distilled into one portable AI skill so your agent applies real spatial order on every request.">Apple, Google, Microsoft, IBM, Atlassian, Ant Design의 공식 레이아웃·그리드·간격 체계를 하나의 스킬에 압축했습니다. AI가 스킬을 읽는 순간 6대 시스템의 실제 수치와 공간 법칙을 이해하고 바로 코드에 적용합니다.</p>
+
+          <div class="install-block" aria-label="Skill install command">
+            <div class="install-label" data-ko="스킬 한 줄 설치 (SKILL.md + 6대 공식 스펙 내장)" data-en="Install skill (SKILL.md + all 6 specs embedded)">스킬 한 줄 설치 (SKILL.md + 6대 공식 스펙 내장)</div>
+            <div class="install-row">
+              <code id="installCmd">npx skills add hoonex/gestalt-design-skill --skill gestalt-design</code>
+              <button id="copyInstall" class="btn btn-solid" type="button" data-ko="복사" data-en="Copy">복사</button>
+            </div>
           </div>
-          <div class="density" role="group" aria-label="화면 크기" data-label="Preview size">
-            <button class="square" data-icon="large" data-size="large" aria-label="크게" data-label="Large"></button>
-            <button class="square" data-icon="grid" data-size="regular" aria-label="기본" data-label="Regular"></button>
+
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#builder" data-ko="AI 프롬프트 바로 만들기" data-en="Build AI Layout Spec">AI 프롬프트 바로 만들기</a>
+            <a class="btn btn-outline" href="#systems" data-ko="6대 시스템 시뮬레이터 보기" data-en="Explore 6 Systems">6대 시스템 시뮬레이터 보기</a>
           </div>
         </div>
+
+        <aside class="index-card" aria-labelledby="indexCardTitle">
+          <div class="index-card-head">
+            <h2 id="indexCardTitle" data-ko="6대 공식 레이아웃 바이블" data-en="6 Official Layout Bibles">6대 공식 레이아웃 바이블</h2>
+            <span class="mono-meta" data-ko="직접 링크 · 무료 공식 문서" data-en="Direct primary docs">직접 링크 · 무료 공식 문서</span>
+          </div>
+          <ol id="heroIndex" class="bible-list"></ol>
+        </aside>
       </div>
-      <div id="board"></div>
-      <footer>
-        <span data-en="Archived screens from">기본 화면 출처</span>
-        <a href="https://ui-patterns.com/info/About" target="_blank" rel="noopener noreferrer">UI-Patterns.com</a>
-        · Anders Toxboe · <a href="https://creativecommons.org/licenses/by-nc-sa/2.5/dk/" rel="license noopener noreferrer" target="_blank">CC BY-NC-SA 2.5 DK</a>
-      </footer>
     </section>
 
-    <section id="desk" hidden aria-labelledby="deskTitle">
-      <div class="toolbar">
-        <div class="title"><h1 id="deskTitle" tabindex="-1">비교함</h1><span id="deskCount"></span><button id="manage" class="plain" data-en="Manage">관리</button></div>
-        <div class="actions">
-          <button class="btn" id="back" data-en="Browse">목록으로</button>
-          <button class="btn solid" id="write" data-icon="paper"><span id="exportAction">내보내기</span><span class="counter" id="exportCount"></span></button>
+    <section id="systems" class="section section-alt" aria-labelledby="systemsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-ko="INTERACTIVE SPEC EXPLORER" data-en="INTERACTIVE SPEC EXPLORER">INTERACTIVE SPEC EXPLORER</p>
+            <h2 id="systemsHeading" data-ko="6대 시스템 구조 &amp; 간격 시뮬레이터" data-en="Interactive System &amp; Spacing Simulator">6대 시스템 구조 &amp; 간격 시뮬레이터</h2>
+          </div>
+          <p class="section-sub" data-ko="시스템을 선택해 실제 브레이크포인트별 화면 전환과 정확한 간격 토큰을 확인하세요. 토큰을 클릭하면 바로 복사됩니다." data-en="Select a system to inspect live breakpoint adaptation and exact spacing tokens. Click any token row to copy.">시스템을 선택해 실제 브레이크포인트별 화면 전환과 정확한 간격 토큰을 확인하세요. 토큰을 클릭하면 바로 복사됩니다.</p>
+        </div>
+
+        <div id="systemTabs" class="system-tabs" role="tablist" aria-label="Design systems"></div>
+
+        <div id="systemPanel" class="system-panel" role="tabpanel">
+          <div class="system-header">
+            <div class="system-title-group">
+              <div class="system-kicker">
+                <span id="sysNumber" class="mono-badge">01</span>
+                <span id="sysVendor" class="meta-label">Apple</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span id="sysBaseUnit" class="mono-meta">8pt / Safe Area</span>
+              </div>
+              <h3 id="sysTitle">Apple Human Interface Guidelines</h3>
+              <p id="sysSummary" class="sys-summary"></p>
+              <p class="sys-fit"><strong data-ko="최적 용도:" data-en="Best for:">최적 용도:</strong> <span id="sysBestFor"></span></p>
+            </div>
+            <div class="system-links-wrap">
+              <div id="sysLinks" class="system-links"></div>
+              <button id="sendToBuilder" class="btn btn-accent btn-sm" type="button" data-ko="이 시스템으로 AI 프롬프트 생성 →" data-en="Use in Prompt Builder →">이 시스템으로 AI 프롬프트 생성 →</button>
+            </div>
+          </div>
+
+          <div class="explorer-grid">
+            <div class="sim-card">
+              <div class="sim-top">
+                <div>
+                  <h4 data-ko="반응형 브레이크포인트 시뮬레이터" data-en="Responsive Breakpoint Simulator">반응형 브레이크포인트 시뮬레이터</h4>
+                  <p id="simGridLabel" class="mono-meta"></p>
+                </div>
+                <label class="toggle-chip">
+                  <input id="gridOverlayToggle" type="checkbox" checked>
+                  <span data-ko="그리드선 표시" data-en="Grid overlay">그리드선 표시</span>
+                </label>
+              </div>
+
+              <div id="bpBar" class="bp-bar" role="group" aria-label="Breakpoints"></div>
+
+              <div id="simViewport" class="sim-viewport">
+                <div id="simGridOverlay" class="sim-grid-overlay" aria-hidden="true"></div>
+                <div id="simWireframe" class="sim-wireframe"></div>
+              </div>
+
+              <dl class="sim-metrics">
+                <div>
+                  <dt data-ko="구간 폭" data-en="Width">구간 폭</dt>
+                  <dd id="metricWidth" class="mono-val"></dd>
+                </div>
+                <div>
+                  <dt data-ko="컬럼" data-en="Columns">컬럼</dt>
+                  <dd id="metricCols" class="mono-val"></dd>
+                </div>
+                <div>
+                  <dt data-ko="거터" data-en="Gutter">거터</dt>
+                  <dd id="metricGutter" class="mono-val"></dd>
+                </div>
+                <div>
+                  <dt data-ko="외곽 마진" data-en="Margin">외곽 마진</dt>
+                  <dd id="metricMargin" class="mono-val"></dd>
+                </div>
+              </dl>
+              <p id="metricStructure" class="sim-structure"></p>
+            </div>
+
+            <div class="scale-card">
+              <div class="scale-top">
+                <h4 data-ko="공식 간격 스케일 &amp; 토큰" data-en="Official Spacing Scale &amp; Tokens">공식 간격 스케일 &amp; 토큰</h4>
+                <span id="tokenCopyStatus" class="mono-meta" role="status" data-ko="행 클릭 시 복사" data-en="Click row to copy">행 클릭 시 복사</span>
+              </div>
+              <div class="band-legend">
+                <span class="band-dot micro" data-ko="Micro (0–8px)" data-en="Micro (0–8px)">Micro (0–8px)</span>
+                <span class="band-dot component" data-ko="Component (12–24px)" data-en="Component (12–24px)">Component (12–24px)</span>
+                <span class="band-dot layout" data-ko="Layout (32px+)" data-en="Layout (32px+)">Layout (32px+)</span>
+              </div>
+              <div id="scaleList" class="scale-list"></div>
+            </div>
+          </div>
+
+          <div class="rules-grid">
+            <div class="rule-col rule-do">
+              <h4 data-ko="반드시 지켜야 할 규칙 (Do)" data-en="Core Rules (Do)">반드시 지켜야 할 규칙 (Do)</h4>
+              <ul id="sysDos"></ul>
+            </div>
+            <div class="rule-col rule-dont">
+              <h4 data-ko="피해야 할 실수 (Don’t)" data-en="Avoid (Don’t)">피해야 할 실수 (Don’t)</h4>
+              <ul id="sysDonts"></ul>
+            </div>
+          </div>
         </div>
       </div>
-      <div id="deskTools">
-        <span id="hint"></span>
-        <button id="findMatch" class="plain" data-icon="search" aria-haspopup="dialog" hidden><span data-en="Find a screen to compare">비교할 화면 찾기</span></button>
-        <div class="actions">
-          <button class="plain" id="detailZoom" aria-controls="comparison" aria-pressed="false" hidden></button>
-          <label class="zoom"><span data-en="Zoom">확대</span><input id="scale" type="range" min="100" max="300" step="25" value="100"><output id="amount" for="scale">100%</output></label>
-          <button id="stack" class="plain"></button>
-          <button id="clear" class="plain" data-en="Clear all">모두 빼기</button>
-        </div>
-      </div>
-      <div id="comparison"></div>
     </section>
-    <noscript>레퍼런스를 비교하려면 JavaScript를 켜 주세요.</noscript>
+
+    <section id="compare" class="section" aria-labelledby="compareHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-ko="SIDE-BY-SIDE DECISION MATRIX" data-en="SIDE-BY-SIDE DECISION MATRIX">SIDE-BY-SIDE DECISION MATRIX</p>
+            <h2 id="compareHeading" data-ko="어떤 프로젝트에 어떤 시스템을 쓸까?" data-en="Which System Fits Your Product?">어떤 프로젝트에 어떤 시스템을 쓸까?</h2>
+          </div>
+          <p class="section-sub" data-ko="시스템 이름을 누르면 위 시뮬레이터로 바로 이동합니다." data-en="Select any system row to inspect it in the simulator above.">시스템 이름을 누르면 위 시뮬레이터로 바로 이동합니다.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col" data-ko="시스템" data-en="System">시스템</th>
+                <th scope="col" data-ko="기준 단위" data-en="Base Unit">기준 단위</th>
+                <th scope="col" data-ko="그리드 / 구조" data-en="Grid / Structure">그리드 / 구조</th>
+                <th scope="col" data-ko="핵심 강점" data-en="Signature Strength">핵심 강점</th>
+                <th scope="col" data-ko="최적 화면" data-en="Best Fit">최적 화면</th>
+                <th scope="col" data-ko="공식 링크" data-en="Official Docs">공식 링크</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="laws" class="section section-alt" aria-labelledby="lawsHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-ko="GESTALT SPATIAL LAWS · LIVE PROOF" data-en="GESTALT SPATIAL LAWS · LIVE PROOF">GESTALT SPATIAL LAWS · LIVE PROOF</p>
+            <h2 id="lawsHeading" data-ko="6대 시스템이 공통으로 지키는 게슈탈트 공간 법칙" data-en="Shared Gestalt Laws Across All 6 Systems">6대 시스템이 공통으로 지키는 게슈탈트 공간 법칙</h2>
+          </div>
+          <div class="proof-switch" role="group" aria-label="Toggle comparison mode">
+            <button id="modeSlop" class="seg-btn" type="button" aria-pressed="false" data-ko="AI 슬롭 (Before)" data-en="AI Slop (Before)">AI 슬롭 (Before)</button>
+            <button id="modeGestalt" class="seg-btn" type="button" aria-pressed="true" data-ko="게슈탈트 적용 (After)" data-en="Gestalt Applied (After)">게슈탈트 적용 (After)</button>
+          </div>
+        </div>
+
+        <div id="lawsGrid" class="laws-grid"></div>
+      </div>
+    </section>
+
+    <section id="builder" class="section" aria-labelledby="builderHeading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-ko="AI LAYOUT SPEC GENERATOR" data-en="AI LAYOUT SPEC GENERATOR">AI LAYOUT SPEC GENERATOR</p>
+            <h2 id="builderHeading" data-ko="AI한테 바로 복붙하는 레이아웃 지시서" data-en="Copy-Ready AI Layout Specification">AI한테 바로 복붙하는 레이아웃 지시서</h2>
+          </div>
+          <p class="section-sub" data-ko="스킬을 설치하지 않은 대화창에서도 바로 붙여넣어 6대 시스템의 수치·그리드·공식 링크를 AI 기억에 각인시킬 수 있습니다." data-en="Even without installing the skill, paste this generated specification directly into any AI chat to lock tokens, breakpoints, rules, and official doc links.">스킬을 설치하지 않은 대화창에서도 바로 붙여넣어 6대 시스템의 수치·그리드·공식 링크를 AI 기억에 각인시킬 수 있습니다.</p>
+        </div>
+
+        <div id="presetRow" class="preset-row" aria-label="Quick presets"></div>
+
+        <div class="builder-grid">
+          <div class="builder-controls">
+            <label class="field">
+              <span data-ko="기준 디자인 시스템" data-en="Primary Layout System">기준 디자인 시스템</span>
+              <select id="builderSystem"></select>
+            </label>
+
+            <div class="field">
+              <span data-ko="정보 밀도" data-en="Information Density">정보 밀도</span>
+              <div class="density-group" role="group" aria-label="Density">
+                <button type="button" class="density-btn" data-density="comfortable" aria-pressed="false" data-ko="여유 (Comfortable)" data-en="Comfortable">여유 (Comfortable)</button>
+                <button type="button" class="density-btn" data-density="standard" aria-pressed="true" data-ko="표준 (Standard)" data-en="Standard">표준 (Standard)</button>
+                <button type="button" class="density-btn" data-density="compact" aria-pressed="false" data-ko="고밀도 (Compact)" data-en="Compact">고밀도 (Compact)</button>
+              </div>
+            </div>
+
+            <label class="field">
+              <span data-ko="만들 화면 설명 (선택)" data-en="What are you building? (optional)">만들 화면 설명 (선택)</span>
+              <textarea id="builderTask" rows="3" placeholder="예) 주문 목록 테이블, 상단 KPI 4개, 우측 상세 드로어가 있는 관리자 페이지" data-placeholder-ko="예) 주문 목록 테이블, 상단 KPI 4개, 우측 상세 드로어가 있는 관리자 페이지" data-placeholder-en="e.g., Admin console with 4 KPI cards, filterable orders table, and right detail drawer"></textarea>
+            </label>
+
+            <div class="check-stack">
+              <label class="check-row">
+                <input id="optIncludeLinks" type="checkbox" checked>
+                <span data-ko="공식 문서 URL 직접 포함 (Apple · M3 · Fluent · Carbon · Atlassian · Ant)" data-en="Include official primary documentation URLs">공식 문서 URL 직접 포함 (Apple · M3 · Fluent · Carbon · Atlassian · Ant)</span>
+              </label>
+              <label class="check-row">
+                <input id="optIncludeChecklist" type="checkbox" checked>
+                <span data-ko="게슈탈트 Anti-Slop 7대 검증 체크리스트 포함" data-en="Include 7-point Gestalt Anti-Slop verification checklist">게슈탈트 Anti-Slop 7대 검증 체크리스트 포함</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="builder-output-wrap">
+            <div class="output-top">
+              <span class="mono-meta" data-ko="생성된 AI 지시서 (Markdown)" data-en="Generated AI Spec (Markdown)">생성된 AI 지시서 (Markdown)</span>
+              <span id="promptStatus" class="status-pill" role="status"></span>
+            </div>
+            <textarea id="promptOutput" class="prompt-output" readonly rows="16" aria-label="Generated AI layout prompt"></textarea>
+            <div class="output-actions">
+              <button id="downloadPrompt" class="btn btn-outline" type="button" data-ko=".md 파일 저장" data-en="Save .md">.md 파일 저장</button>
+              <button id="copyPrompt" class="btn btn-accent" type="button" data-ko="지시서 복사하기" data-en="Copy Prompt">지시서 복사하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <dialog id="workspaces" aria-labelledby="workTitle">
-    <div class="dialog-top">
-      <h2 id="workTitle" data-en="Comparisons">비교함 관리</h2>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <div class="work-body">
-      <form id="nameForm">
-        <label class="field"><span data-en="Current comparison">현재 비교함 이름</span>
-          <input id="workName" maxlength="60" autocomplete="off" required>
-        </label>
-        <button class="btn" data-en="Save">저장</button>
-      </form>
-      <p id="workHint" class="muted"></p>
-      <section id="sharePair" hidden>
-        <button class="plain" type="button" id="copyPair" data-icon="link"><span data-en="Copy link to these two screens">두 화면 비교 링크 복사</span></button>
-        <p class="muted" data-en="The link opens the two selected archive screens. Notes, marks and the brief stay private.">선택한 기본 화면 두 장만 연결합니다. 메모, 표시와 요청문은 여기에만 남습니다.</p>
-        <input id="pairAddress" hidden readonly aria-label="비교 주소" data-label="Link to comparison">
-      </section>
-      <div id="boardList"></div>
-      <form id="newForm">
-        <label class="field"><span data-en="New comparison">새 비교함</span>
-          <input id="newName" placeholder="작업 이름" data-placeholder="Project name" maxlength="60" autocomplete="off" required>
-        </label>
-        <button class="btn solid" data-en="Create">만들기</button>
-      </form>
-      <p id="workStatus" role="status"></p>
-    </div>
-  </dialog>
-  <dialog id="positions" aria-labelledby="positionTitle">
-    <div class="dialog-top">
-      <h2 id="positionTitle" data-en="Swap screens">화면 위치 바꾸기</h2>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <div id="swapList"></div>
-  </dialog>
-  <dialog id="match" aria-labelledby="matchTitle" aria-describedby="matchAnchor">
-    <div class="dialog-top">
-      <h2 id="matchTitle"></h2>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <div id="matchAnchor"></div>
-    <div class="match-search">
-      <label class="search" data-icon="search">
-        <span class="sr-only" data-en="Search comparison candidates">비교 후보 검색</span>
-        <input id="matchQuery" type="search" autocomplete="off" placeholder="기능이나 제품 검색" data-placeholder="Search features or products" aria-controls="matches">
-      </label>
-      <button class="btn" id="onlyMine" aria-pressed="false" aria-controls="matches" data-en="My library" hidden>내 자료</button>
-    </div>
-    <p id="matchCount" role="status"></p>
-    <div id="matches"></div>
-  </dialog>
-  <dialog id="viewer" aria-labelledby="screenTitle">
-    <div class="dialog-top">
-      <h2 id="screenTitle"></h2>
-      <button id="magnify" class="btn" aria-controls="surface">200%</button>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <div id="detail"></div>
-  </dialog>
-  <dialog id="importer" aria-labelledby="addTitle">
-    <div class="dialog-top">
-      <h2 id="addTitle" data-en="Add reference">레퍼런스 추가</h2>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <form id="importForm">
-      <label id="drop">
-        <input type="file" id="file" class="sr-only" accept="image/png,image/jpeg,image/webp,image/avif,application/json,.json" multiple>
-        <i data-icon="image"></i>
-        <strong id="fileLabel"></strong>
-        <span data-en="Choose, drop or paste images, or a Gestalt desk manifest">파일 선택, 드래그 또는 붙여넣기 · 이미지 또는 Gestalt 데스크 매니페스트</span>
-      </label>
-      <label class="field"><span data-en="Name">이름</span>
-        <input id="customName" maxlength="100" placeholder="비우면 파일명 또는 사이트 이름 사용" data-placeholder="Defaults to filename or domain">
-      </label>
-      <label class="field"><span data-en="Original link (optional for images)">원본 링크 (이미지가 있으면 선택 사항)</span>
-        <input id="customUrl" type="url" inputmode="url" placeholder="https://" maxlength="3000">
-      </label>
-      <p class="muted" data-en="Files stay in this browser. A link alone creates a bookmark without a screenshot.">파일은 이 브라우저에만 저장됩니다. 링크만 넣으면 이미지 없이 북마크로 추가됩니다.</p>
-      <p id="importError" role="alert"></p>
-      <button class="btn solid" id="saveImport" data-en="Add to my library">내 자료에 추가</button>
-    </form>
-  </dialog>
-  <dialog id="briefDialog" aria-labelledby="briefTitle">
-    <div class="dialog-top">
-      <h2 id="briefTitle" data-en="Working brief">작업 요청문</h2>
-      <button class="square close" data-icon="x" aria-label="닫기" data-label="Close"></button>
-    </div>
-    <div class="brief-body">
-      <div class="fields">
-        <label class="field"><span data-en="What are you working on?">만들고 싶은 화면</span>
-          <textarea id="brief" rows="4" placeholder="예) 두 날짜의 예약 시간을 비교하고 싶어." data-placeholder="Compare time slots across two dates."></textarea>
-        </label>
-        <button id="find" class="plain" data-icon="search"><span data-en="Search with this brief">이 내용으로 찾기</span></button>
-        <label class="field"><span data-en="Keep">유지할 것</span>
-          <input id="keep" placeholder="기존 데이터, 브랜드 색" data-placeholder="Existing data, brand colors">
-        </label>
-        <label class="field"><span data-en="Avoid">피할 것</span>
-          <input id="avoid" placeholder="불필요한 단계" data-placeholder="Unnecessary steps">
-        </label>
-        <p class="muted" id="included"></p>
-        <button class="plain" id="resetBrief" data-en="Clear these fields">입력란 비우기</button>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>Gestalt</strong>
+        <span data-ko="MIT 오픈소스 · AI 에이전트용 레이아웃·간격 스킬" data-en="MIT Open Source · Layout & Spacing Architecture Skill for AI">MIT 오픈소스 · AI 에이전트용 레이아웃·간격 스킬</span>
       </div>
-      <div class="preview">
-        <label class="field"><span data-en="Preview">미리보기</span><textarea id="requestOutput" readonly rows="13"></textarea></label>
-        <div class="actions">
-          <button class="btn" id="download" data-en="Save .md">파일 저장</button>
-          <button class="btn solid" id="copy" data-icon="copy"><span data-en="Copy brief">요청문 복사</span></button>
-        </div>
-        <span id="copyStatus" role="status"></span>
+      <div class="footer-links">
+        <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-design/SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a>
+        <a href="https://github.com/hoonex/gestalt-design-skill/blob/main/skills/gestalt-design/references/systems.md" target="_blank" rel="noopener noreferrer">systems.md</a>
+        <a href="https://github.com/hoonex/gestalt-design-skill" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
-  </dialog>
-  <div id="notice" hidden><span id="message" role="status"></span><button id="undo" hidden data-en="Undo">되돌리기</button></div>
+    <div class="container footer-note">
+      <p data-ko="본 가이드는 Apple, Google, Microsoft, IBM, Atlassian, Ant Group의 공개 공식 레이아웃 문서를 요약·연결하며, 각 디자인 시스템의 저작권과 상표권은 해당 소유자에게 있습니다." data-en="This guide summarizes and links to public official layout specifications from Apple, Google, Microsoft, IBM, Atlassian, and Ant Group. All trademarks and documentation belong to their respective owners.">본 가이드는 Apple, Google, Microsoft, IBM, Atlassian, Ant Group의 공개 공식 레이아웃 문서를 요약·연결하며, 각 디자인 시스템의 저작권과 상표권은 해당 소유자에게 있습니다.</p>
+    </div>
+  </footer>
 </body>
 </html>

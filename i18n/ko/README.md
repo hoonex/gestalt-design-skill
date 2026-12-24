@@ -1,66 +1,62 @@
-# 게슈탈트
+# 게슈탈트 (Gestalt)
 
-[레퍼런스 비교 도구 열기](https://hoonex.github.io/gestalt-design-skill/) · [English](../../README.md) · [스킬 본문](../../skills/gestalt-design/SKILL.md)
+[6대 레이아웃 시뮬레이터 & 프롬프트 생성기 열기](https://hoonex.github.io/gestalt-design-skill/) · [English](../../README.md) · [스킬 본문 (SKILL.md)](../../skills/gestalt-design/SKILL.md) · [전체 토큰 표 (systems.md)](../../skills/gestalt-design/references/systems.md)
 
-게슈탈트는 같은 기능을 두 제품이 어떻게 설계했는지 비교하고 내 화면에 쓸 부분을 고르는 사이트입니다. 원하는 부분을 표시하고 선택한 화면과 메모만 작업 요청문으로 내보낼 수 있습니다. 스킬 설치는 선택 사항입니다.
+AI에게 **"좀 더 고급스럽게 해줘"** 같은 막연한 지시 대신, **대기업 공식 레이아웃·간격 바이블 6종**의 실제 규칙과 수치를 그대로 주입하는 디자인 스킬입니다.
 
-## 바로 비교하기
+외부 링크만 던져놓지 않고, AI가 `$gestalt-design` 스킬을 읽는 순간 **6대 공식 시스템의 기준 단위·그리드·브레이크포인트·간격 토큰·게슈탈트 공간 법칙**을 즉시 이해하고 매 요청마다 적용하도록 핵심 스펙과 공식 문서 링크를 함께 내장했습니다.
 
-- [Canva와 Miro](https://hoonex.github.io/gestalt-design-skill/#compare=canva-templates,miro-templates)에서 **부분 확대**를 누르면 용도별 예시 그림과 분야별 템플릿 수를 비교할 수 있습니다.
-- [Strava와 Headspace](https://hoonex.github.io/gestalt-design-skill/#compare=strava-alerts,headspace-alerts)에서 알림 권한을 묻는 화면 하단의 버튼을 비교해 보세요.
-- [Google과 Momondo](https://hoonex.github.io/gestalt-design-skill/#compare=google-dates,momondo-date)에서 날짜를 고를 때 앞뒤 달이 얼마나 보이는지 비교해 보세요.
+## 내장된 6대 공식 레이아웃 시스템
 
-기본 자료는 [UI-Patterns](https://ui-patterns.com/patterns)가 기록한 웹 화면 23장과 모바일 화면 7장입니다. 당시의 화면이라 현재 제품과 다를 수 있습니다. [사이트 목록 60곳](../../skills/gestalt-design/references/reference-directory.md)은 추가 사례를 찾을 때 씁니다. 사이트의 **화면 추가**를 누르면 출처 링크가 미리 채워집니다.
+| # | 시스템 | 기준 단위 / 그리드 | 가장 잘 맞는 화면 | 공식 원문 |
+| --- | --- | --- | --- | --- |
+| 01 | **Apple HIG** | `8pt` · Size Classes (Compact / Regular) | 소비자 앱, 콘텐츠·미디어, 브랜드 사이트 | [developer.apple.com](https://developer.apple.com/design/human-interface-guidelines/layout) |
+| 02 | **Google Material Design 3** | `4/8dp` · 5단계 브레이크포인트 · 1–3 페인 | 모바일+태블릿+웹 반응형 앱, 목록-상세·보조 패널 | [m3.material.io](https://m3.material.io/foundations/layout) |
+| 03 | **Microsoft Fluent 2** | `4px` 글로벌 램프 (`0–56px`) · 12컬럼 | 생산성 웹앱, 오피스·메신저·문서 워크스페이스 | [fluent2.microsoft.design](https://fluent2.microsoft.design/layout) |
+| 04 | **IBM Carbon** | `2px`–`160px` 스케일 · `8px` 미니유닛 · 16컬럼 2x 그리드 | 엔터프라이즈 SaaS, 클라우드 콘솔, 고밀도 데이터 툴 | [carbondesignsystem.com](https://www.carbondesignsystem.com/building-blocks/foundations/spacing/overview) |
+| 05 | **Atlassian Design System** | `8px` (`space.100`) 토큰 · 3단계 밴드 · 부모 프리미티브 | 대형 협업 제품, 멀티 페이지 토큰 거버넌스 | [atlassian.design](https://atlassian.design/foundations/spacing) |
+| 06 | **Ant Design** | `8px` 스케일 · 24컬럼 래스터 · 고정 거터 (`16+8n`) | 관리자 페이지(Admin), ERP/CRM, 복합 폼·대시보드 | [ant.design](https://ant.design/docs/spec/layout) |
 
-## 내 작업에 쓰기
+## 스킬 설치 및 사용법
 
-1. 첫 화면에서 여덟 가지 기능 중 하나를 고르고 **두 화면 비교**를 누르세요. 직접 조합하려면 앱 이름이나 기능으로 검색한 뒤 화면 아래의 **담기**를 사용하세요. 내 스크린샷은 **화면 추가**, 드래그, 붙여넣기로 가져올 수 있습니다. **내 자료**에 스크린샷 두 장만 보이면 바로 비교할 수 있습니다.
-2. 기본 비교 사례에서 **부분 확대**를 누르면 두 제품에서 같은 역할을 하는 부분이 함께 확대됩니다. 휴대폰에서는 확대할 때 위아래로 펼쳐집니다. **전체 보기**로 돌아올 수 있고, 확대만으로는 표시가 저장되지 않습니다.
-3. 이미지를 열고 참고할 부분을 눌러 메모를 적으세요. **위치 추가**로 다른 부분을 표시하고 번호로 메모를 전환할 수 있습니다. 긴 캡처는 위아래로 스크롤하세요. 키보드로는 이미지에 초점을 맞춰 Enter를 누르고 방향키로 옮깁니다. Shift를 함께 누르면 화면에서 1픽셀씩 움직입니다.
-4. **내보내기 포함**을 해제하면 해당 화면과 메모가 비교함에만 남습니다. **내보내기**를 눌러 선택한 화면을 확인하고 만들 화면과 조건을 적으세요. 요청문을 복사하거나 마크다운 파일로 저장할 수 있습니다. 빈 비교함에서는 **작업 요청문**을 먼저 적고 **이 내용으로 찾기**로 검색할 수 있습니다.
+Node.js 20 이상 환경에서 한 줄로 설치합니다.
 
-이미 다른 화면을 담았다면 **따로 비교**가 나타납니다. 보기만 하고 목록으로 돌아오면 원래 비교함이 열립니다. 새 조합을 편집하거나 저장하면 별도 비교함으로 남습니다.
+```sh
+npx skills add hoonex/gestalt-design-skill --skill gestalt-design
+```
 
-## 구체적인 사례 찾기
+설치 후 `$gestalt-design`으로 화면 작업을 요청하세요.
 
-**모바일 알림 권한**이나 **템플릿 검색**을 입력해 보세요. **관련 사이트 보기**를 누르면 해당 주제를 다루는 목록을 찾을 수 있습니다. 같은 출처에서 저장한 자료는 **저장 화면 보기**를 눌러 바로 비교함에 담으세요. **화면 추가**를 누르면 출처 주소가 자동으로 채워집니다. 같은 검색 결과로 돌아오면 검색어와 플랫폼 필터가 유지됩니다.
+```text
+$gestalt-design
+주문 목록 테이블, 상단 KPI 4개, 우측 상세 드로어가 있는 관리자 페이지를 만들어줘.
+```
 
-## 작업별로 나눠 쓰기
+스킬은 코드를 쓰기 전에 먼저 다음 4가지를 고정합니다.
+1. 화면 성격에 맞는 **기준 레이아웃 시스템** 선택 (6대 시스템 중 1개)
+2. **기준 단위와 3단계 간격 밴드** (`Micro 0–8px`, `Component 12–24px`, `Layout 32–80px+`)
+3. **그리드·고정 거터·브레이크포인트 구조 전환** (`360px` 모바일 → `1440px+` 데스크톱)
+4. **게슈탈트 공간 법칙** (테두리보다 근접성, 여백 차이로 만드는 위계, 부모 `gap` 소유, 매직 넘버 금지)
 
-**비교함 관리**에서 작업 이름을 정하고 새 비교함을 만들 수 있습니다. 비교함마다 선택한 화면, 메모와 요청문이 따로 저장됩니다. 세 장 이상 담았을 때는 **교체**로 나란히 볼 두 화면을 고르세요. 교체하거나 화면을 뺀 직후 **되돌리기**로 원래 순서를 복원할 수 있습니다.
+## 인터랙티브 웹사이트
 
-기본 화면 두 장에만 **내보내기 포함**을 체크하면 **관리**에서 **두 화면 비교 링크 복사**를 쓸 수 있습니다. 링크에는 두 화면의 ID만 들어갑니다. 링크를 열어 수정하면 새 비교함으로 저장됩니다. 두 탭에서 같은 비교함을 수정할 때는 먼저 저장한 내용과 나중에 편집한 복사본을 각각 보관합니다.
+[hoonex.github.io/gestalt-design-skill](https://hoonex.github.io/gestalt-design-skill/) (또는 로컬 `docs/index.html`)에서 바로 활용할 수 있습니다.
+- **6대 시스템 시뮬레이터**: 각 시스템의 실제 브레이크포인트별 컬럼·거터·마진과 와이어프레임 구조 변화를 실시간으로 확인
+- **공식 간격 스케일 & 토큰 복사**: `$spacing-01~13`, `size40~560`, `space.0~1000` 등 실제 토큰을 클릭 한 번으로 복사
+- **AI 슬롭 vs 게슈탈트 비교**: 테두리 남발·평면적 여백·단순 늘리기와 게슈탈트 적용 결과를 실시간 토글로 비교
+- **AI 레이아웃 지시서 생성기**: 스킬을 설치하지 않은 채팅창에도 바로 붙여넣을 수 있는 마크다운 스펙 생성 및 `.md` 저장
 
-**내 자료**는 비교함끼리 공유합니다. 비교함에서 화면을 빼면 해당 메모가 남아 다시 담을 때 볼 수 있습니다. **내 자료에서 삭제**하면 모든 비교함에서 그 자료와 메모가 함께 지워집니다.
+## 로컬 검증 및 테스트
 
-이미지와 북마크는 이 브라우저의 IndexedDB에, 메모와 선택 항목, 요청문은 로컬 저장소에 보관합니다. 사이트 데이터를 지우면 사라집니다. 내 이미지는 요청문에 파일 이름만 들어가므로 필요한 파일을 에이전트에게 따로 첨부하세요. 외부 사이트는 링크를 직접 열 때 접속합니다. 유료 Gestalt API는 호출하지 않습니다.
+```sh
+npm ci
+npm test
+npm run render
+npm run check -- docs/index.html --out gestalt-results/check
+```
 
-저장소를 내려받은 뒤 [docs/index.html](../../docs/index.html)을 열어도 쓸 수 있습니다. 로컬 파일과 공개 사이트의 저장 공간은 별개입니다.
+내장된 Playwright 검증기(`skills/gestalt-design/scripts/check.mjs`)는 데스크톱(`1440×900`)과 모바일(`390×844`)에서 가로 오버플로, 리소스 실패, 요소 겹침(`separate`), 클릭 가능성(`usable`), 게슈탈트 근접성(`closer`)을 실제 브라우저로 검증합니다.
 
-## 스킬 설치
+## 라이선스 및 출처
 
-Node.js 20 이상이 있는 프로젝트 폴더에서 실행하세요.
-
-    npx skills add hoonex/gestalt-design-skill --skill gestalt-design
-
-복사한 요청문을 붙여넣거나 직접 작업을 설명하세요.
-
-    $gestalt-design
-    이 화면에서 환승할 열차가 헷갈려. 기존 노선 색은 유지하고, 두 열차를 구별하는 방법을 찾아줘.
-
-## 저장소에서 검색과 검사 실행하기
-
-    npm run refs -- "모바일 예약 시간 선택"
-    npm run refs -- --live --images reference-cases "자막 검수 인라인 편집"
-    npm ci
-    npm test
-    npm run render
-    npm run lint
-
-기본 검색은 로컬에서 실행합니다. `--live`를 켜면 공개 목록과 미리보기를 새 임시 폴더에 가져옵니다. 동작을 판단할 때는 원본 사례를 확인하세요. 브라우저 검사에는 Playwright가 실행할 수 있는 브라우저가 필요합니다. 자세한 내용은 [도구 안내](../../scripts/README.md)를 참고하세요.
-
-`--live --images`를 사용하면 폴더에 `gestalt-desk.json`도 생깁니다. 데스크의 **화면 추가**에서 이 매니페스트와 내려받은 이미지를 함께 선택하면 사례 이름, 개별 출처 주소와 미리보기가 **내 자료**에 들어갑니다. 비교함을 연 상태에서 추가하면 바로 비교 대상으로 담깁니다.
-
-## 출처
-
-코드에는 [MIT 라이선스](../../LICENSE)를 적용합니다. [UI-Patterns 화면의 출처와 이용 조건](../../docs/reference-cases/CREDITS.md)은 별도로 표시했습니다. [서체 폴더](../../docs/fonts/)에는 Inter Tight와 Pretendard의 라이선스가 있습니다.
+저장소 코드는 [MIT 라이선스](../../LICENSE)입니다. 자체 호스팅 서체로 Inter Tight와 Pretendard를 포함합니다([서체 라이선스](../../docs/fonts/)). 연결된 6대 디자인 시스템 문서와 상표권은 각각 Apple, Google, Microsoft, IBM, Atlassian, Ant Group에 귀속됩니다.

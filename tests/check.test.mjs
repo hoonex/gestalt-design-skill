@@ -1,7 +1,7 @@
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,7 @@ function run(status, ...args) {
   assert.equal(result.status, status, result.stdout + result.stderr);
   return result.stdout ? JSON.parse(result.stdout) : null;
 }
+
 function fixture(name, content) {
   const path = join(temp, name);
   writeFileSync(path, content);
@@ -40,29 +41,27 @@ test('missing files and failed resources cannot pass the checker', () => {
   run(1, check, broken);
 });
 
-test('the reference desk loads without overflow or runtime errors', () => {
+test('the Gestalt layout guide loads cleanly at desktop and mobile without overflow or errors', () => {
   const report = run(0, check, 'docs/index.html');
   assert.equal(report.failed, 0);
   assert.equal(report.checks.length, 2);
   for (const row of report.checks) assert.equal(row.failures.length, 0);
 });
 
-test('the checker follows the same comparison and note across views', () => {
-  const spec = fixture('desk.json', JSON.stringify({
-    viewports: [[390, 844], [1280, 720]],
+test('the checker verifies interactive system switching and prompt generation across viewports', () => {
+  const spec = fixture('site.json', JSON.stringify({
+    viewports: [[390, 844], [1440, 900]],
     steps: [
-      { name: 'Load', usable: ['#query', '#add', '#compare'], text: [['#total', '30']] },
-      { name: 'Search', fill: ['#query', '예약'], text: [['#total', '3']] },
-      { name: 'Choose', click: '[data-id=google-dates] .pick', text: [['#count', '1']] },
-      { name: 'Compare', click: '#compare', inView: ['#deskTitle'], hidden: ['#library'] },
-      { name: 'Annotate', fill: ['[data-note=google-dates]', '기간 강조'], value: [['[data-note=google-dates]', '기간 강조']] },
-      { name: 'Return', click: '#back', value: [['#query', '예약']] },
-      { name: 'Inspect', click: '.shot[data-view=google-dates]', value: [['#viewer textarea', '기간 강조']] }
+      { name: 'Hero', usable: ['#copyInstall', '#langToggle'], separate: [['#heroTitle', '#installCmd']] },
+      { name: 'Select Carbon', click: '#tab-carbon', text: [['#sysTitle', 'IBM Carbon Design System']] },
+      { name: 'Select Ant', click: '#tab-ant', text: [['#sysTitle', 'Ant Design Layout & 24-Grid']] },
+      { name: 'Switch to English', click: '#langToggle', text: [['#heroTitle', 'Stop telling AI']] },
+      { name: 'Generate Prompt', click: '#sendToBuilder', value: [['#builderSystem', 'ant']], usable: ['#builderSystem'] }
     ]
   }));
   const report = run(0, check, 'docs/index.html', '--spec', spec);
   assert.equal(report.failed, 0);
-  assert.equal(report.checks.length, 14);
+  assert.equal(report.checks.length, 10);
 });
 
 test('a typed value stays out of checker reports', () => {

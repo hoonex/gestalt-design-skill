@@ -1,48 +1,50 @@
-# Checking a real screen
+# Verifying a Real Screen
 
-Use existing tests when they already cover the requirement. For a browser target, the bundled checker runs on a local HTML file or a running app. No build step, service account or model key is needed. It needs Node 20+, Playwright or Playwright Core and Chrome, Edge or a Playwright Chromium. It searches the skill and the working project. Set `CHROME` to an executable if needed.
-
-Run from the skill folder, or use the absolute path to `scripts/check.mjs` from the project. File arguments resolve from the working directory. The repository shortcut is `npm run check --`. If the skill is installed by itself, the project can provide Playwright. Use a scratch directory for temporary specs and reports.
+Use `scripts/check.mjs` to verify rendered layout geometry, horizontal overflow, breakpoint adaptation, hit-testable controls, and Gestalt proximity (`closer`) in a real Chromium browser. Requires Node 20+ and Playwright (installed in the skill or current project) plus Chrome, Edge, or Playwright Chromium. Set `CHROME` to an executable path if needed.
 
 ```sh
-node scripts/check.mjs /path/to/page.html --out /path/to/screens
-node scripts/check.mjs http://localhost:5173 --spec checks.json --out results
-node scripts/check.mjs /path/to/story.html --scroll --reduced-motion
+node scripts/check.mjs path/to/page.html --out scratch/report
+node scripts/check.mjs http://localhost:5173 --spec scratch/checks.json --out scratch/report
+node scripts/check.mjs path/to/page.html --scroll --reduced-motion
 ```
 
-The basic run checks document overflow, uncaught page errors and failed requests for documents, scripts, styles, images and fonts in desktop and narrow viewports. It cannot tell whether the requested work was done. For a specific promise, write a small JSON spec before the change. Choose selectors from the project, verify a visible outcome, and keep the same checks through revision. Use trusted targets and test data. A click or key can perform a real write, even on a local app. Use a fixture or an isolated test backend for such actions.
+## Basic vs. Scenario Checks
+
+- **Basic run (no `--spec`)**: Tests `1440×900` (desktop) and `390×844` (mobile) for horizontal overflow, uncaught page errors, and failed document/script/style/image/font requests.
+- **Scenario run (`--spec`)**: Runs ordered interactions and geometric assertions across custom viewports:
 
 ```json
 {
-  "viewports": [[360, 740], [1280, 800]],
+  "viewports": [[390, 844], [1440, 900]],
   "steps": [
-    { "name": "Before", "usable": ["#open"], "hidden": ["#detail"] },
-    { "name": "Inspect", "click": "#open", "inView": ["#detail"],
-      "text": [["#detail", "A17"]], "usable": ["#close"] },
-    { "name": "Return", "key": "Escape", "hidden": ["#detail"], "focused": "#open" }
+    {
+      "name": "Initial",
+      "usable": ["#primary-cta"],
+      "separate": [["#hero-title", "#hero-actions"]],
+      "closer": [["#metric-label", "#metric-value", "#next-metric"]]
+    },
+    {
+      "name": "Switch system",
+      "click": "[data-system='carbon']",
+      "text": [["#system-title", "IBM Carbon"]]
+    }
   ]
 }
 ```
 
-Each viewport starts clean. Steps run in order. A failed step stops the scenario for that viewport. The report counts any skipped steps. Other viewports and the independent scroll samples still run.
+## Supported Spec Fields
 
-Every step has a name, at most one action and any relevant checks. The last step needs a check. Include at least one positive check in the scenario. Unknown fields and empty assertion lists are invalid. Selectors are CSS, scoped to the main document. Use a unique rendered element for each positive check. Use separate specs when interactions differ across widths.
-
-| Field | Value and behavior |
+| Field | Behavior |
 | --- | --- |
-| `click`, `fill`, `key`, `scroll` | A selector, a pair `["#query", "needle"]`, a key such as `"Tab"`, or document scroll fraction from 0 to 1. Actions run before assertions. |
-| `inView` | List of selectors. Each border box must fit inside the viewport and its clipping ancestors. |
-| `usable` | List of controls. Adds an enabled check and centre hit test. Assert before clicking to catch an unreachable button before Playwright scrolls it into view. |
-| `hidden` | List of selectors. No match may have a rendered box. Pair with a positive state so a typo cannot satisfy the entire scenario. |
-| `focused` | A selector that must own keyboard focus. Inspect the visible focus indicator separately. |
-| `text` | List of `[selector, substring]` pairs for rendered text. |
-| `value` | List of `[selector, string]` pairs for the exact current value of an input, select or textarea. Use an empty string to check clearing. |
-| `css` | List of `[selector, property, computedValue]` triples. Use only for an explicit constraint such as a brand token. Use the browser's serialized value. |
-| `separate` | List of selector pairs whose bounding boxes must not overlap. |
-| `closer` | List of `[label, ownValue, otherValue]` selector triples. The shortest gap from the label to its own value must be smaller. Use when distance actually communicates ownership. |
+| `click`, `fill`, `key`, `scroll` | At most one action per step (`click` selector, `fill` `[selector, text]`, `key` name, or `scroll` fraction `0..1`). |
+| `inView` | Selectors whose full border box must fit inside the viewport and all clipping ancestors. |
+| `usable` | Controls that must be `inView`, enabled, and hit-testable at their center point. |
+| `hidden` | Selectors that must not have any rendered box. |
+| `focused` | Selector that must own `document.activeElement`. |
+| `text` | `[selector, substring]` rendered text checks. |
+| `value` | `[selector, exactString]` form control value checks (redacted in reports). |
+| `css` | `[selector, property, computedValue]` computed CSS checks. |
+| `separate` | `[selectorA, selectorB]` pairs whose bounding boxes must not overlap. |
+| `closer` | `[label, ownValue, otherValue]` triples proving Gestalt proximity (gap `label→ownValue < label→otherValue`). |
 
-`--scroll` samples nine stops from 0 to 100% in a fresh page per viewport, separate from any spec. It uses native document scrolling. No scroll range fails the check. Overlapping heading and paragraph boxes are review candidates. Use `separate` at a specific `scroll` step to enforce a known relationship. `--reduced-motion` sets the media preference. Inspect the result to confirm an equivalent experience.
-
-`--out` writes numbered PNGs, `index.html` and `results.json` locally. Choose a different directory for each run you want to keep. Output can contain private page content. JSON also goes to stdout. Exit 0 means the requested checks passed, 1 means an observed failure, 2 means the run was invalid or could not finish.
-
-These are samples of DOM layout in Chromium. Bounding boxes can mislead for rotations and intentional overlays. A hit test cannot prove an action works. Verify the resulting state. Use project tests for long async flows, frames, custom scrollers and canvas internals. Look at the actual screenshots for visual hierarchy, character, contrast and text clipping.
+`--out` writes numbered screenshots, `index.html`, and `results.json` to an empty directory. Exit `0` = passed, `1` = layout/assertion failure, `2` = invalid spec or runner error. Always open the screenshots and inspect hierarchy, whitespace, contrast, and wrapping with your own eyes.

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'skills/**'
+      - 'tests/**'
+      - 'package.json'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -18,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  examples:
+  test:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -29,14 +32,14 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - name: Test reference comparison, export and the design checker
+      - name: Test interactive layout guide and browser checker
         run: |
           export CHROME="$(command -v google-chrome)"
           if [ -z "$CHROME" ]; then npx playwright install --with-deps chromium; fi
           npm test
 
   deploy:
-    needs: examples
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages

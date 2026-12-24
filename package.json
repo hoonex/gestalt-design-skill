@@ -1,20 +1,16 @@
 {
   "name": "gestalt-design-skill",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "type": "module",
-  "description": "UI reference comparison desk and portable design skill",
+  "description": "6 official big-tech layout & spacing systems distilled into an AI agent skill and interactive web guide",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "refs": "node skills/gestalt-design/scripts/refs.mjs",
     "check": "node skills/gestalt-design/scripts/check.mjs",
-    "comparisons": "node scripts/comparisons.mjs",
-    "test": "node scripts/catalog.mjs --check && node scripts/comparisons.mjs --check && node --test --test-concurrency=1 tests/check.test.mjs tests/refs.test.mjs tests/desk.test.mjs",
-    "render": "node scripts/render.mjs docs/index.html gestalt-results/desk",
-    "lint": "node scripts/review.mjs docs/index.html",
-    "catalog": "node scripts/catalog.mjs"
+    "test": "node --test --test-concurrency=1 tests/check.test.mjs tests/site.test.mjs",
+    "render": "node scripts/render.mjs docs/index.html gestalt-results/site"
   },
   "devDependencies": {
     "playwright": "^1.50.0"
